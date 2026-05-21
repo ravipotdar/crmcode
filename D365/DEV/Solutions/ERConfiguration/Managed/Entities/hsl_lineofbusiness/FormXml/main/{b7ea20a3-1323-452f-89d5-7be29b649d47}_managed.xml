@@ -1,0 +1,178 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{b7ea20a3-1323-452f-89d5-7be29b649d47}</formid>
+    <IntroducedVersion>1.0.0.29</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form headerdensity="HighWithControls" solutionaction="Modified">
+      <tabs>
+        <tab verticallayout="true" id="{78ebee13-7730-440a-9fd2-798e5bfbfe30}" IsUserDefined="1" name="General" ordinalvalue="0" solutionaction="Modified">
+          <columns>
+            <column width="50%" id="0" solutionaction="Modified">
+              <sections>
+                <section showlabel="false" showbar="false" IsUserDefined="0" id="{1bc915a0-b490-42c0-805e-0570435e12ed}" columns="1" name="General" ordinalvalue="0" solutionaction="Modified">
+                  <rows>
+                    <row>
+                      <cell id="{94549969-5c12-4a8e-8660-dc8c0138b21c}" ordinalvalue="10000">
+                        <labels>
+                          <label description="Name" languagecode="1033" solutionaction="Added" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{71e5f33b-3fd4-4fa5-a314-d39ca8670714}" ordinalvalue="10001" solutionaction="Removed" />
+                    </row>
+                    <row>
+                      <cell id="{e2ae950a-0f0c-43a5-94dd-cc7979b78de3}" locklevel="0" colspan="1" rowspan="1" showlabel="true" visible="true" ordinalvalue="10001" solutionaction="Added">
+                        <labels>
+                          <label description="Line of Business Code" languagecode="1033" />
+                        </labels>
+                        <control id="er_lineofbusinesscode" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="er_lineofbusinesscode" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{74b48508-94d4-42fa-8a14-9fba1b055d42}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10002" solutionaction="Added">
+                        <labels>
+                          <label description="Line(s) of Coverage" languagecode="1033" />
+                        </labels>
+                        <control id="er_linesofcoveragecode" classid="{4AA28AB7-9C13-4F57-A73D-AD894D048B5F}" datafieldname="er_linesofcoveragecode" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{62c12f08-d7dc-4e8e-b5e1-7f82e50724bc}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10003" solutionaction="Added">
+                        <labels>
+                          <label description="Is Disability LOB" languagecode="1033" />
+                        </labels>
+                        <control id="er_isdisabilitylob" classid="{67FAC785-CD58-4F9F-ABB3-4B7DDC6ED5ED}" datafieldname="er_isdisabilitylob" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+            <column width="50%" id="1" solutionaction="Added">
+              <sections>
+                <section name="_section_283" id="0d10393a-0818-454b-86e0-33dada5bd89f" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="0">
+                  <labels>
+                    <label description="NCS/Comet/Bedrock" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{7da7f864-a47e-444f-8f66-d614a7a2acd8}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10000">
+                        <labels>
+                          <label description="Ins Type (Comet)" languagecode="1033" />
+                        </labels>
+                        <control id="er_instype" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="er_instype" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{1f265df2-b240-48c2-bbb9-12427dddcc78}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10001">
+                        <labels>
+                          <label description="Insurance Type Grouping" languagecode="1033" />
+                        </labels>
+                        <control id="er_insurancetypegrouping" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="er_insurancetypegrouping" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab name="tab_RecordInformation" id="ea44e1db-dad8-45a2-ad5f-51da61cbdac6" IsUserDefined="0" locklevel="0" showlabel="true" ordinalvalue="1" solutionaction="Added">
+          <labels>
+            <label description="Record Information" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="50%" id="0">
+              <sections>
+                <section name="tab_2_section_1" id="a641dc6a-754f-4616-9f09-06ed73037e1e" IsUserDefined="0" locklevel="0" showlabel="false" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="0">
+                  <labels>
+                    <label description="New Section" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{71e5f33b-3fd4-4fa5-a314-d39ca8670714}" colspan="1" rowspan="1" ordinalvalue="10000">
+                        <labels>
+                          <label description="Owner" languagecode="1033" />
+                        </labels>
+                        <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{ce797fc9-989f-426a-b0f8-bb8c1151d7b8}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10001">
+                        <labels>
+                          <label description="Created By" languagecode="1033" />
+                        </labels>
+                        <control id="createdby" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="createdby" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{d1b96cfb-4bac-4d3b-916f-6649d07b3715}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10002">
+                        <labels>
+                          <label description="Created On" languagecode="1033" />
+                        </labels>
+                        <control id="createdon" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="createdon" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+            <column width="50%" id="1">
+              <sections>
+                <section name="tab_2_section_2" id="9265a30e-8f8d-446b-b32a-3f5d948b929b" IsUserDefined="0" locklevel="0" showlabel="false" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="0">
+                  <labels>
+                    <label description="New Section" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{82ad8221-3aec-42f7-aae8-960e82cda854}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10000">
+                        <labels>
+                          <label description="Modified By" languagecode="1033" />
+                        </labels>
+                        <control id="modifiedby" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="modifiedby" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{6c5decaf-b25b-40cf-8c11-be21505c88d6}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10001">
+                        <labels>
+                          <label description="Modified On" languagecode="1033" />
+                        </labels>
+                        <control id="modifiedon" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="modifiedon" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{f7648ba0-d9a2-4b0b-8981-63e8e502cffd}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10002">
+                        <labels>
+                          <label description="Status Reason" languagecode="1033" />
+                        </labels>
+                        <control id="statuscode" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="statuscode" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <header id="{8d3a8498-bd6c-4f3b-868a-b4e0b427b8c4}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left" solutionaction="Added">
+        <rows></rows>
+      </header>
+      <footer id="{0151831c-ffca-42b5-ba1a-5ca34e26fa89}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left" solutionaction="Added">
+        <rows></rows>
+      </footer>
+      <DisplayConditions Order="0" FallbackForm="true" solutionaction="Added">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <LocalizedNames>
+      <LocalizedName description="ER - Line Of Business" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

@@ -1,0 +1,113 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "envVarSubject_CaseInstallation (er_envVarSubject_CaseInstallation)": {
+          "defaultValue": "4f1d118b-f36d-f011-bec2-6045bded4dba",
+          "type": "String",
+          "metadata": {
+            "schemaName": "er_envVarSubject_CaseInstallation",
+            "description": "To Store Case Installation Subject GUID"
+          }
+        }
+      },
+      "triggers": {
+        "Recurrence": {
+          "recurrence": {
+            "frequency": "Day",
+            "interval": 1,
+            "timeZone": "Eastern Standard Time",
+            "startTime": "2025-09-29T04:30:00Z",
+            "schedule": {
+              "hours": [
+                "3"
+              ]
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "2cfca6a4-a5b4-4379-af25-15340c67bfdf"
+          },
+          "type": "Recurrence"
+        }
+      },
+      "actions": {
+        "List_Cases": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "7e76658c-7ae7-4f80-8cec-e747a517f7c6"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "incidents",
+              "$filter": "er_requestedeffectivedate le @{utcNow()} and statecode eq 0 and _subjectid_value eq @{parameters('envVarSubject_CaseInstallation (er_envVarSubject_CaseInstallation)')} and er_approvalconditionalwording eq null"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Apply_to_each": {
+          "foreach": "@outputs('List_Cases')?['body/value']",
+          "actions": {
+            "Update_Conditional_Wording": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "73a921b4-aff4-42e4-a59b-be41b060d21a"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "UpdateOnlyRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "incidents",
+                  "recordId": "@items('Apply_to_each')?['incidentid']",
+                  "item/er_approvalconditionalwording": "We will work expediently to review and submit your group to the carrier. However please be advised that groups received after the requested effective date typically experience one or more of the following complications:\n•\tDelay in notification of approval\n•\tDelay in receipt of group number\n•\tDelay in members appearing in carrier's system\n•\tDelay in I.D. numbers/cards\nMembers attempting to use the plan without the ability to provide verification of coverage because of the above\nWe strongly suggest you review these potential issues with your client prior to our submission to the carrier and also advise that they do not cancel their prior coverage until this new coverage is secured. \nGroups are further delayed when they are submitted incomplete and also risk losing the requested effective date if information is not provided timely to the carrier.\n"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            }
+          },
+          "runAfter": {
+            "List_Cases": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "bfeecb15-2957-48f2-b963-6a30bad809e8"
+          },
+          "type": "Foreach"
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

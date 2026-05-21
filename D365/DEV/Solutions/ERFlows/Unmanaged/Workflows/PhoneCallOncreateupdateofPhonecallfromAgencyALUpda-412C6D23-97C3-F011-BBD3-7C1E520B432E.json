@@ -1,0 +1,166 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps_1": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_a_row_is_added,_modified": {
+          "metadata": {
+            "operationMetadataId": "652a6751-9c84-492d-90f9-b13af68f47b2"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 4,
+              "subscriptionRequest/entityname": "phonecall",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "statecode",
+              "subscriptionRequest/filterexpression": "statecode eq 1"
+            },
+            "authentication": "@parameters('$authentication')"
+          },
+          "conditions": [
+            {
+              "expression": "@equals(triggerBody()?['_regardingobjectid_type'], 'accounts')"
+            }
+          ]
+        }
+      },
+      "actions": {
+        "List_Account_User_Goals": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "6b9e9832-d1af-4842-82eb-6ff334e3e72c"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "goals",
+              "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"false\">\n  <entity name=\"goal\">\n    <attribute name=\"goalid\" />\n    <attribute name=\"title\" />\n    <attribute name=\"fiscalperiod\" />\n    <attribute name=\"targetstring\" />\n    <attribute name=\"percentage\" />\n    <attribute name=\"actualstring\" />\n    <attribute name=\"inprogressstring\" />\n    <attribute name=\"metricid\" />\n    <attribute name=\"parentgoalid\" />\n    <attribute name=\"goalstartdate\" />\n    <attribute name=\"goalenddate\" />\n    <order attribute=\"fiscalperiod\" descending=\"false\" />\n    <order attribute=\"title\" descending=\"false\" />\n    <filter type=\"and\">\n      <condition attribute=\"er_agencylocation\" operator=\"eq\"  value=\"@{triggerOutputs()?['body/_er_regardingaccountid_value']}\" />\n<condition attribute=\"goalstartdate\" operator=\"on-or-before\" value=\"@{triggerOutputs()?['body/scheduledstart']}\"/>\n<condition attribute=\"goalenddate\" operator=\"on-or-after\" value=\"@{triggerOutputs()?['body/scheduledstart']}\"/>\n<condition attribute=\"goalownerid\" operator=\"eq\" value=\"@{triggerOutputs()?['body/_ownerid_value']}\"/>\n    </filter>\n  </entity>\n</fetch>"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Is_there_a_matching_Account_User_Goal": {
+          "actions": {
+            "Apply_to_each": {
+              "foreach": "@outputs('List_Account_User_Goals')?['body/value']",
+              "actions": {
+                "List_Phone_Calls_for_Goal_Duration": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "3e3831f1-779a-45ea-9977-bd5d831e10da"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps_1",
+                      "operationId": "ListRecords",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "phonecalls",
+                      "$filter": "(statecode eq 1 and _regardingobjectid_value eq @{triggerOutputs()?['body/_er_regardingaccountid_value']} and _ownerid_value eq @{triggerOutputs()?['body/_ownerid_value']} and Microsoft.Dynamics.CRM.OnOrBefore(PropertyName='scheduledstart',PropertyValue='@{items('Apply_to_each')?['goalenddate']}') and Microsoft.Dynamics.CRM.OnOrAfter(PropertyName='scheduledstart',PropertyValue='@{items('Apply_to_each')?['goalstartdate']}'))"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                },
+                "Compose_Phone_Call_Count": {
+                  "runAfter": {
+                    "List_Phone_Calls_for_Goal_Duration": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "7902ad8b-d594-4aa8-a670-36da0c82ef38"
+                  },
+                  "type": "Compose",
+                  "inputs": "@length(outputs('List_Phone_Calls_for_Goal_Duration')?['body/value'])"
+                },
+                "Update_Goal_Phone_Call_Count": {
+                  "runAfter": {
+                    "Compose_Phone_Call_Count": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "c24c0efa-11e4-4b3e-99b8-0c97f4480b10"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps_1",
+                      "operationId": "UpdateOnlyRecord",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "goals",
+                      "recordId": "@items('Apply_to_each')?['goalid']",
+                      "item/er_phonecalls": "@outputs('Compose_Phone_Call_Count')"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              },
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "ad99ff25-bb7a-4d0a-b368-790baa78a889"
+              },
+              "type": "Foreach"
+            }
+          },
+          "runAfter": {
+            "List_Account_User_Goals": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "not": {
+              "equals": [
+                "@length(outputs('List_Account_User_Goals')?['body/value'])",
+                "@null"
+              ]
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "94dee176-5adf-491f-b0dc-42364bf47175"
+          },
+          "type": "If"
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

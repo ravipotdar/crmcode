@@ -1,0 +1,75 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{61a4c932-d775-e211-b420-00155d806600}</savedqueryid>
+    <queryapi></queryapi>
+    <layoutxml>
+      <grid name="resultset" jump="name" select="1" preview="1" icon="1">
+        <row name="result" id="quoteid">
+          <cell name="name" width="260" />
+          <cell name="statuscode" width="119" />
+          <cell name="er_carrierid" width="178" />
+          <cell name="er_linesofcoveragecode" width="140" />
+          <cell name="er_linesofcoveragesoldcode" width="133" />
+          <cell name="er_fundingquotedcode" width="132" />
+          <cell name="er_quotesourcecode" width="117" />
+          <cell name="er_quotetypecode" width="154" />
+          <cell name="er_receivedon" width="123" />
+          <cell name="er_senttocarrieron" width="153" />
+          <cell name="er_duedatefromcarrier" width="168" />
+          <cell name="er_responsefromcarrieron" width="182" />
+          <cell name="er_isquotereceivedafterduedate" width="216" />
+          <cell name="er_duedatefromvendor" width="168" />
+          <cell name="er_vendorrequest" width="130" />
+          <cell name="er_outsourcevendorcode" width="142" />
+          <cell name="er_duedatetoaccountexecutive" width="200" />
+          <cell name="er_duedatetoagent" width="155" />
+          <cell name="er_isrequote" width="100" />
+          <cell name="er_requotereasoncode" width="132" />
+          <cell name="er_requotenumber" width="137" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical">
+        <entity name="quote">
+          <attribute name="quoteid" />
+          <attribute name="er_carrierid" />
+          <attribute name="er_linesofcoveragecode" />
+          <attribute name="er_quotetypecode" />
+          <attribute name="er_receivedon" />
+          <attribute name="er_duedatetoagent" />
+          <attribute name="er_outsourcevendorcode" />
+          <attribute name="er_duedatefromvendor" />
+          <attribute name="er_senttocarrieron" />
+          <attribute name="er_duedatefromcarrier" />
+          <attribute name="er_responsefromcarrieron" />
+          <attribute name="er_fundingquotedcode" />
+          <attribute name="statuscode" />
+          <attribute name="name" />
+          <attribute name="er_vendorrequest" />
+          <attribute name="er_isrequote" />
+          <attribute name="er_requotereasoncode" />
+          <attribute name="er_linesofcoveragesoldcode" />
+          <order attribute="statuscode" descending="false" />
+          <order attribute="er_carrierid" descending="false" />
+          <attribute name="er_quotesourcecode" />
+          <attribute name="er_isquotereceivedafterduedate" />
+          <attribute name="er_requotenumber" />
+          <attribute name="er_duedatetoaccountexecutive" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>6.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Opportunity Quotes" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Displays quotes for the opportunity record." languagecode="1033" />
+    </Descriptions>
+  </savedquery>
+</savedqueries>

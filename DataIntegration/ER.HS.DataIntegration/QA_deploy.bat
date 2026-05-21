@@ -1,0 +1,1 @@
+Deploy_SQL.bat "DC1-SQDW-Q01,11427"  "USI_CRM_Staging_ER_Int"

@@ -1,0 +1,185 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{eba84710-76bd-463f-9bdd-91b55782b53b}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form shownavigationbar="true" showImage="false" maxWidth="1920" headerdensity="HighWithControls" solutionaction="Modified">
+      <tabs>
+        <tab verticallayout="true" id="{9feb2645-9e6a-4218-80b0-685ffc41dfc9}" IsUserDefined="1" labelid="{631a7b44-7508-4bc8-84bf-f6d38dfef76d}" name="General_Tab" expanded="true" locklevel="0" showlabel="true" ordinalvalue="0">
+          <columns>
+            <column width="100%" id="0">
+              <sections>
+                <section showlabel="true" showbar="true" IsUserDefined="0" id="{522410be-7fd6-4eab-927a-d0e8766ce666}" labelid="{a5f24c79-d0bc-4aac-bb55-6b3a67ac29d7}" name="PLAN_INFO_Section" columns="11" locklevel="0" labelwidth="130" celllabelalignment="Left" celllabelposition="Left" ordinalvalue="0">
+                  <rows>
+                    <row>
+                      <cell id="{b1871094-5484-6bc5-5a55-119d1a4bb265}" showlabel="true" locklevel="0" ordinalvalue="10000">
+                        <labels>
+                          <label description="Agency" languagecode="1033" solutionaction="Added" />
+                        </labels>
+                      </cell>
+                      <cell id="{15520de8-c5d3-a284-3444-e6408aad2ee0}" showlabel="true" locklevel="0" ordinalvalue="20001">
+                        <labels>
+                          <label description="Target Date" languagecode="1033" solutionaction="Added" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{a047b57c-8c78-a322-20cd-5d05363a9e26}" showlabel="true" locklevel="0" ordinalvalue="10002">
+                        <labels>
+                          <label description="Person Interviewed" languagecode="1033" solutionaction="Added" />
+                        </labels>
+                      </cell>
+                      <cell id="{c4b5ac4d-d191-5c7c-072a-2e4d276b1217}" showlabel="true" locklevel="0" ordinalvalue="20003">
+                        <labels>
+                          <label description="Completed Date" languagecode="1033" solutionaction="Added" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{a0077e32-ea6c-3976-a6bc-53a8076bd9cd}" showlabel="true" locklevel="0" ordinalvalue="20005">
+                        <labels>
+                          <label description="Next Call Date" languagecode="1033" solutionaction="Added" />
+                        </labels>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="CURRENT_YEAR_SNAPSHOT_Section" showlabel="true" showbar="true" locklevel="0" id="{4ad92d03-8913-8037-81eb-725195910e78}" IsUserDefined="0" layout="varwidth" columns="11" labelwidth="130" celllabelalignment="Left" celllabelposition="Left" ordinalvalue="1">
+                  <rows>
+                    <row>
+                      <cell id="{e741bee5-8a8c-0a57-ab22-1b4bbcc7d6bd}" showlabel="true" locklevel="0" ordinalvalue="10000">
+                        <labels>
+                          <label description="Premium Objectives Current Year" languagecode="1033" solutionaction="Added" />
+                        </labels>
+                      </cell>
+                      <cell id="{ed070d16-24b6-7eb2-67be-db635a98b838}" showlabel="true" locklevel="0" ordinalvalue="20001">
+                        <labels>
+                          <label description="Submissions YTD" languagecode="1033" solutionaction="Added" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{156d7390-6852-7ba4-2759-10ed47d4a887}" showlabel="true" locklevel="0" ordinalvalue="10002">
+                        <labels>
+                          <label description="Premiums Collected YTD" languagecode="1033" solutionaction="Added" />
+                        </labels>
+                      </cell>
+                      <cell id="{34bd033e-1057-7aba-89e7-bd6be80c6e1e}" showlabel="true" locklevel="0" ordinalvalue="20003">
+                        <labels>
+                          <label description="Loss Ratio YTD (%)" languagecode="1033" solutionaction="Added" />
+                        </labels>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab name="tab_record_information" id="11bcadb2-51c5-4940-ae83-a4da1d4c2146" IsUserDefined="0" locklevel="0" showlabel="true" ordinalvalue="1" solutionaction="Added">
+          <labels>
+            <label description="Record Information" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="50%" id="0">
+              <sections>
+                <section name="tab_creation" id="0f48bba3-308b-43f3-9385-cbdb988faf8f" IsUserDefined="0" locklevel="0" showlabel="false" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="0">
+                  <labels>
+                    <label description="Record Information Creation" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{718ec909-d82d-454e-b411-b8559255aaa7}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10000">
+                        <labels>
+                          <label description="Owner" languagecode="1033" />
+                        </labels>
+                        <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{45aedbc0-ec07-4b81-a8dc-953cffa6bc0a}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10001">
+                        <labels>
+                          <label description="Created By" languagecode="1033" />
+                        </labels>
+                        <control id="createdby" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="createdby" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{805f085c-52a0-484e-8a79-b3650a547de3}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10002">
+                        <labels>
+                          <label description="Created On" languagecode="1033" />
+                        </labels>
+                        <control id="createdon" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="createdon" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+            <column width="50%" id="1">
+              <sections>
+                <section name="tab_modification" id="c01ed0a5-7f54-4813-9ea8-0a2df4b88366" IsUserDefined="0" locklevel="0" showlabel="false" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="0">
+                  <labels>
+                    <label description="Record Information Modification" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{f06b9d6a-6d12-4f30-80d1-9c84e6b31cf2}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10000">
+                        <labels>
+                          <label description="Modified By" languagecode="1033" />
+                        </labels>
+                        <control id="modifiedby" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="modifiedby" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{b86864bb-8f7f-4a00-adbf-27078ab06ac2}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10001">
+                        <labels>
+                          <label description="Modified On" languagecode="1033" />
+                        </labels>
+                        <control id="modifiedon" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="modifiedon" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{cab14f08-9401-43be-96aa-6d954281a160}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10002">
+                        <labels>
+                          <label description="Status Reason" languagecode="1033" />
+                        </labels>
+                        <control id="statuscode" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="statuscode" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <header id="{8f1a03bf-d53d-49fc-80ed-1f4fbbd241d1}" columns="111">
+        <rows>
+          <row>
+            <cell id="{32c72888-e7b1-3a3d-32ae-ce64a36cc424}" showlabel="true" locklevel="0" ordinalvalue="30002">
+              <labels>
+                <label description="Completed Date" languagecode="1033" solutionaction="Added" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </header>
+      <Navigation>
+        <NavBar />
+      </Navigation>
+      <DisplayConditions FallbackForm="true" Order="1" solutionaction="Modified" />
+      <footer id="{00d13f16-8bcd-470f-87c6-f82ea617361e}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left" solutionaction="Added">
+        <rows></rows>
+      </footer>
+    </form>
+    <LocalizedNames>
+      <LocalizedName description="EHP - Broker Plan" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

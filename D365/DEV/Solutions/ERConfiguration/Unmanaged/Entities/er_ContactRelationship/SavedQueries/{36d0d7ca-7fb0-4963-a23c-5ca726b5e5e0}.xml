@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{36d0d7ca-7fb0-4963-a23c-5ca726b5e5e0}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="er_name" select="1" icon="1" preview="1">
+        <row name="result" id="er_contactrelationshipid">
+          <cell name="er_parentcontactid" width="123" />
+          <cell name="er_relatedcontactoruserid" width="161" />
+          <cell name="er_contactrelationshiptypecode" width="143" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="er_contactrelationship">
+          <attribute name="er_contactrelationshipid" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="1" />
+          </filter>
+          <attribute name="er_parentcontactid" />
+          <attribute name="er_relatedcontactoruserid" />
+          <attribute name="er_contactrelationshiptypecode" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Inactive Contact Relationships" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

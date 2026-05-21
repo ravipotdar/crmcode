@@ -1,0 +1,226 @@
+{
+  "entityName": "er_policyplan",
+  "hasUnpublishedChanges": false,
+  "lastPublished": "2025-09-09T22:24:34.5927804Z",
+  "rules": [
+    {
+      "actions": [
+        {
+          "type": "FilterLookup",
+          "attribute": "er_planid",
+          "comment": null,
+          "enabled": true,
+          "id": "3cdcb5c0-d593-e647-93a1-cf7a87ae9b2c",
+          "invertRule": false,
+          "orConditions": [
+            {
+              "attribute": "er_carrierid",
+              "operator": 6,
+              "value": {
+                "type": "RelatedValue",
+                "attributeName": "er_insurancecarrierid",
+                "lookupFields": [
+                  "er_policyid"
+                ]
+              }
+            }
+          ],
+          "verifyOnLoad": false
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": "Policy contains data; filter Plan where Carrier (Account) = Policy - Insurance Carrier (Account)",
+      "condition": {
+        "type": "NullCheck",
+        "left": {
+          "type": "AttributeValue",
+          "attributeName": "er_policyid"
+        },
+        "notNull": true
+      },
+      "enabled": false,
+      "id": "10d3a1e3-ef7e-b041-10b4-0ea33f60ea6c",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "cb2bd26f-f708-49a9-8af6-f693f7e0c9a0"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Policy Plan | Filter Plan based on Policy's Insurance Carrier",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "2e54fb62-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Marshal Stanes"
+        },
+        "createdOn": "2025-09-03T12:14:57.067Z",
+        "modifiedBy": {
+          "Id": "2e54fb62-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Marshal Stanes"
+        },
+        "modifiedOn": "2025-09-05T14:44:15.2270242Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "AttachEvent",
+          "actions": [
+            {
+              "type": "SetValue",
+              "attribute": "er_policylength",
+              "value": {
+                "type": "RelatedValue",
+                "attributeName": "er_policylength",
+                "lookupFields": [
+                  "er_policyid"
+                ]
+              }
+            }
+          ],
+          "comment": null,
+          "enabled": true,
+          "id": "d678cf57-8e33-094e-399f-9f602afeb263",
+          "invertRule": false,
+          "triggers": [
+            {
+              "type": "OnLoad",
+              "alwaysExecute": false,
+              "condition": {
+                "type": "NullCheck",
+                "left": {
+                  "type": "RelatedValue",
+                  "attributeName": "er_policylength",
+                  "lookupFields": [
+                    "er_policyid"
+                  ]
+                },
+                "notNull": true
+              },
+              "loadType": 3
+            },
+            {
+              "type": "ValueChanged",
+              "alwaysExecute": false,
+              "attributeName": "er_policyid",
+              "clientSideChangesOnly": true,
+              "condition": {
+                "type": "NullCheck",
+                "left": {
+                  "type": "RelatedValue",
+                  "attributeName": "er_policylength",
+                  "lookupFields": [
+                    "er_policyid"
+                  ]
+                },
+                "notNull": true
+              }
+            }
+          ]
+        },
+        {
+          "type": "AttachEvent",
+          "actions": [
+            {
+              "type": "SetValue",
+              "attribute": "er_policylength",
+              "value": {
+                "type": "ConstantNumber",
+                "value": 12.0
+              }
+            }
+          ],
+          "comment": null,
+          "enabled": true,
+          "id": "4fff88cf-0fd6-264e-d69b-9b8d0674e2ac",
+          "invertRule": true,
+          "triggers": [
+            {
+              "type": "OnLoad",
+              "alwaysExecute": false,
+              "condition": {
+                "type": "NullCheck",
+                "left": {
+                  "type": "RelatedValue",
+                  "attributeName": "er_policylength",
+                  "lookupFields": [
+                    "er_policyid"
+                  ]
+                },
+                "notNull": false
+              },
+              "loadType": 3
+            },
+            {
+              "type": "ValueChanged",
+              "alwaysExecute": false,
+              "attributeName": "er_policyid",
+              "clientSideChangesOnly": true,
+              "condition": {
+                "type": "NullCheck",
+                "left": {
+                  "type": "RelatedValue",
+                  "attributeName": "er_policylength",
+                  "lookupFields": [
+                    "er_policyid"
+                  ]
+                },
+                "notNull": false
+              }
+            }
+          ]
+        }
+      ],
+      "alwaysExecute": true,
+      "childRules": [],
+      "comment": "If Policy's Policy Length contains data; set Policy Length = Policy's Policy Length; else set Policy Length = 12",
+      "condition": {
+        "type": "NullCheck",
+        "left": {
+          "type": "RelatedValue",
+          "attributeName": "er_policylength",
+          "lookupFields": [
+            "er_policyid"
+          ]
+        },
+        "notNull": true
+      },
+      "enabled": true,
+      "id": "6272c344-4dd2-f84a-498a-e54f87308187",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "cb2bd26f-f708-49a9-8af6-f693f7e0c9a0"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Policy Plan | Set Policy Length = Policy's Policy Length",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "2e54fb62-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Marshal Stanes"
+        },
+        "createdOn": "2025-09-09T21:05:46.698Z",
+        "modifiedBy": {
+          "Id": "2e54fb62-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Marshal Stanes"
+        },
+        "modifiedOn": "2025-09-09T22:24:28.6694016Z"
+      }
+    }
+  ],
+  "rulesEnabledFormIds": [
+    "cb2bd26f-f708-49a9-8af6-f693f7e0c9a0"
+  ],
+  "serializationFormat": 0,
+  "showClearBooleansToNull": false,
+  "variables": [],
+  "versionNumber": 6
+}

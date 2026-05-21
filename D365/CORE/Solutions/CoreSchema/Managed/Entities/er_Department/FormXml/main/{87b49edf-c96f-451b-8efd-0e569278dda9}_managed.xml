@@ -1,0 +1,116 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{87b49edf-c96f-451b-8efd-0e569278dda9}</formid>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form headerdensity="HighWithControls">
+      <tabs>
+        <tab verticallayout="true" id="{4d59229f-d13d-4089-ab12-c1c0ce964985}" IsUserDefined="1">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showlabel="false" showbar="false" IsUserDefined="0" id="{c7752e49-59c2-4f95-abfc-715407547dec}">
+                  <labels>
+                    <label description="General" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{e09e43ae-2da3-4663-8522-093c6cdb7272}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="er_dept_type" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="er_dept_type" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{2581376e-30ed-45c7-b2c8-7f23dbf7ce03}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="er_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="er_name" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{14ed42e9-f64d-4650-bedf-7c2ce8552731}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="er_branch" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="er_branch" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{b12700f6-919b-47e6-8baa-a328d6bafc25}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <header id="{ec5a5297-da45-427e-80dd-a158365b80d9}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{f109468f-2887-4464-9dd4-75eca7ef6174}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{6de53d80-0f03-4727-93d4-356ef6349b85}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{9d198745-2afc-43cf-b7a5-434357d9c8eb}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </header>
+      <footer id="{9825d291-ad36-498c-976f-c40399418a86}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{498d5379-5618-4181-9e00-4de26ece93f9}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{e1b09e17-c56a-4098-952f-e937f88239cf}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{80655da0-024e-4b7b-a85a-512e52c3a778}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </footer>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Information" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{ec5ec75a-ab51-4ae0-9d10-45dbe7a99317}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="hsl_name" select="1" icon="1" preview="1">
+        <row name="result" id="hsl_lineofbusinessid">
+          <cell name="hsl_name" width="300" />
+          <cell name="er_linesofcoveragecode" width="300" />
+          <cell name="er_instype" width="146" />
+          <cell name="createdon" width="159" />
+          <cell name="modifiedby" width="171" />
+          <cell name="modifiedon" width="142" />
+          <cell name="statuscode" width="119" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="hsl_lineofbusiness">
+          <attribute name="hsl_lineofbusinessid" />
+          <attribute name="hsl_name" />
+          <attribute name="createdon" />
+          <order attribute="hsl_name" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="1" />
+          </filter>
+          <attribute name="er_instype" />
+          <attribute name="modifiedby" />
+          <attribute name="modifiedon" />
+          <attribute name="statuscode" />
+          <attribute name="er_linesofcoveragecode" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.29</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Inactive Lines of Business" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

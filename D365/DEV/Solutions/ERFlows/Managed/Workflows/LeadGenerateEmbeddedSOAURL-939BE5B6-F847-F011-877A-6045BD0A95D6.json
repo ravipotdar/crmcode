@@ -1,0 +1,205 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_docusigndemo": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_shareddocusigndemo_57b33"
+        },
+        "api": {
+          "name": "shared_docusigndemo"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_a_row_is_added,_modified_or_deleted": {
+          "metadata": {
+            "operationMetadataId": "23086a23-4c35-4eaa-9d8c-ec41a392d2ad"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "lead",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "er_isgeneratesoaurl",
+              "subscriptionRequest/filterexpression": "er_isgeneratesoaurl eq true"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "List_rows": {
+          "runAfter": {
+            "Get_Lead_Owner": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "a744d1ab-7142-4256-8611-37f53b61be8a"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "docusign_statuses",
+              "$filter": "_docusign_parent_leadid_value eq '@{triggerOutputs()?['body/leadid']}' and docusign_envelopestatus eq 'Sent'",
+              "$orderby": "createdon desc",
+              "$top": 1
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Apply_to_each": {
+          "foreach": "@outputs('List_rows')?['body/value']",
+          "actions": {
+            "Update_Lead": {
+              "runAfter": {
+                "Generate_Embedded_Signing_URL_(V2)": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "3e9fd2fc-dd99-4978-bc4f-613fec293882"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "UpdateOnlyRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "leads",
+                  "recordId": "@triggerOutputs()?['body/leadid']",
+                  "item/er_isgeneratesoaurl": false,
+                  "item/er_soaurl": "@outputs('Generate_Embedded_Signing_URL_(V2)')?['body/url']",
+                  "item/er_soaurlgeneratedon": "@utcNow()"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Update_recipient_on_an_envelope": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "23a14f65-23c3-4fdf-8e18-c9f8a8fb73f9"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_docusigndemo",
+                  "operationId": "UpdateEnvelopeRecipient",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_docusigndemo"
+                },
+                "parameters": {
+                  "accountId": "3b2ef79a-5e7a-49a2-bd64-d5bd1e89daee",
+                  "envelopeId": "@items('Apply_to_each')?['docusign_envelopeid']",
+                  "recipientId": "2",
+                  "recipientType": "signers",
+                  "clientUserId": "@outputs('Get_Lead_Owner')?['body/internalemailaddress']",
+                  "routingOrder": "2",
+                  "emailNotificationBody": "Dear @{outputs('Get_Lead_Owner')?['body/fullname']},\n\nMeadicare Lead @{triggerOutputs()?['body/fullname']}, Completed their portion in the Medicare SOA Document, please review and complete the agent portion.\n\nBest Regards,\nEmerson Rogers",
+                  "roleName": "AE",
+                  "additionalRecipientParams/name": "@outputs('Get_Lead_Owner')?['body/fullname']",
+                  "additionalRecipientParams/email": "@outputs('Get_Lead_Owner')?['body/internalemailaddress']"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Generate_Embedded_Signing_URL_(V2)": {
+              "runAfter": {
+                "Update_recipient_on_an_envelope": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "9db52724-3b3d-4c87-95bf-fa32f63c74b8"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_docusigndemo",
+                  "operationId": "GenerateEmbeddedSigningURLV2",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_docusigndemo"
+                },
+                "parameters": {
+                  "accountId": "3b2ef79a-5e7a-49a2-bd64-d5bd1e89daee",
+                  "envelopeId": "@items('Apply_to_each')?['docusign_envelopeid']",
+                  "isInPersonSigner": "No",
+                  "authenticationMethod": "Email",
+                  "returnUrl": "Default URL",
+                  "additionalURL/userName": "@outputs('Get_Lead_Owner')?['body/fullname']",
+                  "additionalURL/email": "@outputs('Get_Lead_Owner')?['body/internalemailaddress']",
+                  "additionalURL/clientUserId": "@outputs('Get_Lead_Owner')?['body/internalemailaddress']"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            }
+          },
+          "runAfter": {
+            "List_rows": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "15023ca2-b42b-460a-b8b3-9bd040f75b76"
+          },
+          "type": "Foreach"
+        },
+        "Get_Lead_Owner": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "4d7267b3-1566-4056-bfa3-aa74c1cfb22e"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "GetItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "systemusers",
+              "recordId": "@triggerOutputs()?['body/_ownerid_value']"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

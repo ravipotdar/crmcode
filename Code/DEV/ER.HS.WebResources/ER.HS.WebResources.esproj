@@ -1,0 +1,7 @@
+﻿<Project>
+  <Sdk Name="Microsoft.VisualStudio.JavaScript.SDK" Version="1.0.1147595" />
+  <ItemGroup>
+    <Script Include="**" Exclude="*.esproj;**\node_modules\**;er__\**" />
+    <TypeScriptConfiguration Remove="er_\**" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,88 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{e9c69f03-900b-4e9c-8f58-b37bb771f40d}</formid>
+    <IntroducedVersion>1.0.20250218.61036</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form maxWidth="400">
+      <tabs>
+        <tab id="{1d836467-d707-4705-affe-b7316fbc719b}" name="ReGed Profile" showlabel="false" locklevel="0" expanded="true">
+          <labels>
+            <label description="ReGed Profile" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section id="{0083a8f5-7f53-476d-aee6-5037943ce160}" name="tab_1_column_1_section_1" columns="1" showlabel="false" showbar="false" IsUserDefined="0">
+                  <labels>
+                    <label description="section" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{70c3d480-7d02-6c01-9412-086548b002cc}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="er_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="er_name" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{ae966d3a-d94a-437c-bd42-c47367930088}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Profile Type" languagecode="1033" />
+                        </labels>
+                        <control id="er_profiletypechoice" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="er_profiletypechoice" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{0f357be4-7513-4894-9055-4f3a59f6dda0}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="RegEd's Profile Status" languagecode="1033" />
+                        </labels>
+                        <control id="er_profilestatus" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="er_profilestatus" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{5cc69958-81f5-4400-b0b4-e0d749a30e6a}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="NPN" languagecode="1033" />
+                        </labels>
+                        <control id="er_npn" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="er_npn" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{10721e5b-a988-415c-991b-f00a9fe2d674}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="TIN/SSN" languagecode="1033" />
+                        </labels>
+                        <control id="er_tin" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="er_tin" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{a7b51b9b-3778-1333-3851-64d92955276b}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Created On" languagecode="1033" />
+                        </labels>
+                        <control id="createdon" classid="{5B773807-9FB2-42db-97C3-7A91EFF8ADFF}" datafieldname="createdon" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <DisplayConditions Order="1">
+        <Role Id="{627090ff-40a3-4053-8790-584edc5be201}" />
+        <Role Id="{119f245c-3cc8-4b62-b31c-d1a046ced15d}" />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="ReGed Profile QuickView Form" languagecode="1033" />
+    </LocalizedNames>
+  </systemform>
+</forms>

@@ -1,0 +1,23 @@
+# VERSION: 1.0.0
+
+# Only trigger on main when data.xml updates (It has timestamp in header even if there are no changes in the data)
+trigger:
+  branches:
+    include:
+    - refs/heads/main
+  paths:
+    include:
+    - D365/SEED/Data/data.xml
+
+# Disable pull request (PR) triggers
+pr: none
+
+stages:
+  - template: "Templates/tag-crm-stages-template.yml"
+    parameters:
+      EnvironmentName: SEED
+      SolutionName: 'SCHEMA'
+      VersionFolder: 'D365/SEED'
+      GitUserName: 'alm-service@hitachisolutions.com'
+      GitUserEmail: 'ALM Service'
+      UseDataTimestampInTagName: true

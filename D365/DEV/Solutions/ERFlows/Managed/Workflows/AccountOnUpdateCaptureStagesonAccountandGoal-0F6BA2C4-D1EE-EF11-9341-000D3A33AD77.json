@@ -1,0 +1,175 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps_1": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "WhenAccountStageUpdated": {
+          "metadata": {
+            "operationMetadataId": "69e807f6-5912-4975-8859-db4ae1480621"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "account",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "er_agencystage"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "CapturePreviousStage": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "d4952ce5-2f8f-49d4-9132-7f569cc536bd"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "UpdateOnlyRecord",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "accounts",
+              "recordId": "@triggerOutputs()?['body/accountid']",
+              "item/er_agencystageupdatedtime": "@utcNow()",
+              "item/er_currentagencystage": "@triggerOutputs()?['body/er_agencystage']",
+              "item/er_previousagencystage": "@triggerOutputs()?['body/er_currentagencystage']"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "ListRelatedGoals": {
+          "runAfter": {
+            "CapturePreviousStage": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "968ad030-867b-4463-805e-f1f41964b1d2"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "goals",
+              "$filter": "_er_agencylocation_value eq @{triggerOutputs()?['body/accountid']}"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Condition": {
+          "actions": {
+            "Apply_to_each": {
+              "foreach": "@outputs('ListRelatedGoals')?['body/value']",
+              "actions": {
+                "Update_Goal_Stage": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "8c96ecb5-75b3-4535-ae07-dfe27bb484e1"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps_1",
+                      "operationId": "UpdateOnlyRecord",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "goals",
+                      "recordId": "@items('Apply_to_each')?['goalid']",
+                      "item/er_currentagencystage": "@triggerOutputs()?['body/er_agencystage']"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              },
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "2626c4db-1a42-46cf-8bfb-ffc7352bc664"
+              },
+              "type": "Foreach"
+            }
+          },
+          "runAfter": {
+            "ListRelatedGoals": [
+              "Succeeded"
+            ]
+          },
+          "else": {
+            "actions": {
+              "Terminate": {
+                "runAfter": {},
+                "metadata": {
+                  "operationMetadataId": "9ca01fda-3958-4dac-ac23-284258133499"
+                },
+                "type": "Terminate",
+                "inputs": {
+                  "runStatus": "Succeeded"
+                }
+              }
+            }
+          },
+          "expression": {
+            "or": [
+              {
+                "greater": [
+                  "@length(outputs('ListRelatedGoals')?['body/value'])",
+                  0
+                ]
+              },
+              {
+                "not": {
+                  "equals": [
+                    "@length(outputs('ListRelatedGoals')?['body/value'])",
+                    "@null"
+                  ]
+                }
+              }
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "2b2605f7-36c4-41e6-82e8-9e417604fae7"
+          },
+          "type": "If"
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

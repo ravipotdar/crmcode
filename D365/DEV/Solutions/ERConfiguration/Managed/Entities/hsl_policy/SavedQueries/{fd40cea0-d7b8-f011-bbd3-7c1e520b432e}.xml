@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{fd40cea0-d7b8-f011-bbd3-7c1e520b432e}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="hsl_name" select="1" icon="1" preview="1">
+        <row name="result" id="hsl_policyid">
+          <cell name="hsl_name" width="260" />
+          <cell name="hsl_policynumber" width="145" />
+          <cell name="statuscode" width="140" />
+          <cell name="er_agencyid" width="200" />
+          <cell name="hsl_groupid" width="250" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
+          <cell name="a_68f5fb6685b74657b6c1d504fd6d3a7b.er_accounttypechoice" width="167" />
+          <cell name="hsl_originaleffectivedate" width="200" />
+          <cell name="hsl_effectivedate" width="215" />
+          <cell name="er_renewaldate" width="150" />
+          <cell name="er_commissioncarrierid" width="200" />
+          <cell name="er_est_comm" width="200" />
+          <cell name="ownerid" width="150" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical" distinct="false">
+        <entity name="hsl_policy">
+          <attribute name="hsl_name" />
+          <attribute name="ownerid" />
+          <attribute name="hsl_policynumber" />
+          <attribute name="hsl_effectivedate" />
+          <attribute name="hsl_originaleffectivedate" />
+          <attribute name="hsl_groupid" />
+          <attribute name="hsl_policyid" />
+          <attribute name="er_agencyid" />
+          <attribute name="er_est_comm" />
+          <order attribute="hsl_policynumber" descending="true" />
+          <link-entity alias="a_68f5fb6685b74657b6c1d504fd6d3a7b" name="account" to="hsl_groupid" from="accountid" link-type="outer" visible="false">
+            <attribute name="er_accounttypechoice" />
+          </link-entity>
+          <attribute name="er_renewaldate" />
+          <attribute name="er_commissioncarrierid" />
+          <attribute name="statuscode" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.20251101.109727</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="All Carrier Policies" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

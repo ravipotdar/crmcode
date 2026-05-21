@@ -1,0 +1,546 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{a91390a5-99bb-4d10-9eee-3a5c87f841f1}</formid>
+    <IntroducedVersion>6.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form shownavigationbar="true" showImage="false" maxWidth="1920" headerdensity="HighWithControls" solutionaction="Modified">
+      <tabs>
+        <tab name="phonecall" showlabel="false" verticallayout="true" id="{A22C3771-5942-48AA-8DA7-098AF8C01BB7}" IsUserDefined="0" ordinalvalue="0">
+          <columns>
+            <column width="60%" id="0" solutionaction="Modified">
+              <sections>
+                <section name="general information" showlabel="false" showbar="false" locklevel="0" id="{277C507E-79FC-479D-A0E0-D9B61FBA48B0}" IsUserDefined="0" layout="varwidth" columns="11" ordinalvalue="0">
+                  <rows>
+                    <row>
+                      <cell auto="false" showlabel="true" locklevel="0" rowspan="1" colspan="2" id="{C75D0ED5-B39C-4678-A94B-1382258EA55E}" ordinalvalue="10000">
+                        <labels>
+                          <label description="Main Topic" languagecode="1033" solutionaction="Added" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell auto="false" showlabel="true" locklevel="0" rowspan="1" colspan="1" id="{405658C7-633B-44F6-91BA-038B9BAF4A41}" ordinalvalue="10001">
+                        <labels>
+                          <label description="Call From" languagecode="1033" solutionaction="Added" />
+                        </labels>
+                      </cell>
+                      <cell id="{9D86AA84-D98C-4A3E-8C36-FA12BE8DCE98}" ordinalvalue="20002" solutionaction="Removed" />
+                    </row>
+                    <row>
+                      <cell auto="false" showlabel="true" locklevel="0" rowspan="1" colspan="2" id="{EFA00B37-8E3E-4229-8331-47DC1F3615BE}" ordinalvalue="10003">
+                        <labels>
+                          <label description="Call To" languagecode="1033" solutionaction="Added" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell auto="false" showlabel="true" locklevel="0" rowspan="1" colspan="2" id="{6965D7BF-C0EA-4BBB-90AD-7F3415DF1BAB}" ordinalvalue="10014" solutionaction="Modified">
+                        <labels>
+                          <label description="Phone Number" languagecode="1033" solutionaction="Added" />
+                        </labels>
+                        <control id="phonenumber" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="phonenumber" disabled="false" uniqueid="{e28c0cb7-36d7-1260-6c75-d6e739ab1190}" solutionaction="Modified" />
+                      </cell>
+                      <cell auto="false" showlabel="true" locklevel="0" rowspan="1" colspan="1" id="{0729F3F9-8CE3-43B2-8E3C-067927071477}" ordinalvalue="10006" solutionaction="Modified">
+                        <labels>
+                          <label description="Direction" languagecode="1033" solutionaction="Added" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell locklevel="0" id="{676fa107-a5a5-4dc7-909b-39692c3d5494}" ordinalvalue="20002" solutionaction="Added">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{03803f92-9ab2-420c-9931-07928397d1ae}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10004" solutionaction="Added">
+                        <labels>
+                          <label description="Initial Contact" languagecode="1033" />
+                        </labels>
+                        <control id="er_isinitialcontact" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" datafieldname="er_isinitialcontact" disabled="false" uniqueid="{89826DA4-0BDC-469B-899B-164CD37C30D7}" />
+                      </cell>
+                      <cell locklevel="0" id="{1bc2f05f-f6e4-43b5-94a4-621e013255fa}" ordinalvalue="20005" solutionaction="Added">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell locklevel="0" id="{a85a570b-5968-4724-b5a7-412993fa8a1e}" ordinalvalue="20007" solutionaction="Added">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{ad9f2881-5bd3-4e02-999d-79ee03a1190b}" locklevel="0" colspan="1" rowspan="1" visible="false" ordinalvalue="10008" solutionaction="Added">
+                        <labels>
+                          <label description="Category" languagecode="1033" />
+                        </labels>
+                        <control id="category" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="category" disabled="false" />
+                      </cell>
+                      <cell locklevel="0" id="{5acc30b2-16b7-425a-9b52-52138bdb81b6}" ordinalvalue="20009" solutionaction="Added">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{20f987cb-ba52-4996-9383-87d50c022d0e}" locklevel="0" colspan="1" rowspan="1" visible="false" ordinalvalue="10010" solutionaction="Added">
+                        <labels>
+                          <label description="Sub-Category" languagecode="1033" />
+                        </labels>
+                        <control id="subcategory" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="subcategory" disabled="false" />
+                      </cell>
+                      <cell id="{aef5adc7-02bc-4c1e-949b-a33ce11dffc9}" ordinalvalue="20011" solutionaction="Added">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{9b248875-e300-93c5-c7b4-cd60ec0e1132}" showlabel="true" locklevel="0" colspan="2" ordinalvalue="10012" solutionaction="Added">
+                        <labels>
+                          <label description="Purpose" languagecode="1033" />
+                        </labels>
+                        <control id="er_purpose" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="er_purpose" disabled="false" uniqueid="{446b4926-3e7a-03a8-472e-489734d7a409}" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{0b2fa7d3-2ca2-46d5-bf6b-9c632ad58f95}" locklevel="0" colspan="2" rowspan="1" showlabel="true" ordinalvalue="10013" solutionaction="Added">
+                        <labels>
+                          <label description="Follow Up Date" languagecode="1033" />
+                        </labels>
+                        <control id="er_followupdate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="er_followupdate" disabled="false" uniqueid="{ebc9184b-360a-a227-acd5-363eb8b24b89}" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{1b84848e-b281-713b-4bbe-69586e624711}" showlabel="true" locklevel="0" colspan="2" visible="false" ordinalvalue="10015" solutionaction="Added">
+                        <labels>
+                          <label description="Created On" languagecode="1033" />
+                        </labels>
+                        <control id="createdon" classid="{5B773807-9FB2-42db-97C3-7A91EFF8ADFF}" datafieldname="createdon" disabled="false" uniqueid="{63552ae8-aa1b-9c5c-b269-25d41076414e}" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{3a529e6b-5067-7337-5e5a-a1412a5e244b}" showlabel="true" locklevel="0" colspan="2" rowspan="1" ordinalvalue="10016" solutionaction="Added">
+                        <labels>
+                          <label description="Scheduled Call Date" languagecode="1033" />
+                        </labels>
+                        <control id="scheduledstart" classid="{5B773807-9FB2-42db-97C3-7A91EFF8ADFF}" datafieldname="scheduledstart" disabled="false" uniqueid="{3cc90886-a786-e485-a9e6-3457520ab4b4}" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{ab326eb6-5cb9-46e8-aba4-ae7b3c66e037}" locklevel="0" colspan="2" rowspan="1" ordinalvalue="10017" solutionaction="Added">
+                        <labels>
+                          <label description="Appointment Scheduled For" languagecode="1033" />
+                        </labels>
+                        <control id="er_appointmentscheduledfordate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="er_appointmentscheduledfordate" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="phone call description" showlabel="true" showbar="false" locklevel="0" id="{ACFFC6AB-1FD9-492E-A349-3373A49E30C8}" IsUserDefined="0" layout="varwidth" columns="11" height="auto" ordinalvalue="1">
+                  <labels>
+                    <label description="Comments" languagecode="1033" solutionaction="Modified" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell colspan="2" showlabel="false" rowspan="5" auto="true" id="{F481F1A2-6111-40C9-8ECA-FF477666B75A}" ordinalvalue="10000">
+                        <labels>
+                          <label description="Comments" languagecode="1033" solutionaction="Added" />
+                        </labels>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="phone call details" showlabel="false" showbar="false" locklevel="0" id="{661FB024-4B09-4352-9373-2AFDBC56E7B5}" IsUserDefined="0" layout="varwidth" columns="11" ordinalvalue="2">
+                  <rows>
+                    <row>
+                      <cell auto="false" showlabel="true" locklevel="0" rowspan="1" colspan="2" id="{196075AD-03CE-4F20-A982-02C8DB06769B}" ordinalvalue="10000">
+                        <labels>
+                          <label description="Regarding" languagecode="1033" solutionaction="Added" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell auto="false" showlabel="true" locklevel="0" rowspan="1" colspan="1" id="{7474F28A-C24C-44A6-BD4E-B648D5D1ACAC}" ordinalvalue="10001" solutionaction="Removed" />
+                      <cell id="{A5537ED6-8A5D-46E9-A9B5-3A0962E52C95}" ordinalvalue="20002" solutionaction="Removed" />
+                    </row>
+                    <row>
+                      <cell id="{8c427718-4701-4074-a805-85fe5fe84d8e}" locklevel="0" colspan="2" rowspan="1" ordinalvalue="10001" solutionaction="Added">
+                        <labels>
+                          <label description="Regarding Account" languagecode="1033" />
+                        </labels>
+                        <control id="er_regardingaccountid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="er_regardingaccountid" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{0f9394bb-e403-41f0-84e0-910a0551e99b}" locklevel="0" colspan="2" rowspan="1" ordinalvalue="10002" solutionaction="Added">
+                        <labels>
+                          <label description="Regarding Contact" languagecode="1033" />
+                        </labels>
+                        <control id="er_regardingcontactid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="er_regardingcontactid" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+            <column width="40%" id="1" solutionaction="Modified">
+              <sections>
+                <section name="tab_2_section_2" showlabel="false" showbar="false" locklevel="0" id="{4a080252-866c-7442-5775-a75a626c87b3}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" labelid="{7943cc45-ce22-48c2-a081-6375db696f5c}" ordinalvalue="0" solutionaction="Modified">
+                  <rows>
+                    <row>
+                      <cell id="{c06403b8-d25e-5cc1-2b1d-2a4b27d89880}" showlabel="true" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10000" solutionaction="Added">
+                        <labels>
+                          <label description="Call Result" languagecode="1033" />
+                        </labels>
+                        <control id="er_callresult" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="er_callresult" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{41b7394a-96f2-4f11-9df4-9b78e0a83321}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10001" solutionaction="Added">
+                        <labels>
+                          <label description="Made Contact" languagecode="1033" />
+                        </labels>
+                        <control id="er_ismadecontact" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" datafieldname="er_ismadecontact" disabled="true" uniqueid="{02C1BA38-1D2F-44CC-AAA2-0D2EE821C89F}" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{86bafff5-bcfb-4f2a-a288-67b52562b672}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10002" solutionaction="Added">
+                        <labels>
+                          <label description="Left Voice Mail" languagecode="1033" />
+                        </labels>
+                        <control id="leftvoicemail" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" datafieldname="leftvoicemail" disabled="false" uniqueid="{248E7FD3-13D2-447A-B883-495D96705567}" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{784c7a75-300c-4c20-a452-84d8ba3effef}" locklevel="0" colspan="1" rowspan="1" visible="true" ordinalvalue="10003" solutionaction="Added">
+                        <labels>
+                          <label description="Actual Start" languagecode="1033" />
+                        </labels>
+                        <control id="actualstart" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="actualstart" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{85433f0e-2b99-4f62-a9d1-c4e849951d14}" locklevel="0" colspan="1" rowspan="1" visible="true" ordinalvalue="10004" solutionaction="Added">
+                        <labels>
+                          <label description="Actual End" languagecode="1033" />
+                        </labels>
+                        <control id="actualend" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="actualend" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell auto="false" showlabel="true" locklevel="0" rowspan="1" colspan="1" id="{7474F28A-C24C-44A6-BD4E-B648D5D1ACAC}" ordinalvalue="10005" solutionaction="Added">
+                        <labels>
+                          <label description="Duration" languagecode="1033" />
+                        </labels>
+                        <control id="actualdurationminutes" classid="{AA987274-CE4E-4271-A803-66164311A958}" datafieldname="actualdurationminutes" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{bcee6dd7-abd9-4bc1-8292-5ffffd1363a6}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10006" solutionaction="Added">
+                        <labels>
+                          <label description="Call Recording Link" languagecode="1033" />
+                        </labels>
+                        <control id="er_callrecordingurl" classid="{71716B6C-711E-476C-8AB8-5D11542BFB47}" datafieldname="er_callrecordingurl" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab name="tab_ci_call_summary" id="{b63d5de9-56ce-32a3-1025-10052cb8b645}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" visible="false" ordinalvalue="2" solutionaction="Modified">
+          <columns>
+            <column width="100%" id="0">
+              <sections>
+                <section name="tab_ci_section_call_summary" showlabel="false" showbar="false" locklevel="0" id="{89325bc1-1bb5-6567-62d6-ed620e0690c5}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left" availableforphone="false" ordinalvalue="0">
+                  <rows>
+                    <row>
+                      <cell id="{35213117-c0a1-bbea-0a04-09b7e1258525}" showlabel="false" locklevel="0" ordinalvalue="10000">
+                        <control id="subject" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" datafieldname="subject" disabled="false" uniqueid="{AE9E40CC-56AB-69C2-6B57-629062B48BD0}" solutionaction="Modified" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab name="tab_ci_notes" id="{9ed80554-ec98-4b40-b100-50ec14d584eb}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" visible="false" ordinalvalue="3" solutionaction="Modified">
+          <columns>
+            <column width="100%" id="0">
+              <sections>
+                <section name="tab_ci_section_notes" showlabel="false" showbar="false" locklevel="0" id="{96b35cd8-55f0-49bd-8bb3-0acbfd25e2d2}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left" availableforphone="false" ordinalvalue="0">
+                  <rows>
+                    <row>
+                      <cell id="{dab5d8c3-6dff-4198-9df6-9718d6d4f734}" showlabel="false" locklevel="0" ordinalvalue="10000">
+                        <control id="subject" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" datafieldname="subject" disabled="false" uniqueid="{AE9E40CC-56AB-69C2-6B57-629062B48BD0}" solutionaction="Modified" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab name="tab_notes" id="{52d4b142-ad46-67ee-0687-727c748bad77}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" visible="false" ordinalvalue="4" solutionaction="Modified" />
+        <tab name="tab_5" id="385e496a-f3a3-4706-997e-c0a25beb6148" IsUserDefined="0" locklevel="0" showlabel="true" ordinalvalue="1" solutionaction="Added">
+          <labels>
+            <label description="Record Information" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="50%" id="0">
+              <sections>
+                <section name="tab_creation" id="ff61af1c-9f44-42b3-8793-cfa57dbae901" IsUserDefined="0" locklevel="0" showlabel="false" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="0">
+                  <labels>
+                    <label description="Record Information Creation" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{67b8e028-439c-40e3-b67e-8e6808969e3d}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10000">
+                        <labels>
+                          <label description="Owner" languagecode="1033" />
+                        </labels>
+                        <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{6c7bd186-2d6b-465f-9b06-c7516004b3eb}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10001">
+                        <labels>
+                          <label description="Owning Business Unit" languagecode="1033" />
+                        </labels>
+                        <control id="owningbusinessunit" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="owningbusinessunit" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{4b9e7bdd-aa6b-44c6-bdae-82eafbc8e7f2}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10002">
+                        <labels>
+                          <label description="Created By" languagecode="1033" />
+                        </labels>
+                        <control id="createdby" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="createdby" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{2012e541-1e08-41fb-aa5b-354de9c6427f}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10003">
+                        <labels>
+                          <label description="Created On" languagecode="1033" />
+                        </labels>
+                        <control id="createdon" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="createdon" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+            <column width="50%" id="1">
+              <sections>
+                <section name="tab_modification" id="a3c72eda-2af6-49f0-81f1-be1955144596" IsUserDefined="0" locklevel="0" showlabel="false" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="0">
+                  <labels>
+                    <label description="Record Information Modification" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{4f7ef40f-51d0-488b-972f-341228003a89}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10000">
+                        <labels>
+                          <label description="Modified By" languagecode="1033" />
+                        </labels>
+                        <control id="modifiedby" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="modifiedby" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{9fdeef70-1722-4177-b180-c918e6fe2d0e}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10001">
+                        <labels>
+                          <label description="Modified On" languagecode="1033" />
+                        </labels>
+                        <control id="modifiedon" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="modifiedon" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{64c2f09a-2a2a-4f67-ac9a-368f9f897198}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10002">
+                        <labels>
+                          <label description="Status Reason" languagecode="1033" />
+                        </labels>
+                        <control id="statuscode" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="statuscode" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="tab_5_section_4" id="448c69fc-07ee-4ead-8e06-da8ab023e83a" IsUserDefined="0" locklevel="0" showlabel="false" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="1">
+                  <labels>
+                    <label description="New Section" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{95857d0e-1911-4581-a928-fe47ae686000}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10000">
+                        <labels>
+                          <label description="LegacyData" languagecode="1033" />
+                        </labels>
+                        <control id="er_legacydata" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="er_legacydata" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{b88da0cb-ec42-447d-b7b3-1aa1e47cf804}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10001">
+                        <labels>
+                          <label description="TempData" languagecode="1033" />
+                        </labels>
+                        <control id="er_tempdata" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="er_tempdata" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{457631db-6ef7-4741-9a04-6a382d3f5923}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10002">
+                        <labels>
+                          <label description="Legacy Name" languagecode="1033" />
+                        </labels>
+                        <control id="er_legacyname" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="er_legacyname" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{9cc9ee4d-18cc-4a1c-b33e-cae657febf78}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10003">
+                        <labels>
+                          <label description="Legacy ID" languagecode="1033" />
+                        </labels>
+                        <control id="er_legacyid" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="er_legacyid" disabled="true" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <header id="{5A88E8A6-D3C5-48E8-806D-644E55DFC2E7}" columns="1111" celllabelposition="Top" labelwidth="115">
+        <rows>
+          <row>
+            <cell id="{2C735F61-F74C-4D9A-A25B-56DF11AF5216}" showlabel="true" locklevel="1" ordinalvalue="40003">
+              <labels>
+                <label description="Activity Owner" languagecode="1033" solutionaction="Modified" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </header>
+      <events>
+        <event name="onload" application="true" active="true">
+          <Handlers>
+            <Handler functionName="rulesEngineOnLoad$phonecall$a91390a599bb4d109eee3a5c87f841f1" libraryName="hsl_/entityrules/phonecall_a91390a599bb4d109eee3a5c87f841f1.js" handlerUniqueId="{666b2c5a-1666-5520-9a76-fd671c3a3b1d}" enabled="true" parameters="" passExecutionContext="true" ordinalvalue="1" solutionaction="Added" />
+            <Handler functionName="er.form_phonecall.onLoad" libraryName="er_/scripts/form_phonecall.js" handlerUniqueId="{10095064-bb17-4514-bf7f-35c75708c75b}" enabled="true" parameters="" passExecutionContext="true" ordinalvalue="2" solutionaction="Added" />
+          </Handlers>
+        </event>
+      </events>
+      <controlDescriptions>
+        <controlDescription forControl="{AE9E40CC-56AB-69C2-6B57-629062B48BD0}" solutionaction="Modified">
+          <customControl id="{C6D124CA-7EDA-4a60-AEA9-7FB8D318B68F}">
+            <parameters>
+              <datafieldname>subject</datafieldname>
+            </parameters>
+          </customControl>
+          <customControl formFactor="0" name="CI.Controls.CallSummaryControlTwin">
+            <parameters>
+              <CI_CallSummaryTwin>subject</CI_CallSummaryTwin>
+            </parameters>
+          </customControl>
+          <customControl formFactor="1" name="CI.Controls.CallSummaryControlTwin">
+            <parameters>
+              <CI_CallSummaryTwin>subject</CI_CallSummaryTwin>
+            </parameters>
+          </customControl>
+          <customControl formFactor="2" name="CI.Controls.CallSummaryControlTwin">
+            <parameters>
+              <CI_CallSummaryTwin>subject</CI_CallSummaryTwin>
+            </parameters>
+          </customControl>
+        </controlDescription>
+        <controlDescription forControl="{89826DA4-0BDC-469B-899B-164CD37C30D7}" solutionaction="Added">
+          <customControl id="{67FAC785-CD58-4F9F-ABB3-4B7DDC6ED5ED}">
+            <parameters>
+              <datafieldname>er_isinitialcontact</datafieldname>
+            </parameters>
+          </customControl>
+          <customControl formFactor="0" name="MscrmControls.FieldControls.ToggleControl">
+            <parameters>
+              <value type="TwoOptions">er_isinitialcontact</value>
+            </parameters>
+          </customControl>
+          <customControl formFactor="2" name="MscrmControls.FieldControls.ToggleControl">
+            <parameters>
+              <value type="TwoOptions">er_isinitialcontact</value>
+            </parameters>
+          </customControl>
+          <customControl formFactor="1" name="MscrmControls.FieldControls.ToggleControl">
+            <parameters>
+              <value type="TwoOptions">er_isinitialcontact</value>
+            </parameters>
+          </customControl>
+        </controlDescription>
+        <controlDescription forControl="{02C1BA38-1D2F-44CC-AAA2-0D2EE821C89F}" solutionaction="Added">
+          <customControl id="{67FAC785-CD58-4F9F-ABB3-4B7DDC6ED5ED}">
+            <parameters>
+              <datafieldname>er_ismadecontact</datafieldname>
+            </parameters>
+          </customControl>
+          <customControl formFactor="0" name="MscrmControls.FieldControls.ToggleControl">
+            <parameters>
+              <value type="TwoOptions">er_ismadecontact</value>
+            </parameters>
+          </customControl>
+          <customControl formFactor="2" name="MscrmControls.FieldControls.ToggleControl">
+            <parameters>
+              <value type="TwoOptions">er_ismadecontact</value>
+            </parameters>
+          </customControl>
+          <customControl formFactor="1" name="MscrmControls.FieldControls.ToggleControl">
+            <parameters>
+              <value type="TwoOptions">er_ismadecontact</value>
+            </parameters>
+          </customControl>
+        </controlDescription>
+        <controlDescription forControl="{248E7FD3-13D2-447A-B883-495D96705567}" solutionaction="Added">
+          <customControl id="{67FAC785-CD58-4F9F-ABB3-4B7DDC6ED5ED}">
+            <parameters>
+              <datafieldname>leftvoicemail</datafieldname>
+            </parameters>
+          </customControl>
+          <customControl formFactor="0" name="MscrmControls.FieldControls.ToggleControl">
+            <parameters>
+              <value type="TwoOptions">leftvoicemail</value>
+            </parameters>
+          </customControl>
+          <customControl formFactor="2" name="MscrmControls.FieldControls.ToggleControl">
+            <parameters>
+              <value type="TwoOptions">leftvoicemail</value>
+            </parameters>
+          </customControl>
+          <customControl formFactor="1" name="MscrmControls.FieldControls.ToggleControl">
+            <parameters>
+              <value type="TwoOptions">leftvoicemail</value>
+            </parameters>
+          </customControl>
+        </controlDescription>
+      </controlDescriptions>
+      <formLibraries>
+        <Library name="hsl_/entityrules/phonecall_a91390a599bb4d109eee3a5c87f841f1.js" libraryUniqueId="{c72d9af3-189b-56c7-8c77-cd503a04703d}" solutionaction="Added" />
+        <Library name="er_/scripts/form_phonecall.js" libraryUniqueId="{f47c3dad-ddad-4845-99a5-1c1a58607da5}" solutionaction="Added" />
+      </formLibraries>
+      <Navigation>
+        <NavBar />
+      </Navigation>
+      <footer id="{f9b995b1-df1e-4dfd-b9ec-adb7c86062c7}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left" solutionaction="Added">
+        <rows></rows>
+      </footer>
+    </form>
+    <LocalizedNames>
+      <LocalizedName description="Phone Call" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Updated Default Phone Call Form" languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

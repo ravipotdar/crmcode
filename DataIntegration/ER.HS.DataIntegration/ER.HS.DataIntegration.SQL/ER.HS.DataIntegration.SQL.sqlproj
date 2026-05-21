@@ -1,0 +1,259 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <Name>ER.HS.DataMigration.SQL</Name>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectVersion>4.1</ProjectVersion>
+    <ProjectGuid>{519e0dc9-cca2-4bcb-899e-babb2c5131c3}</ProjectGuid>
+    <DSP>Microsoft.Data.Tools.Schema.Sql.Sql160DatabaseSchemaProvider</DSP>
+    <OutputType>Database</OutputType>
+    <RootPath>
+    </RootPath>
+    <RootNamespace>ER.HS.DataIntegration.SQL</RootNamespace>
+    <AssemblyName>ER.HS.DataIntegration.SQL</AssemblyName>
+    <ModelCollation>1033, CI</ModelCollation>
+    <DefaultFileStructure>BySchemaAndSchemaType</DefaultFileStructure>
+    <DeployToDatabase>True</DeployToDatabase>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <TargetLanguage>CS</TargetLanguage>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <SqlServerVerification>False</SqlServerVerification>
+    <IncludeCompositeObjects>True</IncludeCompositeObjects>
+    <TargetDatabaseSet>True</TargetDatabaseSet>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <OutputPath>bin\Release\</OutputPath>
+    <BuildScriptName>$(MSBuildProjectName).sql</BuildScriptName>
+    <TreatWarningsAsErrors>False</TreatWarningsAsErrors>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <OutputPath>bin\Debug\</OutputPath>
+    <BuildScriptName>$(MSBuildProjectName).sql</BuildScriptName>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">11.0</VisualStudioVersion>
+    <!-- Default to the v11.0 targets path if the targets file for the current VS version is not found -->
+    <SSDTExists Condition="Exists('$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\SSDT\Microsoft.Data.Tools.Schema.SqlTasks.targets')">True</SSDTExists>
+    <VisualStudioVersion Condition="'$(SSDTExists)' == ''">11.0</VisualStudioVersion>
+  </PropertyGroup>
+  <Import Condition="'$(SQLDBExtensionsRefPath)' != ''" Project="$(SQLDBExtensionsRefPath)\Microsoft.Data.Tools.Schema.SqlTasks.targets" />
+  <Import Condition="'$(SQLDBExtensionsRefPath)' == ''" Project="$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\SSDT\Microsoft.Data.Tools.Schema.SqlTasks.targets" />
+  <ItemGroup>
+    <Folder Include="Properties" />
+    <Folder Include="dbo" />
+    <Folder Include="Scripts" />
+    <Folder Include="dbo\Stored Procedures" />
+    <Folder Include="dbo\Tables" />
+    <Folder Include="dbo\Views" />
+    <Folder Include="dbo\Stored Procedures\Template" />
+    <Folder Include="dbo\Stored Procedures\Sample" />
+    <Folder Include="dbo\Tables\Sample" />
+    <Folder Include="dbo\Tables\Template" />
+    <Folder Include="Security\" />
+    <Folder Include="dbo\Functions\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Build Include="dbo\Stored Procedures\dbo.DELTA_CRM_GetLastToken.sql" />
+    <Build Include="dbo\Stored Procedures\dbo.DELTA_CRM_SaveToken.sql" />
+    <Build Include="dbo\Stored Procedures\dbo.LOG_Data_Error.sql" />
+    <Build Include="dbo\Stored Procedures\dbo.LOG_Data_Start.sql" />
+    <Build Include="dbo\Stored Procedures\dbo.LOG_Data_Stop.sql" />
+    <Build Include="dbo\Stored Procedures\dbo.LOG_DataHeader_Start.sql" />
+    <Build Include="dbo\Stored Procedures\dbo.LOG_DataHeader_Stop.sql" />
+    <None Include="dbo\Stored Procedures\Sample\dbo.ETL_Account.sql" />
+    <None Include="dbo\Stored Procedures\Sample\dbo.MERGE_CRM_Account.sql" />
+    <None Include="dbo\Stored Procedures\Template\dbo.ETL_Template.sql" />
+    <None Include="dbo\Stored Procedures\Template\dbo.MERGE_CRM_Template.sql" />
+    <Build Include="dbo\Tables\dbo.CRM_BusinessUnit.sql" />
+    <Build Include="dbo\Tables\dbo.CRM_Entity_DELETE.sql" />
+    <Build Include="dbo\Tables\dbo.CRM_StringMap.sql" />
+    <Build Include="dbo\Tables\dbo.CRM_StringMap_Archive.sql" />
+    <Build Include="dbo\Tables\dbo.CRM_SystemUser.sql" />
+    <Build Include="dbo\Tables\dbo.CRM_Team.sql" />
+    <Build Include="dbo\Tables\dbo.CRM_TransactionCurrency.sql" />
+    <Build Include="dbo\Tables\dbo.DATA_Mapping.sql" />
+    <Build Include="dbo\Tables\dbo.DEFAULT_Values.sql" />
+    <Build Include="dbo\Tables\dbo.DELTA_CRM_ChangeToken.sql" />
+    <Build Include="dbo\Tables\dbo.LOG_Data.sql" />
+    <Build Include="dbo\Tables\dbo.LOG_DataError.sql" />
+    <Build Include="dbo\Tables\dbo.LOG_DataHeader.sql" />
+    <Build Include="dbo\Tables\dbo.METADATA_Attribute.sql" />
+    <Build Include="dbo\Tables\dbo.METADATA_Attribute_Archive.sql" />
+    <Build Include="dbo\Tables\dbo.METADATA_Entity.sql" />
+    <Build Include="dbo\Tables\dbo.METADATA_Entity_Archive.sql" />
+    <Build Include="dbo\Tables\dbo.METADATA_Relationship.sql" />
+    <None Include="dbo\Tables\Template\dbo.CRM_Template.sql" />
+    <None Include="dbo\Tables\Template\dbo.CRM_Template_CHANGES.sql" />
+    <None Include="dbo\Tables\Template\dbo.STG_Template.sql" />
+    <None Include="dbo\Tables\Template\dbo.STG_Template_FAILURE.sql" />
+    <None Include="dbo\Tables\Template\dbo.STG_Template_SUCCESS .sql" />
+    <None Include="dbo\Tables\Sample\dbo.CRM_Account.sql" />
+    <None Include="dbo\Tables\Sample\dbo.CRM_Account_CHANGES.sql" />
+    <None Include="dbo\Tables\Sample\dbo.STG_Account.sql" />
+    <None Include="dbo\Tables\Sample\dbo.STG_Account_FAILURE.sql" />
+    <None Include="dbo\Tables\Sample\dbo.STG_Account_SUCCESS.sql" />
+    <Build Include="dbo\Views\dbo.VW_DataType.sql" />
+    <Build Include="dbo\Views\dbo.VW_Owner.sql" />
+    <None Include="Scripts\Compare Attributes.sql" />
+    <None Include="Scripts\Compare Entity.sql" />
+    <None Include="Scripts\Compare StringMap.sql" />
+    <None Include="Scripts\Generate SQL Template.sql" />
+    <None Include="Scripts\Generate Synonyms.sql" />
+    <Build Include="dbo\Tables\STG_er_cancellationreasoncode_SUCCESS.sql" />
+    <Build Include="dbo\Tables\STG_er_cancellationreasoncode_FAILURE.sql" />
+    <Build Include="dbo\Tables\STG_er_cancellationreasoncode.sql" />
+    <Build Include="dbo\Tables\CRM_er_cancellationreasoncode_CHANGES.sql" />
+    <Build Include="dbo\Tables\CRM_er_cancellationreasoncode.sql" />
+    <Build Include="dbo\Stored Procedures\MERGE_CRM_er_cancellationreasoncode.sql" />
+    <Build Include="dbo\Stored Procedures\ETL_er_cancellationreasoncode.sql" />
+    <Build Include="dbo\Tables\STG_hsl_policy_SUCCESS.sql" />
+    <Build Include="dbo\Tables\STG_hsl_policy_FAILURE.sql" />
+    <Build Include="dbo\Tables\STG_hsl_policy.sql" />
+    <Build Include="dbo\Tables\CRM_hsl_policy_CHANGES.sql" />
+    <Build Include="dbo\Tables\CRM_hsl_policy.sql" />
+    <Build Include="dbo\Stored Procedures\MERGE_CRM_hsl_policy.sql" />
+    <Build Include="dbo\Stored Procedures\ETL_hsl_policy.sql" />
+    <Build Include="Security\informix.sql" />
+    <Build Include="dbo\Tables\STG_er_commissionschedule_SUCCESS.sql" />
+    <Build Include="dbo\Tables\STG_er_commissionschedule_FAILURE.sql" />
+    <Build Include="dbo\Tables\STG_er_commissionschedule.sql" />
+    <Build Include="dbo\Tables\CRM_er_commissionschedule_CHANGES.sql" />
+    <Build Include="dbo\Tables\CRM_er_commissionschedule.sql" />
+    <Build Include="dbo\Stored Procedures\MERGE_CRM_er_commissionschedule.sql" />
+    <Build Include="dbo\Stored Procedures\ETL_er_commissionschedule.sql" />
+    <Build Include="dbo\Tables\STG_hsl_lineofbusiness_SUCCESS.sql" />
+    <Build Include="dbo\Tables\STG_hsl_lineofbusiness_FAILURE.sql" />
+    <Build Include="dbo\Tables\STG_hsl_lineofbusiness.sql" />
+    <Build Include="dbo\Tables\CRM_hsl_lineofbusiness_CHANGES.sql" />
+    <Build Include="dbo\Tables\CRM_hsl_lineofbusiness.sql" />
+    <Build Include="dbo\Stored Procedures\MERGE_CRM_hsl_lineofbusiness.sql" />
+    <Build Include="dbo\Stored Procedures\ETL_hsl_lineofbusiness.sql" />
+    <Build Include="dbo\Tables\STG_er_agent_SUCCESS.sql" />
+    <Build Include="dbo\Tables\STG_er_agent_FAILURE.sql" />
+    <Build Include="dbo\Tables\STG_er_agent.sql" />
+    <Build Include="dbo\Tables\CRM_hsl_state_CHANGES.sql" />
+    <Build Include="dbo\Tables\CRM_hsl_state.sql" />
+    <Build Include="dbo\Tables\CRM_er_agent_CHANGES.sql" />
+    <Build Include="dbo\Tables\CRM_er_agent.sql" />
+    <Build Include="dbo\Stored Procedures\MERGE_CRM_hsl_state.sql" />
+    <Build Include="dbo\Stored Procedures\MERGE_CRM_er_agent.sql" />
+    <Build Include="dbo\Stored Procedures\ETL_er_agent.sql" />
+    <Build Include="dbo\Tables\CRM_account_CHANGES.sql" />
+    <Build Include="dbo\Tables\CRM_account.sql" />
+    <Build Include="dbo\Stored Procedures\MERGE_CRM_account.sql" />
+    <Build Include="dbo\Tables\STG_account_SUCCESS.sql" />
+    <Build Include="dbo\Tables\STG_account_FAILURE.sql" />
+    <Build Include="dbo\Tables\STG_account.sql" />
+    <Build Include="dbo\Functions\GetAcquisitionTypes.sql" />
+    <Build Include="dbo\Tables\STG_er_commissions_SUCCESS.sql" />
+    <Build Include="dbo\Tables\STG_er_commissions_FAILURE.sql" />
+    <Build Include="dbo\Tables\STG_er_commissions.sql" />
+    <Build Include="dbo\Tables\CRM_er_commissions_CHANGES.sql" />
+    <Build Include="dbo\Tables\CRM_er_commissions.sql" />
+    <Build Include="dbo\Stored Procedures\MERGE_CRM_er_commissions.sql" />
+    <Build Include="dbo\Stored Procedures\ETL_er_commissions.sql" />
+    <Build Include="dbo\Tables\STG_er_regedprofile_SUCCESS.sql" />
+    <Build Include="dbo\Tables\STG_er_regedprofile_FAILURE.sql" />
+    <Build Include="dbo\Tables\STG_er_regedprofile.sql" />
+    <Build Include="dbo\Tables\SRC_RegEd_Profile_Individual.sql" />
+    <Build Include="dbo\Tables\SRC_RegEd_Profile_Firm.sql" />
+    <Build Include="dbo\Tables\SRC_RegEd_LineOfAuthority.sql" />
+    <Build Include="dbo\Tables\SRC_RegEd_LicenseType.sql" />
+    <Build Include="dbo\Tables\CRM_er_regedprofile_CHANGES.sql" />
+    <Build Include="dbo\Tables\CRM_er_regedprofile.sql" />
+    <Build Include="dbo\Stored Procedures\MERGE_CRM_er_regedprofile.sql" />
+    <Build Include="dbo\Stored Procedures\ETL_er_regedprofile.sql" />
+    <Build Include="dbo\Functions\GetPackageErrorCount.sql" />
+    <Build Include="dbo\Tables\STG_hsl_brokerlicense_SUCCESS.sql" />
+    <Build Include="dbo\Tables\STG_hsl_brokerlicense_FAILURE.sql" />
+    <Build Include="dbo\Tables\STG_hsl_brokerlicense.sql" />
+    <Build Include="dbo\Tables\SRC_RegEd_License_Individual.sql" />
+    <Build Include="dbo\Tables\SRC_RegEd_License_Firm.sql" />
+    <Build Include="dbo\Tables\CRM_hsl_brokerlicense_CHANGES.sql" />
+    <Build Include="dbo\Tables\CRM_hsl_brokerlicense.sql" />
+    <Build Include="dbo\Stored Procedures\MERGE_CRM_hsl_brokerlicense.sql" />
+    <Build Include="dbo\Stored Procedures\ETL_Populate_RegEd_License_Individual.sql" />
+    <Build Include="dbo\Stored Procedures\ETL_Populate_RegEd_License_Firm.sql" />
+    <Build Include="dbo\Stored Procedures\ETL_hsl_brokerlicense.sql" />
+    <Build Include="dbo\Tables\SRC_RegEd_Appointment_Individual.sql" />
+    <Build Include="dbo\Tables\SRC_RegEd_Appointment_Firm.sql" />
+    <Build Include="dbo\Stored Procedures\ETL_Populate_RegEd_Appointment_Individual.sql" />
+    <Build Include="dbo\Stored Procedures\ETL_Populate_RegEd_Appointment_Firm.sql" />
+    <Build Include="dbo\Tables\STG_er_carrierappointment_SUCCESS.sql" />
+    <Build Include="dbo\Tables\STG_er_carrierappointment_FAILURE.sql" />
+    <Build Include="dbo\Tables\STG_er_carrierappointment.sql" />
+    <Build Include="dbo\Tables\CRM_er_carrierappointment_CHANGES.sql" />
+    <Build Include="dbo\Tables\CRM_er_carrierappointment.sql" />
+    <Build Include="dbo\Stored Procedures\MERGE_CRM_er_carrierappointment.sql" />
+    <Build Include="dbo\Stored Procedures\ETL_er_carrierappointment.sql" />
+    <Build Include="dbo\Stored Procedures\ETL_Populate_RegEd_Profile_Individual.sql" />
+    <Build Include="dbo\Stored Procedures\ETL_Populate_RegEd_Profile_Firm.sql" />
+    <Build Include="dbo\Tables\STG_er_agent_bob_SUCCESS.sql" />
+    <Build Include="dbo\Tables\STG_er_agent_bob_FAILURE.sql" />
+    <Build Include="dbo\Tables\STG_er_agent_bob.sql" />
+    <Build Include="dbo\Tables\SRC_Bedrock_Agent_bob.sql" />
+    <Build Include="dbo\Stored Procedures\ETL_er_agent_bob.sql" />
+    <Build Include="dbo\Tables\STG_account_association_SUCCESS.sql" />
+    <Build Include="dbo\Tables\STG_account_association_FAILURE.sql" />
+    <Build Include="dbo\Tables\STG_account_association.sql" />
+    <Build Include="dbo\Stored Procedures\ETL_account_association.sql" />
+    <Build Include="dbo\Stored Procedures\ETL_account_carrier.sql" />
+    <Build Include="dbo\Tables\STG_er_department_SUCCESS.sql" />
+    <Build Include="dbo\Tables\STG_er_department_FAILURE.sql" />
+    <Build Include="dbo\Tables\STG_er_department.sql" />
+    <Build Include="dbo\Tables\CRM_er_department_CHANGES.sql" />
+    <Build Include="dbo\Tables\CRM_er_department.sql" />
+    <Build Include="dbo\Stored Procedures\MERGE_CRM_er_department.sql" />
+    <Build Include="dbo\Stored Procedures\ETL_er_department.sql" />
+    <Build Include="dbo\Tables\STG_er_brokerofrecordrequest_SUCCESS.sql" />
+    <Build Include="dbo\Tables\STG_er_brokerofrecordrequest_FAILURE.sql" />
+    <Build Include="dbo\Tables\STG_er_brokerofrecordrequest.sql" />
+    <Build Include="dbo\Tables\CRM_er_brokerofrecordrequest_CHANGES.sql" />
+    <Build Include="dbo\Tables\CRM_er_brokerofrecordrequest.sql" />
+    <Build Include="dbo\Stored Procedures\MERGE_CRM_er_brokerofrecordrequest.sql" />
+    <Build Include="dbo\Stored Procedures\ETL_er_brokerofrecordrequest.sql" />
+    <Build Include="dbo\Tables\STG_er_carrierlineofbusiness_SUCCESS.sql" />
+    <Build Include="dbo\Tables\STG_er_carrierlineofbusiness_FAILURE.sql" />
+    <Build Include="dbo\Tables\STG_er_carrierlineofbusiness.sql" />
+    <Build Include="dbo\Tables\CRM_er_carrierlineofbusiness_CHANGES.sql" />
+    <Build Include="dbo\Tables\CRM_er_carrierlineofbusiness.sql" />
+    <Build Include="dbo\Stored Procedures\MERGE_CRM_er_carrierlineofbusiness.sql" />
+    <Build Include="dbo\Stored Procedures\ETL_er_carrierlineofbusiness.sql" />
+    <Build Include="dbo\Tables\STG_account_policycount_SUCCESS.sql" />
+    <Build Include="dbo\Tables\STG_account_policycount_FAILURE.sql" />
+    <Build Include="dbo\Tables\STG_account_policycount.sql" />
+    <Build Include="dbo\Stored Procedures\ETL_account_policycount.sql" />
+    <Build Include="dbo\Tables\STG_hsl_policy_update_SUCCESS.sql" />
+    <Build Include="dbo\Tables\STG_hsl_policy_update_FAILURE.sql" />
+    <Build Include="dbo\Tables\STG_hsl_policy_update.sql" />
+    <Build Include="dbo\Tables\STG_hsl_policy_linkgroup_SUCCESS.sql" />
+    <Build Include="dbo\Tables\STG_hsl_policy_linkgroup_FAILURE.sql" />
+    <Build Include="dbo\Tables\STG_hsl_policy_linkgroup.sql" />
+    <Build Include="dbo\Stored Procedures\ETL_hsl_policy_update.sql" />
+    <Build Include="dbo\Stored Procedures\ETL_hsl_policy_linkgroup.sql" />
+    <Build Include="dbo\Tables\STG_hsl_policy_linkgroup_account_SUCCESS.sql" />
+    <Build Include="dbo\Tables\STG_hsl_policy_linkgroup_account_FAILURE.sql" />
+    <Build Include="dbo\Tables\CRM_er_regedcarrieraccount_CHANGES.sql" />
+    <Build Include="dbo\Tables\CRM_er_regedcarrieraccount.sql" />
+    <Build Include="dbo\Stored Procedures\MERGE_CRM_er_regedcarrieraccount.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Password.txt" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{d2a14432-9de8-ef11-9341-6045bd05d729}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="er_name" select="1" icon="1" preview="1">
+        <row name="result" id="er_regedprofileid">
+          <cell name="er_name" width="300" />
+          <cell name="createdon" width="125" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical" distinct="true">
+        <entity name="er_regedprofile">
+          <attribute name="er_name" />
+          <attribute name="createdon" />
+          <order attribute="er_name" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <link-entity name="account" from="er_regedprofileid" to="er_regedprofileid" alias="aa">
+            <filter type="and">
+              <condition attribute="er_accounttypechoice" operator="eq" value="2" />
+            </filter>
+          </link-entity>
+          <attribute name="er_regedprofileid" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.20250211.59953</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active Agency Location RegEd Profiles" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

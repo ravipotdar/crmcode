@@ -1,0 +1,29 @@
+{
+  "name": "pcf-project",
+  "version": "1.0.0",
+  "description": "Project containing your PowerApps Component Framework (PCF) control.",
+  "scripts": {
+    "start": "set NODE_OPTIONS=--openssl-legacy-provider && pcf-scripts start",
+    "build": "set NODE_OPTIONS=--openssl-legacy-provider && pcf-scripts build",
+    "clean": "pcf-scripts clean",
+    "rebuild": "pcf-scripts rebuild"
+  },
+  "dependencies": {
+    "@fluentui/react": "^8.12.0",
+    "@types/node": "^10.12.18",
+    "@types/powerapps-component-framework": "^1.2.0",
+    "@types/xrm": "^9.0.23",
+    "office-ui-fabric-react": "^7.106.3",
+    "react": "^16.13.1",
+    "react-dom": "^16.13.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.2",
+    "@types/react": "^16.9.34",
+    "eslint": "^9.39.2",
+    "eslint-plugin-react": "^7.37.5",
+    "globals": "^17.0.0",
+    "pcf-scripts": "^1",
+    "pcf-start": "^1"
+  }
+}

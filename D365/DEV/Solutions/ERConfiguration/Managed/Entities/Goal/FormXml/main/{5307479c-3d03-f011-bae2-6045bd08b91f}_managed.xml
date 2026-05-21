@@ -1,0 +1,1113 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{5307479c-3d03-f011-bae2-6045bd08b91f}</formid>
+    <IntroducedVersion>1.0.20250315.65464</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form headerdensity="HighWithControls">
+      <tabs>
+        <tab name="general" verticallayout="true" id="{308d2707-5ebf-40d5-824e-88c8b2803ad6}" IsUserDefined="0" labelid="{5c0cd9c6-6f6d-4cf8-a21c-2b60e8b0ee43}">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="50%">
+              <sections>
+                <section name="information" showlabel="true" showbar="false" id="{157756fa-f420-4e52-a9fd-363f6db7b783}" IsUserDefined="0" labelid="{ff9f49aa-41f2-4c34-916e-cb4a86f7b2b4}" columns="1">
+                  <labels>
+                    <label description="Goal Information" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{7b3b1132-f659-45c8-9912-845dbf6e6959}" showlabel="true" locklevel="1" colspan="1" labelid="{bb0b79c7-3bb4-4fac-9794-3a3aff1b2508}">
+                        <labels>
+                          <label description="Goal Name" languagecode="1033" />
+                        </labels>
+                        <control id="title" datafieldname="title" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" uniqueid="{11986e9b-7673-7724-0940-9ec60d42191a}" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{178646aa-9493-6247-10b5-944991119a88}" showlabel="true" locklevel="0" labelid="{6a6aaa5c-580e-4c02-b851-aed8eb1dd3a3}" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Goal Owner" languagecode="1033" />
+                        </labels>
+                        <control id="goalownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="goalownerid" disabled="false" uniqueid="{9be308b9-9b6d-5662-e4c6-86c8a6c04952}">
+                          <parameters>
+                            <AutoResolve>true</AutoResolve>
+                            <DisableMru>false</DisableMru>
+                            <DisableQuickFind>false</DisableQuickFind>
+                            <DisableViewPicker>false</DisableViewPicker>
+                            <DefaultViewId>{E88CA999-0B16-4AE9-B6A9-9EDC840D42D8}</DefaultViewId>
+                            <AllowFilterOff>false</AllowFilterOff>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{08cb5193-a107-4236-a8e6-bc0e99103120}" locklevel="0" colspan="1" rowspan="1" labelid="{3c73e4a4-f106-4bf6-b400-57db5e3711b9}" showlabel="true">
+                        <labels>
+                          <label description="Agency" languagecode="1033" />
+                        </labels>
+                        <control id="er_agencylocation" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="er_agencylocation" disabled="false" uniqueid="{b02242b3-7dc2-950b-21d2-db72ed2b7c07}">
+                          <parameters>
+                            <DefaultViewId>{F3E57BF1-C7E9-EF11-9341-000D3A34D472}</DefaultViewId>
+                            <AvailableViewIds>{A9AF0AB8-861D-4CFA-92A5-C6281FED7FAB},{F3E57BF1-C7E9-EF11-9341-000D3A34D472}</AvailableViewIds>
+                            <DisableViewPicker>true</DisableViewPicker>
+                            <AutoResolve>true</AutoResolve>
+                            <DisableMru>true</DisableMru>
+                            <DisableQuickFind>false</DisableQuickFind>
+                            <AllowFilterOff>false</AllowFilterOff>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{15dba20a-5879-148b-c2a6-ba82d50631ea}" showlabel="true" locklevel="0" labelid="{355ba7c5-403b-43ba-9483-4f1d8da4ed64}" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="New Business Goal" languagecode="1033" />
+                        </labels>
+                        <control id="targetmoney" classid="{533B9E00-756B-4312-95A0-DC888637AC78}" datafieldname="targetmoney" disabled="false" uniqueid="{9eab0634-0a16-3558-ac90-a9d8b89d8744}" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{7ad75d17-cc5f-4055-a8b6-ade6a4b0ce66}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="er_fiscalyear" classid="{C6D124CA-7EDA-4A60-AEA9-7FB8D318B68F}" datafieldname="er_fiscalyear" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{b8b82ca8-ad90-2ae8-c57b-d0c0750294a5}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="createdon" classid="{5B773807-9FB2-42db-97C3-7A91EFF8ADFF}" datafieldname="createdon" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{e69ab868-4693-6333-7396-78640ba55cda}" showlabel="true" locklevel="0" labelid="{f133c40b-31f5-4633-86ea-98b1034ae477}" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Start Date" languagecode="1033" />
+                        </labels>
+                        <events>
+                          <event name="onchange" application="true" active="true">
+                            <InternalHandlers>
+                              <Handler functionName="Mscrm.dates_onchange" libraryName="AppCommon/Goal/Goal_main_system_library.js" handlerUniqueId="612c8735-56c0-4dfb-bf52-468672f8bbb3" enabled="true" />
+                            </InternalHandlers>
+                          </event>
+                        </events>
+                        <control id="goalstartdate" classid="{5B773807-9FB2-42db-97C3-7A91EFF8ADFF}" datafieldname="goalstartdate" disabled="false" uniqueid="{9e314303-0492-32d0-e838-3ed93cab8637}" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{24007eb1-39db-c8db-101c-588811ad0700}" showlabel="true" locklevel="0" labelid="{299fabab-d50d-421d-b905-453cc02db77d}" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="End Date" languagecode="1033" />
+                        </labels>
+                        <events>
+                          <event name="onchange" application="true" active="true">
+                            <InternalHandlers>
+                              <Handler functionName="Mscrm.dates_onchange" libraryName="AppCommon/Goal/Goal_main_system_library.js" handlerUniqueId="7b90d4d7-9090-4d22-bdfd-2c16950565ff" enabled="true" />
+                            </InternalHandlers>
+                          </event>
+                        </events>
+                        <control id="goalenddate" classid="{5B773807-9FB2-42db-97C3-7A91EFF8ADFF}" datafieldname="goalenddate" disabled="false" uniqueid="{c8792978-7976-058e-79c7-0e7c90047b15}" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{69db8722-505b-b564-57d0-073cb2ae0483}" showlabel="true" locklevel="1" labelid="{1167933a-4962-4c73-b95a-e6865bd6f706}" colspan="1" rowspan="1" visible="false">
+                        <labels>
+                          <label description="Manager" languagecode="1033" />
+                        </labels>
+                        <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" disabled="false" uniqueid="{0e7933c6-a103-6743-8c5d-960e796176ca}">
+                          <parameters>
+                            <AutoResolve>true</AutoResolve>
+                            <DisableMru>false</DisableMru>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{87cd8277-32b8-0326-2d2b-633d13cc752b}" showlabel="true" locklevel="0" labelid="{ba886081-aef8-42a9-9fcf-3babb3a5b1f2}" colspan="1" rowspan="1" visible="false">
+                        <labels>
+                          <label description="Goal Metric" languagecode="1033" />
+                        </labels>
+                        <events>
+                          <event name="setadditionalparams" application="true" active="true">
+                            <InternalHandlers>
+                              <Handler functionName="Mscrm.metricid_setadditionalparams" libraryName="AppCommon/Goal/Goal_main_system_library.js" handlerUniqueId="4ce44315-5f39-4037-8856-563eac38acd8" enabled="true" passExecutionContext="true">
+                                <dependencies>
+                                  <dependency id="parentgoalid" />
+                                </dependencies>
+                              </Handler>
+                            </InternalHandlers>
+                          </event>
+                        </events>
+                        <control id="metricid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="metricid" disabled="false" uniqueid="{b874b234-05ab-0406-cbe2-08e47817975c}">
+                          <parameters>
+                            <AutoResolve>true</AutoResolve>
+                            <DisableMru>false</DisableMru>
+                            <DisableQuickFind>false</DisableQuickFind>
+                            <DisableViewPicker>false</DisableViewPicker>
+                            <DefaultViewId>{A8934D91-C2B0-4C97-9977-38FE5852B0B8}</DefaultViewId>
+                            <AllowFilterOff>false</AllowFilterOff>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="general_section_4" id="abf26cd7-9fc8-4d3b-a631-754aff6254ce" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" visible="false">
+                  <labels>
+                    <label description="Hidden" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{8f52a98d-a8ca-4e5d-9806-1225485111ba}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{bd3cf35c-d627-4c03-ae57-b2673a8720bf}" locklevel="0" colspan="1" rowspan="1" visible="false">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="isfiscalperiodgoal" classid="{67FAC785-CD58-4F9F-ABB3-4B7DDC6ED5ED}" datafieldname="isfiscalperiodgoal" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{deda188b-ce3a-4a33-a954-0754bba16075}" locklevel="0" colspan="1" rowspan="1" visible="false">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="fiscalyear" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="fiscalyear" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{34af8fbf-34c0-4d6b-8941-0306b291f7dd}" locklevel="0" colspan="1" rowspan="1" visible="false">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="fiscalperiod" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="fiscalperiod" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{980d94a9-0de9-417c-8afc-fc323cf858a5}" locklevel="0" colspan="1" rowspan="1" visible="false">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="parentgoalid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="parentgoalid" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+            <column width="50%">
+              <sections>
+                <section name="Section_GoalIProgress" id="c509d56d-56a4-49a9-a194-b55c963e47bd" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Goal Progress" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{3369a1e4-74e7-4bb6-941c-b4f2a1ffa08a}" locklevel="0" colspan="1" rowspan="1" labelid="{a6f21446-5cee-4a2c-929c-2a5688fa214f}">
+                        <labels>
+                          <label description="Starting Agency Stage" languagecode="1033" />
+                        </labels>
+                        <control id="er_startingagencystage" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="er_startingagencystage" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{e35ca2fa-d24b-4a32-8860-2c6f616281a1}" locklevel="0" colspan="1" rowspan="1" labelid="{f39ab9bf-27b5-4477-9173-a397f828d5cc}">
+                        <labels>
+                          <label description="Current Agency Stage" languagecode="1033" />
+                        </labels>
+                        <control id="er_currentagencystage" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="er_currentagencystage" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{36e4c8f5-4d7f-4651-b231-5a63cfa986b6}" locklevel="0" colspan="1" rowspan="1" showlabel="true">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="er_phonecalls" classid="{C6D124CA-7EDA-4A60-AEA9-7FB8D318B68F}" datafieldname="er_phonecalls" disabled="true" uniqueid="{025abccb-2593-8189-7810-118813bb9376}" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{5270db60-1dec-4af3-b679-b627fd647646}" locklevel="0" colspan="1" rowspan="1" showlabel="true">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="er_appointments" classid="{C6D124CA-7EDA-4A60-AEA9-7FB8D318B68F}" datafieldname="er_appointments" disabled="true" uniqueid="{3acce7b0-5442-925c-9224-b8e0736a4e64}" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab name="{349a439d-6ed5-bae8-7c7d-3721869367ca}" id="{349a439d-6ed5-bae8-7c7d-3721869367ca}" IsUserDefined="0" locklevel="0" showlabel="false" labelid="{c353f1e0-37b8-4965-8fba-02f59b48a955}" expanded="true" visible="false" availableforphone="false">
+          <labels>
+            <label description="Time Period" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="{349a439d-6ed5-bae8-7c7d-3721869367ca}_section_1" showlabel="false" showbar="false" locklevel="0" id="{ccc4cc36-78cb-875b-5cb7-71505bd4a6d0}" IsUserDefined="0" layout="varwidth" columns="11" labelwidth="115" celllabelalignment="Left" celllabelposition="Left" visible="false">
+                  <labels>
+                    <label description="Section" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{0c595c2b-a8be-1391-04ba-e6acaa5e6cc6}" showlabel="false">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                      <cell id="{39e4586b-343a-7933-8722-86d871c26068}" showlabel="false">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab id="{4801c665-ad98-398d-e908-4d0ac03aeeea}" IsUserDefined="0" locklevel="0" showlabel="false" expanded="true" labelid="{48d1a3a4-a32b-4639-bd3e-93226841d942}" name="{4801c665-ad98-398d-e908-4d0ac03aeeea}" visible="false" availableforphone="false">
+          <labels>
+            <label description="Targets" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="{4801c665-ad98-398d-e908-4d0ac03aeeea}_section_1" showlabel="false" showbar="false" locklevel="0" id="{a59b2e79-a73e-414c-7838-d4dd9852ae0e}" IsUserDefined="0" layout="varwidth" columns="11" labelwidth="115" celllabelalignment="Left" celllabelposition="Left" visible="false">
+                  <labels>
+                    <label description="Section" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{0672dbe5-145e-0106-96c9-2cd30c1a027e}" showlabel="false">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                      <cell id="{e9a9c0ee-5996-ee03-4553-2c5d75160616}" showlabel="false">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab id="{1cba7647-7798-dde1-0c80-6aee039ac428}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" visible="false" labelid="{e6f4a484-a371-4a7c-b987-6d0d80baee37}">
+          <labels>
+            <label description="Child Goals" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="{89ae1e95-1ccc-8646-eece-5de9e57b9743}" showlabel="false" showbar="false" locklevel="0" id="{89ae1e95-1ccc-8646-eece-5de9e57b9743}" IsUserDefined="0" layout="varwidth" columns="11" labelwidth="115" labelid="{36d648fb-4724-41b4-8aa5-3e1dbc59c4d8}">
+                  <labels>
+                    <label description="Child Goals" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{76bdea99-2091-50d9-510a-0c92e96a0059}" showlabel="false" colspan="2" auto="false" rowspan="7" labelid="{31d36b3f-d84b-44eb-93b5-1fba97591c89}">
+                        <labels>
+                          <label description="Goals" languagecode="1033" />
+                        </labels>
+                        <control id="child_goals" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}">
+                          <parameters>
+                            <ViewId>{E34FE149-B9E8-4A03-B52D-8C589A105A47}</ViewId>
+                            <RelationshipName>goal_parent_goal</RelationshipName>
+                            <TargetEntityType>goal</TargetEntityType>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <ViewIds>{E34FE149-B9E8-4A03-B52D-8C589A105A47}</ViewIds>
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <ChartGridMode>All</ChartGridMode>
+                            <EnableChartPicker>true</EnableChartPicker>
+                            <RecordsPerPage>5</RecordsPerPage>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab id="{90b315ec-d45e-ee5c-abe6-2c705d203c58}" IsUserDefined="0" locklevel="0" showlabel="false" expanded="true" labelid="{2bbdf7d9-678b-4433-b7fb-ce95ccfc5c70}" name="{90b315ec-d45e-ee5c-abe6-2c705d203c58}" visible="false" availableforphone="false">
+          <labels>
+            <label description="Actuals" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="{7c93d1dd-bcb6-8994-06ba-b913cab6bdb4}" showlabel="false" showbar="false" locklevel="1" id="{7c93d1dd-bcb6-8994-06ba-b913cab6bdb4}" IsUserDefined="0" layout="varwidth" columns="11" labelwidth="115" celllabelalignment="Left" celllabelposition="Left" labelid="{a579d44c-04f7-4e31-aab4-bc4d5a58f831}">
+                  <labels>
+                    <label description="Numbers" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{e1465d92-9476-0783-ec62-4475755cb35e}" showlabel="true" locklevel="0" labelid="{46ba6b4a-15d4-48ea-b9dd-153d1c53450f}">
+                        <labels>
+                          <label description="Actual (Integer)" languagecode="1033" />
+                        </labels>
+                        <control id="actualinteger" classid="{C6D124CA-7EDA-4a60-AEA9-7FB8D318B68F}" datafieldname="actualinteger" disabled="true" />
+                      </cell>
+                      <cell id="{9fefb19d-e1ab-429f-b12d-bb02137abb70}" labelid="{cad53f04-ad05-47a4-abdb-2bce7e0ab9c1}">
+                        <labels>
+                          <label description="Percentage Achieved" languagecode="1033" />
+                        </labels>
+                        <control id="percentage" classid="{C3EFE0C3-0EC6-42be-8349-CBD9079DFD8E}" datafieldname="percentage" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{2bb7ac90-5247-0adc-b097-b51e1d7263a2}" showlabel="true" locklevel="0" labelid="{8a290b6f-0751-43a0-9501-149870c423c4}">
+                        <labels>
+                          <label description="In-progress (Integer)" languagecode="1033" />
+                        </labels>
+                        <control id="inprogressinteger" classid="{C6D124CA-7EDA-4a60-AEA9-7FB8D318B68F}" datafieldname="inprogressinteger" disabled="true" />
+                      </cell>
+                      <cell id="{3a886a27-aa14-1a43-0736-d806396869e7}" showlabel="true" locklevel="0" labelid="{1de40bd3-89c1-4023-87db-1c5b75ca06bb}">
+                        <labels>
+                          <label description="Custom Rollup Field (Integer)" languagecode="1033" />
+                        </labels>
+                        <control id="customrollupfieldinteger" classid="{C6D124CA-7EDA-4a60-AEA9-7FB8D318B68F}" datafieldname="customrollupfieldinteger" disabled="true" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="{1d7eac24-348a-75b1-8a7b-c1dbbc2d7930}" showlabel="false" showbar="false" locklevel="1" id="{1d7eac24-348a-75b1-8a7b-c1dbbc2d7930}" IsUserDefined="0" layout="varwidth" columns="11" labelwidth="115" celllabelalignment="Left" celllabelposition="Left" labelid="{a06fafd4-a06c-4d08-9508-fcff4bfca7fa}">
+                  <labels>
+                    <label description="Money" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{9e36870b-b59e-2423-a38c-6cdbde82d5b3}" showlabel="false">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                      <cell id="{b1762880-7516-8dbb-ce98-bd2322ca3560}" showlabel="false" locklevel="0" visible="false">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="customrollupfieldmoney" classid="{533B9E00-756B-4312-95A0-DC888637AC78}" datafieldname="customrollupfieldmoney" disabled="false" uniqueid="{10bc9a28-737c-c5eb-6bc9-7e1763eb9c2c}" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="{86aa59b3-d012-bd70-488b-6d2767ea858d}" showlabel="false" showbar="false" locklevel="1" id="{86aa59b3-d012-bd70-488b-6d2767ea858d}" IsUserDefined="0" layout="varwidth" columns="11" labelwidth="115" celllabelalignment="Left" celllabelposition="Left" labelid="{4f1b8330-bf40-4ba6-bd5d-5f8f78765734}">
+                  <labels>
+                    <label description="Decimal" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{e86e4169-dc73-d30c-d3b5-03e4ede78cad}" showlabel="true" locklevel="0" labelid="{afa2997e-4ab9-4199-970d-cc341c4d82b5}">
+                        <labels>
+                          <label description="Actual (Decimal)" languagecode="1033" />
+                        </labels>
+                        <control id="actualdecimal" classid="{C3EFE0C3-0EC6-42be-8349-CBD9079DFD8E}" datafieldname="actualdecimal" disabled="true" />
+                      </cell>
+                      <cell id="{6e7bad1c-7e5c-4ac0-bcfc-a11fe20bb9e4}" labelid="{54863e65-ee1e-4c39-a9e7-8b4f388447b4}">
+                        <labels>
+                          <label description="Percentage Achieved" languagecode="1033" />
+                        </labels>
+                        <control id="percentage" classid="{C3EFE0C3-0EC6-42be-8349-CBD9079DFD8E}" datafieldname="percentage" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{044ebe36-cb56-ccc7-7d65-4ca4e75626a9}" showlabel="true" locklevel="0" labelid="{9586e4b8-0b29-4ffb-a225-27d989705005}">
+                        <labels>
+                          <label description="In-progress (Decimal)" languagecode="1033" />
+                        </labels>
+                        <control id="inprogressdecimal" classid="{C3EFE0C3-0EC6-42be-8349-CBD9079DFD8E}" datafieldname="inprogressdecimal" disabled="true" />
+                      </cell>
+                      <cell id="{03ae6bc3-26d7-be32-c1d0-4a75e9935c91}" showlabel="true" locklevel="0" labelid="{cd62e9d0-8008-459b-9856-1ce1e8ed8541}">
+                        <labels>
+                          <label description="Custom Rollup Field (Decimal)" languagecode="1033" />
+                        </labels>
+                        <control id="customrollupfielddecimal" classid="{C3EFE0C3-0EC6-42be-8349-CBD9079DFD8E}" datafieldname="customrollupfielddecimal" disabled="true" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section showlabel="false" showbar="false" locklevel="0" id="{0355029a-0241-c5d6-7c85-a93e4425bae4}" IsUserDefined="0" layout="varwidth" columns="11" labelwidth="115" celllabelalignment="Left" celllabelposition="Left" labelid="{ee274868-dceb-4eda-876e-d22a45d95242}">
+                  <labels>
+                    <label description="Rollup additional information" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{96031078-bb1b-3354-b3c0-751e288ec587}" showlabel="true" locklevel="1" labelid="{a4a5b9a3-5f6d-48ae-9236-9733155c1ad5}">
+                        <labels>
+                          <label description="Last Rolled Up Date" languagecode="1033" />
+                        </labels>
+                        <control id="lastrolledupdate" classid="{5B773807-9FB2-42db-97C3-7A91EFF8ADFF}" datafieldname="lastrolledupdate" disabled="true" />
+                      </cell>
+                      <cell id="{1834243a-88a6-b15a-ea71-67c5868419d7}" showlabel="false" labelid="{a62d96e0-a801-4dcb-935c-d6fd83f20e8c}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab id="{e0001cc7-e263-a671-bdd1-d2a14430568c}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" visible="false" labelid="{321d8b17-1cbb-42b5-ab5e-c19963e1b65e}">
+          <labels>
+            <label description="Goal Criteria" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showlabel="true" showbar="false" locklevel="0" id="{44a9787d-4ab1-9a27-8c84-978e41c2d832}" IsUserDefined="0" layout="varwidth" columns="11" labelwidth="115" celllabelalignment="Left" celllabelposition="Left" labelid="{31edfe7d-639b-4465-ac24-3329e81a38da}">
+                  <labels>
+                    <label description="Define criteria for this goal. The criteria will be used for rolling up the Actuals data against the goal." languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{53E5062C-334C-40d4-BC73-7DE89CB0CC0B}" showlabel="true" locklevel="0" labelid="{91a6c2bc-d9b5-4158-ba0b-8dc12b06a350}">
+                        <labels>
+                          <label description="Roll Up Only from Child Goals" languagecode="1033" />
+                        </labels>
+                        <control id="rolluponlyfromchildgoals" classid="{67FAC785-CD58-4f9f-ABB3-4B7DDC6ED5ED}" datafieldname="rolluponlyfromchildgoals" disabled="false" />
+                      </cell>
+                      <cell id="{81DC7250-FB7B-4ca9-B971-8D897BBB4FEF}" showlabel="false" labelid="{0dc228f8-3669-4679-b80e-be9a78f292ff}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{9e11251a-8c5b-a3cb-3438-882658c40568}" showlabel="true" locklevel="0" labelid="{418782a3-99e9-4c8e-9e65-074a64e46ddf}">
+                        <labels>
+                          <label description="Record Set for Rollup" languagecode="1033" />
+                        </labels>
+                        <control id="consideronlygoalownersrecords" classid="{67FAC785-CD58-4f9f-ABB3-4B7DDC6ED5ED}" datafieldname="consideronlygoalownersrecords" disabled="false" />
+                      </cell>
+                      <cell id="{e7c49bd4-8d52-9c9c-9399-d7d8ed7ea499}" showlabel="false" labelid="{f8cf1c56-4d44-433c-8ab5-7ea547588bb0}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section showlabel="false" showbar="false" locklevel="0" id="{16152234-8617-bee9-5eeb-069b4472173d}" name="{16152234-8617-bee9-5eeb-069b4472173d}" IsUserDefined="0" layout="varwidth" columns="11" labelwidth="115" celllabelalignment="Left" celllabelposition="Left" labelid="{ef7cb7f5-8867-456c-bef2-9829d65b4909}">
+                  <labels>
+                    <label description="Additional Rollup Criteria - Rollup Queries" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{04be1e39-9b09-76a6-ba84-03ad08bc4a0e}" showlabel="true" locklevel="0" labelid="{1954565c-fe77-49e3-a92f-04d6bf0fddcf}">
+                        <labels>
+                          <label description="Rollup Query - Actual(Money)" languagecode="1033" />
+                        </labels>
+                        <events>
+                          <event name="setadditionalparams" application="true" active="true">
+                            <InternalHandlers>
+                              <Handler functionName="Mscrm.rollupqueryactualmoneyid_setadditionalparams" libraryName="AppCommon/Goal/Goal_main_system_library.js" handlerUniqueId="e4bfcb30-61a4-4ca4-aedd-bc8808a3134d" enabled="true" passExecutionContext="true">
+                                <dependencies>
+                                  <dependency id="metricid" />
+                                </dependencies>
+                              </Handler>
+                            </InternalHandlers>
+                          </event>
+                        </events>
+                        <control id="rollupqueryactualmoneyid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="rollupqueryactualmoneyid" disabled="false">
+                          <parameters>
+                            <IsInlineNewEnabled>true</IsInlineNewEnabled>
+                          </parameters>
+                        </control>
+                      </cell>
+                      <cell id="{15074336-b19d-3a90-d93d-5282a8b050c4}" showlabel="true" locklevel="0" labelid="{8ffc0dc6-08ae-47f9-86eb-25192d666a69}">
+                        <labels>
+                          <label description="Rollup Query - In-progress(Money)" languagecode="1033" />
+                        </labels>
+                        <events>
+                          <event name="setadditionalparams" application="true" active="true">
+                            <InternalHandlers>
+                              <Handler functionName="Mscrm.rollupqueryinprogressmoneyid_setadditionalparams" libraryName="AppCommon/Goal/Goal_main_system_library.js" handlerUniqueId="c527a152-d483-4b55-b7fe-1033883b8c75" enabled="true" passExecutionContext="true">
+                                <dependencies>
+                                  <dependency id="metricid" />
+                                </dependencies>
+                              </Handler>
+                            </InternalHandlers>
+                          </event>
+                        </events>
+                        <control id="rollupqueryinprogressmoneyid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="rollupqueryinprogressmoneyid" disabled="false">
+                          <parameters>
+                            <IsInlineNewEnabled>true</IsInlineNewEnabled>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{e60e87be-d8ce-74ea-8c2a-03941bd6aca2}" showlabel="true" locklevel="0" labelid="{aeb3b1bc-3ebe-4f70-bb06-a5e15c6b48d6}">
+                        <labels>
+                          <label description="Rollup Query - Custom Rollup Field (Money)" languagecode="1033" />
+                        </labels>
+                        <events>
+                          <event name="setadditionalparams" application="true" active="true">
+                            <InternalHandlers>
+                              <Handler functionName="Mscrm.rollupqueryestimatedmoneyid_setadditionalparams" libraryName="AppCommon/Goal/Goal_main_system_library.js" handlerUniqueId="8e713e08-068d-440d-b2ad-5ff68b172b92" enabled="true" passExecutionContext="true">
+                                <dependencies>
+                                  <dependency id="metricid" />
+                                </dependencies>
+                              </Handler>
+                            </InternalHandlers>
+                          </event>
+                        </events>
+                        <control id="rollupquerycustommoneyid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="rollupquerycustommoneyid" disabled="false">
+                          <parameters>
+                            <IsInlineNewEnabled>true</IsInlineNewEnabled>
+                          </parameters>
+                        </control>
+                      </cell>
+                      <cell id="{5147b842-cccb-2e54-88e7-3b906a630635}" showlabel="false" labelid="{9a69ad99-767e-44be-94e2-3be323e308a4}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section showlabel="false" showbar="false" locklevel="0" id="{649d4e80-5014-8c90-2abe-c39b137dc761}" name="{649d4e80-5014-8c90-2abe-c39b137dc761}" IsUserDefined="0" layout="varwidth" columns="11" labelwidth="115" celllabelalignment="Left" celllabelposition="Left" labelid="{2316cb3e-b849-4db2-9d21-ff8ea6652594}">
+                  <labels>
+                    <label description="Additional Rollup Criteria - Rollup Queries" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{47ea7eee-3108-0083-2c1d-7ee086b6aca2}" showlabel="true" locklevel="0" labelid="{bb81e0d6-154c-49f3-87fe-dd16746e2123}">
+                        <labels>
+                          <label description="Rollup Query - Actual(Integer)" languagecode="1033" />
+                        </labels>
+                        <events>
+                          <event name="setadditionalparams" application="true" active="true">
+                            <InternalHandlers>
+                              <Handler functionName="Mscrm.rollupqueryactualintegerid_setadditionalparams" libraryName="AppCommon/Goal/Goal_main_system_library.js" handlerUniqueId="f3625a6d-3e3d-45ed-b6fa-81b28fd86b14" enabled="true" passExecutionContext="true">
+                                <dependencies>
+                                  <dependency id="metricid" />
+                                </dependencies>
+                              </Handler>
+                            </InternalHandlers>
+                          </event>
+                        </events>
+                        <control id="rollupqueryactualintegerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="rollupqueryactualintegerid" disabled="false">
+                          <parameters>
+                            <IsInlineNewEnabled>true</IsInlineNewEnabled>
+                          </parameters>
+                        </control>
+                      </cell>
+                      <cell id="{133d8099-5dd7-0c16-4366-ddce482d42b3}" showlabel="true" locklevel="0" labelid="{7c460bfa-439a-4578-a644-b7b662b3773f}">
+                        <labels>
+                          <label description="Rollup Query - In-progress(Integer)" languagecode="1033" />
+                        </labels>
+                        <events>
+                          <event name="setadditionalparams" application="true" active="true">
+                            <InternalHandlers>
+                              <Handler functionName="Mscrm.rollupqueryinprogressintegerid_setadditionalparams" libraryName="AppCommon/Goal/Goal_main_system_library.js" handlerUniqueId="024fec96-b404-4f3b-b68d-a3670d9a9db2" enabled="true" passExecutionContext="true">
+                                <dependencies>
+                                  <dependency id="metricid" />
+                                </dependencies>
+                              </Handler>
+                            </InternalHandlers>
+                          </event>
+                        </events>
+                        <control id="rollupqueryinprogressintegerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="rollupqueryinprogressintegerid" disabled="false">
+                          <parameters>
+                            <IsInlineNewEnabled>true</IsInlineNewEnabled>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{3aae1a34-7431-43d8-46b5-0dc288958556}" showlabel="true" locklevel="0" labelid="{4e0ecf8c-d6a1-42d1-87de-350ea5661ada}">
+                        <labels>
+                          <label description="Rollup Query - Custom Rollup Field (Integer)" languagecode="1033" />
+                        </labels>
+                        <events>
+                          <event name="setadditionalparams" application="true" active="true">
+                            <InternalHandlers>
+                              <Handler functionName="Mscrm.rollupqueryestimatedintegerid_setadditionalparams" libraryName="AppCommon/Goal/Goal_main_system_library.js" handlerUniqueId="cd488a87-729c-4c12-8e35-bfba9e45a591" enabled="true" passExecutionContext="true">
+                                <dependencies>
+                                  <dependency id="metricid" />
+                                </dependencies>
+                              </Handler>
+                            </InternalHandlers>
+                          </event>
+                        </events>
+                        <control id="rollupquerycustomintegerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="rollupquerycustomintegerid" disabled="false">
+                          <parameters>
+                            <IsInlineNewEnabled>true</IsInlineNewEnabled>
+                          </parameters>
+                        </control>
+                      </cell>
+                      <cell id="{c3b16e5c-0099-72c9-65a6-ae04491209b3}" showlabel="false" labelid="{2b392880-ba11-4f50-87df-a34a556d9e7e}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section showlabel="false" showbar="false" locklevel="0" id="{009e75c7-d9c6-e460-98b7-4278be07024b}" name="{009e75c7-d9c6-e460-98b7-4278be07024b}" IsUserDefined="0" layout="varwidth" columns="11" labelwidth="115" celllabelalignment="Left" celllabelposition="Left" labelid="{8582aefc-ead0-4547-9018-e583d5102238}">
+                  <labels>
+                    <label description="Additional Rollup Criteria - Rollup Queries" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{4779b41b-02dc-a56c-9c8a-92e842ade66e}" showlabel="true" locklevel="0" labelid="{2efda844-1481-420b-b3e2-18ca642c7ed6}">
+                        <labels>
+                          <label description="Rollup Query - Actual(Decimal)" languagecode="1033" />
+                        </labels>
+                        <events>
+                          <event name="setadditionalparams" application="true" active="true">
+                            <InternalHandlers>
+                              <Handler functionName="Mscrm.rollupqueryactualdecimalid_setadditionalparams" libraryName="AppCommon/Goal/Goal_main_system_library.js" handlerUniqueId="0defe41e-3cfa-44aa-a235-d5dc7e435282" enabled="true" passExecutionContext="true">
+                                <dependencies>
+                                  <dependency id="metricid" />
+                                </dependencies>
+                              </Handler>
+                            </InternalHandlers>
+                          </event>
+                        </events>
+                        <control id="rollupqueryactualdecimalid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="rollupqueryactualdecimalid" disabled="false">
+                          <parameters>
+                            <IsInlineNewEnabled>true</IsInlineNewEnabled>
+                          </parameters>
+                        </control>
+                      </cell>
+                      <cell id="{41d19d06-9ea4-3d9e-1631-1ec5c9b68863}" showlabel="true" locklevel="0" labelid="{ee920515-3349-4c67-ab21-746fc98ef350}">
+                        <labels>
+                          <label description="Rollup Query - In-progress(Decimal)" languagecode="1033" />
+                        </labels>
+                        <events>
+                          <event name="setadditionalparams" application="true" active="true">
+                            <InternalHandlers>
+                              <Handler functionName="Mscrm.rollupqueryinprogressdecimalid_setadditionalparams" libraryName="AppCommon/Goal/Goal_main_system_library.js" handlerUniqueId="2d6dff08-c140-4283-a669-36574d46d02d" enabled="true" passExecutionContext="true">
+                                <dependencies>
+                                  <dependency id="metricid" />
+                                </dependencies>
+                              </Handler>
+                            </InternalHandlers>
+                          </event>
+                        </events>
+                        <control id="rollupqueryinprogressdecimalid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="rollupqueryinprogressdecimalid" disabled="false">
+                          <parameters>
+                            <IsInlineNewEnabled>true</IsInlineNewEnabled>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{b3885212-54a8-9b7b-3226-2e437a501a5c}" showlabel="true" locklevel="0" labelid="{5c38db00-8782-4741-9433-c30b77259d60}">
+                        <labels>
+                          <label description="Rollup Query - Custom Rollup Field (Decimal)" languagecode="1033" />
+                        </labels>
+                        <events>
+                          <event name="setadditionalparams" application="true" active="true">
+                            <InternalHandlers>
+                              <Handler functionName="Mscrm.rollupqueryestimateddecimalid_setadditionalparams" libraryName="AppCommon/Goal/Goal_main_system_library.js" handlerUniqueId="d45df454-0316-4129-860c-016fccdcf9e4" enabled="true" passExecutionContext="true">
+                                <dependencies>
+                                  <dependency id="metricid" />
+                                </dependencies>
+                              </Handler>
+                            </InternalHandlers>
+                          </event>
+                        </events>
+                        <control id="rollupquerycustomdecimalid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="rollupquerycustomdecimalid" disabled="false">
+                          <parameters>
+                            <IsInlineNewEnabled>true</IsInlineNewEnabled>
+                          </parameters>
+                        </control>
+                      </cell>
+                      <cell id="{3e41c282-378c-5770-939c-5e11880b8588}" showlabel="false" labelid="{1bf5b04c-04ab-4b7c-873a-c494b2a14308}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab name="notes" id="{1D18F35E-E4E3-4e8d-B16F-1BCA82A90CE7}" IsUserDefined="0" expanded="false" labelid="{6b1fb0a3-7fcd-4412-9324-2fd7287373f4}">
+          <labels>
+            <label description="Notes" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="notes" showlabel="false" showbar="false" id="{7334EB52-9C6D-4fa7-A63D-AA10F508AE56}" IsUserDefined="0" height="auto" labelid="{d0705594-96a2-4584-8b63-d6a483d3089c}">
+                  <labels>
+                    <label description="Notes" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell colspan="2" showlabel="false" rowspan="5" auto="true" id="{AFDFC681-9AE6-4cd3-8E10-D91C17367ED3}" labelid="{5b221ede-f61e-4b2e-9d7c-93fbfa457f82}">
+                        <labels>
+                          <label description="Note Text" languagecode="1033" />
+                        </labels>
+                        <control id="notescontrol" classid="{06375649-C143-495E-A496-C962E5B4488E}" />
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row height="auto" />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab name="tab_record_information" id="5a1bdb76-5c95-48cb-aa1b-01693573fe2b" IsUserDefined="0" locklevel="0" showlabel="true">
+          <labels>
+            <label description="Record Information" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="50%">
+              <sections>
+                <section name="tab_creation" id="8a44f884-6bfa-4914-a401-02c0d44c18bb" IsUserDefined="0" locklevel="0" showlabel="false" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Record Information Creation" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{c1b6429d-1dcc-4c8e-8fb6-caf029845f9e}" showlabel="false">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{5d0afc15-3deb-45cd-86e4-429004b52d3c}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="goalownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="goalownerid" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{5b83c39a-4928-46be-bd5d-a26e8b0cbddb}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="createdby" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="createdby" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{dcbba188-c14e-4493-8579-b71c5d3620c7}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="createdon" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="createdon" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+            <column width="50%">
+              <sections>
+                <section name="tab_modification" id="eb8cab43-fe04-4e9e-bf2b-1607894cbf6b" IsUserDefined="0" locklevel="0" showlabel="false" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Record Information Modification" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{bf9bfc17-4102-435c-8252-7ec70788c477}" showlabel="false">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{28e9594b-b658-443e-8e41-a7bcd8de9e93}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="modifiedby" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="modifiedby" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{81e11126-5c1d-430b-96bb-be48470d365d}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="modifiedon" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="modifiedon" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{ee0f5685-09f4-4146-86ee-75afb239e44a}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="statuscode" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="statuscode" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <footer id="{f76d330d-10b6-4ede-8ce0-9c88ceb64945}">
+        <rows>
+          <row>
+            <cell id="{82fe153c-bf11-431a-b99a-244136bd2003}" labelid="{e125a99b-75db-413d-9b5b-748f631a78ec}">
+              <labels>
+                <label description="Status" languagecode="1033" />
+              </labels>
+              <control id="footer_statecode" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="statecode" />
+            </cell>
+          </row>
+        </rows>
+      </footer>
+      <events>
+        <event name="onload" application="true" active="true">
+          <InternalHandlers>
+            <Handler functionName="Mscrm.Form_onload" libraryName="AppCommon/Goal/Goal_main_system_library.js" handlerUniqueId="1744599B-8F99-4F22-A8D6-866E81DC36BC" enabled="true">
+              <dependencies>
+                <dependency id="parentgoalid" />
+                <dependency id="metricid" />
+              </dependencies>
+            </Handler>
+          </InternalHandlers>
+          <Handlers>
+            <Handler functionName="rulesEngineOnLoad$goal$5307479c3d03f011bae26045bd08b91f" libraryName="hsl_/entityrules/goal_5307479c3d03f011bae26045bd08b91f.js" handlerUniqueId="{c9e2158a-6657-5e3b-aa75-b46584a37ab9}" enabled="true" parameters="" passExecutionContext="true" />
+          </Handlers>
+        </event>
+        <event name="onchange" application="true" active="true" attribute="parentgoalid">
+          <InternalHandlers>
+            <Handler functionName="Mscrm.parentgoalid_onchange" libraryName="AppCommon/Goal/Goal_main_system_library.js" handlerUniqueId="8568027d-fb54-4db6-b43a-fe1604b42a8f" enabled="true">
+              <dependencies>
+                <dependency id="parentgoalid" />
+              </dependencies>
+            </Handler>
+          </InternalHandlers>
+        </event>
+        <event name="onchange" application="true" active="true" attribute="metricid">
+          <InternalHandlers>
+            <Handler functionName="Mscrm.metricid_onchange" libraryName="AppCommon/Goal/Goal_main_system_library.js" handlerUniqueId="14e3b41c-b29a-45ec-bd30-87b6a32578f1" enabled="true" passExecutionContext="true">
+              <dependencies>
+                <dependency id="parentgoalid" />
+              </dependencies>
+            </Handler>
+          </InternalHandlers>
+        </event>
+        <event name="onchange" application="true" active="true" attribute="isfiscalperiodgoal">
+          <InternalHandlers>
+            <Handler functionName="Mscrm.goalperiodtype_onchange" libraryName="AppCommon/Goal/Goal_main_system_library.js" handlerUniqueId="c7c33f46-eb67-4a54-bce3-ccb00867b00c" enabled="true" />
+          </InternalHandlers>
+        </event>
+        <event name="onchange" application="true" active="true" attribute="rolluponlyfromchildgoals">
+          <InternalHandlers>
+            <Handler functionName="Mscrm.rolluponlyfromchildgoals_onchange" libraryName="AppCommon/Goal/Goal_main_system_library.js" handlerUniqueId="c655d60e-8dca-4f6c-80ad-bd26a8c7909c" enabled="true" />
+          </InternalHandlers>
+        </event>
+        <event name="onchange" application="true" active="true" attribute="rollupqueryactualmoneyid">
+          <InternalHandlers>
+            <Handler functionName="Mscrm.rollupqueryactualmoneyid_onchange" libraryName="AppCommon/Goal/Goal_main_system_library.js" handlerUniqueId="0eb66bed-618e-4d49-82fc-4bd0737a6864" enabled="true">
+              <dependencies>
+                <dependency id="metricid" />
+              </dependencies>
+            </Handler>
+          </InternalHandlers>
+        </event>
+        <event name="onchange" application="true" active="true" attribute="rollupqueryinprogressmoneyid">
+          <InternalHandlers>
+            <Handler functionName="Mscrm.rollupqueryinprogressmoneyid_onchange" libraryName="AppCommon/Goal/Goal_main_system_library.js" handlerUniqueId="02831f44-cd74-4257-acbb-31467258a6f2" enabled="true">
+              <dependencies>
+                <dependency id="metricid" />
+              </dependencies>
+            </Handler>
+          </InternalHandlers>
+        </event>
+        <event name="onchange" application="true" active="true" attribute="rollupquerycustommoneyid">
+          <InternalHandlers>
+            <Handler functionName="Mscrm.rollupqueryestimatedmoneyid_onchange" libraryName="AppCommon/Goal/Goal_main_system_library.js" handlerUniqueId="18020f5f-5343-4348-99cc-5f19c510bd92" enabled="true">
+              <dependencies>
+                <dependency id="metricid" />
+              </dependencies>
+            </Handler>
+          </InternalHandlers>
+        </event>
+        <event name="onchange" application="true" active="true" attribute="rollupqueryactualintegerid">
+          <InternalHandlers>
+            <Handler functionName="Mscrm.rollupqueryactualintegerid_onchange" libraryName="AppCommon/Goal/Goal_main_system_library.js" handlerUniqueId="696c1524-388e-4a84-a455-516c6f3b73bc" enabled="true">
+              <dependencies>
+                <dependency id="metricid" />
+              </dependencies>
+            </Handler>
+          </InternalHandlers>
+        </event>
+        <event name="onchange" application="true" active="true" attribute="rollupqueryinprogressintegerid">
+          <InternalHandlers>
+            <Handler functionName="Mscrm.rollupqueryinprogressintegerid_onchange" libraryName="AppCommon/Goal/Goal_main_system_library.js" handlerUniqueId="7f5b6f0b-8bdf-4fc7-ad9d-2f1549aa206b" enabled="true">
+              <dependencies>
+                <dependency id="metricid" />
+              </dependencies>
+            </Handler>
+          </InternalHandlers>
+        </event>
+        <event name="onchange" application="true" active="true" attribute="rollupquerycustomintegerid">
+          <InternalHandlers>
+            <Handler functionName="Mscrm.rollupqueryestimatedintegerid_onchange" libraryName="AppCommon/Goal/Goal_main_system_library.js" handlerUniqueId="68aa5fc5-557f-4c6a-b38b-26fc677d43e7" enabled="true">
+              <dependencies>
+                <dependency id="metricid" />
+              </dependencies>
+            </Handler>
+          </InternalHandlers>
+        </event>
+        <event name="onchange" application="true" active="true" attribute="rollupqueryactualdecimalid">
+          <InternalHandlers>
+            <Handler functionName="Mscrm.rollupqueryactualdecimalid_onchange" libraryName="AppCommon/Goal/Goal_main_system_library.js" handlerUniqueId="101fdcb4-5eec-4079-a537-4884ab2fa2e1" enabled="true">
+              <dependencies>
+                <dependency id="metricid" />
+              </dependencies>
+            </Handler>
+          </InternalHandlers>
+        </event>
+        <event name="onchange" application="true" active="true" attribute="rollupqueryinprogressdecimalid">
+          <InternalHandlers>
+            <Handler functionName="Mscrm.rollupqueryinprogressdecimalid_onchange" libraryName="AppCommon/Goal/Goal_main_system_library.js" handlerUniqueId="c2f44333-9a68-4088-a544-6ca68be0d248" enabled="true">
+              <dependencies>
+                <dependency id="metricid" />
+              </dependencies>
+            </Handler>
+          </InternalHandlers>
+        </event>
+        <event name="onchange" application="true" active="true" attribute="rollupquerycustomdecimalid">
+          <InternalHandlers>
+            <Handler functionName="Mscrm.rollupqueryestimateddecimalid_onchange" libraryName="AppCommon/Goal/Goal_main_system_library.js" handlerUniqueId="254fc89c-4cc4-4066-845c-e91fb52217bf" enabled="true">
+              <dependencies>
+                <dependency id="metricid" />
+              </dependencies>
+            </Handler>
+          </InternalHandlers>
+        </event>
+        <event name="onsave" application="true" active="true">
+          <InternalHandlers>
+            <Handler functionName="Mscrm.Form_onsave" libraryName="AppCommon/Goal/Goal_main_system_library.js" handlerUniqueId="e1b32118-4aae-4479-8a46-6143f3c6b20a" enabled="true">
+              <dependencies>
+                <dependency id="parentgoalid" />
+                <dependency id="metricid" />
+              </dependencies>
+            </Handler>
+          </InternalHandlers>
+        </event>
+      </events>
+      <clientresources>
+        <internalresources>
+          <clientincludes>
+            <internaljscriptfile src="$webresource:AppCommon/Goal/Goal_main_system_library.js" />
+            <internaljscriptfile src="$webresource:CRM/ClientUtility.js" />
+            <internaljscriptfile src="$webresource:AppCommon/Localization/ResourceStringProvider.js" />
+            <internaljscriptfile src="$webresource:AppCommon/Moment/moment.js" />
+            <internaljscriptfile src="$webresource:AppCommon/Telemetry/TelemetryLibrary.js" />
+          </clientincludes>
+        </internalresources>
+      </clientresources>
+      <controlDescriptions />
+      <hiddencontrols>
+        <data id="transactioncurrencyid" datafieldname="transactioncurrencyid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" />
+      </hiddencontrols>
+      <header id="{b7863cc0-d374-404f-8ee1-f6e036ac7da2}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{50381eed-442b-4780-a6f9-6e73c2e05858}" showlabel="false" labelid="{59aa1135-eb69-4947-ba9c-4c3f5d5f34cc}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{a6d3d357-752e-4be5-b382-b0bb1e2e41da}" showlabel="false" labelid="{05b7cb39-fcd8-493f-b31e-6dc5d04facd9}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{6c70c115-f3b7-4efe-b9eb-49eeb07473f0}" showlabel="false" labelid="{8892a058-b195-4bac-9017-3b921e2bcc91}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </header>
+      <formLibraries>
+        <Library name="hsl_/entityrules/goal_5307479c3d03f011bae26045bd08b91f.js" libraryUniqueId="{99afaf92-796e-5a30-8f82-b71da905bb41}" />
+      </formLibraries>
+      <Navigation>
+        <NavBar />
+        <NavBarAreas>
+          <NavBarArea Id="Info">
+            <Titles>
+              <Title LCID="1033" Text="Common" />
+            </Titles>
+          </NavBarArea>
+          <NavBarArea Id="Sales">
+            <Titles>
+              <Title LCID="1033" Text="Sales" />
+            </Titles>
+          </NavBarArea>
+          <NavBarArea Id="Service">
+            <Titles>
+              <Title LCID="1033" Text="Service" />
+            </Titles>
+          </NavBarArea>
+          <NavBarArea Id="Marketing">
+            <Titles>
+              <Title LCID="1033" Text="Marketing" />
+            </Titles>
+          </NavBarArea>
+          <NavBarArea Id="ProcessCenter">
+            <Titles>
+              <Title LCID="1033" Text="Process Sessions" />
+            </Titles>
+          </NavBarArea>
+        </NavBarAreas>
+      </Navigation>
+      <DisplayConditions Order="1" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="ER - Goal" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

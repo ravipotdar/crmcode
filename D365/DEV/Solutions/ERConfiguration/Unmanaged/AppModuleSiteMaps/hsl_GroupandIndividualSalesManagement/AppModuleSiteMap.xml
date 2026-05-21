@@ -1,0 +1,126 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<AppModuleSiteMap xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <SiteMapUniqueName>hsl_GroupandIndividualSalesManagement</SiteMapUniqueName>
+  <EnableCollapsibleGroups>False</EnableCollapsibleGroups>
+  <ShowHome>True</ShowHome>
+  <ShowPinned>True</ShowPinned>
+  <ShowRecents>True</ShowRecents>
+  <SiteMap IntroducedVersion="7.0.0.0">
+    <Area Id="nav_salesmanagement" ResourceId="SitemapDesigner.NewArea" DescriptionResourceId="SitemapDesigner.NewArea" ShowGroups="true" IntroducedVersion="7.0.0.0" ordinalvalue="0" solutionaction="Removed" />
+    <Area Id="nav_planadministration" ResourceId="SitemapDesigner.NewArea" ShowGroups="false" ordinalvalue="1" solutionaction="Removed" />
+    <Area Id="nav_emersonrogers" ResourceId="SitemapDesigner.NewArea" DescriptionResourceId="SitemapDesigner.NewArea" ShowGroups="true" IntroducedVersion="7.0.0.0" ordinalvalue="0" solutionaction="Added">
+      <Titles>
+        <Title LCID="1033" Title="Emerson Rogers" />
+      </Titles>
+      <Group Id="MyWork" ResourceId="SitemapDesigner.NewGroup" DescriptionResourceId="SitemapDesigner.NewGroup" IntroducedVersion="7.0.0.0" IsProfile="false" ToolTipResourseId="SitemapDesigner.Unknown" ordinalvalue="0">
+        <Titles>
+          <Title LCID="1033" Title="Analytics" />
+        </Titles>
+        <SubArea Id="Dashboards" DescriptionResourceId="Dashboards_Description" Icon="/_imgs/imagestrips/transparent_spacer.gif" Url="/workplace/home_dashboards.aspx" DefaultDashboard="e8fb53c5-2f79-e811-8162-000d3aa3ef73" IntroducedVersion="7.0.0.0" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="false" PassParams="false" Sku="All,OnPremise,Live,SPLA" ordinalvalue="0">
+          <Titles>
+            <Title LCID="1033" Title="Dashboards (TBD)" ordinalvalue="0" />
+          </Titles>
+        </SubArea>
+        <SubArea Id="nav_reports" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="report" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" ordinalvalue="1">
+          <Titles>
+            <Title LCID="1033" Title="Reports (TBD)" ordinalvalue="0" />
+          </Titles>
+        </SubArea>
+      </Group>
+      <Group Id="group_ERAccounts" ResourceId="SitemapDesigner.NewGroup" DescriptionResourceId="SitemapDesigner.NewGroup" IntroducedVersion="7.0.0.0" IsProfile="false" ToolTipResourseId="SitemapDesigner.Unknown" ordinalvalue="1">
+        <Titles>
+          <Title LCID="1033" Title="Accounts" />
+        </Titles>
+        <SubArea Id="nav_accounts" ResourceId="SitemapDesigner.NewSubArea" Icon="/_imgs/imagestrips/transparent_spacer.gif" Url="/main.aspx?appid=5db21215-4bb6-ef11-b8e9-000d3a3436e2&amp;pagetype=entitylist&amp;etn=account&amp;viewid=65ffaf9a-e8c5-432d-860b-32f841b00d87&amp;viewType=1039" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" ordinalvalue="0">
+          <Titles>
+            <Title LCID="1033" Title="All Account Types" ordinalvalue="0" />
+          </Titles>
+        </SubArea>
+        <SubArea Id="nav_accountbrokers" ResourceId="SitemapDesigner.NewSubArea" VectorIcon="/WebResources/hsl_/HealthPlans/Icons/Broker.svg" Icon="/WebResources/hsl_/HealthPlans/Icons/Broker.svg" Url="/main.aspx?appid=5db21215-4bb6-ef11-b8e9-000d3a3436e2&amp;pagetype=entitylist&amp;etn=account&amp;viewid=fb93f965-724a-f111-bec7-7c1e520b100a&amp;viewType=1039" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" ordinalvalue="1">
+          <Titles>
+            <Title LCID="1033" Title="Agencies" ordinalvalue="0" />
+          </Titles>
+        </SubArea>
+        <SubArea Id="subarea_6de5495b" ResourceId="SitemapDesigner.NewSubArea" VectorIcon="/WebResources/msdyn_FunctionalLocationTypeSVG" Icon="/WebResources/msdyn_FunctionalLocationTypeSVG" Url="/main.aspx?appid=5db21215-4bb6-ef11-b8e9-000d3a3436e2&amp;pagetype=entitylist&amp;etn=account&amp;viewid=3bda4fcc-744a-f111-bec7-7ced8d1e51eb&amp;viewType=1039" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" ordinalvalue="2">
+          <Titles>
+            <Title LCID="1033" Title="Carriers" ordinalvalue="0" />
+          </Titles>
+        </SubArea>
+        <SubArea Id="nav_accountemployergroups" ResourceId="SitemapDesigner.NewSubArea" VectorIcon="/WebResources/hsl_/HealthPlans/Icons/EmployerGroup.svg" Icon="/WebResources/hsl_/HealthPlans/Icons/EmployerGroup.svg" Url="/main.aspx?appid=5db21215-4bb6-ef11-b8e9-000d3a3436e2&amp;pagetype=entitylist&amp;etn=account&amp;viewid=a5342877-754a-f111-bec7-7c1e527ee24f&amp;viewType=1039" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" ordinalvalue="3">
+          <Titles>
+            <Title LCID="1033" Title="Employer Groups" ordinalvalue="0" />
+          </Titles>
+        </SubArea>
+        <SubArea Id="subarea_7f8cf2a2" ResourceId="SitemapDesigner.NewSubArea" VectorIcon="/WebResources/msdyn_csac_customersettings" Icon="/WebResources/msdyn_csac_customersettings" Url="/main.aspx?appid=5db21215-4bb6-ef11-b8e9-000d3a3436e2&amp;pagetype=entitylist&amp;etn=account&amp;viewid=dd5ac2fd-754a-f111-bec7-7c1e527ee24f&amp;viewType=1039" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" ordinalvalue="4">
+          <Titles>
+            <Title LCID="1033" Title="Individual/Medicare" ordinalvalue="0" />
+          </Titles>
+        </SubArea>
+      </Group>
+      <Group Id="SFA" ResourceId="SitemapDesigner.NewGroup" IsProfile="false" ToolTipResourseId="SitemapDesigner.Unknown" ordinalvalue="2">
+        <Titles>
+          <Title LCID="1033" Title="Sales &amp; Ops" />
+        </Titles>
+        <SubArea Id="nav_activities" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="activitypointer" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" ordinalvalue="0" />
+        <SubArea Id="subarea_c819b08e" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="er_brokerofrecordrequest" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" ordinalvalue="1">
+          <Titles>
+            <Title LCID="1033" Title="BOR Requests" ordinalvalue="0" />
+          </Titles>
+        </SubArea>
+        <SubArea Id="subarea_d16e41da" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="incident" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" ordinalvalue="2" />
+        <SubArea Id="subarea_dea3c008" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="er_commissions" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" ordinalvalue="3" />
+        <SubArea Id="nav_contacts" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="contact" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" ordinalvalue="4" />
+        <SubArea Id="subarea_5f5a0a5d" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="goal" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" ordinalvalue="5" />
+        <SubArea Id="nav_leads" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="lead" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" ordinalvalue="6" />
+        <SubArea Id="nav_opportunities" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="opportunity" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" ordinalvalue="7" />
+        <SubArea Id="subarea_2e8183b3" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="hsl_policy" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" ordinalvalue="8" />
+        <SubArea Id="subarea_77b2cb25" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="queueitem" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" ordinalvalue="9">
+          <Titles>
+            <Title LCID="1033" Title="Queues" ordinalvalue="0" />
+          </Titles>
+        </SubArea>
+        <SubArea Id="subarea_eea587d5" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="quote" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" ordinalvalue="10" />
+        <SubArea Id="NewSubArea_a07c6006" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="er_unassignedbusiness" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" ordinalvalue="11">
+          <Titles>
+            <Title LCID="1033" Title="Unapplied Business" ordinalvalue="0" />
+          </Titles>
+        </SubArea>
+      </Group>
+    </Area>
+    <Area Id="nav_erconfiguration" ResourceId="SitemapDesigner.NewArea" ShowGroups="false" ordinalvalue="1" solutionaction="Added">
+      <Titles>
+        <Title LCID="1033" Title="Configuration" />
+      </Titles>
+      <Group Id="nav_configuration" ResourceId="SitemapDesigner.NewGroup" IsProfile="false" ToolTipResourseId="SitemapDesigner.Unknown" ordinalvalue="0">
+        <Titles>
+          <Title LCID="1033" Title="Configuration" />
+        </Titles>
+        <SubArea Id="subarea_ad93982e" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="er_cancellationreasoncode" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" ordinalvalue="0" />
+        <SubArea Id="subarea_2745925c" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="er_carrierlineofbusiness" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" ordinalvalue="1" />
+        <SubArea Id="subarea_c0b9bf0f" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="er_agent" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" ordinalvalue="2" />
+        <SubArea Id="subarea_dfff917e" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="er_department" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" ordinalvalue="3" />
+        <SubArea Id="subarea_33cebc34" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="emailsignature" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" ordinalvalue="4" />
+        <SubArea Id="subarea_0eb588aa" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="template" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" ordinalvalue="5" />
+        <SubArea Id="subarea_8dcd858a" Entity="er_office" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" ordinalvalue="6" />
+        <SubArea Id="nav_fundingtypes" Entity="hsl_fundingtype" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" ordinalvalue="7" />
+        <SubArea Id="subarea_e08dd9bc" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="knowledgearticle" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" ordinalvalue="8" />
+        <SubArea Id="subarea_5d369da5" Entity="hsl_lineofbusiness" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" ordinalvalue="9" />
+        <SubArea Id="nav_naicscodes" Entity="hsl_naics" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" ordinalvalue="10" />
+        <SubArea Id="nav_plans" Entity="hsl_plan" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" ordinalvalue="11" />
+        <SubArea Id="subarea_b98c98c8" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="er_regedcarrieraccount" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" ordinalvalue="12" />
+        <SubArea Id="subarea_a859a69e" ResourceId="SitemapDesigner.NewSubArea" VectorIcon="/WebResources/msdyn_/Analytics/imgs/salesacceleration.svg" Icon="/WebResources/msdyn_/Analytics/imgs/salesacceleration.svg" Url="/main.aspx?pagetype=control&amp;controlName=MscrmControls.AcceleratedSales.AnchorShellControl" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" ordinalvalue="13">
+          <Titles>
+            <Title LCID="1033" Title="Sales Accelerator" ordinalvalue="0" />
+          </Titles>
+        </SubArea>
+        <SubArea Id="nav_state" Entity="hsl_state" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" ordinalvalue="14" />
+        <SubArea Id="subarea_80bba076" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="territory" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" ordinalvalue="15" />
+        <SubArea Id="subarea_ee8eb4ff" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="er_medicarerate" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" ordinalvalue="16" />
+        <SubArea Id="subarea_7d275ff2" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="systemuser" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" ordinalvalue="17" />
+      </Group>
+    </Area>
+  </SiteMap>
+  <LocalizedNames>
+    <LocalizedName description="Emerson Rogers" languagecode="1033" />
+  </LocalizedNames>
+</AppModuleSiteMap>

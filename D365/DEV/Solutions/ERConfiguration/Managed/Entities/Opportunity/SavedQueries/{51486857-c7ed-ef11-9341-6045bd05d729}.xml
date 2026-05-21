@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{51486857-c7ed-ef11-9341-6045bd05d729}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="name" select="1" icon="1" preview="1">
+        <row name="result" id="opportunityid">
+          <cell name="name" width="300" />
+          <cell name="customerid" width="150" />
+          <cell name="parentcontactid" width="176" />
+          <cell name="hsl_annualincome" width="134" />
+          <cell name="opportunityratingcode" width="100" />
+          <cell name="ownerid" width="206" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical" distinct="false">
+        <entity name="opportunity">
+          <attribute name="name" />
+          <attribute name="customerid" />
+          <attribute name="opportunityratingcode" />
+          <attribute name="parentcontactid" />
+          <attribute name="ownerid" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <link-entity name="account" from="accountid" to="parentaccountid" alias="aa">
+            <filter type="and">
+              <condition attribute="er_accounttypechoice" operator="eq" value="5" />
+            </filter>
+          </link-entity>
+          <attribute name="opportunityid" />
+          <attribute name="hsl_annualincome" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.20250218.61036</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Open Individual  Opportunities" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

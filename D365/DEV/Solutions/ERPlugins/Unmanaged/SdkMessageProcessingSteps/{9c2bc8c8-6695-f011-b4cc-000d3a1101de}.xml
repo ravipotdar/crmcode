@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<SdkMessageProcessingStep Name="ER.HS.Plugins.Entities.Opportunity.PostUpdateSync: UpdateMultiple of opportunity" SdkMessageProcessingStepId="{9c2bc8c8-6695-f011-b4cc-000d3a1101de}" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <SdkMessageId>e2ac2e19-aea0-47a3-b024-f7a7015b4d60</SdkMessageId>
+  <PluginTypeName>ER.HS.Plugins.Entities.Opportunity.PostUpdateSync, ER.HS.Plugins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=128cd59a8ca0fe54</PluginTypeName>
+  <PluginTypeId>f6e0a2be-4f51-453b-983b-350527a2ea4a</PluginTypeId>
+  <PrimaryEntity>opportunity</PrimaryEntity>
+  <AsyncAutoDelete>0</AsyncAutoDelete>
+  <Configuration>{"TraceConfiguration": {
+  "LogLevel": "Trace", 
+  "Indent": "  ", 
+  "LogContext": false,
+ },
+}</Configuration>
+  <Description>ER.HS.Plugins.Entities.Opportunity.PostUpdateSync: UpdateMultiple of opportunity</Description>
+  <FilteringAttributes>er_carrierjson,er_iscreatecarrierquotes</FilteringAttributes>
+  <InvocationSource>1</InvocationSource>
+  <Mode>0</Mode>
+  <Rank>1</Rank>
+  <EventHandlerTypeCode>4602</EventHandlerTypeCode>
+  <Stage>40</Stage>
+  <IsCustomizable>1</IsCustomizable>
+  <IsHidden>0</IsHidden>
+  <SupportedDeployment>0</SupportedDeployment>
+  <IntroducedVersion>1.0</IntroducedVersion>
+  <SdkMessageProcessingStepImages>
+    <SdkMessageProcessingStepImage Name="Target">
+      <SdkMessageProcessingStepImageId>{2461c260-6995-f011-b4cb-0022482d3fe4}</SdkMessageProcessingStepImageId>
+      <Attributes>er_numeeeligible,er_agency,er_agentid,er_carrierjson,er_county,er_iscreatecarrierquotes,parentcontactid,er_branchcode,er_officeid,er_marketsegmentsizecode,er_linesofcoveragecode,opportunityid,er_datereceived,originatingleadid,ownerid,customerid,er_quotedatesenttocarrier,er_quoteduedatefromcarrier,er_quoteduedatefromvendor,er_quoteduedatetoaccountexecutive,er_quoteduedatetoagency,er_quotefundingrequestedcode,er_quotedatereceived,er_quoteoutsourcevendorcode,er_quotesourcecode,er_quotestatusreasoncode,er_quotetypecode,er_quotevendorrequestcode,hsl_plannedeffectivedate,er_siccode,er_stateid,name,er_zip</Attributes>
+      <EntityAlias>Target</EntityAlias>
+      <ImageType>1</ImageType>
+      <MessagePropertyName>Targets</MessagePropertyName>
+      <IsCustomizable>1</IsCustomizable>
+    </SdkMessageProcessingStepImage>
+  </SdkMessageProcessingStepImages>
+</SdkMessageProcessingStep>

@@ -1,0 +1,195 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{5895e983-598b-4834-80f9-68a4e9f4f744}</formid>
+    <IntroducedVersion>9.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab id="{57f22b37-faf3-4a2b-b4a3-09e91aedc5df}" name="tab_1" showlabel="false" ordinalvalue="0">
+          <columns>
+            <column width="33%" id="0">
+              <sections>
+                <section id="{813bb7c4-c5ff-4c5a-b6ab-c01101d7bbd9}" name="tab_1_column_1_section_1" columns="1" showlabel="true" showbar="false" IsUserDefined="0" ordinalvalue="0">
+                  <rows>
+                    <row>
+                      <cell showlabel="true" locklevel="1" id="{ff43f51c-5e57-4346-bf81-b820f19ddf8e}" ordinalvalue="10000">
+                        <labels>
+                          <label description="Owner" languagecode="1033" solutionaction="Added" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell auto="false" showlabel="true" locklevel="1" rowspan="1" colspan="1" id="{8901DF19-82EB-4BD3-B96B-CD3D4F5710D5}" labelid="{96c0e57a-cc1c-465f-8212-1f457dd78a53}" ordinalvalue="10001">
+                        <labels>
+                          <label description="Required Attendees" languagecode="1033" solutionaction="Added" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell auto="false" showlabel="true" locklevel="0" rowspan="1" colspan="1" id="{3953269C-ABD1-4B75-8DDB-23D5BC088D65}" labelid="{894cad6e-5beb-412a-9de4-687c74e227ef}" ordinalvalue="10002">
+                        <labels>
+                          <label description="Optional Attendees" languagecode="1033" solutionaction="Added" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{b30b0e78-1a14-1824-d916-c11c41b7531b}" showlabel="true" locklevel="0" ordinalvalue="10003">
+                        <labels>
+                          <label description="Subject" languagecode="1033" solutionaction="Added" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell colspan="1" id="{E15ACF1F-BA3E-4BC5-8AE5-AA3A290E7779}" labelid="{a6afc721-530f-40f5-96f4-99d4d71b83f0}" visible="false" ordinalvalue="10008" solutionaction="Modified">
+                        <labels>
+                          <label description="Location" languagecode="1033" solutionaction="Added" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{32a30c13-1750-b89e-a057-e02b7bc06626}" showlabel="true" locklevel="0" visible="false" ordinalvalue="10005" solutionaction="Removed" />
+                    </row>
+                    <row>
+                      <cell id="{908b39ca-e87f-477b-8b8c-7799e26ec621}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10004" solutionaction="Added">
+                        <labels>
+                          <label description="Main Topic" languagecode="1033" />
+                        </labels>
+                        <control id="er_maintopiccode" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="er_maintopiccode" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{0b1d27c9-0028-977c-25a7-46dc8d758283}" showlabel="true" locklevel="0" ordinalvalue="10005" solutionaction="Added">
+                        <labels>
+                          <label description="Follow Up Date" languagecode="1033" />
+                        </labels>
+                        <control id="er_followupdate" classid="{5B773807-9FB2-42db-97C3-7A91EFF8ADFF}" datafieldname="er_followupdate" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{ce15e575-83a2-97d0-a302-060d23b27658}" showlabel="true" locklevel="0" ordinalvalue="10006" solutionaction="Added">
+                        <labels>
+                          <label description="Appointment Setting" languagecode="1033" />
+                        </labels>
+                        <control id="er_appointmentsetting" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="er_appointmentsetting" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{25a20099-61ed-7838-9535-40903d0bc7a0}" showlabel="true" locklevel="0" ordinalvalue="10007" solutionaction="Added">
+                        <labels>
+                          <label description="Purpose" languagecode="1033" />
+                        </labels>
+                        <control id="er_purpose" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="er_purpose" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+            <column width="33%" id="1">
+              <sections>
+                <section id="{813bb7c4-c5ff-4c5a-b6ab-c01101d7bbd8}" name="tab_1_column_2_section_1" columns="1" showlabel="true" showbar="false" IsUserDefined="0" ordinalvalue="0">
+                  <rows>
+                    <row>
+                      <cell id="{4ac67a81-bb43-d274-069e-d3aa48ac4002}" showlabel="true" locklevel="0" ordinalvalue="10000">
+                        <labels>
+                          <label description="Start Time" languagecode="1033" solutionaction="Added" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{0774774d-4d35-bb09-91e8-6304220ba5bb}" showlabel="true" locklevel="0" ordinalvalue="10001">
+                        <labels>
+                          <label description="End Time" languagecode="1033" solutionaction="Added" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell auto="false" showlabel="true" locklevel="0" rowspan="1" colspan="1" id="{4899B6A9-00DC-46BF-B6C6-4809D6EAAA68}" labelid="{159df316-2418-45c4-90ff-6d082a6cefe7}" ordinalvalue="10002">
+                        <labels>
+                          <label description="All Day Event" languagecode="1033" solutionaction="Added" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{d926dea4-6519-522a-53b5-d45977e7d2a6}" showlabel="true" locklevel="0" ordinalvalue="10003">
+                        <labels>
+                          <label description="Duration" languagecode="1033" solutionaction="Added" />
+                        </labels>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+            <column width="33%" id="2">
+              <sections>
+                <section id="{813bb7c4-c5ff-4c5a-b6ab-c01101d7bbd7}" name="tab_1_column_3_section_1" columns="1" showlabel="true" showbar="false" IsUserDefined="0" ordinalvalue="0">
+                  <rows>
+                    <row>
+                      <cell id="{44548c24-8e8e-41ea-13d4-81de04963459}" showlabel="true" locklevel="0" ordinalvalue="10000">
+                        <labels>
+                          <label description="Comments" languagecode="1033" solutionaction="Added" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{9a68993d-5c2b-7304-a741-c0aa97ab3738}" showlabel="true" locklevel="0" ordinalvalue="10001">
+                        <labels>
+                          <label description="Regarding" languagecode="1033" solutionaction="Added" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{56640e52-70ee-49ed-a093-a0ab575763e5}" showlabel="true" locklevel="0" ordinalvalue="10004" solutionaction="Modified">
+                        <labels>
+                          <label description="Priority" languagecode="1033" solutionaction="Added" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{db7109be-36da-4f8e-b589-579f9079040c}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10002" solutionaction="Added">
+                        <labels>
+                          <label description="Regarding Account" languagecode="1033" />
+                        </labels>
+                        <control id="er_regardingaccountid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="er_regardingaccountid" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{79b11ada-af98-4d50-893f-f428bf69698b}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10003" solutionaction="Added">
+                        <labels>
+                          <label description="Regarding Contact" languagecode="1033" />
+                        </labels>
+                        <control id="er_regardingcontactid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="er_regardingcontactid" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <events>
+        <event name="onload" application="true" active="true">
+          <Handlers solutionaction="Added">
+            <Handler functionName="rulesEngineOnLoad$appointment$5895e983598b483480f968a4e9f4f744" libraryName="hsl_/entityrules/appointment_5895e983598b483480f968a4e9f4f744.js" handlerUniqueId="{36587531-299e-5d1c-9807-f0da6363333e}" enabled="true" parameters="" passExecutionContext="true" ordinalvalue="0" />
+          </Handlers>
+        </event>
+      </events>
+      <controlDescriptions>
+        <controlDescription forControl="{5b7da1d6-e65e-a356-2d63-e4414175ea30}" solutionaction="Removed" />
+      </controlDescriptions>
+      <formLibraries solutionaction="Added">
+        <Library name="hsl_/entityrules/appointment_5895e983598b483480f968a4e9f4f744.js" libraryUniqueId="{ee17a3e7-972b-5b8b-9db4-fc033fb63025}" />
+      </formLibraries>
+    </form>
+    <LocalizedNames>
+      <LocalizedName description="Appointment quick create form." languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Appointment quick create form." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

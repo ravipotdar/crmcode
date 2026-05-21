@@ -1,0 +1,339 @@
+{
+  "entityName": "er_commissions",
+  "hasUnpublishedChanges": false,
+  "lastPublished": "2026-04-02T14:09:14.7170177Z",
+  "rules": [
+    {
+      "actions": [
+        {
+          "type": "DisableForm",
+          "comment": null,
+          "enabled": true,
+          "except": {
+            "attributes": [],
+            "errorIfNotFound": true,
+            "formData": {}
+          },
+          "id": "08704421-2929-7f42-27bb-a5b460cb75a3",
+          "invertRule": false
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "NullCheck",
+        "left": {
+          "type": "AttributeValue",
+          "attributeName": "er_agent_cov_comm_id"
+        },
+        "notNull": true
+      },
+      "enabled": true,
+      "id": "5d94ebec-d913-fc4d-c997-1584d06cb50b",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "0554de93-da32-4362-96b9-ec781ca2d707"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Commissions | Disable form if Commission ID (agent_cov_comm_id) not null",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "2e54fb62-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Marshal Stanes"
+        },
+        "createdOn": "2025-10-09T14:18:56.772Z",
+        "modifiedBy": {
+          "Id": "2e54fb62-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Marshal Stanes"
+        },
+        "modifiedOn": "2025-10-09T14:19:26.9166454Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "SetRequired",
+          "comment": null,
+          "enabled": true,
+          "fieldSet": {
+            "attributes": [
+              "er_agentrole"
+            ],
+            "errorIfNotFound": false,
+            "formData": {
+              "0554de93-da32-4362-96b9-ec781ca2d707": {
+                "attributes": [],
+                "controls": [],
+                "sections": [],
+                "tabs": []
+              }
+            }
+          },
+          "id": "7697ed1c-19a5-f04b-bbaf-848115b2c549",
+          "invertRule": false
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "NullCheck",
+        "left": {
+          "type": "AttributeValue",
+          "attributeName": "er_agent_cov_comm_id"
+        },
+        "notNull": false
+      },
+      "enabled": true,
+      "id": "79941d52-ac38-7a49-e7af-4162c068e204",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "0554de93-da32-4362-96b9-ec781ca2d707"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Commissions | Required and Locked",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "625f537b-f1b6-ef11-b8e9-0022480c6fc8",
+          "LogicalName": "systemuser",
+          "Name": "Eric Labashosky"
+        },
+        "createdOn": "2025-10-22T20:10:10.1005768Z",
+        "modifiedBy": {
+          "Id": "625f537b-f1b6-ef11-b8e9-0022480c6fc8",
+          "LogicalName": "systemuser",
+          "Name": "Eric Labashosky"
+        },
+        "modifiedOn": "2025-10-22T20:10:10.1005768Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "SetDisabled",
+          "comment": null,
+          "enabled": true,
+          "fieldSet": {
+            "attributes": [
+              "er_agentid"
+            ],
+            "errorIfNotFound": false,
+            "formData": {
+              "0554de93-da32-4362-96b9-ec781ca2d707": {
+                "attributes": [],
+                "controls": [],
+                "sections": [],
+                "tabs": []
+              }
+            }
+          },
+          "id": "0264b40a-0316-d844-9c88-ef165d3c46ad",
+          "invertRule": false
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "And",
+        "conditions": [
+          {
+            "type": "NullCheck",
+            "left": {
+              "type": "AttributeValue",
+              "attributeName": "er_agent_cov_comm_id"
+            },
+            "notNull": false
+          },
+          {
+            "type": "NullCheck",
+            "left": {
+              "type": "AttributeValue",
+              "attributeName": "er_agentrole"
+            },
+            "notNull": false
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "4964ea50-92f7-2243-4ca0-7105ef41d8e2",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "0554de93-da32-4362-96b9-ec781ca2d707"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Commissions | Lock Comet Agent Id",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "625f537b-f1b6-ef11-b8e9-0022480c6fc8",
+          "LogicalName": "systemuser",
+          "Name": "Eric Labashosky"
+        },
+        "createdOn": "2025-10-22T20:13:23.8818236Z",
+        "modifiedBy": {
+          "Id": "625f537b-f1b6-ef11-b8e9-0022480c6fc8",
+          "LogicalName": "systemuser",
+          "Name": "Eric Labashosky"
+        },
+        "modifiedOn": "2025-10-22T20:13:23.8818236Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "SetRequired",
+          "comment": null,
+          "enabled": true,
+          "fieldSet": {
+            "attributes": [
+              "er_commissiontype"
+            ],
+            "errorIfNotFound": false,
+            "formData": {
+              "0554de93-da32-4362-96b9-ec781ca2d707": {
+                "attributes": [],
+                "controls": [],
+                "sections": [],
+                "tabs": []
+              }
+            }
+          },
+          "id": "006de610-dcf6-0041-888c-d378da6b0e41",
+          "invertRule": false
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "And",
+        "conditions": [
+          {
+            "type": "In",
+            "left": {
+              "type": "AttributeValue",
+              "attributeName": "er_isprimary"
+            },
+            "notIn": false,
+            "rightValues": [
+              {
+                "type": "ConstantBoolean",
+                "optionSetAttribute": "er_isprimary",
+                "optionSetEntity": "er_commissions",
+                "value": false
+              }
+            ]
+          },
+          {
+            "type": "NullCheck",
+            "left": {
+              "type": "AttributeValue",
+              "attributeName": "er_agent_cov_comm_id"
+            },
+            "notNull": false
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "04e07a3c-51f7-7b4f-6492-08d1b2fed7d7",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "0554de93-da32-4362-96b9-ec781ca2d707"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Commissions | Commission Type Required",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "377da79d-7a11-f011-9988-6045bd08b91f",
+          "LogicalName": "systemuser",
+          "Name": "Chirag Fanse"
+        },
+        "createdOn": "2026-03-23T09:46:32.6963489Z",
+        "modifiedBy": {
+          "Id": "377da79d-7a11-f011-9988-6045bd08b91f",
+          "LogicalName": "systemuser",
+          "Name": "Chirag Fanse"
+        },
+        "modifiedOn": "2026-03-23T09:46:32.6963489Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "SetFieldValue",
+          "attribute": "er_policygroupindividualid",
+          "autoTruncate": true,
+          "comment": null,
+          "deployment": 1,
+          "enabled": true,
+          "evaluateOnExistingRecordLoad": true,
+          "evaluateOnServerWhenAlreadySet": false,
+          "filterConditions": [],
+          "hideField": false,
+          "id": "311380dc-e2dc-e246-87b0-c75da965613f",
+          "invertRule": false,
+          "priority": 1,
+          "value": {
+            "type": "RelatedValue",
+            "attributeName": "hsl_groupid",
+            "lookupFields": [
+              "er_policyid"
+            ]
+          },
+          "valueType": 0
+        }
+      ],
+      "alwaysExecute": true,
+      "childRules": [],
+      "comment": null,
+      "condition": null,
+      "enabled": false,
+      "id": "44e030c9-8a27-014e-45af-d5b3d81ff404",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "0554de93-da32-4362-96b9-ec781ca2d707"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Commissions | Set the Policy Group/Individual",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "2e54fb62-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Marshal Stanes"
+        },
+        "createdOn": "2026-03-25T14:08:23.736Z",
+        "modifiedBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "modifiedOn": "2026-04-02T14:09:01.9977283Z"
+      }
+    }
+  ],
+  "rulesEnabledFormIds": [
+    "0554de93-da32-4362-96b9-ec781ca2d707"
+  ],
+  "serializationFormat": 0,
+  "showClearBooleansToNull": false,
+  "variables": [],
+  "versionNumber": 6
+}

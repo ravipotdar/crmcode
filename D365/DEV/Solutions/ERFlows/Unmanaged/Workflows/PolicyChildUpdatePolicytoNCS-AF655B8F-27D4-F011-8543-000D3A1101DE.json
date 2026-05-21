@@ -1,0 +1,348 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_sql": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_SQLOnPremiseDataGatewayERCDirect"
+        },
+        "api": {
+          "name": "shared_sql"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "ERCDirect Database (er_envNCSCometERCDirectSQLDatabaseName)": {
+          "defaultValue": "ERCDirect",
+          "type": "String",
+          "metadata": {
+            "schemaName": "er_envNCSCometERCDirectSQLDatabaseName"
+          }
+        },
+        "ERCDirect Server (er_envNCSCometERCDirectSQLServerName)": {
+          "defaultValue": "DC111209dSQ101:11427",
+          "type": "String",
+          "metadata": {
+            "schemaName": "er_envNCSCometERCDirectSQLServerName",
+            "description": "If there is a Port# you can append to the server name with a comma  (eg DC111209dSQ101, 11427)"
+          }
+        }
+      },
+      "triggers": {
+        "manual": {
+          "metadata": {
+            "operationMetadataId": "21e39636-0e09-4ded-b573-f38d59358638"
+          },
+          "type": "Request",
+          "kind": "Button",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "title": "PolicyId",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "Please enter your input",
+                  "x-ms-content-hint": "TEXT"
+                },
+                "text_1": {
+                  "title": "domainname",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "Please enter your input",
+                  "x-ms-content-hint": "TEXT"
+                }
+              },
+              "required": [
+                "text",
+                "text_1"
+              ]
+            }
+          }
+        }
+      },
+      "actions": {
+        "GetPolicy": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "e4c450ce-a0c6-46dc-879d-3942a3dd99ba"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "GetItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "hsl_policies",
+              "recordId": "@triggerBody()['text']",
+              "$select": "er_case_cov_id,er_option,_er_departmentid_update_value,_er_commissioncarrierid_update_value,_er_insurancecarrierid_update_value,er_eligibleemployees_update,er_numenrolled_update,er_policynumberupdate,er_carrier_customer_id_update,er_effectivedate_update,er_renewaldate_update,_er_paymentfrequencyid_update_value,_er_associationid_update_value,_er_departmentid_value,_er_commissioncarrierid_value,_er_insurancecarrierid_value,er_eligibleemployees,er_numenrolled,hsl_policynumber,er_carrier_customer_id,hsl_effectivedate,er_renewaldate,_er_paymentfrequencyid_value,_er_associationid_value,hsl_policyid,_modifiedby_value,_hsl_groupid_value",
+              "$expand": "er_DepartmentId($select=er_dept_type),er_DepartmentId_Update($select=er_dept_type),er_CommissionCarrierId($select=er_agent_carr_id,name),er_CommissionCarrierId_Update($select=er_agent_carr_id,name),er_InsuranceCarrierId($select=er_agent_carr_id),er_InsuranceCarrierId_Update($select=er_agent_carr_id),er_AssociationId($select=er_associationcometid),er_AssociationId_Update($select=er_associationcometid),er_PaymentFrequencyId($select=er_ren_mode_id),er_PaymentFrequencyId_Update($select=er_ren_mode_id),hsl_groupid($select=name)"
+            },
+            "authentication": {
+              "type": "Raw",
+              "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+            }
+          }
+        },
+        "Try": {
+          "actions": {
+            "ParseJSON": {
+              "runAfter": {
+                "ExecuteNCSPolicyUpdate": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "2a3e7b1a-7121-449f-83ba-fb561f0e3a7b"
+              },
+              "type": "ParseJson",
+              "inputs": {
+                "content": "@outputs('ExecuteNCSPolicyUpdate')?['body/resultsets']",
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "Table1": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "Request_Id": {
+                            "type": "integer"
+                          }
+                        },
+                        "required": [
+                          "Request_Id"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "UpdatePolicy": {
+              "runAfter": {
+                "ParseJSON": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "14584f43-46fb-4655-a18f-f18bec3d2a28"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "UpdateOnlyRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "hsl_policies",
+                  "recordId": "@triggerBody()['text']",
+                  "item/er_ncsrequestid": "@first(body('ParseJSON')?['Table1'])['Request_Id']"
+                },
+                "authentication": {
+                  "type": "Raw",
+                  "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+                }
+              }
+            },
+            "RespondToPowerAppOrFlow-Success": {
+              "runAfter": {
+                "UpdatePolicy": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "002a0c82-a3a3-43e7-a2f5-cbde626fcfcc"
+              },
+              "type": "Response",
+              "kind": "PowerApp",
+              "inputs": {
+                "statusCode": 200,
+                "body": {
+                  "success": "@{true}",
+                  "message": "@{null}"
+                },
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "title": "success",
+                      "x-ms-dynamically-added": true,
+                      "type": "string"
+                    },
+                    "message": {
+                      "title": "message",
+                      "x-ms-dynamically-added": true,
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            },
+            "ExecuteNCSPolicyUpdate": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "d943ab6c-93e3-47e7-8e46-18aae3b6d8cb"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_sql",
+                  "operationId": "ExecuteProcedure_V2",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sql"
+                },
+                "parameters": {
+                  "server": "@parameters('ERCDirect Server (er_envNCSCometERCDirectSQLServerName)')",
+                  "database": "@parameters('ERCDirect Database (er_envNCSCometERCDirectSQLDatabaseName)')",
+                  "procedure": "[Crm].[usp_Set_Update_NCS_Policy]",
+                  "parameters/p_case_cov_id": "@outputs('GetPolicy')?['body/er_case_cov_id']",
+                  "parameters/p_income_department": "@body('GetPolicy')?['er_DepartmentId_Update']?['er_dept_type']",
+                  "parameters/p_comm_carrier": "@body('GetPolicy')?['er_CommissionCarrierId_Update']?['er_agent_carr_id']",
+                  "parameters/p_ins_carrier": "@body('GetPolicy')?['er_InsuranceCarrierId_Update']?['er_agent_carr_id']",
+                  "parameters/p_eligible": "@outputs('GetPolicy')?['body/er_eligibleemployees_update']",
+                  "parameters/p_enrolled": "@outputs('GetPolicy')?['body/er_numenrolled_update']",
+                  "parameters/p_group_num": "@outputs('GetPolicy')?['body/er_policynumberupdate']",
+                  "parameters/p_customer_id": "@outputs('GetPolicy')?['body/er_carrier_customer_id_update']",
+                  "parameters/p_commission_effective_date": "@outputs('GetPolicy')?['body/er_effectivedate_update']",
+                  "parameters/p_renewal_date": "@outputs('GetPolicy')?['body/er_renewaldate_update']",
+                  "parameters/p_payment_freq": "@body('GetPolicy')?['er_PaymentFrequencyId_Update']?['er_ren_mode_id']",
+                  "parameters/p_association_code": "@body('GetPolicy')?['er_AssociationId_Update']?['er_associationcometid']",
+                  "parameters/p_ad_user_name": "@triggerBody()['text_1']"
+                },
+                "authentication": {
+                  "type": "Raw",
+                  "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+                }
+              }
+            }
+          },
+          "runAfter": {
+            "GetPolicy": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "b39a1206-8fa8-4599-8058-158efdeacf16"
+          },
+          "type": "Scope"
+        },
+        "Catch": {
+          "actions": {
+            "Condition": {
+              "actions": {
+                "CreateInAppNotification": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "333d22f3-7f3f-41bb-978a-71c6396c698b"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "CreateRecord",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "appnotifications",
+                      "item/title": "Unable to send update to NCS.",
+                      "item/body": "@concat(\r\n    if(empty(body('GetPolicy')?['hsl_groupid']?['name']),'',body('GetPolicy')?['hsl_groupid']?['name']),\r\n\tif(\r\n        and(\r\n            not(empty(body('GetPolicy')?['hsl_groupid']?['name'])),\r\n            not(empty(body('GetPolicy')?['er_CommissionCarrierId']?['name']))\r\n        ),\r\n        ', ',\r\n        ''\r\n    ),\r\n    if(empty(body('GetPolicy')?['er_CommissionCarrierId']?['name']),'',body('GetPolicy')?['er_CommissionCarrierId']?['name']),\r\n    ' ',\r\n    concat(\r\n        concat('Policy#: ',body('GetPolicy')?['hsl_policynumber']),\r\n        if(\r\n            or(\r\n                empty(body('GetPolicy')?['er_policynumberupdate']),\r\n                equals(body('GetPolicy')?['er_policynumberupdate'], '')\r\n            ),\r\n\t\t\t'',\r\n            concat('/', body('GetPolicy')?['er_policynumberupdate'])\r\n        )\r\n    ),\r\n    '. Error: ',\r\n    body('ExecuteNCSPolicyUpdate')?['error']?['message']\r\n)",
+                      "item/icontype": 100000000,
+                      "item/ownerid@odata.bind": " /systemusers(@{outputs('GetPolicy')?['body/_modifiedby_value']})",
+                      "item/toasttype": 200000000
+                    },
+                    "authentication": {
+                      "type": "Raw",
+                      "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+                    }
+                  }
+                },
+                "RespondToPowerAppOrFlow": {
+                  "runAfter": {
+                    "CreateInAppNotification": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "002a0c82-a3a3-43e7-a2f5-cbde626fcfcc"
+                  },
+                  "type": "Response",
+                  "kind": "PowerApp",
+                  "inputs": {
+                    "statusCode": 200,
+                    "body": {
+                      "success": "@{false}",
+                      "message": " @{concat(\r\n    'Unable to send update to NCS. Details: ',\r\n    if(empty(body('GetPolicy')?['hsl_groupid']?['name']),'',body('GetPolicy')?['hsl_groupid']?['name']),\r\n\tif(\r\n        and(\r\n            not(empty(body('GetPolicy')?['hsl_groupid']?['name'])),\r\n            not(empty(body('GetPolicy')?['er_CommissionCarrierId']?['name']))\r\n        ),\r\n        ', ',\r\n        ''\r\n    ),\r\n    if(empty(body('GetPolicy')?['er_CommissionCarrierId']?['name']),'',body('GetPolicy')?['er_CommissionCarrierId']?['name']),\r\n    ' ',\r\n    concat(\r\n        concat('Policy#: ',body('GetPolicy')?['hsl_policynumber']),\r\n        if(\r\n            or(\r\n                empty(body('GetPolicy')?['er_policynumberupdate']),\r\n                equals(body('GetPolicy')?['er_policynumberupdate'], '')\r\n            ),\r\n\t\t\t'',\r\n            concat('/', body('GetPolicy')?['er_policynumberupdate'])\r\n        )\r\n    ),\r\n    '. Error: ',\r\n    body('ExecuteNCSPolicyUpdate')?['error']?['message']\r\n)}"
+                    },
+                    "schema": {
+                      "type": "object",
+                      "properties": {
+                        "success": {
+                          "title": "success",
+                          "x-ms-dynamically-added": true,
+                          "type": "string"
+                        },
+                        "message": {
+                          "title": "message",
+                          "x-ms-dynamically-added": true,
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "runAfter": {},
+              "expression": {
+                "not": {
+                  "equals": [
+                    "@body('ExecuteNCSPolicyUpdate')?['error']?['message']",
+                    "@null"
+                  ]
+                }
+              },
+              "metadata": {
+                "operationMetadataId": "f4ef1674-133f-4ded-80bb-e9b9a9558b28"
+              },
+              "type": "If"
+            }
+          },
+          "runAfter": {
+            "Try": [
+              "Failed"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "89a1345a-1694-4fc5-bba9-e1a8b48f1f80"
+          },
+          "type": "Scope"
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

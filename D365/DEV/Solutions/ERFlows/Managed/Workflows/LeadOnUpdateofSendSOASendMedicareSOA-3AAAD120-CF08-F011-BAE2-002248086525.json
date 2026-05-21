@@ -1,0 +1,341 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps_1": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "new_sharedcommondataserviceforapps_4922d"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_docusigndemo": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_shareddocusigndemo_57b33"
+        },
+        "api": {
+          "name": "shared_docusigndemo"
+        }
+      },
+      "shared_docusigndemo_1": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_DocuSign_MBA_NONPRODUCTION_Demo"
+        },
+        "api": {
+          "name": "shared_docusigndemo"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_a_row_is_added,_modified_or_deleted": {
+          "metadata": {
+            "operationMetadataId": "a63f68de-450c-4dc1-a753-ff554919ab9e"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "lead",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "er_sendsoa",
+              "subscriptionRequest/filterexpression": "er_sendsoa eq true"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Get_Lead_Owner": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "710f968c-7e97-4bda-a41b-ccadd640984d"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "GetItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "systemusers",
+              "recordId": "@triggerOutputs()?['body/_ownerid_value']"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "DocuSign_Transaction_|_Create_on_Account": {
+          "runAfter": {
+            "Update_Lead": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "c29236a6-159c-4382-afcb-c769a080ecb7"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "CreateRecord",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "docusign_statuses",
+              "item/docusign_name": "@{triggerOutputs()?['body/firstname']} @{triggerOutputs()?['body/lastname']} - Medicare SOA Paperwork sent",
+              "item/docusign_transactionaction": 506100002,
+              "item/docusign_entitytype": "lead",
+              "item/docusign_entityid": "lead",
+              "item/docusign_envelopeid": "@variables('Envelope ID')",
+              "item/docusign_envelopestatus": "Sent",
+              "item/docusign_parent_leadid@odata.bind": "/leads/@{triggerOutputs()?['body/leadid']}",
+              "item/docusign_returnurlbase": "https://www.docusign.com"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Update_Lead": {
+          "runAfter": {
+            "Switch": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "65d0032b-8903-4965-a500-cfbe40ac7d90"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "UpdateOnlyRecord",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "leads",
+              "recordId": "@triggerOutputs()?['body/leadid']",
+              "item/er_soarequiredyn": true
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Initialize_variable_Envelope_ID": {
+          "runAfter": {
+            "Get_Lead_Owner": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "0bce73d0-5f82-41e7-9e21-18249bd42c2a"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Envelope ID",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "Switch": {
+          "runAfter": {
+            "Initialize_variable_Envelope_ID": [
+              "Succeeded"
+            ]
+          },
+          "cases": {
+            "ER": {
+              "case": 51,
+              "actions": {
+                "Create_envelope_using_template_with_recipients_ER": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "3015c245-6c9d-4531-b7fb-0c2a9d33d594"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_docusigndemo",
+                      "operationId": "SendEnvelope",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_docusigndemo"
+                    },
+                    "parameters": {
+                      "accountId": "3b2ef79a-5e7a-49a2-bd64-d5bd1e89daee",
+                      "status": "Created",
+                      "templateId": "92208288-ab9b-4259-90a3-3806d406d655",
+                      "emailSubject": "Medicare SOA",
+                      "emailBody": "Dear @{triggerOutputs()?['body/fullname']},\nOn behalf of your account executive, @{outputs('Get_Lead_Owner')?['body/firstname']}, we would like to extend a warm welcome to you! We are thrilled that you have chosen Emerson Rogers as your partner in providing the tools, knowledge, and support necessary to grow your business.\n\nEmerson Rogers is dedicated to supporting you, so please do not hesitate to reach out to @{outputs('Get_Lead_Owner')?['body/fullname']} at @{outputs('Get_Lead_Owner')?['body/mobilephone']} or @{outputs('Get_Lead_Owner')?['body/internalemailaddress']} if you have any questions or need assistance with any part of this process.\nThank you for your cooperation, and we look forward to working together!\n\nBest regards,\n@{outputs('Get_Lead_Owner')?['body/fullname']}\n@{outputs('Get_Lead_Owner')?['body/title']}\nEmerson Rogers\n @{outputs('Get_Lead_Owner')?['body/mobilephone']}\n\nAttachments: Medicare SOA\n",
+                      "signers/Lead Name": "@triggerOutputs()?['body/fullname']",
+                      "signers/Lead Email": "@triggerOutputs()?['body/emailaddress1']",
+                      "signers/AE Name": "@outputs('Get_Lead_Owner')?['body/fullname']",
+                      "signers/AE Email": "@outputs('Get_Lead_Owner')?['body/internalemailaddress']"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                },
+                "Send_envelope_ER": {
+                  "runAfter": {
+                    "Create_envelope_using_template_with_recipients_ER": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "f1149639-7978-4e84-acc2-960cfdd55425"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_docusigndemo",
+                      "operationId": "SendDraftEnvelope",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_docusigndemo"
+                    },
+                    "parameters": {
+                      "accountId": "3b2ef79a-5e7a-49a2-bd64-d5bd1e89daee",
+                      "envelopeId": "@outputs('Create_envelope_using_template_with_recipients_ER')?['body/envelopeId']"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                },
+                "Set_variable": {
+                  "runAfter": {
+                    "Send_envelope_ER": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "096efdd0-703c-4713-b8a2-551aa2c94573"
+                  },
+                  "type": "SetVariable",
+                  "inputs": {
+                    "name": "Envelope ID",
+                    "value": "@outputs('Create_envelope_using_template_with_recipients_ER')?['body/envelopeId']"
+                  }
+                }
+              }
+            },
+            "MBA": {
+              "case": 52,
+              "actions": {
+                "Create_envelope_using_template_with_recipients_MBA": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "3015c245-6c9d-4531-b7fb-0c2a9d33d594"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_docusigndemo_1",
+                      "operationId": "SendEnvelope",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_docusigndemo"
+                    },
+                    "parameters": {
+                      "accountId": "3b2ef79a-5e7a-49a2-bd64-d5bd1e89daee",
+                      "status": "Created",
+                      "templateId": "92208288-ab9b-4259-90a3-3806d406d655",
+                      "emailSubject": "Medicare SOA",
+                      "emailBody": "Dear @{triggerOutputs()?['body/fullname']},\nOn behalf of your account executive, @{outputs('Get_Lead_Owner')?['body/firstname']}, we would like to extend a warm welcome to you! We are thrilled that you have chosen My Benefit Advisor as your partner in providing the tools, knowledge, and support necessary to grow your business.\n\nMy Benefit Advisor is dedicated to supporting you, so please do not hesitate to reach out to @{outputs('Get_Lead_Owner')?['body/fullname']} at @{outputs('Get_Lead_Owner')?['body/mobilephone']} or @{outputs('Get_Lead_Owner')?['body/internalemailaddress']} if you have any questions or need assistance with any part of this process.\nThank you for your cooperation, and we look forward to working together!\n\nBest regards,\n@{outputs('Get_Lead_Owner')?['body/fullname']}\n@{outputs('Get_Lead_Owner')?['body/title']}\nMy Benefit Advisor\n @{outputs('Get_Lead_Owner')?['body/mobilephone']}\n\nAttachments: Medicare SOA\n",
+                      "signers/Lead Name": "@triggerOutputs()?['body/fullname']",
+                      "signers/Lead Email": "@triggerOutputs()?['body/emailaddress1']",
+                      "signers/AE Name": "@outputs('Get_Lead_Owner')?['body/fullname']",
+                      "signers/AE Email": "@outputs('Get_Lead_Owner')?['body/internalemailaddress']"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                },
+                "Send_envelope_MBA": {
+                  "runAfter": {
+                    "Create_envelope_using_template_with_recipients_MBA": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "f1149639-7978-4e84-acc2-960cfdd55425"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_docusigndemo_1",
+                      "operationId": "SendDraftEnvelope",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_docusigndemo"
+                    },
+                    "parameters": {
+                      "accountId": "3b2ef79a-5e7a-49a2-bd64-d5bd1e89daee",
+                      "envelopeId": "@outputs('Create_envelope_using_template_with_recipients_MBA')?['body/envelopeId']"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                },
+                "Set_variable_2": {
+                  "runAfter": {
+                    "Send_envelope_MBA": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "5eeb8365-2109-4b60-a2ae-09fd455da8a3"
+                  },
+                  "type": "SetVariable",
+                  "inputs": {
+                    "name": "Envelope ID",
+                    "value": "@outputs('Create_envelope_using_template_with_recipients_MBA')?['body/envelopeId']"
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "actions": {
+              "Terminate": {
+                "runAfter": {},
+                "metadata": {
+                  "operationMetadataId": "3c15025b-e140-40a2-9616-041ca0a8101a"
+                },
+                "type": "Terminate",
+                "inputs": {
+                  "runStatus": "Cancelled"
+                }
+              }
+            }
+          },
+          "expression": "@triggerOutputs()?['body/er_branch']",
+          "metadata": {
+            "operationMetadataId": "2c7a53e3-02a4-4efa-9ea5-04d573b5bcb6"
+          },
+          "type": "Switch"
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

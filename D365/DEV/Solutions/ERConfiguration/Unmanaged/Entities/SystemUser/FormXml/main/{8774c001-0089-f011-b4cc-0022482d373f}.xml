@@ -1,0 +1,1657 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{8774c001-0089-f011-b4cc-0022482d373f}</formid>
+    <IntroducedVersion>1.0.20250903.97515</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form showImage="true" headerdensity="HighWithControls">
+      <ancestor id="{c2cd9e55-d4b4-4b55-9951-16ead79643e5}" />
+      <hiddencontrols>
+        <data id="emailrouteraccessapproval" datafieldname="emailrouteraccessapproval" classid="{5546E6CD-394C-4bee-94A8-4425E17EF6C6}" />
+        <data id="outgoingemaildeliverymethod" datafieldname="outgoingemaildeliverymethod" classid="{5546E6CD-394C-4bee-94A8-4425E17EF6C6}" />
+        <data id="incomingemaildeliverymethod" datafieldname="incomingemaildeliverymethod" classid="{5546E6CD-394C-4bee-94A8-4425E17EF6C6}" />
+      </hiddencontrols>
+      <tabs>
+        <tab name="VirtualAgentSummaryTab" id="{8d3421d6-e285-462e-a984-b8281d842d74}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" visible="false" labelid="{b6509056-ece1-4508-98c0-06cdb547aa36}">
+          <labels>
+            <label description="Summary" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="34%">
+              <sections>
+                <section name="tab_7_section_1" showlabel="false" showbar="false" locklevel="0" id="{1a187ed6-ca72-885e-c9bc-409ee83eab3c}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" labelid="{a767737f-cced-436d-b464-18c670ead8ee}">
+                  <labels>
+                    <label description="Section" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{375f4d98-1f79-4eb9-9100-f14b0cb509b0}" labelid="{d25fc12b-9f51-41e5-b59a-2fd6a3c5a347}">
+                        <labels>
+                          <label description="Full Name" languagecode="1033" />
+                        </labels>
+                        <control id="fullname" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="fullname" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{230b2170-7d01-9992-6ebb-58ed51231855}" showlabel="true" locklevel="0" labelid="{b3967f7d-6303-4530-86e6-66849d9ab622}">
+                        <labels>
+                          <label description="Capacity" languagecode="1033" />
+                        </labels>
+                        <control id="msdyn_capacity" classid="{C6D124CA-7EDA-4a60-AEA9-7FB8D318B68F}" datafieldname="msdyn_capacity" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{941aa839-7ba3-cc77-2ca8-8b44b3791707}" showlabel="true" locklevel="0" labelid="{8ef49308-9d51-472a-8d73-029daebb0b48}">
+                        <labels>
+                          <label description="Description" languagecode="1033" />
+                        </labels>
+                        <control id="msdyn_botdescription" classid="{E0DECE4B-6FC8-4a8f-A065-082708572369}" datafieldname="msdyn_botdescription" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="VirtualAgentSummaryTab_section_4" id="078f74ee-9c93-41bf-81c0-a79557f07def" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{a972499d-9c4e-4fb3-9d55-1bb9c1ccbb9c}">
+                  <labels>
+                    <label description="New Section" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{82b61dce-c9d5-5415-5d30-4916b6ba58de}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Agency" languagecode="1033" />
+                        </labels>
+                        <control id="er_agencyid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="er_agencyid" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{a0276ed4-6488-2b39-c48e-2b3055ca5c05}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Agent Contact" languagecode="1033" />
+                        </labels>
+                        <control id="er_agentcontactid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="er_agentcontactid" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="VirtualAgentSummaryTab_section_5" id="efbc1f3e-2a57-4326-83dd-72dfc7f751e7" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{c2eaa4d8-deaf-4f54-a49d-ec818b8f2226}">
+                  <labels>
+                    <label description="New Section" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{d73bf9b2-e588-4ded-86ef-a01374852474}" showlabel="false">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+            <column width="66%">
+              <sections>
+                <section name="tab_7_section_2" showlabel="false" showbar="false" locklevel="0" id="{762de11e-4644-a994-05e5-373067407892}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" labelid="{b9b23848-d99c-4560-85ac-bd07f8fe1601}">
+                  <labels>
+                    <label description="Section" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{9d15bd03-4d90-8844-86c6-841040e25761}" showlabel="true" colspan="1" auto="false" rowspan="7" labelid="{50517a83-7192-4e04-9843-7043cac53a8f}">
+                        <labels>
+                          <label description="Omnichannel Queues" languagecode="1033" />
+                        </labels>
+                        <control id="OmnichannelQueues" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{a73730e9-a003-1569-7bce-75866e9b8112}">
+                          <parameters>
+                            <ViewId>{475BA760-C16C-E911-8196-000D3AF7379E}</ViewId>
+                            <IsUserView>false</IsUserView>
+                            <RelationshipName>queuemembership_association</RelationshipName>
+                            <TargetEntityType>queue</TargetEntityType>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <ViewIds>{3A8191C3-D94E-4FD4-AF8B-5BF29568A563},{475BA760-C16C-E911-8196-000D3AF7379E}</ViewIds>
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <HeaderColorCode>#F3F3F3</HeaderColorCode>
+                            <RelationshipRoleOrdinal>2</RelationshipRoleOrdinal>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab name="VirtualAgentDetailsTab" id="{32d147e7-95f0-4497-b93b-d96b3a056afd}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" visible="false" labelid="{c9f3958c-0af8-4db2-9e04-cb151903e412}">
+          <labels>
+            <label description="Details" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="50%">
+              <sections>
+                <section name="tab_8_section_1" showlabel="false" showbar="false" locklevel="0" id="{21b50cb0-8324-48ea-abcb-f9221580521f}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" labelid="{e401c6f2-8954-4da7-973d-93c94d2b7341}">
+                  <labels>
+                    <label description="Section" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{1cc02a4d-437d-4942-b9c0-941b7010e4a3}" showlabel="true" locklevel="0" labelid="{6e3a3f74-86d6-4f2d-8e08-3ad1202d3784}">
+                        <labels>
+                          <label description="Application ID" languagecode="1033" />
+                        </labels>
+                        <control id="applicationid" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="applicationid" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{f52c7f1d-fcaf-436e-9396-906497d90019}" showlabel="true" locklevel="0" labelid="{409a0dd5-14c6-4456-9453-a63c5ad659e0}">
+                        <labels>
+                          <label description="Microsoft Entra Object ID" languagecode="1033" />
+                        </labels>
+                        <control id="azureactivedirectoryobjectid" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="azureactivedirectoryobjectid" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{48ae68a2-c463-18a2-b9dc-be12ce98a216}" showlabel="true" locklevel="0" labelid="{5b21faa4-d220-4ebc-b1ca-251abd58c11f}">
+                        <labels>
+                          <label description="User type" languagecode="1033" />
+                        </labels>
+                        <control id="msdyn_agentType" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="msdyn_agentType" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{e7523bcd-3d30-39b1-e45e-69e106dc2348}" showlabel="true" locklevel="0" labelid="{7aef2a7c-88da-45eb-b4de-cce33152985f}">
+                        <labels>
+                          <label description="Bot application ID" languagecode="1033" />
+                        </labels>
+                        <control id="msdyn_botapplicationid" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="msdyn_botapplicationid" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{9bf16309-05b3-447c-8e95-56c4cc65c8e6}" showlabel="true" locklevel="0" visible="false" labelid="{fbcbc802-f6a6-4435-92f4-475a90d26131}">
+                        <labels>
+                          <label description="Bot Provider" languagecode="1033" />
+                        </labels>
+                        <control id="msdyn_botprovider" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="msdyn_botprovider" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab name="SUMMARY_TAB" id="{33c4221d-ccb0-4a92-853e-369d2d0adb85}" IsUserDefined="0" showlabel="true" expanded="true" labelid="{e6b1e851-ea8c-4e36-959c-e31a96ce0211}">
+          <labels>
+            <label description="Summary" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="36%">
+              <sections>
+                <section name="onpremise account information" showlabel="true" showbar="true" id="{a89a591d-8259-4e19-8bc4-514f3312928f}" IsUserDefined="0" locklevel="0" labelid="{8abc83e5-6924-4c89-95d6-a0eba6c22a21}">
+                  <labels>
+                    <label description="Account Information" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell auto="false" showlabel="true" locklevel="0" rowspan="1" colspan="1" id="{260074a5-5be0-4304-a223-91a242bc79e7}" labelid="{e0cc9f73-dcd0-4deb-af2b-9ac7d8b7dbb4}">
+                        <labels>
+                          <label description="User Name" languagecode="1033" />
+                        </labels>
+                        <control id="domainname" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="domainname" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="online account information" showlabel="true" showbar="true" id="{50c53b90-8e97-4da4-8069-041d6a58aa05}" IsUserDefined="0" locklevel="0" labelid="{7190df45-699b-4085-9101-c73f1a7c73d2}">
+                  <labels>
+                    <label description="Account Information" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell auto="false" showlabel="true" locklevel="0" rowspan="1" colspan="1" id="{78ba55b2-173e-42c9-b579-84f96926059f}" labelid="{acbf3d64-316d-4250-93ac-2266a10dd908}">
+                        <labels>
+                          <label description="Windows Live ID" languagecode="1033" />
+                        </labels>
+                        <control id="windowsliveid" classid="{ADA2203E-B4CD-49be-9DDF-234642B43B52}" datafieldname="windowsliveid" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell auto="false" showlabel="true" locklevel="0" rowspan="1" colspan="1" id="{8b90bd6f-0038-4faf-82c2-ca8990c47409}" labelid="{b28c2ce3-cea7-4f4b-a9d1-7918e419d820}">
+                        <labels>
+                          <label description="Invitation Status" languagecode="1033" />
+                        </labels>
+                        <control id="invitestatuscode" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="invitestatuscode" disabled="true" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="user information" showlabel="true" showbar="true" id="{9b914e4e-027c-4e9c-90d7-59daed00fd53}" IsUserDefined="0" locklevel="0" labelid="{206e54e2-a13f-49ed-b9c5-bd0818195b85}">
+                  <labels>
+                    <label description="User Information" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{798b6bcb-5447-4b57-b416-7c7420311f98}" labelid="{baae6d3e-78a5-4361-84eb-7e98f889c013}">
+                        <labels>
+                          <label description="Full Name" languagecode="1033" />
+                        </labels>
+                        <control id="fullname" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="fullname" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{34693a7e-3bc8-b55e-18e3-b188e1250753}" showlabel="true" locklevel="0" labelid="{618ff920-c829-42ea-bc3f-7bc7be40dc98}">
+                        <labels>
+                          <label description="Nickname" languagecode="1033" />
+                        </labels>
+                        <control id="nickname" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="nickname" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{f605c7f9-5bff-49f3-8508-419d37ced40e}" labelid="{12f6ec66-46ce-42d9-a030-16e89ebee60d}">
+                        <labels>
+                          <label description="Title" languagecode="1033" />
+                        </labels>
+                        <control id="title" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="title" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{5075ae56-ccfb-4f74-94b8-71e66b8e3b81}" labelid="{f8b57353-3695-4349-9581-10b24a9e3c13}">
+                        <labels>
+                          <label description="Primary Email" languagecode="1033" />
+                        </labels>
+                        <control id="internalemailaddress" classid="{ADA2203E-B4CD-49be-9DDF-234642B43B52}" datafieldname="internalemailaddress" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{6a2a2dea-f57b-4caf-bbc7-2273741f6b5a}" labelid="{116223e4-3805-42fb-8234-6eab53e91a4f}">
+                        <labels>
+                          <label description="Mobile Phone" languagecode="1033" />
+                        </labels>
+                        <control id="mobilephone" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="mobilephone" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{953c66e5-c67b-47c5-9b28-c5e01257e0e1}" labelid="{bcec2514-1c82-4d36-9a75-619c3af727a8}">
+                        <labels>
+                          <label description="Main Phone" languagecode="1033" />
+                        </labels>
+                        <control id="address1_telephone1" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="address1_telephone1" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="SUMMARY_TAB_section_10" id="9f988415-7fa8-4d2f-89d6-c13f4f6ae8d2" IsUserDefined="0" locklevel="0" showlabel="false" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="New Section" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{208181e2-9b32-476f-96a5-5e093134d20b}" showlabel="false">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell locklevel="0" id="{496ebdc8-49b9-4298-89cf-f5be864bbaf6}" rowspan="4" colspan="1" auto="false">
+                        <labels>
+                          <label description="Comet Agent IDs" languagecode="1033" />
+                        </labels>
+                        <control indicationOfSubgrid="true" id="Subgrid_CometAgentID" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}">
+                          <parameters>
+                            <RecordsPerPage>8</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>true</EnableChartPicker>
+                            <ChartGridMode>All</ChartGridMode>
+                            <RelationshipName>er_er_agent_systemuser_er_TeamOrUserId</RelationshipName>
+                            <TargetEntityType>er_agent</TargetEntityType>
+                            <ViewId>{1248240F-0289-F011-B4CC-6045BDED4DBA}</ViewId>
+                            <ViewIds>{F7B66E25-DB2D-4C1F-8348-9405952EFD84},{1248240F-0289-F011-B4CC-6045BDED4DBA}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+            <column width="36%">
+              <sections>
+                <section name="SOCIAL_PANE_TAB" showlabel="false" showbar="false" id="{ddd9570e-c22b-4fd9-84c0-84bb2b594766}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelposition="Top" locklevel="0" celllabelalignment="Left" labelid="{3c26cb9e-a9b9-4324-9a5f-66426bfb698b}">
+                  <labels>
+                    <label description="SOCIAL PANE" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{f3367a48-b751-496b-9641-abd402e6be4a}" showlabel="false" rowspan="20" auto="false" colspan="1" labelid="{2e8d6d49-e5b3-4e2f-8cb4-c3a8c8786824}">
+                        <labels>
+                          <label description="Note Text" languagecode="1033" />
+                        </labels>
+                        <control id="notescontrol" classid="{06375649-c143-495e-a496-c962e5b4488e}" disabled="false" />
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+            <column width="28%">
+              <sections>
+                <section name="teams information" showlabel="false" showbar="false" id="{bba8f882-2050-4d63-ba78-071401809ad5}" IsUserDefined="0" locklevel="0" labelid="{cc3977d8-1026-4d6e-b840-d25c107592eb}">
+                  <labels>
+                    <label description="" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{21dbb018-6a86-a856-7070-e7d9160ccd36}" showlabel="true" colspan="1" auto="false" rowspan="6" labelid="{c82b5d8a-ae26-4a48-b7f5-70aa4460e166}">
+                        <labels>
+                          <label description="TEAMS" languagecode="1033" />
+                        </labels>
+                        <control id="TeamsSubGrid" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}">
+                          <parameters>
+                            <ViewId>{00000000-0000-0000-00AA-000010001205}</ViewId>
+                            <IsUserView>false</IsUserView>
+                            <RelationshipName>teammembership_association</RelationshipName>
+                            <TargetEntityType>team</TargetEntityType>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <ViewIds>{00000000-0000-0000-00AA-000010001024},{00000000-0000-0000-00AA-000010001205}</ViewIds>
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <RelationshipRoleOrdinal>2</RelationshipRoleOrdinal>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+                <section name="organization information" showlabel="true" showbar="true" id="{81278426-fb20-424e-91bd-7ceb5a6248d2}" IsUserDefined="0" locklevel="0" labelid="{a6c4099c-083a-4cd0-b97f-8c837866431c}">
+                  <labels>
+                    <label description="Organization Information" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{ac68a5d4-f211-47ec-ae05-e7d4c271a41d}" labelid="{7e027059-43ca-4e7b-af24-d49a3a482280}">
+                        <labels>
+                          <label description="Territory" languagecode="1033" />
+                        </labels>
+                        <control id="territoryid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="territoryid" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{9d2ce97f-7bcc-4e5c-842b-465d803feb7c}" labelid="{ce206d2c-fa26-4705-a146-86a960ac71e4}">
+                        <labels>
+                          <label description="Business Unit" languagecode="1033" />
+                        </labels>
+                        <control id="businessunitid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="businessunitid" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell auto="false" showlabel="true" locklevel="0" rowspan="1" colspan="1" id="{80d99dcb-d1e5-482f-b588-ba8524834bd0}" labelid="{08b0c1f3-7176-4fa0-9049-ca9b8e8d0e1e}">
+                        <labels>
+                          <label description="Site" languagecode="1033" />
+                        </labels>
+                        <control id="siteid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="siteid" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{09dc8a22-4e40-4911-8576-a5f10d6ee7d1}" labelid="{2ae0e9ac-9751-45e1-8d29-1dba7d9ab299}">
+                        <labels>
+                          <label description="Manager" languagecode="1033" />
+                        </labels>
+                        <control id="parentsystemuserid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="parentsystemuserid" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{5d84e90b-6b5f-419c-8bfd-a7e4f21ab1bb}" labelid="{b6b1e2c4-6a92-47be-9a9d-de0d929bcd4a}">
+                        <labels>
+                          <label description="Position" languagecode="1033" />
+                        </labels>
+                        <control id="positionid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="positionid" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{d2395582-eb4e-4b77-b48a-35387b923663}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="NPN" languagecode="1033" />
+                        </labels>
+                        <control id="er_npn" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="er_npn" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="SUMMARY_TAB_section_MBAUD" id="620c9c01-e3f0-4975-ab20-250ea599c345" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="MBA User Details" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row />
+                    <row>
+                      <cell id="{127a9787-044a-472b-a727-1eb50fc7de6e}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Agency" languagecode="1033" />
+                        </labels>
+                        <control id="er_agencyid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="er_agencyid" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{696c81aa-da9a-4679-8ca4-ff73386dd641}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Agent Contact" languagecode="1033" />
+                        </labels>
+                        <control id="er_agentcontactid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="er_agentcontactid" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{d19f6d56-73df-4f2e-a8c0-a7ef9d0a3d7d}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Account Manager" languagecode="1033" />
+                        </labels>
+                        <control id="er_accountmanagerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="er_accountmanagerid" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{02c0e97c-027a-4119-8cad-9c6ef65c5b9b}" locklevel="0" colspan="1" rowspan="5">
+                        <labels>
+                          <label description="Email Signature" languagecode="1033" />
+                        </labels>
+                        <control id="er_emailsignature" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" datafieldname="er_emailsignature" disabled="false" uniqueid="{73bb841c-57d2-4970-843d-d03ed3837633}" />
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row>
+                      <cell id="{6a076746-55f7-4a4a-99f2-6d747b00a93b}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Email Signature Image" languagecode="1033" />
+                        </labels>
+                        <control id="er_emailsignatureimage" classid="{7E548B0D-209C-477B-9DCD-F0F44472381D}" datafieldname="er_emailsignatureimage" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="queue selection" showlabel="true" showbar="true" locklevel="0" id="{11aec2bb-ecbc-4d53-a409-f4b849f03e6e}" IsUserDefined="0" labelid="{54f2452b-3128-4a64-b79c-431bf95618db}">
+                  <labels>
+                    <label description="Queue Information" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{2a60273a-ec9b-4a97-9f28-b20899b1231c}" colspan="1" labelid="{f250f7c4-1b35-4ec8-83d0-4584333c51d8}">
+                        <labels>
+                          <label description="Default Queue" languagecode="1033" />
+                        </labels>
+                        <control id="queueid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="queueid" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="queue information" showlabel="true" showbar="true" id="{8b91768d-1e89-41e2-a9df-d9ef9e5adfaa}" IsUserDefined="0" locklevel="0" labelid="{f2985d10-e254-452b-91c1-b2d948e88d07}">
+                  <labels>
+                    <label description="" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{2054092e-c447-42f1-b04b-7d42a2610111}" showlabel="true" colspan="1" auto="false" rowspan="6" labelid="{2a82ebdb-8bfa-4e68-94da-b990981f5a10}">
+                        <labels>
+                          <label description="Queues I'm a member of" languagecode="1033" />
+                        </labels>
+                        <control id="PrivateQueuesSubGrid" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}">
+                          <parameters>
+                            <ViewId>{6692d3a5-268d-4392-9752-2acf707062bb}</ViewId>
+                            <IsUserView>false</IsUserView>
+                            <RelationshipName>queuemembership_association</RelationshipName>
+                            <TargetEntityType>queue</TargetEntityType>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <EnableContextualActions>false</EnableContextualActions>
+                            <RecordsPerPage>4</RecordsPerPage>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+                <section name="SUMMARY_TAB_section_RatingHub" id="6a7b6a15-43fb-4fde-8679-5a3bc5e3bb71" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Rating Hub" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row />
+                    <row>
+                      <cell id="{b370c467-1440-43e5-8c02-3efa728bc5a1}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="External Id" languagecode="1033" />
+                        </labels>
+                        <control id="er_externalid" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="er_externalid" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{16065be8-6f30-4d51-8305-b6df96875ed9}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="TeamCode" languagecode="1033" />
+                        </labels>
+                        <control id="er_teamcode" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="er_teamcode" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{73fc0003-2e04-41ce-8cb4-9ebfc84659a1}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Rating Hub User Id" languagecode="1033" />
+                        </labels>
+                        <control id="er_ratinghubuserid" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="er_ratinghubuserid" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{7ff08a0b-9004-435a-9d7f-0b4c9051c7e1}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Rating Hub Last Response" languagecode="1033" />
+                        </labels>
+                        <control id="er_ratinghublastresponse" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="er_ratinghublastresponse" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{8c35858b-322c-4197-8581-690ec6dad221}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Rating Hub Last Response Date" languagecode="1033" />
+                        </labels>
+                        <control id="er_ratinghublastresponsedate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="er_ratinghublastresponsedate" disabled="true" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="SUMMARY_TAB_section_legacydata" id="43c14cca-9b83-467e-b961-a9f7a453de96" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Legacy Data" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row />
+                    <row>
+                      <cell id="{38d58b54-1d21-4f52-946c-1d77091a9117}" locklevel="0" colspan="1" rowspan="3" showlabel="false" auto="false">
+                        <labels>
+                          <label description="LegacyData" languagecode="1033" />
+                        </labels>
+                        <control id="er_legacydata" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" datafieldname="er_legacydata" disabled="true" uniqueid="{74dd03d1-bc2e-4c36-9e9a-0fffaaa7ec91}" />
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab name="MobileOfflineProfile_TAB" id="{4624aa3e-fb33-42e7-87c2-ca7b810a81c1}" IsUserDefined="0" visible="false" expanded="true" labelid="{1c27b248-9be1-420d-b954-0e718d183e42}">
+          <labels>
+            <label description="Mobile Offline Profile Details" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="mobileofflineaccessinfo" showlabel="true" showbar="true" id="{a23f96fd-f7d4-428c-b57a-aff892bb862f}" labelwidth="200" celllabelposition="Left" IsUserDefined="0" labelid="{4fc1ebd4-9a10-4e69-b9ea-3aa75e6ad738}">
+                  <labels>
+                    <label description="Mobile Offline Access Information" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell showlabel="true" locklevel="0" rowspan="1" colspan="1" id="{5f349331-5903-4c36-b8a3-6fa5e098dfc4}" labelid="{f38b6865-f31e-48e4-9594-1daaf561a5ad}">
+                        <labels>
+                          <label description="Mobile Offline Profile" languagecode="1033" />
+                        </labels>
+                        <control id="mobileofflineprofileid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="mobileofflineprofileid" />
+                      </cell>
+                      <cell showlabel="true" colspan="1" id="{92724F99-75DA-410C-8E11-CBD9D257F599}" labelid="{5de8484e-dd33-4682-ad98-444badf5418a}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab name="usrstab" id="{d2d37b2a-d12c-bc13-1c6e-a8803487cdd8}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="false" labelid="{37bff35c-2931-4b61-83e1-f07976cc9bcc}">
+          <labels>
+            <label description="Scheduling" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="34%">
+              <sections>
+                <section name="urstab_section_general" showlabel="false" showbar="false" locklevel="0" id="{c5468901-a170-d05e-1b19-b50a553b7e12}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left" labelid="{a58094fd-04cb-4175-ba91-05b4dfac9e91}">
+                  <labels>
+                    <label description="General" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{05745d47-c0d7-d2d8-ce4b-24452e09921b}" showlabel="true" locklevel="0" labelid="{f42212c1-e195-4a2d-a263-f67065535c24}">
+                        <labels>
+                          <label description="Latitude" languagecode="1033" />
+                        </labels>
+                        <control id="address1_latitude" classid="{0D2C745A-E5A8-4c8f-BA63-C6D3BB604660}" datafieldname="address1_latitude" disabled="false" uniqueid="{2648140b-06d3-8025-2a8a-ab1dd7563d34}" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{8d4ec910-d898-2101-055c-70ac8099d246}" showlabel="true" locklevel="0" labelid="{57a07b25-a138-4219-8afc-47a702bd2a2e}">
+                        <labels>
+                          <label description="Longitude" languagecode="1033" />
+                        </labels>
+                        <control id="address1_longitude" classid="{0D2C745A-E5A8-4c8f-BA63-C6D3BB604660}" datafieldname="address1_longitude" disabled="false" uniqueid="{ebe70b1d-9a10-eacd-3d0e-24b816e74800}" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+            <column width="33%">
+              <sections>
+                <section name="tab_5_section_2" showlabel="false" showbar="false" locklevel="0" id="{24e3b792-e08c-3826-5466-e7a998e517e4}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" labelid="{b264471e-b135-422c-9faf-bafdb04082f9}">
+                  <labels>
+                    <label description="Section" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{05d28ce1-c4df-427d-a5d8-29abee54a8b5}" showlabel="false">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+            <column width="33%">
+              <sections>
+                <section name="tab_5_section_3" showlabel="false" showbar="false" locklevel="0" id="{928b1640-9a84-500e-2895-54c120e897c0}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" labelid="{9d2d72e4-ea11-40be-8f4f-f69604ee968c}">
+                  <labels>
+                    <label description="Section" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{e0f6a7ae-0175-4730-a913-fb705f05d165}" showlabel="false">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab name="DETAILS_TAB" id="{4feff6ea-5874-4746-aa30-353a3da2bd8c}" IsUserDefined="0" expanded="false" showlabel="true" labelid="{5d1fd66d-645e-4f8d-a289-a849ed6fd7a9}">
+          <labels>
+            <label description="Details" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="34%">
+              <sections>
+                <section name="user information_2" showlabel="true" showbar="true" id="{807e902f-4627-49fc-9a26-01c226a2738c}" IsUserDefined="0" locklevel="0" labelid="{98fddff3-2065-45d4-9983-d7f66618ef9d}">
+                  <labels>
+                    <label description="User Information" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{41d6e8a4-1976-42ed-8b28-394d785fd4f1}" labelid="{fc97cd12-1c65-40c3-b7cb-b35dbb618666}">
+                        <labels>
+                          <label description="Home Phone" languagecode="1033" />
+                        </labels>
+                        <control id="homephone" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="homephone" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{e1206dcc-62ee-4fd4-8ff8-1cb1929ff172}" labelid="{aba38a2a-7b8d-4f9a-910c-e790d557edd2}">
+                        <labels>
+                          <label description="Other Phone" languagecode="1033" />
+                        </labels>
+                        <control id="address1_telephone2" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="address1_telephone2" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{77cd9aa1-1632-42ac-a8f5-ad2bb9b7b185}" labelid="{6061a06b-beb8-4142-bff0-44bec4b749ac}">
+                        <labels>
+                          <label description="Email 2" languagecode="1033" />
+                        </labels>
+                        <control id="personalemailaddress" classid="{ADA2203E-B4CD-49be-9DDF-234642B43B52}" datafieldname="personalemailaddress" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{af75bb6f-4788-4208-be39-4ac3f97814ad}" labelid="{ecf8494c-e49a-47af-8fc6-7ae7da6b3187}">
+                        <labels>
+                          <label description="Preferred Phone" languagecode="1033" />
+                        </labels>
+                        <control id="preferredphonecode" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="preferredphonecode" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{3da30b5e-1134-4592-a50e-666ec71c5682}" labelid="{fbee6abc-f0b6-4175-b8b5-47366cd25b0b}">
+                        <labels>
+                          <label description="Mobile Alert Email" languagecode="1033" />
+                        </labels>
+                        <control id="mobilealertemail" classid="{ADA2203E-B4CD-49be-9DDF-234642B43B52}" datafieldname="mobilealertemail" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{b62f991d-a0d3-47ca-b5f7-3ff45b4d10ba}" labelid="{c7e79702-54c4-4cb8-b103-00253a85ab22}">
+                        <labels>
+                          <label description="Pager" languagecode="1033" />
+                        </labels>
+                        <control id="address1_telephone3" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="address1_telephone3" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{1d423c8d-96bd-4353-886a-15fb0dd7ec41}" labelid="{9e1d035c-8a72-47ee-89f1-c357d05dc606}">
+                        <labels>
+                          <label description="Fax" languagecode="1033" />
+                        </labels>
+                        <control id="address1_fax" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="address1_fax" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{4586f060-2605-4614-bf0b-b46c3c2c465b}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Active Comet Agent ID Count" languagecode="1033" />
+                        </labels>
+                        <control id="er_activecometagentidcount" classid="{C6D124CA-7EDA-4A60-AEA9-7FB8D318B68F}" datafieldname="er_activecometagentidcount" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+            <column width="50%">
+              <sections>
+                <section name="mailing address" showlabel="true" showbar="true" id="{9cce3064-bdb7-4bfd-ac2b-83eeaa9a34c7}" IsUserDefined="0" labelid="{d285e327-b235-4e78-8044-a7aa54d84223}">
+                  <labels>
+                    <label description="Mailing Address" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{f9d3aefa-2658-4540-82a1-27a5d0ddfd82}" labelid="{52ae5f3a-c376-4df2-a2bd-4daed9cface2}">
+                        <labels>
+                          <label description="Preferred Address" languagecode="1033" />
+                        </labels>
+                        <control id="preferredaddresscode" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="preferredaddresscode" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{543b4949-cc63-0d88-4812-6808255d6acc}" labelid="{db99ce1e-8263-442c-9546-43465fa15fd9}">
+                        <labels>
+                          <label description="Address" languagecode="1033" />
+                        </labels>
+                        <control id="address1_composite" classid="{E0DECE4B-6FC8-4a8f-A065-082708572369}" datafieldname="address1_composite" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{707b1593-85b0-0000-3ead-b6cc4715e1d1}" labelid="{5a4f9452-480a-4202-b19f-4236861da3df}">
+                        <labels>
+                          <label description="Other Address" languagecode="1033" />
+                        </labels>
+                        <control id="address2_composite" classid="{E0DECE4B-6FC8-4a8f-A065-082708572369}" datafieldname="address2_composite" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="DirectReports" showlabel="true" showbar="true" locklevel="0" id="{8dc97288-b3e6-0931-96e6-b3b13b259d4a}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left" labelid="{a199ebfb-9348-4152-90a8-e732338c9f6e}">
+                  <labels>
+                    <label description="Direct Reports" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{40654da9-62e4-3431-dc0d-7d687291e157}" showlabel="false" colspan="1" auto="false" rowspan="6" labelid="{a4a514bc-b428-4a13-aa38-64d5b534ae4f}">
+                        <labels>
+                          <label description="Direct Reports" languagecode="1033" />
+                        </labels>
+                        <control id="DirectReports" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}">
+                          <parameters>
+                            <ViewId>{00000000-0000-0000-00AA-000010001019}</ViewId>
+                            <IsUserView>false</IsUserView>
+                            <RelationshipName>user_parent_user</RelationshipName>
+                            <TargetEntityType>systemuser</TargetEntityType>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <ViewIds>{00000000-0000-0000-00AA-000010001019}</ViewIds>
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <RecordsPerPage>4</RecordsPerPage>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab name="ADMINISTRATION_TAB" id="{cdb4e61c-1e67-48ae-a26b-2b6852eedc86}" IsUserDefined="0" expanded="false" showlabel="true" labelid="{d152f425-031a-4a8f-8b15-733560f3e3fa}">
+          <labels>
+            <label description="Administration" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="administration" showlabel="true" showbar="true" locklevel="0" id="{b003567f-dfc2-4d62-8099-d6ceeca69e88}" IsUserDefined="0" layout="varwidth" columns="11" labelid="{3d8aa558-3397-4065-884d-ec5044544485}">
+                  <labels>
+                    <label description="Client Access License (CAL) Information" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell auto="false" showlabel="true" locklevel="0" rowspan="1" colspan="1" id="{4f9ae15e-74b8-4902-80fb-b09da583467b}" labelid="{ceac2683-4f8d-4be1-9d6e-e1e17c517062}">
+                        <labels>
+                          <label description="Access Mode" languagecode="1033" />
+                        </labels>
+                        <events>
+                          <event name="onchange" application="true" active="true">
+                            <InternalHandlers>
+                              <Handler functionName="Mscrm.accessmode_onchange" libraryName="SystemUser_main_system_library.js" handlerUniqueId="2ed02fdb-2e59-49f1-99ed-f123b0859694" enabled="true">
+                                <dependencies />
+                              </Handler>
+                            </InternalHandlers>
+                          </event>
+                        </events>
+                        <control id="accessmode" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="accessmode" disabled="false" />
+                      </cell>
+                      <cell id="{08b89e95-6591-4c16-92d1-3d991caaa106}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="External Id" languagecode="1033" />
+                        </labels>
+                        <control id="er_externalid" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="er_externalid" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell auto="false" showlabel="true" locklevel="0" rowspan="1" colspan="1" id="{90c4f2cf-5933-4338-a791-119227fc1df1}" labelid="{c59f7365-7f19-4450-9db2-7de06bfbed1b}">
+                        <labels>
+                          <label description="License Type" languagecode="1033" />
+                        </labels>
+                        <control id="caltype" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="caltype" disabled="false" />
+                      </cell>
+                      <cell id="{f1e4ef1e-5ab9-4b94-8053-7955772eac17}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Team Code" languagecode="1033" />
+                        </labels>
+                        <control id="er_teamcode" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="er_teamcode" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+            <column width="50%">
+              <sections>
+                <section name="e-mail configuration" showlabel="true" showbar="true" locklevel="0" id="{213541fd-4665-46d1-b0a3-095de74a8f17}" IsUserDefined="0" labelid="{77bb4676-6532-4326-ade2-876ddb168a67}">
+                  <labels>
+                    <label description="E-mail Access Configuration" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{3e67f0f2-9ade-4d0f-88e5-e437f8648c9a}" labelid="{7f35bb94-09b0-43f0-850b-355880251381}">
+                        <labels>
+                          <label description="Mailbox" languagecode="1033" />
+                        </labels>
+                        <control id="defaultmailbox" classid="{270bd3db-d9af-4782-9025-509e298dec0a}" datafieldname="defaultmailbox" />
+                      </cell>
+                      <cell id="{04b782b3-7edf-4df2-88a7-d9a9434ef872}" showlabel="false" labelid="{f1d61f8c-6de0-4a21-9098-61ec2899ba34}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab id="{c4e0b8aa-677d-7ec7-c122-395b7a7cb297}" name="Omnichannel_TAB" expanded="true" showlabel="true" IsUserDefined="0" locklevel="0" labelid="{1657ad28-55c9-44bc-ba5f-cc9c31cb0e4c}">
+          <labels>
+            <label description="Omnichannel" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="34%">
+              <sections>
+                <section id="{505a3c80-c780-c391-c55b-be4ede01c339}" name="tab_6_section_2" showlabel="true" IsUserDefined="0" columns="1" locklevel="0" showbar="true" celllabelalignment="Left" celllabelposition="Left" labelwidth="115" layout="varwidth" labelid="{4fc92abf-7474-49cf-8ad2-3060320e87ab}">
+                  <labels>
+                    <label description="User Details" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{db84c82c-4940-260e-1ace-a6d8d235555c}" showlabel="true" locklevel="0" labelid="{daff841a-19dd-49b5-a43d-be356225c946}">
+                        <labels>
+                          <label description="Capacity" languagecode="1033" />
+                        </labels>
+                        <control disabled="false" id="msdyn_capacity" classid="{C6D124CA-7EDA-4a60-AEA9-7FB8D318B68F}" datafieldname="msdyn_capacity" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{3d2d10dc-dd37-c959-5ed2-48660e5983b4}" showlabel="true" locklevel="0" labelid="{6e131e6e-a0fb-4a55-ba6e-ecd1c0212c57}">
+                        <labels>
+                          <label description="Default Presence" languagecode="1033" />
+                        </labels>
+                        <control disabled="false" id="default_presence_user" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="msdyn_defaultpresenceiduser" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="Section_Language" id="e6067656-ae92-4457-99ad-0ec569c0781c" IsUserDefined="0" locklevel="0" showlabel="false" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{f140779d-d43e-449d-ac3b-0dd8f5775f42}">
+                  <labels>
+                    <label description="Languages" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell locklevel="0" id="{f499affe-3fc9-4442-86d6-c125a30f862f}" rowspan="7" colspan="1" auto="false" showlabel="true" labelid="{058826e7-92fe-46b0-8d5f-13e62c80da07}">
+                        <labels>
+                          <label description="Languages" languagecode="1033" />
+                        </labels>
+                        <control indicationOfSubgrid="true" id="Languages" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>true</EnableChartPicker>
+                            <ChartGridMode>All</ChartGridMode>
+                            <TargetEntityType>msdyn_agentlanguage</TargetEntityType>
+                            <ViewId>{E5F86C17-F1AB-EF11-A72C-0022480AED32}</ViewId>
+                            <RelationshipName>msdyn_systemuser_msdyn_agentlanguage_systemuserid</RelationshipName>
+                            <ViewIds>{E5F86C17-F1AB-EF11-A72C-0022480AED32}</ViewIds>
+                            <HeaderColorCode>#F3F3F3</HeaderColorCode>
+                            <IsUserView>false</IsUserView>
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <IsUserChart>false</IsUserChart>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+                <section name="Section_Region" id="bb4b6a64-164b-4eed-a37d-da3a29dbe112" IsUserDefined="0" locklevel="0" showlabel="false" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{81450598-328e-4413-adc3-0209bf6afb12}">
+                  <labels>
+                    <label description="Regions" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell locklevel="0" id="{4d22955a-ee5e-40d6-8bbb-bea8874f1354}" rowspan="4" colspan="1" auto="false" showlabel="true" labelid="{9be41ed1-fce5-4671-96db-010ea0d8a47c}">
+                        <labels>
+                          <label description="Regions" languagecode="1033" />
+                        </labels>
+                        <control indicationOfSubgrid="true" id="Regions" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>true</EnableChartPicker>
+                            <ChartGridMode>All</ChartGridMode>
+                            <TargetEntityType>msdyn_agentregion</TargetEntityType>
+                            <ViewId>{3EE1C3EB-CFB2-EF11-A72C-0022480AED32}</ViewId>
+                            <ViewIds>{3EE1C3EB-CFB2-EF11-A72C-0022480AED32}</ViewIds>
+                            <RelationshipName>msdyn_agentregion_systemuserid_systemuser</RelationshipName>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+            <column width="66%">
+              <sections>
+                <section IsUserDefined="0" celllabelalignment="Left" celllabelposition="Left" columns="1" id="{b7359cde-914e-e5bd-2004-4058c234b462}" labelwidth="115" layout="varwidth" locklevel="0" name="tab_6_section_5" showbar="true" showlabel="true" labelid="{f3f49b61-7b52-4e4f-b5c9-a243c898f180}">
+                  <labels>
+                    <label description="Omnichannel Queues" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{fda7233d-aae7-498b-a03b-61657ac28c25}" showlabel="true" colspan="1" rowspan="6" auto="false" labelid="{367594a8-c935-4521-bce9-f4761a75af67}">
+                        <labels>
+                          <label description="Omni Channel Queues" languagecode="1033" />
+                        </labels>
+                        <control id="LiveEngagementQueues" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <ViewId>{475ba760-c16c-e911-8196-000d3af7379e}</ViewId>
+                            <IsUserView>false</IsUserView>
+                            <RelationshipName>queuemembership_association</RelationshipName>
+                            <TargetEntityType>queue</TargetEntityType>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <ViewIds>{475ba760-c16c-e911-8196-000d3af7379e}</ViewIds>
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <ChartGridMode>All</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>true</EnableChartPicker>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <HeaderColorCode>#F3F3F3</HeaderColorCode>
+                            <RelationshipRoleOrdinal>1</RelationshipRoleOrdinal>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+                <section IsUserDefined="0" celllabelalignment="Left" celllabelposition="Left" columns="1" id="{1712834a-e442-4139-9f5a-512f0b918480}" labelwidth="115" layout="varwidth" locklevel="0" name="SECTION_Skills" showbar="true" showlabel="true" labelid="{d7a4883f-e449-478b-8f2f-75aa90526fde}">
+                  <labels>
+                    <label description="Skills Configuration" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{9b3c622d-b521-865a-6a11-a3448140802c}" showlabel="true" colspan="1" auto="false" rowspan="6" labelid="{b70cdf74-ad1a-446f-9b2e-710b0ab0db6b}">
+                        <labels>
+                          <label description="Bookable Resources (User)" languagecode="1033" />
+                        </labels>
+                        <control id="BookableResources" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <ViewId>{662706CA-6EC0-4C0E-A281-521161BE48FA}</ViewId>
+                            <IsUserView>false</IsUserView>
+                            <RelationshipName>systemuser_bookableresource_UserId</RelationshipName>
+                            <TargetEntityType>bookableresource</TargetEntityType>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <ViewIds>{662706CA-6EC0-4C0E-A281-521161BE48FA}</ViewIds>
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <ChartGridMode>All</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>true</EnableChartPicker>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <HeaderColorCode>#F3F3F3</HeaderColorCode>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+                <section name="tab_6_section_4" showlabel="true" showbar="false" locklevel="0" id="{480a213d-2576-7082-be6c-4744ee25d75b}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left" labelid="{a333c6f7-bc00-4eca-975f-1bb9980908a9}">
+                  <labels>
+                    <label description="Capacity" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{8826ba14-ce4d-4e6e-0e1b-13c1b1e91b45}" showlabel="true" colspan="1" auto="false" rowspan="7" labelid="{6205b7d7-f0b0-4f02-a4b8-e8f4b1dfae81}">
+                        <labels>
+                          <label description="Capacity profiles" languagecode="1033" />
+                        </labels>
+                        <control id="CapacityProfilesSubgrid" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{74714b81-077d-63b6-57d1-40d11ee5608d}">
+                          <parameters>
+                            <ViewId>{6313EED9-E160-EB11-A812-000D3A9BBC54}</ViewId>
+                            <IsUserView>false</IsUserView>
+                            <RelationshipName />
+                            <TargetEntityType>msdyn_capacityprofile</TargetEntityType>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <ViewIds>{59137C65-5747-433B-8A7D-FD1DC252F13F},{6313EED9-E160-EB11-A812-000D3A9BBC54}</ViewIds>
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <ChartGridMode>All</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>true</EnableChartPicker>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <HeaderColorCode>#F3F3F3</HeaderColorCode>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab name="tab_officeuser" id="{3450d483-5011-860d-daba-189c545cdb38}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true">
+          <labels>
+            <label description="Office User" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="tab_9_section_1" showlabel="false" showbar="false" locklevel="0" id="{73964729-785c-80a5-889e-61ba2de5b2c7}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Section" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{5a49e114-d41b-1dd9-86cd-86ce4acab479}" showlabel="false" colspan="1" auto="false" rowspan="6">
+                        <labels>
+                          <label description="Office User" languagecode="1033" />
+                        </labels>
+                        <control id="OfficeUser" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <ViewId>{0362DE4B-31B2-4A2F-9FF9-6997787C631D}</ViewId>
+                            <IsUserView>false</IsUserView>
+                            <RelationshipName>er_systemuser_er_officeuser_SystemUserId</RelationshipName>
+                            <TargetEntityType>er_officeuser</TargetEntityType>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <ViewIds>{0362DE4B-31B2-4A2F-9FF9-6997787C631D}</ViewIds>
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <ChartGridMode>All</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>true</EnableChartPicker>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <HeaderColorCode>#F3F3F3</HeaderColorCode>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <footer id="{058ffe4f-005e-4a23-9c86-b5099fd9f03f}">
+        <rows>
+          <row>
+            <cell id="{d74e895b-19f9-40d1-b485-cad00c6db033}" labelid="{85fd985d-ce2c-4182-b562-8ea7877c555b}">
+              <labels>
+                <label description="Status" languagecode="1033" />
+              </labels>
+              <control id="footer_isdisabled" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="isdisabled" />
+            </cell>
+          </row>
+        </rows>
+      </footer>
+      <clientresources>
+        <internalresources>
+          <clientincludes>
+            <internaljscriptfile src="/_static/_controls/lookup/lookup.js" />
+            <internaljscriptfile src="/_static/_grid/cmds/util.js" />
+            <internaljscriptfile src="/_static/biz/users/systemuser.js" />
+            <internaljscriptfile src="/_static/biz/teams/members.js" />
+            <internaljscriptfile src="$webresource:SystemUser_main_system_library.js" />
+          </clientincludes>
+          <clientvariables>
+            <internaljscriptvariable name="LOCID_REASSIGNINGRECORDS" resourceid="Message_Reassigning_Records" />
+          </clientvariables>
+        </internalresources>
+      </clientresources>
+      <events>
+        <event name="onchange" application="true" active="true" attribute="domainname">
+          <InternalHandlers>
+            <Handler functionName="Mscrm.domainname_onchange" libraryName="SystemUser_main_system_library.js" handlerUniqueId="d3b227fb-f3b5-4106-ab55-1cbd9edd1946" enabled="true">
+              <dependencies>
+                <dependency id="domainname" />
+              </dependencies>
+            </Handler>
+          </InternalHandlers>
+        </event>
+        <event name="onload" application="true" active="true">
+          <InternalHandlers>
+            <Handler functionName="Mscrm.Form_onload" libraryName="SystemUser_main_system_library.js" handlerUniqueId="de67cc7a-a007-412e-a011-fcc38a62ca01" enabled="true">
+              <dependencies />
+            </Handler>
+          </InternalHandlers>
+          <Handlers>
+            <Handler functionName="OmniChannelPackage.OmniChannelUser.Instance.SetDefaultCapacityAndDefaultPresence" libraryName="msdyn_userSettings.js" handlerUniqueId="{61b9a5cd-934d-ce6e-9e4c-3b51c2636ab8}" enabled="true" parameters="" passExecutionContext="true" />
+            <Handler functionName="OmniChannelPackage.OmniChannelUser.Instance.onLoadSetValue" libraryName="msdyn_userSettings.js" handlerUniqueId="{7D305C37-8147-4EFE-9472-6D358AF75453}" enabled="true" parameters="" passExecutionContext="true" />
+            <Handler functionName="OmniChannelPackage.BotUser.onLoad" libraryName="msdyn_OmnichannelBotEnabler/msdyn_BotUser.js" handlerUniqueId="{33D34034-4D81-4C73-9A95-697B8B8FC0C2}" enabled="true" parameters="" passExecutionContext="true" />
+            <Handler functionName="OCBaseURBase.msdyn_capacityProfileSubgridActions.hideAndFilterSubgridOnLoad" libraryName="msdyn_capacityprofileSubgridActions.js" handlerUniqueId="{1e912873-63de-41ca-b529-e5d49b39693b}" enabled="true" parameters="" passExecutionContext="true" />
+            <Handler functionName="OmniChannelPackage.OmniChannelUser.Instance.HideOrShowOmnichannelTab" libraryName="msdyn_userSettings.js" handlerUniqueId="{146a61cd-2aae-7bd2-79ba-4a2bd547a209}" enabled="true" parameters="" passExecutionContext="true" />
+            <Handler functionName="AgentGroupManager.SubgridActions.DisplayLangAndRegionSections" libraryName="msdyn_agentAttributesSubgridActions.js" handlerUniqueId="{16eac9b2-13cf-458a-bd8c-b97c907fee7e}" enabled="true" parameters="" passExecutionContext="true" />
+          </Handlers>
+        </event>
+        <event name="onsave" application="false" active="false">
+          <Handlers>
+            <Handler functionName="OmniChannelPackage.OmniChannelUser.Instance.SetDefaultCapacityAndDefaultPresence" libraryName="msdyn_userSettings.js" handlerUniqueId="{3c4e62c3-8d01-7b7b-7d31-a2c1be6a8dc9}" enabled="true" parameters="" passExecutionContext="true" />
+          </Handlers>
+        </event>
+      </events>
+      <Navigation>
+        <NavBar />
+        <NavBarAreas>
+          <NavBarArea Id="Info">
+            <Titles>
+              <Title LCID="1033" Text="Common" />
+              <Title LCID="1025" Text="عام" />
+              <Title LCID="1026" Text="Общо" />
+              <Title LCID="1027" Text="Comú" />
+              <Title LCID="1029" Text="Společné" />
+              <Title LCID="1030" Text="Almindelig" />
+              <Title LCID="1031" Text="Gemeinsam verwendet" />
+              <Title LCID="1032" Text="Κοινή" />
+              <Title LCID="3082" Text="Común" />
+              <Title LCID="1061" Text="Ühine" />
+              <Title LCID="1069" Text="Ohikoak" />
+              <Title LCID="1035" Text="Yhteiset" />
+              <Title LCID="1036" Text="Éléments communs" />
+              <Title LCID="1110" Text="Común" />
+              <Title LCID="1037" Text="פריטים נפוצים‬" />
+              <Title LCID="1081" Text="सामान्य" />
+              <Title LCID="1050" Text="Uobičajeno" />
+              <Title LCID="1038" Text="Általános" />
+              <Title LCID="1057" Text="Umum" />
+              <Title LCID="1040" Text="Elementi comuni" />
+              <Title LCID="1041" Text="共通" />
+              <Title LCID="1087" Text="Жалпы" />
+              <Title LCID="1042" Text="일반" />
+              <Title LCID="1063" Text="Bendra" />
+              <Title LCID="1062" Text="Vispārīgi" />
+              <Title LCID="1086" Text="Umum" />
+              <Title LCID="1044" Text="Felles" />
+              <Title LCID="1043" Text="Algemeen" />
+              <Title LCID="1045" Text="Wspólne" />
+              <Title LCID="1046" Text="Comum" />
+              <Title LCID="2070" Text="Comuns" />
+              <Title LCID="1048" Text="Comun" />
+              <Title LCID="1049" Text="Общее" />
+              <Title LCID="1051" Text="Spoločné" />
+              <Title LCID="1060" Text="Splošno" />
+              <Title LCID="10266" Text="Уобичајено" />
+              <Title LCID="9242" Text="Uobičajeno" />
+              <Title LCID="1053" Text="Standard" />
+              <Title LCID="1054" Text="ทั่วไป" />
+              <Title LCID="1055" Text="Ortak" />
+              <Title LCID="1058" Text="Спільні" />
+              <Title LCID="1066" Text="Thông thường" />
+              <Title LCID="2052" Text="通用" />
+              <Title LCID="3076" Text="一般" />
+              <Title LCID="1028" Text="一般" />
+              <Title LCID="3098" Text="Уобичајено" />
+              <Title LCID="2074" Text="Uobičajeno" />
+            </Titles>
+          </NavBarArea>
+          <NavBarArea Id="Sales">
+            <Titles>
+              <Title LCID="1033" Text="Sales" />
+              <Title LCID="1025" Text="مبيعات" />
+              <Title LCID="1026" Text="Sales" />
+              <Title LCID="1027" Text="Vendes" />
+              <Title LCID="1029" Text="Prodej" />
+              <Title LCID="1030" Text="Salg" />
+              <Title LCID="1031" Text="Vertrieb" />
+              <Title LCID="1032" Text="Sales" />
+              <Title LCID="3082" Text="Ventas" />
+              <Title LCID="1061" Text="Müük" />
+              <Title LCID="1069" Text="Sales" />
+              <Title LCID="1035" Text="Myynti" />
+              <Title LCID="1036" Text="Ventes" />
+              <Title LCID="1110" Text="Vendas" />
+              <Title LCID="1037" Text="Sales" />
+              <Title LCID="1081" Text="Sales" />
+              <Title LCID="1050" Text="Prodaja" />
+              <Title LCID="1038" Text="Értékesítés" />
+              <Title LCID="1057" Text="Penjualan" />
+              <Title LCID="1040" Text="Vendite" />
+              <Title LCID="1041" Text="営業" />
+              <Title LCID="1087" Text="Сатылым" />
+              <Title LCID="1042" Text="Sales" />
+              <Title LCID="1063" Text="Pardavimas" />
+              <Title LCID="1062" Text="Pārdošana" />
+              <Title LCID="1086" Text="Jualan" />
+              <Title LCID="1044" Text="Sales" />
+              <Title LCID="1043" Text="Verkoop" />
+              <Title LCID="1045" Text="Sprzedaż" />
+              <Title LCID="1046" Text="Vendas" />
+              <Title LCID="2070" Text="Vendas" />
+              <Title LCID="1048" Text="Vânzări" />
+              <Title LCID="1049" Text="Продажи" />
+              <Title LCID="1051" Text="Predaj" />
+              <Title LCID="1060" Text="Prodaja" />
+              <Title LCID="10266" Text="Sales" />
+              <Title LCID="9242" Text="Sales" />
+              <Title LCID="1053" Text="Försäljning" />
+              <Title LCID="1054" Text="การขาย" />
+              <Title LCID="1055" Text="Satış" />
+              <Title LCID="1058" Text="Збут" />
+              <Title LCID="1066" Text="Sales" />
+              <Title LCID="2052" Text="销售" />
+              <Title LCID="3076" Text="銷售" />
+              <Title LCID="1028" Text="銷售" />
+              <Title LCID="3098" Text="Продаја" />
+              <Title LCID="2074" Text="Prodaja" />
+            </Titles>
+          </NavBarArea>
+          <NavBarArea Id="Service">
+            <Titles>
+              <Title LCID="1033" Text="Service" />
+              <Title LCID="1025" Text="خدمة" />
+              <Title LCID="1026" Text="Услуга" />
+              <Title LCID="1027" Text="Servei" />
+              <Title LCID="1029" Text="Služby" />
+              <Title LCID="1030" Text="Service" />
+              <Title LCID="1031" Text="Service" />
+              <Title LCID="1032" Text="Εξυπηρέτηση" />
+              <Title LCID="3082" Text="Servicio" />
+              <Title LCID="1061" Text="Teenindus" />
+              <Title LCID="1069" Text="Zerbitzua" />
+              <Title LCID="1035" Text="Palvelu" />
+              <Title LCID="1036" Text="Service" />
+              <Title LCID="1110" Text="Servizo" />
+              <Title LCID="1037" Text="שירות" />
+              <Title LCID="1081" Text="सेवा" />
+              <Title LCID="1050" Text="Usluga" />
+              <Title LCID="1038" Text="Szolgáltatás" />
+              <Title LCID="1057" Text="Layanan" />
+              <Title LCID="1040" Text="Servizio" />
+              <Title LCID="1041" Text="サービス" />
+              <Title LCID="1087" Text="Қызмет" />
+              <Title LCID="1042" Text="서비스" />
+              <Title LCID="1063" Text="Aptarnavimas" />
+              <Title LCID="1062" Text="Serviss" />
+              <Title LCID="1086" Text="Perkhidmatan" />
+              <Title LCID="1044" Text="Service" />
+              <Title LCID="1043" Text="Service" />
+              <Title LCID="1045" Text="Usługa" />
+              <Title LCID="1046" Text="Serviço" />
+              <Title LCID="2070" Text="Serviço" />
+              <Title LCID="1048" Text="Serviciu" />
+              <Title LCID="1049" Text="Сервис" />
+              <Title LCID="1051" Text="Služba" />
+              <Title LCID="1060" Text="Storitev" />
+              <Title LCID="10266" Text="Услуга" />
+              <Title LCID="9242" Text="Usluga" />
+              <Title LCID="1053" Text="Tjänst" />
+              <Title LCID="1054" Text="การบริการ" />
+              <Title LCID="1055" Text="Servis" />
+              <Title LCID="1058" Text="Обслуговування" />
+              <Title LCID="1066" Text="Dịch vụ" />
+              <Title LCID="2052" Text="服务" />
+              <Title LCID="3076" Text="服務" />
+              <Title LCID="1028" Text="服務" />
+              <Title LCID="3098" Text="Услуга" />
+              <Title LCID="2074" Text="Usluga" />
+            </Titles>
+          </NavBarArea>
+          <NavBarArea Id="Marketing">
+            <Titles>
+              <Title LCID="1033" Text="Marketing" />
+              <Title LCID="1025" Text="التسويق" />
+              <Title LCID="1026" Text="Маркетинг" />
+              <Title LCID="1027" Text="Màrqueting" />
+              <Title LCID="1029" Text="Marketing" />
+              <Title LCID="1030" Text="Marketing" />
+              <Title LCID="1031" Text="Marketing" />
+              <Title LCID="1032" Text="Μάρκετινγκ" />
+              <Title LCID="3082" Text="Marketing" />
+              <Title LCID="1061" Text="Turundus" />
+              <Title LCID="1069" Text="Marketina" />
+              <Title LCID="1035" Text="Markkinointi" />
+              <Title LCID="1036" Text="Marketing" />
+              <Title LCID="1110" Text="Márketing" />
+              <Title LCID="1037" Text="שיווק" />
+              <Title LCID="1081" Text="मार्केटिंग" />
+              <Title LCID="1050" Text="Marketing" />
+              <Title LCID="1038" Text="Marketing" />
+              <Title LCID="1057" Text="Pemasaran" />
+              <Title LCID="1040" Text="Marketing" />
+              <Title LCID="1041" Text="マーケティング" />
+              <Title LCID="1087" Text="Маркетинг" />
+              <Title LCID="1042" Text="마케팅" />
+              <Title LCID="1063" Text="Rinkodara" />
+              <Title LCID="1062" Text="Mārketings" />
+              <Title LCID="1086" Text="Pemasaran" />
+              <Title LCID="1044" Text="Markedsføring" />
+              <Title LCID="1043" Text="Marketing" />
+              <Title LCID="1045" Text="Marketing" />
+              <Title LCID="1046" Text="Marketing" />
+              <Title LCID="2070" Text="Marketing" />
+              <Title LCID="1048" Text="Marketing" />
+              <Title LCID="1049" Text="Маркетинг" />
+              <Title LCID="1051" Text="Marketing" />
+              <Title LCID="1060" Text="Trženje" />
+              <Title LCID="10266" Text="Маркетинг" />
+              <Title LCID="9242" Text="Marketing" />
+              <Title LCID="1053" Text="Marknadsföring" />
+              <Title LCID="1054" Text="การตลาด" />
+              <Title LCID="1055" Text="Pazarlama" />
+              <Title LCID="1058" Text="Маркетинг" />
+              <Title LCID="1066" Text="Tiếp thị" />
+              <Title LCID="2052" Text="市场营销" />
+              <Title LCID="3076" Text="行銷" />
+              <Title LCID="1028" Text="行銷" />
+              <Title LCID="3098" Text="Маркетинг" />
+              <Title LCID="2074" Text="Marketing" />
+            </Titles>
+          </NavBarArea>
+          <NavBarArea Id="ProcessCenter">
+            <Titles>
+              <Title LCID="1033" Text="Processes" />
+              <Title LCID="1025" Text="‏‏العمليات" />
+              <Title LCID="1026" Text="Процеси" />
+              <Title LCID="1027" Text="Processos" />
+              <Title LCID="1029" Text="Procesy" />
+              <Title LCID="1030" Text="Processer" />
+              <Title LCID="1031" Text="Prozesse" />
+              <Title LCID="1032" Text="Διεργασίες" />
+              <Title LCID="3082" Text="Procesos" />
+              <Title LCID="1061" Text="Protsessid" />
+              <Title LCID="1069" Text="Prozesuak" />
+              <Title LCID="1035" Text="Prosessit" />
+              <Title LCID="1036" Text="Processus" />
+              <Title LCID="1110" Text="Procesos" />
+              <Title LCID="1037" Text="תהליכים" />
+              <Title LCID="1081" Text="प्रक्रियाएँ" />
+              <Title LCID="1050" Text="Procesi" />
+              <Title LCID="1038" Text="Folyamatok" />
+              <Title LCID="1057" Text="Proses" />
+              <Title LCID="1040" Text="Processi" />
+              <Title LCID="1041" Text="プロセス" />
+              <Title LCID="1087" Text="Процестер" />
+              <Title LCID="1042" Text="프로세스" />
+              <Title LCID="1063" Text="Procesai" />
+              <Title LCID="1062" Text="Procesi" />
+              <Title LCID="1086" Text="Proses" />
+              <Title LCID="1044" Text="Prosesser" />
+              <Title LCID="1043" Text="Processen" />
+              <Title LCID="1045" Text="Procesy" />
+              <Title LCID="1046" Text="Processos" />
+              <Title LCID="2070" Text="Processos" />
+              <Title LCID="1048" Text="Procese" />
+              <Title LCID="1049" Text="Процессы" />
+              <Title LCID="1051" Text="Procesy" />
+              <Title LCID="1060" Text="Procesi" />
+              <Title LCID="10266" Text="Процеси" />
+              <Title LCID="9242" Text="Procesi" />
+              <Title LCID="1053" Text="Processer" />
+              <Title LCID="1054" Text="กระบวนการ" />
+              <Title LCID="1055" Text="İşlemler" />
+              <Title LCID="1058" Text="Процеси" />
+              <Title LCID="1066" Text="Quy trình" />
+              <Title LCID="2052" Text="流程" />
+              <Title LCID="3076" Text="程序" />
+              <Title LCID="1028" Text="程序" />
+              <Title LCID="3098" Text="Процеси" />
+              <Title LCID="2074" Text="Procesi" />
+            </Titles>
+          </NavBarArea>
+        </NavBarAreas>
+      </Navigation>
+      <controlDescriptions>
+        <controlDescription forControl="{73bb841c-57d2-4970-843d-d03ed3837633}">
+          <customControl id="{E0DECE4B-6FC8-4A8F-A065-082708572369}">
+            <parameters>
+              <datafieldname>er_emailsignature</datafieldname>
+            </parameters>
+          </customControl>
+          <customControl formFactor="0" name="MscrmControls.RichTextEditor.RichTextEditorControl">
+            <parameters>
+              <value type="Multiple">er_emailsignature</value>
+            </parameters>
+          </customControl>
+          <customControl formFactor="2" name="MscrmControls.RichTextEditor.RichTextEditorControl">
+            <parameters>
+              <value type="Multiple">er_emailsignature</value>
+            </parameters>
+          </customControl>
+          <customControl formFactor="1" name="MscrmControls.RichTextEditor.RichTextEditorControl">
+            <parameters>
+              <value type="Multiple">er_emailsignature</value>
+            </parameters>
+          </customControl>
+        </controlDescription>
+        <controlDescription forControl="{74dd03d1-bc2e-4c36-9e9a-0fffaaa7ec91}">
+          <customControl id="{E0DECE4B-6FC8-4A8F-A065-082708572369}">
+            <parameters>
+              <datafieldname>er_legacydata</datafieldname>
+            </parameters>
+          </customControl>
+          <customControl formFactor="0" name="er_ER.HS.PCF.JsonToYaml">
+            <parameters>
+              <legacyDataJsonValue type="Multiple">er_legacydata</legacyDataJsonValue>
+              <headerLabelJsonValue type="Multiple" static="true">{"MBA_LABEL":"MBA D365","RF_LABEL":"Rogers Florida AgencyBloc","FLEX_LABEL":"Flexible Benefits D365","MBT_LABEL":"Medicare MyBrokerToolkit","SFDC_LABEL":"Rogers National SalesForce","ERC_LABEL":"Emerson Reid Legacy D365","MBAAB_LABEL":"MBA AgencyBloc","MAY_LABEL":"May Insurance AgencyBloc"}</headerLabelJsonValue>
+            </parameters>
+          </customControl>
+          <customControl formFactor="2" name="er_ER.HS.PCF.JsonToYaml">
+            <parameters>
+              <legacyDataJsonValue type="Multiple">er_legacydata</legacyDataJsonValue>
+              <headerLabelJsonValue type="Multiple" static="true">{"MBA_LABEL":"MBA D365","RF_LABEL":"Rogers Florida AgencyBloc","FLEX_LABEL":"Flexible Benefits D365","MBT_LABEL":"Medicare MyBrokerToolkit","SFDC_LABEL":"Rogers National SalesForce","ERC_LABEL":"Emerson Reid Legacy D365","MBAAB_LABEL":"MBA AgencyBloc","MAY_LABEL":"May Insurance AgencyBloc"}</headerLabelJsonValue>
+            </parameters>
+          </customControl>
+          <customControl formFactor="1" name="er_ER.HS.PCF.JsonToYaml">
+            <parameters>
+              <legacyDataJsonValue type="Multiple">er_legacydata</legacyDataJsonValue>
+              <headerLabelJsonValue type="Multiple" static="true">{"MBA_LABEL":"MBA D365","RF_LABEL":"Rogers Florida AgencyBloc","FLEX_LABEL":"Flexible Benefits D365","MBT_LABEL":"Medicare MyBrokerToolkit","SFDC_LABEL":"Rogers National SalesForce","ERC_LABEL":"Emerson Reid Legacy D365","MBAAB_LABEL":"MBA AgencyBloc","MAY_LABEL":"May Insurance AgencyBloc"}</headerLabelJsonValue>
+            </parameters>
+          </customControl>
+        </controlDescription>
+      </controlDescriptions>
+      <formLibraries>
+        <Library name="msdyn_userSettings.js" libraryUniqueId="{4ab48be7-1e40-44d6-d1b7-cd6409921125}" />
+        <Library name="msdyn_capacityprofileSubgridActions.js" libraryUniqueId="{03846787-53c2-4aed-905b-5ff8ab19349c}" />
+        <Library name="msdyn_OmnichannelBotEnabler/msdyn_BotUser.js" libraryUniqueId="{63fc4286-20f8-491c-ba10-282241efa31e}" />
+        <Library name="msdyn_agentAttributesSubgridActions.js" libraryUniqueId="{32a52661-69b0-b6d9-33bc-3dac6c15b047}" />
+      </formLibraries>
+      <header id="{2cb7bb72-ad2b-4a6a-a339-577b7734b4f0}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{176afe2b-3c2c-4b1b-912c-c54e437ef471}" showlabel="false" labelid="{6585b1a2-e69e-4113-bbd5-a841d3b3ab31}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{51a2e266-ecd2-41db-9172-24873a9b559c}" showlabel="false" labelid="{3a73f0b7-8baf-4868-b8e6-89687d3fda8c}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{0748e77a-989f-458e-aa5b-80926674dc66}" showlabel="false" labelid="{db782138-ba09-42c2-a990-6ec6d2a17ea5}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </header>
+      <DisplayConditions FallbackForm="true" Order="1">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="ER - User" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Updated default User form" languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

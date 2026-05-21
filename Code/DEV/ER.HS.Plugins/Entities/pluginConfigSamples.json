@@ -1,0 +1,22 @@
+// Sample configurations for the plugins, including trace configuration.
+// More info: https://docs.hitachisolutions.com/hslxrmsdk/articles/getting-started-plugins.html#trace-configuration
+
+
+// Secure config
+{
+  // Comments are allowed in plugin configuration.
+  "ApiKey": "your-api-key",
+  "ApiUrl": "https://example.com",
+  // Trace config (can also be placed into unsecure config)
+  "TraceConfiguration": {
+    "LogLevel": "Warning", // Values from least to most logs: None, Critical, Error, Warning, Info, Debug, Trace
+    "Indent": "  ",
+    "LogContext": false
+  }
+}
+
+// Unsecure config
+{
+  "SomeNumber": 1,
+  "SomeNumber2": 42
+}

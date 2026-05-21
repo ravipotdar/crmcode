@@ -1,0 +1,239 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps-1": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_a_row_is_added,_modified_or_deleted": {
+          "metadata": {
+            "operationMetadataId": "7ba9484e-f34e-46b2-9d35-8bd13de17c91"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps-1",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "account",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "er_expiredpolicies,er_activepolicies"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Condition": {
+          "actions": {
+            "Condition_2": {
+              "actions": {
+                "Update_Policy_Status_on_Account": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "1a3ac43c-e094-4cf2-b74d-0b2b052a100d"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps-1",
+                      "operationId": "UpdateOnlyRecord",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "accounts",
+                      "recordId": "@triggerOutputs()?['body/accountid']",
+                      "item/er_policystatuscode": 122210000
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              },
+              "runAfter": {},
+              "expression": {
+                "not": {
+                  "equals": [
+                    "@triggerOutputs()?['body/er_policystatuscode']",
+                    122210000
+                  ]
+                }
+              },
+              "metadata": {
+                "operationMetadataId": "ede1b2c2-17e9-4635-b126-fbc5b449cdaa"
+              },
+              "type": "If"
+            }
+          },
+          "runAfter": {},
+          "else": {
+            "actions": {
+              "Condition_3": {
+                "actions": {
+                  "Condition_4": {
+                    "actions": {
+                      "Update_Account_Policy_Status_as_Termed": {
+                        "runAfter": {},
+                        "metadata": {
+                          "operationMetadataId": "8f82c212-e226-430f-9658-ac8cf7d5e66c"
+                        },
+                        "type": "OpenApiConnection",
+                        "inputs": {
+                          "host": {
+                            "connectionName": "shared_commondataserviceforapps-1",
+                            "operationId": "UpdateOnlyRecord",
+                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                          },
+                          "parameters": {
+                            "entityName": "accounts",
+                            "recordId": "@triggerOutputs()?['body/accountid']",
+                            "item/er_policystatuscode": 122210003
+                          },
+                          "authentication": "@parameters('$authentication')"
+                        }
+                      }
+                    },
+                    "runAfter": {},
+                    "expression": {
+                      "not": {
+                        "equals": [
+                          "@triggerOutputs()?['body/er_policystatuscode']",
+                          122210003
+                        ]
+                      }
+                    },
+                    "metadata": {
+                      "operationMetadataId": "a1ace13b-cf2d-4829-9d6e-8baf5517b417"
+                    },
+                    "type": "If"
+                  }
+                },
+                "runAfter": {},
+                "else": {
+                  "actions": {
+                    "Condition_5": {
+                      "actions": {
+                        "Condition_6": {
+                          "actions": {
+                            "Update_Account_Policy_Status_to_Prospect": {
+                              "runAfter": {},
+                              "metadata": {
+                                "operationMetadataId": "f945e456-15a3-415f-b3c0-b19b16875c0e"
+                              },
+                              "type": "OpenApiConnection",
+                              "inputs": {
+                                "host": {
+                                  "connectionName": "shared_commondataserviceforapps-1",
+                                  "operationId": "UpdateOnlyRecord",
+                                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                },
+                                "parameters": {
+                                  "entityName": "accounts",
+                                  "recordId": "@triggerOutputs()?['body/accountid']",
+                                  "item/er_policystatuscode": 122210002
+                                },
+                                "authentication": "@parameters('$authentication')"
+                              }
+                            }
+                          },
+                          "runAfter": {},
+                          "expression": {
+                            "not": {
+                              "equals": [
+                                "@triggerOutputs()?['body/er_policystatuscode']",
+                                122210002
+                              ]
+                            }
+                          },
+                          "metadata": {
+                            "operationMetadataId": "6406c416-d3cb-45ac-8a8d-3bf8402fb760"
+                          },
+                          "type": "If"
+                        }
+                      },
+                      "runAfter": {},
+                      "expression": {
+                        "and": [
+                          {
+                            "equals": [
+                              "@triggerOutputs()?['body/er_activepolicies']",
+                              0
+                            ]
+                          },
+                          {
+                            "equals": [
+                              "@triggerOutputs()?['body/er_expiredpolicies']",
+                              0
+                            ]
+                          }
+                        ]
+                      },
+                      "metadata": {
+                        "operationMetadataId": "ed64d8c8-2edb-4f99-b021-fedfa523b0e0"
+                      },
+                      "type": "If"
+                    }
+                  }
+                },
+                "expression": {
+                  "and": [
+                    {
+                      "equals": [
+                        "@triggerOutputs()?['body/er_activepolicies']",
+                        0
+                      ]
+                    },
+                    {
+                      "greater": [
+                        "@triggerOutputs()?['body/er_expiredpolicies']",
+                        0
+                      ]
+                    }
+                  ]
+                },
+                "metadata": {
+                  "operationMetadataId": "6bce13fa-f150-469b-ab32-8f478ff22600"
+                },
+                "type": "If"
+              }
+            }
+          },
+          "expression": {
+            "greater": [
+              "@triggerOutputs()?['body/er_activepolicies']",
+              0
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "bb95d058-bd81-4bcf-bb73-e2a6dcdfbb2e"
+          },
+          "type": "If"
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

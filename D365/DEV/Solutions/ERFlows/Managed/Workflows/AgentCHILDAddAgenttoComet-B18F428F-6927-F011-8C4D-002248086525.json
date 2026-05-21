@@ -1,0 +1,644 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_sql_1": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_SQLOnPremiseDataGatewayERCDirect"
+        },
+        "api": {
+          "name": "shared_sql"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "ERCDirect Database (er_envNCSCometERCDirectSQLDatabaseName)": {
+          "defaultValue": "ERCDirect",
+          "type": "String",
+          "metadata": {
+            "schemaName": "er_envNCSCometERCDirectSQLDatabaseName"
+          }
+        },
+        "ERCDirect Server (er_envNCSCometERCDirectSQLServerName)": {
+          "defaultValue": "DC111209dSQ101:11427",
+          "type": "String",
+          "metadata": {
+            "schemaName": "er_envNCSCometERCDirectSQLServerName",
+            "description": "If there is a Port# you can append to the server name with a comma  (eg DC111209dSQ101, 11427)"
+          }
+        }
+      },
+      "triggers": {
+        "manual": {
+          "metadata": {
+            "operationMetadataId": "593170a7-4d2f-4910-9130-a8270e647ece"
+          },
+          "type": "Request",
+          "kind": "Button",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "title": "er_Agent_id",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "Please provide agent id",
+                  "x-ms-content-hint": "TEXT"
+                },
+                "text_1": {
+                  "title": "domainname",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "Please enter your input",
+                  "x-ms-content-hint": "TEXT"
+                }
+              },
+              "required": [
+                "text",
+                "text_1"
+              ]
+            }
+          }
+        }
+      },
+      "actions": {
+        "Get_Agent_by_Agent_ID": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "7ed317b3-15a8-49c8-a352-517c72b8f727"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "GetItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "er_agents",
+              "recordId": "@triggerBody()['text']",
+              "$select": "_er_accountid_value,er_cometid,er_branchchoice,er_departmentgrouping,er_cometid",
+              "$expand": "er_AccountId($select=_parentaccountid_value,er_mcode,_ownerid_value,_er_cometsupport1_value,_er_cometsupport2_value,_er_officeid_value)"
+            },
+            "authentication": {
+              "type": "Raw",
+              "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+            }
+          }
+        },
+        "Initialize_Agency_variable": {
+          "runAfter": {
+            "Get_Agent_by_Agent_ID": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "9c10d659-ba03-434e-8e3a-e094f1259f03"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "AgencyID",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "Initialize_MCode": {
+          "runAfter": {
+            "Initialize_Agency_variable": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "567c2a0c-6ce5-440b-8837-6a4f6047543f"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "MCode",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "Check_if_Agent_has_Comet_ID": {
+          "actions": {
+            "Check_if_agency_location_exists": {
+              "actions": {
+                "Get_Agency": {
+                  "runAfter": {
+                    "Set_MCode": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "ad85ca88-a4bf-4c85-befb-dd2ea665fa9b"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "GetItem",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "accounts",
+                      "recordId": "@variables('AgencyID')",
+                      "$select": "er_tintypecode,name,_primarycontactid_value,er_address_w9_zip,er_address_w9_state,er_tinnumber,er_agencynpn,er_mcode,er_affiliateidcode,_er_cometsupport1_value,_er_cometsupport2_value",
+                      "$expand": "primarycontactid($select=firstname,lastname,emailaddress1)"
+                    },
+                    "authentication": {
+                      "type": "Raw",
+                      "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+                    }
+                  }
+                },
+                "Parse_Result_Set_Json": {
+                  "runAfter": {
+                    "Call_Agent_Procedure": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "1f401d8d-44bd-4fa2-a530-1c845f08df07"
+                  },
+                  "type": "ParseJson",
+                  "inputs": {
+                    "content": "@outputs('Call_Agent_Procedure')?['body/resultsets']",
+                    "schema": {
+                      "type": "object",
+                      "properties": {
+                        "Table1": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "Agent_ID": {
+                                "type": "integer"
+                              },
+                              "MCode": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "Agent_ID",
+                              "MCode"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "Update_Agency": {
+                  "runAfter": {
+                    "Parse_Result_Set_Json": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "5197a504-c14e-4e8f-8580-b93f000435ed"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "UpdateOnlyRecord",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "accounts",
+                      "recordId": "@variables('AgencyID')",
+                      "item/er_mcode": "@if(equals(outputs('Get_Agency')?['body/er_mcode'],null),first(body('Parse_Result_Set_Json')?['Table1'])?['MCode'],outputs('Get_Agency')?['body/er_mcode'])"
+                    },
+                    "authentication": {
+                      "type": "Raw",
+                      "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+                    }
+                  }
+                },
+                "Update_Agent": {
+                  "runAfter": {
+                    "Update_Agency": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "d5a5a76a-9285-4e3e-a9cd-a0fb5afad0ed"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "UpdateOnlyRecord",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "er_agents",
+                      "recordId": "@triggerBody()['text']",
+                      "item/er_cometid": "@first(body('Parse_Result_Set_Json')?['Table1'])?['Agent_ID']",
+                      "item/er_mcode": "@first(body('Parse_Result_Set_Json')?['Table1'])?['MCode']"
+                    },
+                    "authentication": {
+                      "type": "Raw",
+                      "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+                    }
+                  }
+                },
+                "Get_Agents_For_Agency_Location": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "a0f2eacd-ea7d-4602-ae99-71429e264d69"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "ListRecords",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "er_agents",
+                      "$select": "er_agentid",
+                      "$filter": "_er_accountid_value eq @{outputs('Get_Agent_by_Agent_ID')?['body/_er_accountid_value']}"
+                    },
+                    "authentication": {
+                      "type": "Raw",
+                      "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+                    }
+                  }
+                },
+                "Set_Agency_ID": {
+                  "runAfter": {
+                    "Get_Agents_For_Agency_Location": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "951a502a-a9d9-492c-a082-b310c8a1ec7f"
+                  },
+                  "type": "SetVariable",
+                  "inputs": {
+                    "name": "AgencyID",
+                    "value": "@{if(equals(body('Get_Agent_by_Agent_ID')?['er_AccountId']['_parentaccountid_value'],null),body('Get_Agent_by_Agent_ID')?['er_AccountId']['accountid'],body('Get_Agent_by_Agent_ID')?['er_AccountId']['_parentaccountid_value'])}"
+                  }
+                },
+                "Set_MCode": {
+                  "runAfter": {
+                    "Set_Agency_ID": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "ead10743-9319-4d8b-968c-2d90f7efd6bb"
+                  },
+                  "type": "SetVariable",
+                  "inputs": {
+                    "name": "MCode",
+                    "value": "@{if(equals(length(outputs('Get_Agents_For_Agency_Location')?['body/value']),1),null,body('Get_Agent_by_Agent_ID')?['er_AccountId']['er_mcode'])}"
+                  }
+                },
+                "Get_Agents_By_Executive": {
+                  "runAfter": {
+                    "Get_Agent_For_Support_2": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "a5d73382-1828-428f-b27c-3677797d26f9"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "ListRecords",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "er_agents",
+                      "$select": "er_cometid",
+                      "$filter": "_er_teamoruserid_value eq @{body('Get_Agent_by_Agent_ID')?['er_AccountId']['_ownerid_value']}"
+                    },
+                    "authentication": {
+                      "type": "Raw",
+                      "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+                    }
+                  }
+                },
+                "Set_Support1_": {
+                  "runAfter": {
+                    "Get_Agency": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "776e66ef-2c00-4ff7-8f54-6c4ac25cb1bc"
+                  },
+                  "type": "SetVariable",
+                  "inputs": {
+                    "name": "Support 1",
+                    "value": "@{if(equals(body('Get_Agent_by_Agent_ID')?['er_AccountId']['_er_cometsupport1_value'],null),body('Get_Agency')?['_er_cometsupport1_value'],body('Get_Agent_by_Agent_ID')?['er_AccountId']['_er_cometsupport1_value'])}"
+                  }
+                },
+                "Set_Support2": {
+                  "runAfter": {
+                    "Set_Support1_": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "b2488710-5082-4da4-b80b-962ae59231d9"
+                  },
+                  "type": "SetVariable",
+                  "inputs": {
+                    "name": "Support 2",
+                    "value": "@{if(equals(body('Get_Agent_by_Agent_ID')?['er_AccountId']['_er_cometsupport2_value'],null),body('Get_Agency')?['_er_cometsupport2_value'],body('Get_Agent_by_Agent_ID')?['er_AccountId']['_er_cometsupport2_value'])}"
+                  }
+                },
+                "Get_Agent_for_Support_1": {
+                  "runAfter": {
+                    "Set_Support2": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "f1835617-3c3b-4c77-b929-bd60c258cf0a"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "GetItem",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "er_agents",
+                      "recordId": "@variables('Support 1')",
+                      "$select": "er_cometid"
+                    },
+                    "authentication": {
+                      "type": "Raw",
+                      "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+                    }
+                  }
+                },
+                "Get_Agent_For_Support_2": {
+                  "runAfter": {
+                    "Get_Agent_for_Support_1": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "a45c3fbf-acda-4492-b6f7-cb8387b3db4d"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "GetItem",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "er_agents",
+                      "recordId": "@variables('Support 2')",
+                      "$select": "er_cometid"
+                    },
+                    "authentication": {
+                      "type": "Raw",
+                      "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+                    }
+                  }
+                },
+                "Call_Agent_Procedure": {
+                  "runAfter": {
+                    "Check_if_Agency_has_office": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "2d4a3c4a-5239-4886-8484-e20baa438172"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_sql_1",
+                      "operationId": "ExecuteProcedure_V2",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_sql"
+                    },
+                    "parameters": {
+                      "server": "@parameters('ERCDirect Server (er_envNCSCometERCDirectSQLServerName)')",
+                      "database": "@parameters('ERCDirect Database (er_envNCSCometERCDirectSQLDatabaseName)')",
+                      "procedure": "[Crm].[usp_Set_Add_Agency]",
+                      "parameters/p_payee": "@if(equals(outputs('Get_Agency')?['body/er_tintypecode'],122210001),'A','C')",
+                      "parameters/p_agency": "@if(equals(outputs('Get_Agency')?['body/er_tintypecode'],122210001),outputs('Get_Agency')?['body/name'],null)",
+                      "parameters/p_last_nm": "@if(equals(outputs('Get_Agency')?['body/er_tintypecode'],122210000),outputs('Get_Agency')?['body/primarycontactid/lastname'],null)",
+                      "parameters/p_first_nm": "@if(equals(outputs('Get_Agency')?['body/er_tintypecode'],122210000),outputs('Get_Agency')?['body/primarycontactid/firstname'],null)",
+                      "parameters/p_zip_code": "@outputs('Get_Agency')?['body/er_address_w9_zip']",
+                      "parameters/p_state": "@outputs('Get_Agency')?['body/er_address_w9_state']",
+                      "parameters/p_email": "@outputs('Get_Agency')?['body/primarycontactid/emailaddress1']",
+                      "parameters/p_support1_agentID": "@if(equals(outputs('Get_Agent_for_Support_1')?['body/er_cometid'],null),null,int(outputs('Get_Agent_for_Support_1')?['body/er_cometid'])) ",
+                      "parameters/p_support2_agentID": "@if(equals(outputs('Get_Agent_for_Support_2')?['body/er_cometid'],null),null,int(outputs('Get_Agent_for_Support_2')?['body/er_cometid'])) ",
+                      "parameters/p_branch_id": "@outputs('Get_Agent_by_Agent_ID')?['body/er_branchchoice']",
+                      "parameters/p_affiliate_id": "@if(\r\n\tor(\r\n\t\tequals(outputs('Get_Agency')?['body/er_affiliateidcode'],null),\r\n\t\tequals(outputs('Get_Agency')?['body/er_affiliateidcode'],7)\r\n\t),\r\n\t0,outputs('Get_Agency')?['body/er_affiliateidcode']\r\n\t)",
+                      "parameters/p_MCode": "@variables('MCode')",
+                      "parameters/p_agent_npn": "@outputs('Get_Agency')?['body/er_agencynpn']",
+                      "parameters/p_location": "@if(equals(outputs('Get_Office_By_Id')?['body/er_cometlocationid'],null),null,int(outputs('Get_Office_By_Id')?['body/er_cometlocationid'])) ",
+                      "parameters/p_dept_grp_id": "@outputs('Get_Agent_by_Agent_ID')?['body/er_departmentgrouping']",
+                      "parameters/p_ad_user_name": "@triggerBody()['text_1']"
+                    },
+                    "authentication": {
+                      "type": "Raw",
+                      "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+                    }
+                  }
+                },
+                "Check_if_Agency_has_office": {
+                  "actions": {
+                    "Get_Office_By_Id": {
+                      "runAfter": {},
+                      "metadata": {
+                        "operationMetadataId": "7c64d707-506f-405d-ba46-52f93a50c2fa"
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "connectionName": "shared_commondataserviceforapps",
+                          "operationId": "GetItem",
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                        },
+                        "parameters": {
+                          "entityName": "er_offices",
+                          "recordId": "@body('Get_Agent_by_Agent_ID')?['er_AccountId']['_er_officeid_value']",
+                          "$select": "er_cometlocationid"
+                        },
+                        "authentication": {
+                          "type": "Raw",
+                          "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+                        }
+                      }
+                    }
+                  },
+                  "runAfter": {
+                    "Get_Agents_By_Executive": [
+                      "Succeeded"
+                    ]
+                  },
+                  "expression": {
+                    "not": {
+                      "equals": [
+                        "@body('Get_Agent_by_Agent_ID')?['er_AccountId']['_er_officeid_value']",
+                        "@null"
+                      ]
+                    }
+                  },
+                  "metadata": {
+                    "operationMetadataId": "702e8a64-16ef-4011-b4e4-c261a349f1df"
+                  },
+                  "type": "If"
+                }
+              },
+              "runAfter": {},
+              "else": {
+                "actions": {
+                  "Terminate": {
+                    "runAfter": {},
+                    "metadata": {
+                      "operationMetadataId": "d25aa62e-3b8a-4f62-a14b-79e9f9c7f3c0"
+                    },
+                    "type": "Terminate",
+                    "inputs": {
+                      "runStatus": "Succeeded"
+                    }
+                  }
+                }
+              },
+              "expression": {
+                "not": {
+                  "equals": [
+                    "@outputs('Get_Agent_by_Agent_ID')?['body/_er_accountid_value']",
+                    "@null"
+                  ]
+                }
+              },
+              "metadata": {
+                "operationMetadataId": "295a2957-8baf-4fac-b073-6f501538303c"
+              },
+              "type": "If"
+            }
+          },
+          "runAfter": {
+            "Initialize_Support2": [
+              "Succeeded"
+            ]
+          },
+          "else": {
+            "actions": {
+              "Terminate_with_Failure": {
+                "runAfter": {},
+                "metadata": {
+                  "operationMetadataId": "7a6ab31f-c17b-42b5-b235-d2c5500acf75"
+                },
+                "type": "Terminate",
+                "inputs": {
+                  "runStatus": "Failed",
+                  "runError": {
+                    "message": "Agent record already has a Comet Id"
+                  }
+                }
+              }
+            }
+          },
+          "expression": {
+            "equals": [
+              "@outputs('Get_Agent_by_Agent_ID')?['body/er_cometid']",
+              "@null"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "ff75fba4-a830-4d45-b68e-91ec74850811"
+          },
+          "type": "If"
+        },
+        "Initialize_Support1": {
+          "runAfter": {
+            "Initialize_MCode": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "c54a2724-cc4a-4324-b82c-e5d9a651f01e"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Support 1",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "Initialize_Support2": {
+          "runAfter": {
+            "Initialize_Support1": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "0b3702f2-c415-4592-b2fa-4a1effa84e30"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Support 2",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "Response": {
+          "runAfter": {
+            "Check_if_Agent_has_Comet_ID": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "0e6de9d1-8775-4e17-840b-3ea948ebd985"
+          },
+          "type": "Response",
+          "kind": "Http",
+          "inputs": {
+            "statusCode": 200
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

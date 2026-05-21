@@ -1,0 +1,158 @@
+"use strict";
+/// <reference types="@hsl-opic/oneviewtypes" />
+// Just declaring the colors here so that they're all in one spot with a link to coolors.co
+// https://coolors.co/a09abc-b6a6ca-d5cfe1-e1dee9-d4bebe
+let activityColors = ["#A5CE39", "#0C8FCC", "#C8DD8D", "#72BDD9", "#CCF5FA"];
+// https://coolors.co/709775-8fb996-a1cca5
+let hierarchyColors = ["#709775", "#8fb996", "#a1cca5"];
+
+var timelineConfigOpportunity = {
+  dataSources: [
+    {
+      id: "appointment",
+      entityName: "appointment",
+      startDate: "scheduledstart",
+      endDate: "scheduledend",
+      title: "subject",
+      line2: "statecode",
+      line3: "statuscode",
+      color: activityColors[0],
+      textColor: "white",
+
+      // can also specify text color
+      // textColor: 'white',
+
+      // icon can be one of two formats:
+      //  1. A string of the svg markup (great control over how it renders)
+      //  2. A path to a web resource (eg: hsl_/images/Account.ico or hsl_/images/Account.svg)
+      //  3. If not specified and the entity has a vector icon configured, that will be used.
+      //  Otherwise a default puzzle piece icon will be used.
+      icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -1 38 38">
+        <g>
+          <path 
+          d="M16.5,24.500009L19.5,24.500009 19.5,27.50001 16.5,27.50001z M10.5,24.500009L13.5,24.500009 13.5,27.50001 10.5,27.50001z M4.5000002,24.500009L7.5000002,24.500009 7.5000002,27.50001 4.5000002,27.50001z M22.5,19.500009L25.5,19.500009 25.5,22.500009 22.5,22.500009z M16.5,19.500009L19.5,19.500009 19.5,22.500009 16.5,22.500009z M10.5,19.500009L13.5,19.500009 13.5,22.500009 10.5,22.500009z M4.5000002,19.500009L7.5000002,19.500009 7.5000002,22.500009 4.5000002,22.500009z M22.5,14.500009L25.5,14.500009 25.5,17.500009 22.5,17.500009z M16.5,14.500009L19.5,14.500009 19.5,17.500009 16.5,17.500009z M10.5,14.500009L13.5,14.500009 13.5,17.500009 10.5,17.500009z M4.5000002,14.500009L7.5000002,14.500009 7.5000002,17.500009 4.5000002,17.500009z M2.0000001,12.000008L2.0000001,30.00001 28,30.00001 28,12.000008z M2.0000001,5.0000091L2.0000001,10.000007 28,10.000007 28,5.0000091 23.956969,5.0000091 23.956969,6.9310009C23.956969,7.4830005 23.509968,7.9310007 22.956969,7.9310007 22.403969,7.9310007 21.956969,7.4830005 21.956969,6.9310009L21.956969,5.0000091 7.956969,5.0000091 7.956969,6.9310009C7.956969,7.4830005 7.509969,7.9310007 6.956969,7.9310007 6.403969,7.9310007 5.956969,7.4830005 5.956969,6.9310009L5.956969,5.0000091z M6.956969,0C7.509969,0,7.956969,0.44799995,7.956969,1L7.956969,3.0000091 21.956969,3.0000091 21.956969,1C21.956969,0.44799995 22.403969,0 22.956969,0 23.509968,0 23.956969,0.44799995 23.956969,1L23.956969,3.0000091 30,3.0000091 30,32.00001 0,32.00001 0,3.0000091 5.956969,3.0000091 5.956969,1C5.956969,0.44799995,6.403969,0,6.956969,0z" />
+        </g>
+      </svg>`,
+      // This filter does not incorporate the id of the context record, so it will pull in all active appointments
+      // The next data source shows an example of how to filter records to only those related to the context record.
+      filterXml: ctx => `<filter type="and">
+        <condition attribute="regardingobjectid" operator="eq" value="${ctx.contextRecord?.id}" />
+      </filter>`,
+    },
+    {
+      id: "task",
+      entityName: "task",
+      startDate: "scheduledstart",
+      endDate: "scheduledend",
+      title: "subject",
+      line2: "ownerid",
+      color: activityColors[1],
+      textColor: "white",
+      // Here the filter is incorporating the id of the context record to include only child records
+      filterXml: ctx => `<filter type="or">
+        <condition attribute="regardingobjectid" operator="eq" value="${ctx.contextRecord?.id}" />
+      </filter>`,
+      icon: `<svg xmlns="http://www.w3.org/2000/svg" height="24" width="24" viewBox="0 0 24 24">
+        <g>
+          <path transform="translate(3.75000688433073,1) scale(0.687499426305773,0.687499426305773)" 
+          d="M19.230715,13.582051C19.486473,13.582051 19.74223,13.679799 19.937737,13.875295 20.328749,14.266287 20.328749,14.898273 19.937737,15.289266L10.30144,24.924062C10.086434,25.139058 9.8054257,25.246055 9.524417,25.246055 9.2424079,25.246055 8.9613992,25.139058 8.7463933,24.924062L5.0612794,21.239141C4.6702677,20.849149 4.6702677,20.215161 5.0612794,19.82517 5.4522916,19.434178 6.085311,19.434178 6.4753233,19.82517L9.524417,22.874106 18.523693,13.875295C18.7192,13.679799,18.974957,13.582051,19.230715,13.582051z M1.9999997,5.000026L1.9999997,30.000026 22,30.000026 22,5.000026 18.999983,5.000026 18.999983,6.8999999C18.999983,7.506,18.506983,8,17.899983,8L6.0999824,8C5.4929825,8,4.9999825,7.506,4.9999825,6.8999999L4.9999825,5.000026z M10.004982,2.0000001L9.9999829,2.9060001C9.9999829,3.507,9.5069829,3.9999999,8.8999825,3.9999999L6.9999825,3.9999999 6.9999825,6 16.999983,6 16.999983,3.9999999 15.100983,3.9999999C14.493982,3.9999999,13.999983,3.506,13.999983,2.9L14.004982,2.0000001z M9.1089822,0L14.908982,0C15.515983,0,16.009983,0.49399996,16.009983,1.0999998L16.004982,2.0000001 17.899983,2.0000001C18.469046,2,18.937912,2.4341797,18.994297,2.9877806L18.994919,3.0000258 22,3.0000258C23.103027,3.0000257,24,3.8969984,24,5.000026L24,30.000026C24,31.102992,23.103027,32.000026,22,32.000026L1.9999997,32.000026C0.89697275,32.000026,9.6849874E-08,31.102992,0,30.000026L0,5.000026C9.6849874E-08,3.8969984,0.89697275,3.0000257,1.9999997,3.0000258L5.0050469,3.0000258 5.0056673,2.9877806C5.0620528,2.4341797,5.5309201,2,6.0999824,2.0000001L8.0049821,2.0000001 8.0099822,1.0939997C8.0099822,0.49300003,8.5029822,0,9.1089822,0z" />
+        </g>
+      </svg>`,
+    },
+    {
+      id: "email",
+      entityName: "email",
+      startDate: "scheduledstart",
+      endDate: "scheduledend",
+      title: "subject",
+      line2: "statuscode",
+      line3: "prioritycode",
+      color: activityColors[1],
+      // Here the filter is incorporating the id of the context record to include only child records
+      filterXml: ctx => `<filter type="or">
+        <condition attribute="regardingobjectid" operator="eq" value="${ctx.contextRecord?.id}" />
+      </filter>`,
+      icon: `<svg xmlns="http://www.w3.org/2000/svg" height="32" width="32" viewBox="0 0 32 32">
+  <g>
+    <path id="path1" transform="rotate(0,16,16) translate(2,5.50016146649967) scale(0.874986544458361,0.874986544458361)  " fill="#000000" d="M30.000661,5.474555L15.738462,16.078987 2.0004914,5.8248076 2.0004914,17.84096 8.2976873,13.293084C8.7466915,12.969088 9.3696973,13.069087 9.6937006,13.518081 10.017703,13.966075 9.916702,14.591067 9.4696977,14.914063L2.0004914,20.30932 2.0004914,22 30.001467,22 30.001399,20.612205 22.112544,14.913875C21.665549,14.590867 21.564551,13.965851 21.887545,13.517839 22.210541,13.069828 22.835534,12.968825 23.284528,13.292833L30.001279,18.143686z M2.0004914,2.0000002L2.0004914,3.3308048 15.740462,13.584991 30.000539,2.9825973 30.000491,2.0000002z M2.0004914,0L30.000491,0C31.103518,-1.9688008E-08,32.000491,0.89700315,32.000491,2.0000002L32.000491,22C32.000491,23.103027,31.103518,24,30.000491,24L2.0004914,24C0.89746356,24,0.00049090537,23.103027,0.00049067296,22L0.00049067296,19.836464 0,19.830292 0.00049067296,19.801058 0.00049067296,2.0000002C0.00049090537,0.89700315,0.89746356,-1.9688008E-08,2.0004914,0z"/>
+  </g>
+</svg>`,
+    },
+    {
+      id: "phonecall",
+      entityName: "phonecall",
+      startDate: "scheduledstart",
+      endDate: "scheduledend",
+      // select is used to query out additional fields for use in callbacks.
+      select: ["regardingobjectid", "subject", "directioncode"],
+      // title supports specifying either a specific attribute name or a callback method to determine the title.
+      title: function (ctx) {
+        const regarding = ctx.record["regardingobjectid"];
+        const subject = ctx.record["subject"];
+        if (regarding?.name) return `${subject} regarding ${regarding.name}`;
+        else return subject;
+      },
+      line2: ctx => {
+        return ctx.record.getFormattedValue("directioncode");
+      },
+      line3: "phonenumber",
+      textColor: ctx => {
+        if (ctx.record.getFormattedValue("directioncode") === "Incoming") return "white";
+        else return "white";
+      },
+      color: ctx => {
+        return activityColors[3];
+      },
+      onMouseover: ctx => console.log("inner mouseover", ctx),
+      onMouseout: ctx => console.log("inner mouseout", ctx),
+      filterXml: ctx => `<filter type="and">
+        <condition attribute="regardingobjectid" operator="eq" value="${ctx.contextRecord?.id}" />
+      </filter>`,
+      icon: `<?xml version="1.0" encoding="utf-8"?>
+        <svg xmlns="http://www.w3.org/2000/svg" height="24" width="24" viewBox="0 0 24 24">
+          <g>
+            <path transform="translate(1.0223032206801,1) scale(0.686106375868508,0.686106375868508)" 
+            d="M7.0053101,1.698C6.5053082,1.698 5.9063072,1.8980007 5.5063057,2.2970009 4.9073029,2.8970013 3.5092964,3.8959999 3.0092945,4.5950012 -0.78671837,9.5900002 3.1092949,17.080999 9.0033188,23.074999 14.996341,29.067999 22.288369,32.364998 27.283388,29.167998L29.480396,26.969999C29.480396,26.969999,31.178403,25.271999,29.480396,23.873999L26.683386,21.077C25.584382,20.077999 24.286377,21.475999 24.286377,21.475999 24.286377,21.475999 22.48837,23.074999 21.789367,23.473999 18.592355,25.471999 15.196342,22.774999 12.299331,19.877999 9.4023199,16.882 6.8053093,13.485001 8.7033176,10.289 9.1023178,9.5900002 10.901325,7.7910004 10.901325,7.7910004 11.700329,6.8920002 11.700329,5.5939999 10.901325,4.7950001L8.5033169,2.3970013C8.1043148,1.9980011,7.6043129,1.698,7.0053101,1.698z M6.8053093,0C7.8043137,0,8.803318,0.40000153,9.5023203,1.0990009L11.899329,3.5960007C12.998334,4.6949997 13.398335,6.3929996 12.699332,7.6919994 12.599332,7.9910011 12.19933,8.6900005 11.99933,8.9899998 11.500328,9.5900002 10.401323,10.489 10.101322,11.087999 8.9033184,13.185999 10.401323,15.683 13.398335,18.679999 15.795344,21.176999 17.693351,22.275999 19.591359,22.275999 20.090361,22.275999 20.490362,22.075999 20.890364,21.875999 21.789367,21.376999 23.187372,19.978 24.086376,19.478999 24.486377,19.178999 25.08538,19.178999 25.584382,19.178999 26.583385,19.178999 27.582389,19.579 28.281392,20.277999L30.679401,22.774999C31.678405,23.773999 32.377408,25.571999 31.778405,26.670999 31.278403,27.669999 28.781394,30.066999 28.781394,30.066998 28.781394,30.066999 28.281392,30.466998 28.182391,30.665999 26.683386,31.764998 24.785379,32.064998 22.787371,32.064998 18.193353,32.064998 12.898334,29.267999 7.904314,24.272999 0.81228638,16.981 -2.0847244,9.1900005 1.61129,3.7960014 1.7112904,3.5960007 2.1102924,3.1970005 2.1102924,3.1970005 2.1102924,3.1970005 4.7073021,0.69900131 5.8063068,0.10000038 6.106308,0 6.5053082,0 6.8053093,0z" />
+          </g>
+        </svg>`,
+    },
+  ],
+
+  // Specifying an itemClick handler at this level applies to all data sources.
+  // itemClick handlers are triggered from the
+  //itemClick: (ctx) => { console.log('global click', ctx); },
+
+  // Specifying an onMouseover handler at this level applies to all data sources.
+  //onMouseover: (ctx) => console.log('global mouseover', ctx),
+
+  // Specifying an onMouseout handler at this level applies to all data sources.
+  //onMouseout: (ctx) => log('global mouseout', ctx),
+
+  // Custom buttons appear to the left of the title
+  buttons: [
+    {
+      text: "Create Appointment",
+      click: async calendarContext => {
+        await parent.Xrm.Navigation.navigateTo(
+          {
+            pageType: "entityrecord",
+            entityName: "appointment",
+          },
+          {
+            target: 2,
+            height: { value: 80, unit: "%" },
+            width: { value: 80, unit: "%" },
+            position: 1, // 1: dialog in center; 2: side
+          }
+        ).then(
+          () => {
+            calendarContext.calendar.refresh();
+          },
+          error => {
+            console.error(error);
+          }
+        );
+      },
+    },
+  ],
+};

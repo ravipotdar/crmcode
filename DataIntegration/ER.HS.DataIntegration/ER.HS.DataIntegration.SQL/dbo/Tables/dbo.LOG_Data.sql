@@ -1,0 +1,28 @@
+CREATE TABLE dbo.LOG_Data
+(
+	HeaderId				UNIQUEIDENTIFIER,
+	LogId					UNIQUEIDENTIFIER NOT NULL,
+	LogDesc					NVARCHAR(255),
+	StageTableName			NVARCHAR(255),
+	TargetEntityName		NVARCHAR(255),
+	StartTime				DATETIME,
+	EndTime					DATETIME,
+	RunTime					NVARCHAR(25),
+	RowsProcessed			BIGINT,
+	RowsInserted			BIGINT,
+	RowsUpdated				BIGINT,
+	RowsDeleted				BIGINT,
+	RowsSkipped				BIGINT,
+	RowsFailed				BIGINT,
+	RunStatus				NVARCHAR(255),
+	CreateDate				DATETIME NOT NULL DEFAULT (GETDATE()),
+	SPID					INT
+)
+GO
+
+CREATE CLUSTERED INDEX IDX_LOG_Data_MAIN ON dbo.LOG_Data
+(
+	HeaderId ASC,
+	LogId ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, FILLFACTOR = 70) ON [PRIMARY]
+GO

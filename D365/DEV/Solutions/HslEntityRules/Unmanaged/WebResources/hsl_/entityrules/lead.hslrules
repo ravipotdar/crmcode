@@ -1,0 +1,1564 @@
+{
+  "entityName": "lead",
+  "hasUnpublishedChanges": false,
+  "lastPublished": "2025-01-17T11:08:03.4466815Z",
+  "rules": [
+    {
+      "actions": [
+        {
+          "type": "SetHidden",
+          "booleanClearMode": 1,
+          "clear": true,
+          "comment": null,
+          "enabled": true,
+          "fieldSet": {
+            "attributes": [],
+            "errorIfNotFound": false,
+            "formData": {
+              "e3b6ddb7-8df0-4410-ac7b-fd32e5053d38": {
+                "attributes": [
+                  "er_brokerleadtypecode"
+                ],
+                "controls": [],
+                "sections": [],
+                "tabs": []
+              }
+            }
+          },
+          "id": "314ec079-afcc-2544-08bc-73931eb51bee",
+          "invertRule": true,
+          "priority": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": "When Lead Type Code is Broker set visible Broker Lead Type Code\nBroker\nAgency\nEmployer Group\nIndividual\nMedicare",
+      "condition": {
+        "type": "In",
+        "left": {
+          "type": "AttributeValue",
+          "attributeName": "er_leadtypecode"
+        },
+        "notIn": false,
+        "rightValues": [
+          {
+            "type": "ConstantOption",
+            "optionSetAttribute": "er_leadtypecode",
+            "optionSetEntity": "lead",
+            "value": 3
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "575256c5-2525-494a-968b-ea5bd2aaa41d",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "e3b6ddb7-8df0-4410-ac7b-fd32e5053d38"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Lead | On Update of Lead Type Code to Broker | Show Broker Lead Type Code",
+      "tags": [
+        "Lead Type Code",
+        "Broker Lead Type Code"
+      ],
+      "tracking": {
+        "createdBy": {
+          "Id": "80b54485-d7b6-ef11-b8e9-6045bd08d329",
+          "LogicalName": "systemuser",
+          "Name": "Pavani Kandanuru"
+        },
+        "createdOn": "2025-01-10T18:12:22.439Z",
+        "modifiedBy": {
+          "Id": "5dabc230-16b7-ef11-b8e9-6045bd08d329",
+          "LogicalName": "systemuser",
+          "Name": "Tyler Hadl"
+        },
+        "modifiedOn": "2025-01-14T13:21:23.4694065Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "HidePicklistOptions",
+          "attribute": "er_leadtypecode",
+          "comment": null,
+          "enabled": true,
+          "id": "6c7d8096-182d-e448-9c8f-dfac23dce092",
+          "invertRule": false,
+          "isWhitelist": true,
+          "items": [
+            1,
+            3,
+            4,
+            5,
+            6
+          ],
+          "selectedOptionBehavior": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": "Display Lead Type Code options based on the Owning Business Unit(Lead Source)",
+      "condition": {
+        "type": "In",
+        "left": {
+          "type": "AttributeValue",
+          "attributeName": "owningbusinessunit"
+        },
+        "notIn": false,
+        "rightValues": [
+          {
+            "type": "ConstantEntityReference",
+            "value": {
+              "Id": "022d1413-7fbc-ef11-b8e9-6045bd08d329",
+              "LogicalName": "businessunit",
+              "Name": "Emerson Rogers"
+            }
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "ab864dfb-03ef-d044-919f-c9d6596ed0bf",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "e3b6ddb7-8df0-4410-ac7b-fd32e5053d38"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Lead | On Update of Owning Business Unit to Emersons BU | Display related options under Lead Type Code column",
+      "tags": [
+        "Lead Type Code",
+        "Owning Business Unit"
+      ],
+      "tracking": {
+        "createdBy": {
+          "Id": "80b54485-d7b6-ef11-b8e9-6045bd08d329",
+          "LogicalName": "systemuser",
+          "Name": "Pavani Kandanuru"
+        },
+        "createdOn": "2025-01-10T18:26:53.111Z",
+        "modifiedBy": {
+          "Id": "80b54485-d7b6-ef11-b8e9-6045bd08d329",
+          "LogicalName": "systemuser",
+          "Name": "Pavani Kandanuru"
+        },
+        "modifiedOn": "2025-01-14T15:04:34.8146708Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "HidePicklistOptions",
+          "attribute": "er_leadtypecode",
+          "comment": null,
+          "enabled": true,
+          "id": "00f8feb4-c68c-3e4a-cbbc-71a3669e9ae0",
+          "invertRule": false,
+          "isWhitelist": true,
+          "items": [
+            4,
+            5,
+            7,
+            6,
+            2,
+            10
+          ],
+          "selectedOptionBehavior": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": "When Owning Business Unit is set to MBA set visible the below options\nEmployer Group\nIndividual\nMedicare\nAssociation\nCo-Broker (Acquisition)\nCo-Broker (Partnership)",
+      "condition": {
+        "type": "In",
+        "left": {
+          "type": "AttributeValue",
+          "attributeName": "owningbusinessunit"
+        },
+        "notIn": false,
+        "rightValues": [
+          {
+            "type": "ConstantEntityReference",
+            "value": {
+              "Id": "758c6c31-7fbc-ef11-b8e9-6045bd0511ab",
+              "LogicalName": "businessunit",
+              "Name": "MBA"
+            }
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "ab133cd3-ea0e-614e-718a-0b789a30b89b",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "e3b6ddb7-8df0-4410-ac7b-fd32e5053d38"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Lead | On Update of Owning Business Unit to MBA | Display related options under Lead Type Code column",
+      "tags": [
+        "Lead Type Code",
+        "Owning Business Unit"
+      ],
+      "tracking": {
+        "createdBy": {
+          "Id": "80b54485-d7b6-ef11-b8e9-6045bd08d329",
+          "LogicalName": "systemuser",
+          "Name": "Pavani Kandanuru"
+        },
+        "createdOn": "2025-01-10T18:31:11.864Z",
+        "modifiedBy": {
+          "Id": "80b54485-d7b6-ef11-b8e9-6045bd08d329",
+          "LogicalName": "systemuser",
+          "Name": "Pavani Kandanuru"
+        },
+        "modifiedOn": "2025-01-14T14:58:19.0153407Z"
+      }
+    },
+    {
+      "actions": [],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "NullCheck",
+        "left": {
+          "type": "AttributeValue",
+          "attributeName": "er_npn"
+        },
+        "notNull": true
+      },
+      "enabled": true,
+      "id": "8d97b32e-ef91-2a4d-4990-d0f8c49d9d04",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "e3b6ddb7-8df0-4410-ac7b-fd32e5053d38"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Lead | Validate NPN Number",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "createdOn": "2025-01-13T18:49:28.073Z",
+        "modifiedBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "modifiedOn": "2025-01-16T14:31:58.4396314Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "AttachEvent",
+          "actions": [
+            {
+              "type": "SetValue",
+              "attribute": "er_relationshiptypecode",
+              "value": {
+                "type": "ConstantOption",
+                "optionSetAttribute": "er_relationshiptypecode",
+                "optionSetEntity": "lead",
+                "value": 122210001
+              }
+            }
+          ],
+          "comment": null,
+          "enabled": true,
+          "id": "8cbda57f-cc48-db4d-b7a5-0e32f9ec85da",
+          "invertRule": false,
+          "triggers": [
+            {
+              "type": "ValueChanged",
+              "alwaysExecute": true,
+              "attributeName": "parentcontactid",
+              "clientSideChangesOnly": true,
+              "condition": null
+            }
+          ]
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "And",
+        "conditions": [
+          {
+            "type": "NullCheck",
+            "left": {
+              "type": "AttributeValue",
+              "attributeName": "parentcontactid"
+            },
+            "notNull": true
+          },
+          {
+            "type": "In",
+            "left": {
+              "type": "RelatedValue",
+              "attributeName": "statecode",
+              "lookupFields": [
+                "parentcontactid"
+              ]
+            },
+            "notIn": false,
+            "rightValues": [
+              {
+                "type": "ConstantOption",
+                "optionSetAttribute": "statecode",
+                "optionSetEntity": "contact",
+                "value": 0
+              }
+            ]
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "f6204766-fb21-9945-03a7-0ae06f29b2c2",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "e3b6ddb7-8df0-4410-ac7b-fd32e5053d38"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Lead | Set Relationship Type",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "createdOn": "2025-01-13T18:58:00.3524021Z",
+        "modifiedBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "modifiedOn": "2025-01-13T18:58:00.3524021Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "AttachEvent",
+          "actions": [
+            {
+              "type": "SetValue",
+              "attribute": "owningbusinessunit",
+              "value": {
+                "type": "RelatedValue",
+                "attributeName": "businessunitid",
+                "lookupFields": [
+                  "ownerid:systemuser"
+                ]
+              }
+            }
+          ],
+          "comment": null,
+          "enabled": true,
+          "id": "75bb79f5-042d-714e-c1ad-8665b40289ca",
+          "invertRule": false,
+          "triggers": [
+            {
+              "type": "OnLoad",
+              "alwaysExecute": true,
+              "condition": null,
+              "loadType": 1
+            }
+          ]
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "FormMode",
+        "formModes": [
+          1
+        ]
+      },
+      "enabled": true,
+      "id": "f8cf194a-321c-1241-7dae-21494272b07e",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "e3b6ddb7-8df0-4410-ac7b-fd32e5053d38"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Lead | OnCreate | Set Owning Business Unit",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "5dabc230-16b7-ef11-b8e9-6045bd08d329",
+          "LogicalName": "systemuser",
+          "Name": "Tyler Hadl"
+        },
+        "createdOn": "2025-01-16T04:39:48.289Z",
+        "modifiedBy": {
+          "Id": "5dabc230-16b7-ef11-b8e9-6045bd08d329",
+          "LogicalName": "systemuser",
+          "Name": "Tyler Hadl"
+        },
+        "modifiedOn": "2025-01-16T04:50:35.8309702Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "AttachEvent",
+          "actions": [
+            {
+              "type": "ShowDialog",
+              "message": {
+                "type": "ConstantString",
+                "value": "User Has System Admin"
+              },
+              "title": {
+                "type": "ConstantString",
+                "value": "Role Validation"
+              }
+            }
+          ],
+          "comment": null,
+          "enabled": true,
+          "id": "baf7e1f5-06dd-434c-fb95-dd89c0bf71e7",
+          "invertRule": false,
+          "triggers": [
+            {
+              "type": "ValueChanged",
+              "alwaysExecute": false,
+              "attributeName": "statuscode",
+              "clientSideChangesOnly": true,
+              "condition": {
+                "type": "In",
+                "left": {
+                  "type": "AttributeValue",
+                  "attributeName": "statuscode"
+                },
+                "notIn": false,
+                "rightValues": [
+                  {
+                    "type": "ConstantOption",
+                    "optionSetAttribute": "statuscode",
+                    "optionSetEntity": "lead",
+                    "value": 3
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "And",
+        "conditions": [
+          {
+            "type": "HasAnyOfRoles",
+            "invert": false,
+            "roleKeys": [
+              "627090ff-40a3-4053-8790-584edc5be201"
+            ]
+          },
+          {
+            "type": "In",
+            "left": {
+              "type": "AttributeValue",
+              "attributeName": "statuscode"
+            },
+            "notIn": false,
+            "rightValues": [
+              {
+                "type": "ConstantOption",
+                "optionSetAttribute": "statuscode",
+                "optionSetEntity": "lead",
+                "value": 3
+              }
+            ]
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "abeac50e-e7ec-984f-5eac-71974d67010d",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "e3b6ddb7-8df0-4410-ac7b-fd32e5053d38"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Lead | OnUpdate | Validate User Role for Qualifying Broker",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "createdOn": "2025-01-16T09:52:49.3126042Z",
+        "modifiedBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "modifiedOn": "2025-01-16T09:52:49.3126042Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "AttachEvent",
+          "actions": [
+            {
+              "type": "SetValue",
+              "attribute": "companyname",
+              "value": {
+                "type": "AttributeValue",
+                "attributeName": "firstname"
+              }
+            }
+          ],
+          "comment": null,
+          "enabled": true,
+          "id": "40f54ee8-374c-fd4f-7586-3a51990441e1",
+          "invertRule": false,
+          "triggers": [
+            {
+              "type": "ValueChanged",
+              "alwaysExecute": false,
+              "attributeName": "er_brokerleadtypecode",
+              "clientSideChangesOnly": true,
+              "condition": {
+                "type": "And",
+                "conditions": [
+                  {
+                    "type": "NullCheck",
+                    "left": {
+                      "type": "AttributeValue",
+                      "attributeName": "companyname"
+                    },
+                    "notNull": false
+                  },
+                  {
+                    "type": "In",
+                    "left": {
+                      "type": "AttributeValue",
+                      "attributeName": "er_leadtypecode"
+                    },
+                    "notIn": false,
+                    "rightValues": [
+                      {
+                        "type": "ConstantOption",
+                        "optionSetAttribute": "er_leadtypecode",
+                        "optionSetEntity": "lead",
+                        "value": 3
+                      }
+                    ]
+                  },
+                  {
+                    "type": "In",
+                    "left": {
+                      "type": "AttributeValue",
+                      "attributeName": "er_brokerleadtypecode"
+                    },
+                    "notIn": false,
+                    "rightValues": [
+                      {
+                        "type": "ConstantOption",
+                        "optionSetAttribute": "er_brokerleadtypecode",
+                        "optionSetEntity": "lead",
+                        "value": 1
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": "If the Company does not contain data and the lead type equal to  broker and broker lead type is new broker - Populate Company name",
+      "condition": {
+        "type": "FormMode",
+        "formModes": [
+          1,
+          2
+        ]
+      },
+      "enabled": true,
+      "id": "074874d9-e6d3-6443-e3a6-ec70592cbd70",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "e3b6ddb7-8df0-4410-ac7b-fd32e5053d38"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Lead | When Company does not contain data and Lead Type is Broker and Broker Lead Type as New Broker | Update Company Name",
+      "tags": [
+        "Broker Lead Type Code",
+        "company",
+        "Lead Type"
+      ],
+      "tracking": {
+        "createdBy": {
+          "Id": "80b54485-d7b6-ef11-b8e9-6045bd08d329",
+          "LogicalName": "systemuser",
+          "Name": "Pavani Kandanuru"
+        },
+        "createdOn": "2025-01-16T10:27:18.08Z",
+        "modifiedBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "modifiedOn": "2025-01-16T12:27:03.9357737Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "AttachEvent",
+          "actions": [
+            {
+              "type": "SetValue",
+              "attribute": "companyname",
+              "value": {
+                "type": "RelatedValue",
+                "attributeName": "name",
+                "lookupFields": [
+                  "parentaccountid"
+                ]
+              }
+            }
+          ],
+          "comment": null,
+          "enabled": true,
+          "id": "5f998928-94f9-2246-e4a2-4eca4cf994a0",
+          "invertRule": false,
+          "triggers": [
+            {
+              "type": "ValueChanged",
+              "alwaysExecute": false,
+              "attributeName": "er_brokerleadtypecode",
+              "clientSideChangesOnly": true,
+              "condition": {
+                "type": "And",
+                "conditions": [
+                  {
+                    "type": "NullCheck",
+                    "left": {
+                      "type": "AttributeValue",
+                      "attributeName": "companyname"
+                    },
+                    "notNull": false
+                  },
+                  {
+                    "type": "In",
+                    "left": {
+                      "type": "AttributeValue",
+                      "attributeName": "er_leadtypecode"
+                    },
+                    "notIn": false,
+                    "rightValues": [
+                      {
+                        "type": "ConstantOption",
+                        "optionSetAttribute": "er_leadtypecode",
+                        "optionSetEntity": "lead",
+                        "value": 3
+                      }
+                    ]
+                  },
+                  {
+                    "type": "Or",
+                    "conditions": [
+                      {
+                        "type": "In",
+                        "left": {
+                          "type": "AttributeValue",
+                          "attributeName": "er_brokerleadtypecode"
+                        },
+                        "notIn": false,
+                        "rightValues": [
+                          {
+                            "type": "ConstantOption",
+                            "optionSetAttribute": "er_brokerleadtypecode",
+                            "optionSetEntity": "lead",
+                            "value": 3
+                          }
+                        ]
+                      },
+                      {
+                        "type": "In",
+                        "left": {
+                          "type": "AttributeValue",
+                          "attributeName": "er_brokerleadtypecode"
+                        },
+                        "notIn": false,
+                        "rightValues": [
+                          {
+                            "type": "ConstantOption",
+                            "optionSetAttribute": "er_brokerleadtypecode",
+                            "optionSetEntity": "lead",
+                            "value": 2
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": "When Company does not contain data and Lead Type is Broker and Broker Lead Type is broker office or producer  Populate company with existing account information on the lead form",
+      "condition": {
+        "type": "FormMode",
+        "formModes": [
+          1,
+          2
+        ]
+      },
+      "enabled": true,
+      "id": "a8049e54-59c1-784e-8b91-cc70edf6db3c",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "e3b6ddb7-8df0-4410-ac7b-fd32e5053d38"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Lead | When Company does not contain data and Lead Type is Broker and Broker Lead Type is broker office or producer | Populate company with existing account information on the lead form",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "80b54485-d7b6-ef11-b8e9-6045bd08d329",
+          "LogicalName": "systemuser",
+          "Name": "Pavani Kandanuru"
+        },
+        "createdOn": "2025-01-16T11:04:54.129Z",
+        "modifiedBy": {
+          "Id": "80b54485-d7b6-ef11-b8e9-6045bd08d329",
+          "LogicalName": "systemuser",
+          "Name": "Pavani Kandanuru"
+        },
+        "modifiedOn": "2025-01-16T12:49:14.7240888Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "AttachEvent",
+          "actions": [
+            {
+              "type": "SetValue",
+              "attribute": "ownerid:team",
+              "value": {
+                "type": "ConstantEntityReference",
+                "value": {
+                  "Id": "41c2d44c-44d3-ef11-8eea-6045bd0511ab",
+                  "LogicalName": "team",
+                  "Name": "Medicare"
+                }
+              }
+            }
+          ],
+          "comment": null,
+          "enabled": true,
+          "id": "c7057a79-18d6-e648-0f95-23e5c5aff943",
+          "invertRule": false,
+          "triggers": [
+            {
+              "type": "OnLoad",
+              "alwaysExecute": false,
+              "condition": {
+                "type": "In",
+                "left": {
+                  "type": "AttributeValue",
+                  "attributeName": "er_interestedlobcode"
+                },
+                "notIn": false,
+                "rightValues": [
+                  {
+                    "type": "ConstantOption",
+                    "optionSetAttribute": "er_interestedlobcode",
+                    "optionSetEntity": "lead",
+                    "value": 122210002
+                  }
+                ]
+              },
+              "loadType": 3
+            },
+            {
+              "type": "ValueChanged",
+              "alwaysExecute": false,
+              "attributeName": "er_interestedlobcode",
+              "clientSideChangesOnly": true,
+              "condition": {
+                "type": "In",
+                "left": {
+                  "type": "AttributeValue",
+                  "attributeName": "er_interestedlobcode"
+                },
+                "notIn": false,
+                "rightValues": [
+                  {
+                    "type": "ConstantOption",
+                    "optionSetAttribute": "er_interestedlobcode",
+                    "optionSetEntity": "lead",
+                    "value": 122210002
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "type": "AttachEvent",
+          "actions": [
+            {
+              "type": "SetValue",
+              "attribute": "ownerid:systemuser",
+              "value": {
+                "type": "AttributeValue",
+                "attributeName": "modifiedby"
+              }
+            }
+          ],
+          "comment": null,
+          "enabled": true,
+          "id": "491e58a9-9300-cc40-339f-787e2e4f0d6c",
+          "invertRule": false,
+          "triggers": [
+            {
+              "type": "ValueChanged",
+              "alwaysExecute": false,
+              "attributeName": "er_interestedlobcode",
+              "clientSideChangesOnly": true,
+              "condition": {
+                "type": "In",
+                "left": {
+                  "type": "AttributeValue",
+                  "attributeName": "er_interestedlobcode"
+                },
+                "notIn": true,
+                "rightValues": [
+                  {
+                    "type": "ConstantOption",
+                    "optionSetAttribute": "er_interestedlobcode",
+                    "optionSetEntity": "lead",
+                    "value": 122210002
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "FormMode",
+        "formModes": [
+          1,
+          2
+        ]
+      },
+      "enabled": true,
+      "id": "a9c70cbd-2274-8d48-9098-d2593838abb4",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "e3b6ddb7-8df0-4410-ac7b-fd32e5053d38"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Lead | On Creation of Lead or On Update of LOB to Medicare | Set Owner to Medicare Team",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "80b54485-d7b6-ef11-b8e9-6045bd08d329",
+          "LogicalName": "systemuser",
+          "Name": "Pavani Kandanuru"
+        },
+        "createdOn": "2025-01-16T11:24:31.838Z",
+        "modifiedBy": {
+          "Id": "80b54485-d7b6-ef11-b8e9-6045bd08d329",
+          "LogicalName": "systemuser",
+          "Name": "Pavani Kandanuru"
+        },
+        "modifiedOn": "2025-01-16T15:57:45.4910171Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "HidePicklistOptions",
+          "attribute": "er_interestedlobsubsetcode",
+          "comment": null,
+          "enabled": true,
+          "id": "73f2b33e-0d7a-2d4d-68ac-36b35af8b170",
+          "invertRule": false,
+          "isWhitelist": true,
+          "items": [
+            122210000,
+            122210001,
+            122210002
+          ],
+          "selectedOptionBehavior": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "In",
+        "left": {
+          "type": "AttributeValue",
+          "attributeName": "er_interestedlobcode"
+        },
+        "notIn": false,
+        "rightValues": [
+          {
+            "type": "ConstantOption",
+            "optionSetAttribute": "er_interestedlobcode",
+            "optionSetEntity": "lead",
+            "value": 122210000
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "194aa796-6a77-9941-a7b8-400983869927",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "e3b6ddb7-8df0-4410-ac7b-fd32e5053d38"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Lead | Filter LOB Sub Sets for LOB = Medical",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "createdOn": "2025-01-16T14:55:35.213208Z",
+        "modifiedBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "modifiedOn": "2025-01-16T14:55:35.213208Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "HidePicklistOptions",
+          "attribute": "er_interestedlobsubsetcode",
+          "comment": null,
+          "enabled": true,
+          "id": "f8fa6406-61b5-e84f-3fb7-cb5c4daf2674",
+          "invertRule": false,
+          "isWhitelist": true,
+          "items": [
+            122210003,
+            122210004
+          ],
+          "selectedOptionBehavior": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "In",
+        "left": {
+          "type": "AttributeValue",
+          "attributeName": "er_interestedlobcode"
+        },
+        "notIn": false,
+        "rightValues": [
+          {
+            "type": "ConstantOption",
+            "optionSetAttribute": "er_interestedlobcode",
+            "optionSetEntity": "lead",
+            "value": 122210002
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "cfaecb6b-5868-f14d-a68f-12601c718de2",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "e3b6ddb7-8df0-4410-ac7b-fd32e5053d38"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Lead | Filter LOB Sub Sets for LOB = Medicare",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "createdOn": "2025-01-16T14:57:53.2375702Z",
+        "modifiedBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "modifiedOn": "2025-01-16T14:57:53.2375702Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "HidePicklistOptions",
+          "attribute": "er_interestedlobsubsetcode",
+          "comment": null,
+          "enabled": true,
+          "id": "7e872775-ff20-0c45-428d-04ed6e96e824",
+          "invertRule": false,
+          "isWhitelist": true,
+          "items": [
+            122210005,
+            122210006,
+            122210007
+          ],
+          "selectedOptionBehavior": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "In",
+        "left": {
+          "type": "AttributeValue",
+          "attributeName": "er_interestedlobcode"
+        },
+        "notIn": false,
+        "rightValues": [
+          {
+            "type": "ConstantOption",
+            "optionSetAttribute": "er_interestedlobcode",
+            "optionSetEntity": "lead",
+            "value": 122210003
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "d3e6aa51-184f-4546-e581-31894ca402e2",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "e3b6ddb7-8df0-4410-ac7b-fd32e5053d38"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Lead | Filter LOB Sub Sets for LOB = Specialty",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "createdOn": "2025-01-16T15:03:59.08345Z",
+        "modifiedBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "modifiedOn": "2025-01-16T15:03:59.08345Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "SetHidden",
+          "booleanClearMode": 1,
+          "clear": false,
+          "comment": null,
+          "enabled": true,
+          "fieldSet": {
+            "attributes": [],
+            "errorIfNotFound": false,
+            "formData": {
+              "e3b6ddb7-8df0-4410-ac7b-fd32e5053d38": {
+                "attributes": [
+                  "er_interestedlobsubsetcode"
+                ],
+                "controls": [],
+                "sections": [],
+                "tabs": []
+              }
+            }
+          },
+          "id": "909fdafe-baf1-ba4a-60b4-7bfceb9634fa",
+          "invertRule": false,
+          "priority": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "In",
+        "left": {
+          "type": "AttributeValue",
+          "attributeName": "er_interestedlobcode"
+        },
+        "notIn": false,
+        "rightValues": [
+          {
+            "type": "ConstantOption",
+            "optionSetAttribute": "er_interestedlobcode",
+            "optionSetEntity": "lead",
+            "value": 122210001
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "be8bdd58-99e9-e44c-8084-e16b34193a34",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "e3b6ddb7-8df0-4410-ac7b-fd32e5053d38"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Lead | Hide LOB Sub Set field for LOB = Ancillary",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "createdOn": "2025-01-16T15:17:02.027Z",
+        "modifiedBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "modifiedOn": "2025-01-16T16:35:04.1692773Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "SetHidden",
+          "booleanClearMode": 1,
+          "clear": true,
+          "comment": null,
+          "enabled": true,
+          "fieldSet": {
+            "attributes": [
+              "er_communicationallowedyn",
+              "er_permissiontocontactyn",
+              "er_soacapturedyn",
+              "er_soarequiredyn",
+              "er_interestedlobsubsetcode",
+              "numberofemployees"
+            ],
+            "errorIfNotFound": false,
+            "formData": {
+              "e3b6ddb7-8df0-4410-ac7b-fd32e5053d38": {
+                "attributes": [
+                  "numberofemployees"
+                ],
+                "controls": [],
+                "sections": [],
+                "tabs": []
+              }
+            }
+          },
+          "id": "af6632a3-4fa4-234e-f780-fcb299cd280f",
+          "invertRule": false,
+          "priority": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": "When the Lead Type is Broker set visible only Location and Interested LOB",
+      "condition": {
+        "type": "In",
+        "left": {
+          "type": "AttributeValue",
+          "attributeName": "er_leadtypecode"
+        },
+        "notIn": false,
+        "rightValues": [
+          {
+            "type": "ConstantOption",
+            "optionSetAttribute": "er_leadtypecode",
+            "optionSetEntity": "lead",
+            "value": 3
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "a86803ab-c0a7-f54b-7c9f-87927894e026",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "e3b6ddb7-8df0-4410-ac7b-fd32e5053d38"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Lead | On Update of Lead Type is Broker | Display related options on BPF Stages",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "80b54485-d7b6-ef11-b8e9-6045bd08d329",
+          "LogicalName": "systemuser",
+          "Name": "Pavani Kandanuru"
+        },
+        "createdOn": "2025-01-17T08:45:30.667Z",
+        "modifiedBy": {
+          "Id": "80b54485-d7b6-ef11-b8e9-6045bd08d329",
+          "LogicalName": "systemuser",
+          "Name": "Pavani Kandanuru"
+        },
+        "modifiedOn": "2025-01-17T10:35:00.8775254Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "SetHidden",
+          "booleanClearMode": 1,
+          "clear": false,
+          "comment": null,
+          "enabled": true,
+          "fieldSet": {
+            "attributes": [
+              "er_communicationallowedyn",
+              "er_permissiontocontactyn",
+              "er_soacapturedyn",
+              "er_soarequiredyn",
+              "er_interestedlobcode",
+              "er_interestedlobsubsetcode"
+            ],
+            "errorIfNotFound": false,
+            "formData": {
+              "e3b6ddb7-8df0-4410-ac7b-fd32e5053d38": {
+                "attributes": [],
+                "controls": [],
+                "sections": [],
+                "tabs": []
+              }
+            }
+          },
+          "id": "ec426255-e56e-9c43-f593-91f60326d8b4",
+          "invertRule": false,
+          "priority": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": "When Lead Type is Employer Group show only Location and Number of Employees",
+      "condition": {
+        "type": "In",
+        "left": {
+          "type": "AttributeValue",
+          "attributeName": "er_leadtypecode"
+        },
+        "notIn": false,
+        "rightValues": [
+          {
+            "type": "ConstantOption",
+            "optionSetAttribute": "er_leadtypecode",
+            "optionSetEntity": "lead",
+            "value": 4
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "d6e2c707-86ce-5d43-8e9b-b64e1920d3bd",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "e3b6ddb7-8df0-4410-ac7b-fd32e5053d38"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Lead | When Lead Type is Employer | Show Location and Number of Employees",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "80b54485-d7b6-ef11-b8e9-6045bd08d329",
+          "LogicalName": "systemuser",
+          "Name": "Pavani Kandanuru"
+        },
+        "createdOn": "2025-01-17T09:33:57.328Z",
+        "modifiedBy": {
+          "Id": "80b54485-d7b6-ef11-b8e9-6045bd08d329",
+          "LogicalName": "systemuser",
+          "Name": "Pavani Kandanuru"
+        },
+        "modifiedOn": "2025-01-17T10:23:30.7895416Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "SetHidden",
+          "booleanClearMode": 1,
+          "clear": false,
+          "comment": null,
+          "enabled": true,
+          "fieldSet": {
+            "attributes": [
+              "er_interestedlobcode",
+              "er_interestedlobsubsetcode",
+              "numberofemployees"
+            ],
+            "errorIfNotFound": false,
+            "formData": {
+              "e3b6ddb7-8df0-4410-ac7b-fd32e5053d38": {
+                "attributes": [],
+                "controls": [],
+                "sections": [],
+                "tabs": []
+              }
+            }
+          },
+          "id": "4468648c-d6cb-7040-9d8f-b9e35790cae7",
+          "invertRule": false,
+          "priority": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": "When Lead Type is Medicare | show Permission to Contact,Communication Allowed, SOA Required and SOA Captured",
+      "condition": {
+        "type": "In",
+        "left": {
+          "type": "AttributeValue",
+          "attributeName": "er_leadtypecode"
+        },
+        "notIn": false,
+        "rightValues": [
+          {
+            "type": "ConstantOption",
+            "optionSetAttribute": "er_leadtypecode",
+            "optionSetEntity": "lead",
+            "value": 6
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "c14da75f-30d2-9547-fd85-b7097d778735",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "e3b6ddb7-8df0-4410-ac7b-fd32e5053d38"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "LeadLead | When Lead Type is Medicare | show Permission to Contact,Communication Allowed, SOA Required and SOA Captured",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "80b54485-d7b6-ef11-b8e9-6045bd08d329",
+          "LogicalName": "systemuser",
+          "Name": "Pavani Kandanuru"
+        },
+        "createdOn": "2025-01-17T09:41:34.4690262Z",
+        "modifiedBy": {
+          "Id": "80b54485-d7b6-ef11-b8e9-6045bd08d329",
+          "LogicalName": "systemuser",
+          "Name": "Pavani Kandanuru"
+        },
+        "modifiedOn": "2025-01-17T09:41:34.4690262Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "SetHidden",
+          "booleanClearMode": 1,
+          "clear": false,
+          "comment": null,
+          "enabled": true,
+          "fieldSet": {
+            "attributes": [
+              "er_communicationallowedyn",
+              "er_interestedlobcode",
+              "er_interestedlobsubsetcode",
+              "er_permissiontocontactyn",
+              "er_soacapturedyn",
+              "er_soarequiredyn"
+            ],
+            "errorIfNotFound": false,
+            "formData": {
+              "e3b6ddb7-8df0-4410-ac7b-fd32e5053d38": {
+                "attributes": [],
+                "controls": [],
+                "sections": [],
+                "tabs": []
+              }
+            }
+          },
+          "id": "ffb9fc82-b888-f04c-15ab-e4b2c3c218b0",
+          "invertRule": false,
+          "priority": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": "When Lead Type is not Broker/Employer Group/Medicare | Hide all the BPF columns",
+      "condition": {
+        "type": "Or",
+        "conditions": [
+          {
+            "type": "In",
+            "left": {
+              "type": "AttributeValue",
+              "attributeName": "er_leadtypecode"
+            },
+            "notIn": true,
+            "rightValues": [
+              {
+                "type": "ConstantOption",
+                "optionSetAttribute": "er_leadtypecode",
+                "optionSetEntity": "lead",
+                "value": 3
+              }
+            ]
+          },
+          {
+            "type": "In",
+            "left": {
+              "type": "AttributeValue",
+              "attributeName": "er_leadtypecode"
+            },
+            "notIn": true,
+            "rightValues": [
+              {
+                "type": "ConstantOption",
+                "optionSetAttribute": "er_leadtypecode",
+                "optionSetEntity": "lead",
+                "value": 4
+              }
+            ]
+          },
+          {
+            "type": "In",
+            "left": {
+              "type": "AttributeValue",
+              "attributeName": "er_leadtypecode"
+            },
+            "notIn": true,
+            "rightValues": [
+              {
+                "type": "ConstantOption",
+                "optionSetAttribute": "er_leadtypecode",
+                "optionSetEntity": "lead",
+                "value": 6
+              }
+            ]
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "f0472217-4797-a447-2ca3-19dc616b7df2",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "e3b6ddb7-8df0-4410-ac7b-fd32e5053d38"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Lead | When Lead Type is not Broker/Employer Group/Medicare | Hide all the BPF columns",
+      "tags": [
+        "Lead Type"
+      ],
+      "tracking": {
+        "createdBy": {
+          "Id": "80b54485-d7b6-ef11-b8e9-6045bd08d329",
+          "LogicalName": "systemuser",
+          "Name": "Pavani Kandanuru"
+        },
+        "createdOn": "2025-01-17T10:15:03.0336009Z",
+        "modifiedBy": {
+          "Id": "80b54485-d7b6-ef11-b8e9-6045bd08d329",
+          "LogicalName": "systemuser",
+          "Name": "Pavani Kandanuru"
+        },
+        "modifiedOn": "2025-01-17T10:15:03.0336009Z"
+      }
+    }
+  ],
+  "rulesEnabledFormIds": [
+    "e3b6ddb7-8df0-4410-ac7b-fd32e5053d38"
+  ],
+  "serializationFormat": 0,
+  "showClearBooleansToNull": false,
+  "variables": [
+    {
+      "comment": null,
+      "id": "5efab74d-6bde-2049-27b3-3d1f88ccbe08",
+      "name": "Lead | NPN Length",
+      "resultType": {
+        "type": 1
+      },
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "createdOn": "2025-01-13T18:47:29.318Z",
+        "modifiedBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "modifiedOn": "2025-01-13T18:59:16.8091736Z"
+      },
+      "value": {
+        "type": "Ratio",
+        "denominator": {
+          "type": "ConstantNumber",
+          "value": 100000000.0
+        },
+        "numerator": {
+          "type": "AttributeValue",
+          "attributeName": "er_npn"
+        }
+      }
+    }
+  ],
+  "versionNumber": 6
+}

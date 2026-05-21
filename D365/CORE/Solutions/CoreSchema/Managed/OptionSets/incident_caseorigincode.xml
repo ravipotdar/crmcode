@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<optionset Name="incident_caseorigincode" localizedName="Case Origin" description="Information that specifies the source of the case information, such as Web, telephone, or email." xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <OptionSetType>picklist</OptionSetType>
+  <IsGlobal>1</IsGlobal>
+  <IntroducedVersion>6.1.0.0</IntroducedVersion>
+  <ExternalTypeName></ExternalTypeName>
+  <displaynames>
+    <displayname description="Case Origin" languagecode="1033" />
+  </displaynames>
+  <Descriptions>
+    <Description description="Information that specifies the source of the case information, such as Web, telephone, or email." languagecode="1033" />
+  </Descriptions>
+  <options>
+    <option value="122210001" IsHidden="0">
+      <labels>
+        <label description="Opportunity" languagecode="1033" />
+      </labels>
+      <Descriptions>
+        <Description description="" languagecode="1033" />
+      </Descriptions>
+    </option>
+    <option value="1" Color="#FCD116" IsHidden="0">
+      <labels>
+        <label description="Phone" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="2" Color="#00B294" IsHidden="0">
+      <labels>
+        <label description="Email" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="3" Color="#FF8C00" IsHidden="0">
+      <labels>
+        <label description="Web" languagecode="1033" />
+      </labels>
+    </option>
+  </options>
+</optionset>

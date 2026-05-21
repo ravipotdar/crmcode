@@ -1,0 +1,983 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_Account_Agency_Stage_set_02-Ready_to_Sell": {
+          "metadata": {
+            "operationMetadataId": "249261b6-feda-4220-aa7a-6a28abf368b2"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "account",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "er_agencystage",
+              "subscriptionRequest/filterexpression": "er_agencystage eq 122210003"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Initialize_variable": {
+          "runAfter": {
+            "InitializeMedicalBC1": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "4b70223c-0cd7-4cd1-afef-72bce7321142"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Email template",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "List_Email_Templates": {
+          "runAfter": {
+            "List_Users": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "53a830e0-603f-4a2a-bf8a-b214375a99bd"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "templates",
+              "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"false\">\n  <entity name=\"template\">\n    <attribute name=\"title\" />\n    <attribute name=\"templatetypecode\" />\n    <attribute name=\"ispersonal\" />\n    <attribute name=\"languagecode\" />\n    <attribute name=\"templateid\" />\n    <order attribute=\"title\" descending=\"false\" />\n    <filter type=\"and\">\n      <condition attribute=\"title\" operator=\"eq\" value=\"Agency Onboarding Complete Template\" />\n    </filter>\n  </entity>\n</fetch>",
+              "$top": 1
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Set_variable": {
+          "runAfter": {
+            "Partylist_Initialize": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "20d42597-e802-4352-9791-6098d6dd52ad"
+          },
+          "type": "SetVariable",
+          "inputs": {
+            "name": "Email template",
+            "value": "@{first(outputs('List_Email_Templates')?['body/value'])?['templateid']}"
+          }
+        },
+        "Initialize_variable_2": {
+          "runAfter": {
+            "Initialize_variable": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "5486dd00-aae4-40dd-be73-95480f822451"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Service Account",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "List_Users": {
+          "runAfter": {
+            "Initialize_variable_2": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "da1624cc-00f6-44a3-b0cc-619d04d3aec4"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "systemusers",
+              "$filter": "domainname eq 'er-d365.svcaccount@usi.com'"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Set_variable_2": {
+          "runAfter": {
+            "List_Email_Templates": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "5856d574-c51d-4a27-8abf-367b6df0d27e"
+          },
+          "type": "SetVariable",
+          "inputs": {
+            "name": "Service Account",
+            "value": "@{first(outputs('List_Users')?['body/value'])?['systemuserid']}"
+          }
+        },
+        "InitializeMedicalBC1": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "82ab15ba-e262-4bc9-ab0a-7ea7b5f6c5a5"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "MedicalBC1",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "Set_variable_3dical_BC_1": {
+          "runAfter": {
+            "Set_variable": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "6b041036-0407-424e-ae81-154c597cef2c"
+          },
+          "type": "SetVariable",
+          "inputs": {
+            "name": "MedicalBC1",
+            "value": "@{\r\nif(\r\n    empty(triggerOutputs()?['body/_er_medicalbc1_value']), \r\n    null, \r\n    if(\r\n        equals(triggerOutputs()?['body/_er_medicalbc1_type'], 'systemusers'),\r\n        concat('/systemusers(', triggerOutputs()?['body/_er_medicalbc1_value'], ')'),\r\n        concat('/teams(', triggerOutputs()?['body/_er_medicalbc1_value'], ')')\r\n    )\r\n)}"
+          }
+        },
+        "Partylist_Initialize": {
+          "runAfter": {
+            "Set_variable_2": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "5d64f272-1041-4581-bfa7-61c9133515b6"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Partylist",
+                "type": "array",
+                "value": [
+                  {
+                    "partyid_systemuser@odata.bind": "/systemusers(@{variables('Service Account')})",
+                    "participationtypemask": 1
+                  },
+                  {
+                    "partyid_systemuser@odata.bind": "/systemusers(@{triggerOutputs()?['body/_ownerid_value']})",
+                    "participationtypemask": 2
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "Validated_By": {
+          "actions": {
+            "Append_to_array_variable": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "2ba7c8b3-d3fb-4c4b-95b4-b3bd62fcf238"
+              },
+              "type": "AppendToArrayVariable",
+              "inputs": {
+                "name": "Partylist",
+                "value": {
+                  "partyid_systemuser@odata.bind": "systemusers(@{triggerOutputs()?['body/_er_validatedbyid_value']})",
+                  "participationtypemask": 3
+                }
+              }
+            }
+          },
+          "runAfter": {
+            "Set_variable_3dical_BC_1": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "not": {
+              "equals": [
+                "@triggerOutputs()?['body/_er_validatedbyid_value']",
+                "@null"
+              ]
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "b70b32b8-a5d6-4f2c-9f3d-9835ebf91746"
+          },
+          "type": "If"
+        },
+        "Vendor_Code_added_by": {
+          "actions": {
+            "Append_to_array_variable_2": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "2ba7c8b3-d3fb-4c4b-95b4-b3bd62fcf238"
+              },
+              "type": "AppendToArrayVariable",
+              "inputs": {
+                "name": "Partylist",
+                "value": {
+                  "partyid_systemuser@odata.bind": "systemusers(@{triggerOutputs()?['body/_er_er_vendorcodeaddedbyid_value']})",
+                  "participationtypemask": 3
+                }
+              }
+            }
+          },
+          "runAfter": {
+            "Validated_By": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "not": {
+              "equals": [
+                "@triggerOutputs()?['body/_er_er_vendorcodeaddedbyid_value']",
+                "@null"
+              ]
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "cc54d47c-06da-46a2-865f-252fb14c7fc9"
+          },
+          "type": "If"
+        },
+        "Vendor_Code_added_to_Comet_By": {
+          "actions": {
+            "Append_to_array_variable_3": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "2ba7c8b3-d3fb-4c4b-95b4-b3bd62fcf238"
+              },
+              "type": "AppendToArrayVariable",
+              "inputs": {
+                "name": "Partylist",
+                "value": {
+                  "partyid_systemuser@odata.bind": "systemusers(@{triggerOutputs()?['body/_er_vendorcodeaddedtocometbyid_value']})",
+                  "participationtypemask": 3
+                }
+              }
+            }
+          },
+          "runAfter": {
+            "Vendor_Code_added_by": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "not": {
+              "equals": [
+                "@triggerOutputs()?['body/_er_vendorcodeaddedtocometbyid_value']",
+                "@null"
+              ]
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "7f31af5a-46ac-4889-94da-8e0899c020ef"
+          },
+          "type": "If"
+        },
+        "Medical_BC_2": {
+          "actions": {
+            "Condition_7": {
+              "actions": {
+                "Append_to_array_variable_6": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "2ba7c8b3-d3fb-4c4b-95b4-b3bd62fcf238"
+                  },
+                  "type": "AppendToArrayVariable",
+                  "inputs": {
+                    "name": "Partylist",
+                    "value": {
+                      "partyid_systemuser@odata.bind": "systemusers(@{triggerOutputs()?['body/_er_medicalbc2_value']})",
+                      "participationtypemask": 3
+                    }
+                  }
+                }
+              },
+              "runAfter": {},
+              "else": {
+                "actions": {
+                  "Get_Teams_2": {
+                    "runAfter": {},
+                    "metadata": {
+                      "operationMetadataId": "21c6805b-2185-471d-8e5a-83aca340a0a1"
+                    },
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "host": {
+                        "connectionName": "shared_commondataserviceforapps",
+                        "operationId": "GetItem",
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                      },
+                      "parameters": {
+                        "entityName": "teams",
+                        "recordId": "@triggerOutputs()?['body/_er_medicalbc2_value']"
+                      },
+                      "authentication": "@parameters('$authentication')"
+                    }
+                  },
+                  "List_Users_of_Team_2": {
+                    "runAfter": {
+                      "Get_Teams_2": [
+                        "Succeeded"
+                      ]
+                    },
+                    "metadata": {
+                      "operationMetadataId": "6a2dd48b-2b1e-47b8-8daa-547d236c1965"
+                    },
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "host": {
+                        "connectionName": "shared_commondataserviceforapps",
+                        "operationId": "ListRecords",
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                      },
+                      "parameters": {
+                        "entityName": "systemusers",
+                        "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"true\">\n  <entity name=\"systemuser\">\n    <attribute name=\"fullname\" />\n    <attribute name=\"businessunitid\" />\n    <attribute name=\"title\" />\n    <attribute name=\"address1_telephone1\" />\n    <attribute name=\"positionid\" />\n    <attribute name=\"systemuserid\" />\n    <order attribute=\"fullname\" descending=\"false\" />\n    <link-entity name=\"teammembership\" from=\"systemuserid\" to=\"systemuserid\" visible=\"false\" intersect=\"true\">\n      <link-entity name=\"team\" from=\"teamid\" to=\"teamid\" alias=\"ab\">\n        <filter type=\"and\">\n          <condition attribute=\"teamid\" operator=\"eq\"  value=\"@{outputs('Get_Teams_2')?['body/teamid']}\" />\n        </filter>\n      </link-entity>\n    </link-entity>\n  </entity>\n</fetch>"
+                      },
+                      "authentication": "@parameters('$authentication')"
+                    }
+                  },
+                  "Apply_to_each_3": {
+                    "foreach": "@outputs('List_Users_of_Team_2')?['body/value']",
+                    "actions": {
+                      "Append_to_array_variable_7": {
+                        "runAfter": {},
+                        "metadata": {
+                          "operationMetadataId": "dbf5a7f8-6a09-4808-9e89-76799e289297"
+                        },
+                        "type": "AppendToArrayVariable",
+                        "inputs": {
+                          "name": "Partylist",
+                          "value": {
+                            "partyid_systemuser@odata.bind": "systemusers(@{items('Apply_to_each_3')?['systemuserid']})",
+                            "participationtypemask": 3
+                          }
+                        }
+                      }
+                    },
+                    "runAfter": {
+                      "List_Users_of_Team_2": [
+                        "Succeeded"
+                      ]
+                    },
+                    "metadata": {
+                      "operationMetadataId": "8cc9a4e3-17f5-4db8-86d9-b4d6bc521404"
+                    },
+                    "type": "Foreach"
+                  }
+                }
+              },
+              "expression": {
+                "equals": [
+                  "@triggerOutputs()?['body/_er_medicalbc2_value@Microsoft.Dynamics.CRM.lookuplogicalname']",
+                  "systemuser"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "1737ba58-fcec-414d-b31f-3a9a0ff9212b"
+              },
+              "type": "If"
+            }
+          },
+          "runAfter": {
+            "Medical_BC_1": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "not": {
+              "equals": [
+                "@triggerOutputs()?['body/_er_medicalbc2_value']",
+                "@null"
+              ]
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "0fef5faa-e573-4f33-aead-58e6a6019cf4"
+          },
+          "type": "If"
+        },
+        "Medical_BC_1": {
+          "actions": {
+            "Condition_5": {
+              "actions": {
+                "Append_to_array_variable_4": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "2ba7c8b3-d3fb-4c4b-95b4-b3bd62fcf238"
+                  },
+                  "type": "AppendToArrayVariable",
+                  "inputs": {
+                    "name": "Partylist",
+                    "value": {
+                      "partyid_systemuser@odata.bind": "systemusers(@{triggerOutputs()?['body/_er_medicalbc1_value']})",
+                      "participationtypemask": 3
+                    }
+                  }
+                }
+              },
+              "runAfter": {},
+              "else": {
+                "actions": {
+                  "Get_Teams": {
+                    "runAfter": {},
+                    "metadata": {
+                      "operationMetadataId": "21c6805b-2185-471d-8e5a-83aca340a0a1"
+                    },
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "host": {
+                        "connectionName": "shared_commondataserviceforapps",
+                        "operationId": "GetItem",
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                      },
+                      "parameters": {
+                        "entityName": "teams",
+                        "recordId": "@triggerOutputs()?['body/_er_medicalbc1_value']"
+                      },
+                      "authentication": "@parameters('$authentication')"
+                    }
+                  },
+                  "List_Users_of_Team": {
+                    "runAfter": {
+                      "Get_Teams": [
+                        "Succeeded"
+                      ]
+                    },
+                    "metadata": {
+                      "operationMetadataId": "6a2dd48b-2b1e-47b8-8daa-547d236c1965"
+                    },
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "host": {
+                        "connectionName": "shared_commondataserviceforapps",
+                        "operationId": "ListRecords",
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                      },
+                      "parameters": {
+                        "entityName": "systemusers",
+                        "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"true\">\n  <entity name=\"systemuser\">\n    <attribute name=\"fullname\" />\n    <attribute name=\"businessunitid\" />\n    <attribute name=\"title\" />\n    <attribute name=\"address1_telephone1\" />\n    <attribute name=\"positionid\" />\n    <attribute name=\"systemuserid\" />\n    <order attribute=\"fullname\" descending=\"false\" />\n    <link-entity name=\"teammembership\" from=\"systemuserid\" to=\"systemuserid\" visible=\"false\" intersect=\"true\">\n      <link-entity name=\"team\" from=\"teamid\" to=\"teamid\" alias=\"ab\">\n        <filter type=\"and\">\n          <condition attribute=\"teamid\" operator=\"eq\"  value=\"@{outputs('Get_Teams')?['body/teamid']}\" />\n        </filter>\n      </link-entity>\n    </link-entity>\n  </entity>\n</fetch>"
+                      },
+                      "authentication": "@parameters('$authentication')"
+                    }
+                  },
+                  "Apply_to_each": {
+                    "foreach": "@outputs('List_Users_of_Team')?['body/value']",
+                    "actions": {
+                      "Append_to_array_variable_5": {
+                        "runAfter": {},
+                        "metadata": {
+                          "operationMetadataId": "dbf5a7f8-6a09-4808-9e89-76799e289297"
+                        },
+                        "type": "AppendToArrayVariable",
+                        "inputs": {
+                          "name": "Partylist",
+                          "value": {
+                            "partyid_systemuser@odata.bind": "systemusers(@{items('Apply_to_each')?['systemuserid']})",
+                            "participationtypemask": 3
+                          }
+                        }
+                      }
+                    },
+                    "runAfter": {
+                      "List_Users_of_Team": [
+                        "Succeeded"
+                      ]
+                    },
+                    "metadata": {
+                      "operationMetadataId": "33c1a0cd-cabe-4cf0-92ff-8c5c5595706d"
+                    },
+                    "type": "Foreach"
+                  }
+                }
+              },
+              "expression": {
+                "equals": [
+                  "@triggerOutputs()?['body/_er_medicalbc1_value@Microsoft.Dynamics.CRM.lookuplogicalname']",
+                  "systemuser"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "1737ba58-fcec-414d-b31f-3a9a0ff9212b"
+              },
+              "type": "If"
+            }
+          },
+          "runAfter": {
+            "Vendor_Code_added_to_Comet_By": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "not": {
+              "equals": [
+                "@triggerOutputs()?['body/_er_medicalbc1_value']",
+                "@null"
+              ]
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "0fef5faa-e573-4f33-aead-58e6a6019cf4"
+          },
+          "type": "If"
+        },
+        "Ancillary_BC_1": {
+          "actions": {
+            "Condition_9": {
+              "actions": {
+                "Append_to_array_variable_8": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "2ba7c8b3-d3fb-4c4b-95b4-b3bd62fcf238"
+                  },
+                  "type": "AppendToArrayVariable",
+                  "inputs": {
+                    "name": "Partylist",
+                    "value": {
+                      "partyid_systemuser@odata.bind": "systemusers(@{triggerOutputs()?['body/_er_ancillarybc11id_value']})",
+                      "participationtypemask": 3
+                    }
+                  }
+                }
+              },
+              "runAfter": {},
+              "else": {
+                "actions": {
+                  "Get_Teams_3": {
+                    "runAfter": {},
+                    "metadata": {
+                      "operationMetadataId": "21c6805b-2185-471d-8e5a-83aca340a0a1"
+                    },
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "host": {
+                        "connectionName": "shared_commondataserviceforapps",
+                        "operationId": "GetItem",
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                      },
+                      "parameters": {
+                        "entityName": "teams",
+                        "recordId": "@triggerOutputs()?['body/_er_ancillarybc11id_value']"
+                      },
+                      "authentication": "@parameters('$authentication')"
+                    }
+                  },
+                  "List_Users_of_Team_3": {
+                    "runAfter": {
+                      "Get_Teams_3": [
+                        "Succeeded"
+                      ]
+                    },
+                    "metadata": {
+                      "operationMetadataId": "6a2dd48b-2b1e-47b8-8daa-547d236c1965"
+                    },
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "host": {
+                        "connectionName": "shared_commondataserviceforapps",
+                        "operationId": "ListRecords",
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                      },
+                      "parameters": {
+                        "entityName": "systemusers",
+                        "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"true\">\n  <entity name=\"systemuser\">\n    <attribute name=\"fullname\" />\n    <attribute name=\"businessunitid\" />\n    <attribute name=\"title\" />\n    <attribute name=\"address1_telephone1\" />\n    <attribute name=\"positionid\" />\n    <attribute name=\"systemuserid\" />\n    <order attribute=\"fullname\" descending=\"false\" />\n    <link-entity name=\"teammembership\" from=\"systemuserid\" to=\"systemuserid\" visible=\"false\" intersect=\"true\">\n      <link-entity name=\"team\" from=\"teamid\" to=\"teamid\" alias=\"ab\">\n        <filter type=\"and\">\n          <condition attribute=\"teamid\" operator=\"eq\"  value=\"@{outputs('Get_Teams_3')?['body/teamid']}\" />\n        </filter>\n      </link-entity>\n    </link-entity>\n  </entity>\n</fetch>"
+                      },
+                      "authentication": "@parameters('$authentication')"
+                    }
+                  },
+                  "Apply_to_each_2": {
+                    "foreach": "@outputs('List_Users_of_Team_3')?['body/value']",
+                    "actions": {
+                      "Append_to_array_variable_9": {
+                        "runAfter": {},
+                        "metadata": {
+                          "operationMetadataId": "dbf5a7f8-6a09-4808-9e89-76799e289297"
+                        },
+                        "type": "AppendToArrayVariable",
+                        "inputs": {
+                          "name": "Partylist",
+                          "value": {
+                            "partyid_systemuser@odata.bind": "systemusers(@{items('Apply_to_each_2')?['systemuserid']})",
+                            "participationtypemask": 3
+                          }
+                        }
+                      }
+                    },
+                    "runAfter": {
+                      "List_Users_of_Team_3": [
+                        "Succeeded"
+                      ]
+                    },
+                    "metadata": {
+                      "operationMetadataId": "8cc9a4e3-17f5-4db8-86d9-b4d6bc521404"
+                    },
+                    "type": "Foreach"
+                  }
+                }
+              },
+              "expression": {
+                "equals": [
+                  "@triggerOutputs()?['body/_er_ancillarybc11id_value@Microsoft.Dynamics.CRM.lookuplogicalname']",
+                  "systemuser"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "1737ba58-fcec-414d-b31f-3a9a0ff9212b"
+              },
+              "type": "If"
+            }
+          },
+          "runAfter": {
+            "Medical_BC_2": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "not": {
+              "equals": [
+                "@triggerOutputs()?['body/_er_ancillarybc11id_value']",
+                "@null"
+              ]
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "0fef5faa-e573-4f33-aead-58e6a6019cf4"
+          },
+          "type": "If"
+        },
+        "Ancillary_BC_2": {
+          "actions": {
+            "Condition_11": {
+              "actions": {
+                "Append_to_array_variable_10": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "2ba7c8b3-d3fb-4c4b-95b4-b3bd62fcf238"
+                  },
+                  "type": "AppendToArrayVariable",
+                  "inputs": {
+                    "name": "Partylist",
+                    "value": {
+                      "partyid_systemuser@odata.bind": "systemusers(@{triggerOutputs()?['body/_er_ancillarybc22id_value']})",
+                      "participationtypemask": 3
+                    }
+                  }
+                }
+              },
+              "runAfter": {},
+              "else": {
+                "actions": {
+                  "Get_Teams_4": {
+                    "runAfter": {},
+                    "metadata": {
+                      "operationMetadataId": "21c6805b-2185-471d-8e5a-83aca340a0a1"
+                    },
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "host": {
+                        "connectionName": "shared_commondataserviceforapps",
+                        "operationId": "GetItem",
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                      },
+                      "parameters": {
+                        "entityName": "teams",
+                        "recordId": "@triggerOutputs()?['body/_er_ancillarybc22id_value']"
+                      },
+                      "authentication": "@parameters('$authentication')"
+                    }
+                  },
+                  "List_Users_of_Team_4": {
+                    "runAfter": {
+                      "Get_Teams_4": [
+                        "Succeeded"
+                      ]
+                    },
+                    "metadata": {
+                      "operationMetadataId": "6a2dd48b-2b1e-47b8-8daa-547d236c1965"
+                    },
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "host": {
+                        "connectionName": "shared_commondataserviceforapps",
+                        "operationId": "ListRecords",
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                      },
+                      "parameters": {
+                        "entityName": "systemusers",
+                        "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"true\">\n  <entity name=\"systemuser\">\n    <attribute name=\"fullname\" />\n    <attribute name=\"businessunitid\" />\n    <attribute name=\"title\" />\n    <attribute name=\"address1_telephone1\" />\n    <attribute name=\"positionid\" />\n    <attribute name=\"systemuserid\" />\n    <order attribute=\"fullname\" descending=\"false\" />\n    <link-entity name=\"teammembership\" from=\"systemuserid\" to=\"systemuserid\" visible=\"false\" intersect=\"true\">\n      <link-entity name=\"team\" from=\"teamid\" to=\"teamid\" alias=\"ab\">\n        <filter type=\"and\">\n          <condition attribute=\"teamid\" operator=\"eq\"  value=\"@{outputs('Get_Teams_4')?['body/teamid']}\" />\n        </filter>\n      </link-entity>\n    </link-entity>\n  </entity>\n</fetch>"
+                      },
+                      "authentication": "@parameters('$authentication')"
+                    }
+                  },
+                  "Apply_to_each_4": {
+                    "foreach": "@outputs('List_Users_of_Team_4')?['body/value']",
+                    "actions": {
+                      "Append_to_array_variable_11": {
+                        "runAfter": {},
+                        "metadata": {
+                          "operationMetadataId": "dbf5a7f8-6a09-4808-9e89-76799e289297"
+                        },
+                        "type": "AppendToArrayVariable",
+                        "inputs": {
+                          "name": "Partylist",
+                          "value": {
+                            "partyid_systemuser@odata.bind": "systemusers(@{items('Apply_to_each_4')?['systemuserid']})",
+                            "participationtypemask": 3
+                          }
+                        }
+                      }
+                    },
+                    "runAfter": {
+                      "List_Users_of_Team_4": [
+                        "Succeeded"
+                      ]
+                    },
+                    "metadata": {
+                      "operationMetadataId": "8cc9a4e3-17f5-4db8-86d9-b4d6bc521404"
+                    },
+                    "type": "Foreach"
+                  }
+                }
+              },
+              "expression": {
+                "equals": [
+                  "@triggerOutputs()?['body/_er_ancillarybc22id_value@Microsoft.Dynamics.CRM.lookuplogicalname']",
+                  "systemuser"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "1737ba58-fcec-414d-b31f-3a9a0ff9212b"
+              },
+              "type": "If"
+            }
+          },
+          "runAfter": {
+            "Ancillary_BC_1": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "not": {
+              "equals": [
+                "@triggerOutputs()?['body/_er_ancillarybc22id_value']",
+                "@null"
+              ]
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "0fef5faa-e573-4f33-aead-58e6a6019cf4"
+          },
+          "type": "If"
+        },
+        "Speciality_BC_1": {
+          "actions": {
+            "Condition_13": {
+              "actions": {
+                "Append_to_array_variable_12": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "2ba7c8b3-d3fb-4c4b-95b4-b3bd62fcf238"
+                  },
+                  "type": "AppendToArrayVariable",
+                  "inputs": {
+                    "name": "Partylist",
+                    "value": {
+                      "partyid_systemuser@odata.bind": "systemusers(@{triggerOutputs()?['body/_er_specialtybc11id_value']})",
+                      "participationtypemask": 3
+                    }
+                  }
+                }
+              },
+              "runAfter": {},
+              "else": {
+                "actions": {
+                  "Get_Teams_5": {
+                    "runAfter": {},
+                    "metadata": {
+                      "operationMetadataId": "21c6805b-2185-471d-8e5a-83aca340a0a1"
+                    },
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "host": {
+                        "connectionName": "shared_commondataserviceforapps",
+                        "operationId": "GetItem",
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                      },
+                      "parameters": {
+                        "entityName": "teams",
+                        "recordId": "@triggerOutputs()?['body/_er_specialtybc11id_value']"
+                      },
+                      "authentication": "@parameters('$authentication')"
+                    }
+                  },
+                  "List_Users_of_Team_5": {
+                    "runAfter": {
+                      "Get_Teams_5": [
+                        "Succeeded"
+                      ]
+                    },
+                    "metadata": {
+                      "operationMetadataId": "6a2dd48b-2b1e-47b8-8daa-547d236c1965"
+                    },
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "host": {
+                        "connectionName": "shared_commondataserviceforapps",
+                        "operationId": "ListRecords",
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                      },
+                      "parameters": {
+                        "entityName": "systemusers",
+                        "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"true\">\n  <entity name=\"systemuser\">\n    <attribute name=\"fullname\" />\n    <attribute name=\"businessunitid\" />\n    <attribute name=\"title\" />\n    <attribute name=\"address1_telephone1\" />\n    <attribute name=\"positionid\" />\n    <attribute name=\"systemuserid\" />\n    <order attribute=\"fullname\" descending=\"false\" />\n    <link-entity name=\"teammembership\" from=\"systemuserid\" to=\"systemuserid\" visible=\"false\" intersect=\"true\">\n      <link-entity name=\"team\" from=\"teamid\" to=\"teamid\" alias=\"ab\">\n        <filter type=\"and\">\n          <condition attribute=\"teamid\" operator=\"eq\"  value=\"@{outputs('Get_Teams_5')?['body/teamid']}\" />\n        </filter>\n      </link-entity>\n    </link-entity>\n  </entity>\n</fetch>"
+                      },
+                      "authentication": "@parameters('$authentication')"
+                    }
+                  },
+                  "Apply_to_each_5": {
+                    "foreach": "@outputs('List_Users_of_Team_5')?['body/value']",
+                    "actions": {
+                      "Append_to_array_variable_13": {
+                        "runAfter": {},
+                        "metadata": {
+                          "operationMetadataId": "dbf5a7f8-6a09-4808-9e89-76799e289297"
+                        },
+                        "type": "AppendToArrayVariable",
+                        "inputs": {
+                          "name": "Partylist",
+                          "value": {
+                            "partyid_systemuser@odata.bind": "systemusers(@{items('Apply_to_each_5')?['systemuserid']})",
+                            "participationtypemask": 3
+                          }
+                        }
+                      }
+                    },
+                    "runAfter": {
+                      "List_Users_of_Team_5": [
+                        "Succeeded"
+                      ]
+                    },
+                    "metadata": {
+                      "operationMetadataId": "8cc9a4e3-17f5-4db8-86d9-b4d6bc521404"
+                    },
+                    "type": "Foreach"
+                  }
+                }
+              },
+              "expression": {
+                "equals": [
+                  "@triggerOutputs()?['body/_er_specialtybc11id_value@Microsoft.Dynamics.CRM.lookuplogicalname']",
+                  "systemuser"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "1737ba58-fcec-414d-b31f-3a9a0ff9212b"
+              },
+              "type": "If"
+            }
+          },
+          "runAfter": {
+            "Ancillary_BC_2": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "not": {
+              "equals": [
+                "@triggerOutputs()?['body/_er_specialtybc11id_value']",
+                "@null"
+              ]
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "0fef5faa-e573-4f33-aead-58e6a6019cf4"
+          },
+          "type": "If"
+        },
+        "Perform_an_unbound_action_8": {
+          "runAfter": {
+            "Speciality_BC_1": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "44882ff5-7d40-45f9-b940-02062adda5b0"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "PerformUnboundAction",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "actionName": "SendEmailFromTemplate",
+              "item/TemplateId": "@variables('Email template')",
+              "item/Regarding": "/accounts(@{triggerOutputs()?['body/accountid']})",
+              "item/Target": {
+                "email_activity_parties": "@variables('Partylist')",
+                "@@odata.type": "Microsoft.Dynamics.CRM.email"
+              }
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

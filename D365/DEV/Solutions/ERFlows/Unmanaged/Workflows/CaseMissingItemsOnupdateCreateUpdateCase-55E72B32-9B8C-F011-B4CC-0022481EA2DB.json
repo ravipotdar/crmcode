@@ -1,0 +1,290 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "runtimeSource": "embedded"
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "When_a_row_is_added,_modified_or_deleted": {
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "parameters": {
+              "subscriptionRequest/message": 4,
+              "subscriptionRequest/entityname": "er_casemissingitem",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "er_type, er_missingitem, er_ismissingitemreceived"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger",
+              "connectionName": "shared_commondataserviceforapps"
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "1c621ac5-8648-4a99-8141-ec507ab2ff8b"
+          }
+        }
+      },
+      "actions": {
+        "Condition": {
+          "type": "If",
+          "expression": {
+            "equals": [
+              "@triggerOutputs()?['body/er_type']",
+              2
+            ]
+          },
+          "actions": {
+            "List_Case_Missing_Items": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "entityName": "er_casemissingitems",
+                  "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"false\">\n<entity name=\"er_casemissingitem\">\n<attribute name=\"er_casemissingitemid\"/>\n<attribute name=\"er_name\"/>\n<attribute name=\"createdon\"/>\n<attribute name=\"er_missingitem\"/>\n<order attribute=\"er_name\" descending=\"false\"/>\n<filter type=\"and\">\n<condition attribute=\"er_caseid\" operator=\"eq\" value=\"@{outputs('Get_Case')?['body/incidentid']}\"/>\n<condition attribute=\"er_ismissingitemreceived\" operator=\"eq\" value=\"0\"/>\n<condition attribute=\"er_type\" operator=\"eq\" value=\"2\"/>\n</filter>\n</entity>\n</fetch>"
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "operationId": "ListRecords",
+                  "connectionName": "shared_commondataserviceforapps"
+                }
+              },
+              "metadata": {
+                "operationMetadataId": "2ade60dc-84e2-4b38-8419-66730067c97f"
+              }
+            },
+            "Apply_to_each_2": {
+              "type": "Foreach",
+              "foreach": "@outputs('List_Case_Missing_Items')?['body/value']",
+              "actions": {
+                "Compose_3": {
+                  "type": "Compose",
+                  "inputs": "@concat('•\t',items('Apply_to_each_2')?['er_missingitem'])",
+                  "metadata": {
+                    "operationMetadataId": "8bee4788-4b27-4473-a976-c3940a4444fb"
+                  }
+                },
+                "Append_to_array_variable": {
+                  "type": "AppendToArrayVariable",
+                  "inputs": {
+                    "name": "Case Missing Items Text",
+                    "value": "@outputs('Compose_3')"
+                  },
+                  "runAfter": {
+                    "Compose_3": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "e3b320fa-9a34-4d0c-a2f0-e9210fea8475"
+                  }
+                }
+              },
+              "runAfter": {
+                "List_Case_Missing_Items": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "754f827b-9814-448a-af51-dd74fe7eb768"
+              }
+            },
+            "Update_Case": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "entityName": "incidents",
+                  "recordId": "@outputs('Get_Case')?['body/incidentid']",
+                  "item/er_missingitems_minor": "@outputs('Compose')"
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "operationId": "UpdateOnlyRecord",
+                  "connectionName": "shared_commondataserviceforapps"
+                }
+              },
+              "runAfter": {
+                "Compose": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "87a05801-32aa-425d-a3d5-626abd857c27"
+              }
+            },
+            "Compose": {
+              "type": "Compose",
+              "inputs": "@join(variables('Case Missing Items Text'), decodeUriComponent('%0A'))",
+              "runAfter": {
+                "Apply_to_each_2": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "95a9ff83-334d-44cc-adde-032120fbb29d"
+              }
+            }
+          },
+          "else": {
+            "actions": {
+              "List_Case_Missing_Items_2": {
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "parameters": {
+                    "entityName": "er_casemissingitems",
+                    "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"false\">\n<entity name=\"er_casemissingitem\">\n<attribute name=\"er_casemissingitemid\"/>\n<attribute name=\"er_name\"/>\n<attribute name=\"createdon\"/>\n<attribute name=\"er_missingitem\"/>\n<order attribute=\"er_name\" descending=\"false\"/>\n<filter type=\"and\">\n<condition attribute=\"er_caseid\" operator=\"eq\" value=\"@{outputs('Get_Case')?['body/incidentid']}\"/>\n<condition attribute=\"er_ismissingitemreceived\" operator=\"eq\" value=\"0\"/>\n<condition attribute=\"er_type\" operator=\"eq\" value=\"1\"/>\n</filter>\n</entity>\n</fetch>"
+                  },
+                  "host": {
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                    "operationId": "ListRecords",
+                    "connectionName": "shared_commondataserviceforapps"
+                  }
+                },
+                "metadata": {
+                  "operationMetadataId": "2ade60dc-84e2-4b38-8419-66730067c97f"
+                }
+              },
+              "Compose_2": {
+                "type": "Compose",
+                "inputs": "@join(variables('Case Missing Items Text'), decodeUriComponent('%0A'))",
+                "runAfter": {
+                  "Apply_to_each": [
+                    "Succeeded"
+                  ]
+                },
+                "metadata": {
+                  "operationMetadataId": "95a9ff83-334d-44cc-adde-032120fbb29d"
+                }
+              },
+              "Update_Case_2": {
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "parameters": {
+                    "entityName": "incidents",
+                    "recordId": "@outputs('Get_Case')?['body/incidentid']",
+                    "item/er_missingitems_major": "@outputs('Compose_2')"
+                  },
+                  "host": {
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                    "operationId": "UpdateOnlyRecord",
+                    "connectionName": "shared_commondataserviceforapps"
+                  }
+                },
+                "runAfter": {
+                  "Compose_2": [
+                    "Succeeded"
+                  ]
+                },
+                "metadata": {
+                  "operationMetadataId": "87a05801-32aa-425d-a3d5-626abd857c27"
+                }
+              },
+              "Apply_to_each": {
+                "type": "Foreach",
+                "foreach": "@outputs('List_Case_Missing_Items_2')?['body/value']",
+                "actions": {
+                  "Compose_4": {
+                    "type": "Compose",
+                    "inputs": "@concat('•\t',items('Apply_to_each')?['er_missingitem'])",
+                    "metadata": {
+                      "operationMetadataId": "0e4919ae-9d7e-49f0-bed2-cb784ba6e9fc"
+                    }
+                  },
+                  "Append_to_array_variable_3": {
+                    "type": "AppendToArrayVariable",
+                    "inputs": {
+                      "name": "Case Missing Items Text",
+                      "value": "@outputs('Compose_4')"
+                    },
+                    "runAfter": {
+                      "Compose_4": [
+                        "Succeeded"
+                      ]
+                    },
+                    "metadata": {
+                      "operationMetadataId": "f6786ca3-006c-4ddf-9c2e-71ad69968cc7"
+                    }
+                  }
+                },
+                "runAfter": {
+                  "List_Case_Missing_Items_2": [
+                    "Succeeded"
+                  ]
+                },
+                "metadata": {
+                  "operationMetadataId": "754f827b-9814-448a-af51-dd74fe7eb768"
+                }
+              }
+            }
+          },
+          "runAfter": {
+            "Initialize_variable": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "e6e332c6-352f-452f-aaa6-fee29b2c313e"
+          }
+        },
+        "Get_Case": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "entityName": "incidents",
+              "recordId": "@triggerOutputs()?['body/_er_caseid_value']"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "operationId": "GetItem",
+              "connectionName": "shared_commondataserviceforapps"
+            }
+          },
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "e907b86a-f5fe-4098-93bf-9179681f560b"
+          }
+        },
+        "Initialize_variable": {
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Case Missing Items Text",
+                "type": "array"
+              }
+            ]
+          },
+          "runAfter": {
+            "Get_Case": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "30d2fee0-6e39-4d69-aa12-481f4ab2d681"
+          }
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

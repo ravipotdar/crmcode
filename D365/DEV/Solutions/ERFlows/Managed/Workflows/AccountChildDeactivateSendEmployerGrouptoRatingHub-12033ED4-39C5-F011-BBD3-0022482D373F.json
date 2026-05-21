@@ -1,0 +1,209 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_er-5frating-20hub-5f28b286a4a29c72d8": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_RatingHub"
+        },
+        "api": {
+          "name": "shared_er-5frating-20hub-5f28b286a4a29c72d8",
+          "logicalName": "er_5Frating-20hub"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "metadata": {
+            "operationMetadataId": "0201d4dd-a86c-4d0b-901d-d9165cb80ea1"
+          },
+          "type": "Request",
+          "kind": "Button",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "title": "AccountId",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "Please enter your input",
+                  "x-ms-content-hint": "TEXT"
+                }
+              },
+              "required": [
+                "text"
+              ]
+            }
+          }
+        }
+      },
+      "actions": {
+        "GetGroup": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "7cde1a0d-9c75-471b-8ca1-2a8288855209"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "GetItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "accounts",
+              "recordId": "@triggerBody()['text']",
+              "$select": "address1_city,createdon,er_tinnumber,modifiedon,statecode,address1_postalcode,er_employergroupname,_er_officeid_value,_er_agentid_value,er_marketsegmentsizecode,er_externalid,address1_line1,address1_line2,address1_line3,_hsl_stateid_value,_masterid_value,er_doingbusinessas,telephone1,_er_currentbroker_value,er_ratinghubgroupid,er_ratinghublastresponse,er_ratinghublastresponsedate,sic",
+              "$expand": "hsl_stateid($select=hsl_abbreviation),masterid($select=er_externalid),er_OfficeId($select=er_externalid),er_AgentId($select=er_externalid),er_CurrentBroker($select=er_externalid)"
+            },
+            "authentication": {
+              "type": "Raw",
+              "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+            }
+          }
+        },
+        "MarkGroupAsDeletedInRatingHub": {
+          "runAfter": {
+            "GetGroup": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "c3805b70-964c-41c7-8117-0ec9b20c02da"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_er-5frating-20hub-5f28b286a4a29c72d8",
+              "operationId": "update-group",
+              "apiId": ""
+            },
+            "parameters": {
+              "body/name": "delete",
+              "body/regionalOfficeId": "delete",
+              "body/sfId": "@outputs('GetGroup')?['body/er_externalid']",
+              "body/stateId": "delete",
+              "body/mergedId": "@outputs('GetGroup')?['body/masterid/er_externalid']",
+              "body/deleted": true
+            },
+            "authentication": {
+              "type": "Raw",
+              "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+            }
+          }
+        },
+        "ParseJSON-MarkGroupDeletedInRatingHub": {
+          "runAfter": {
+            "MarkGroupAsDeletedInRatingHub": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "330feb17-adc0-4859-a8c0-dcff8bb5c716"
+          },
+          "type": "ParseJson",
+          "inputs": {
+            "content": "@body('MarkGroupAsDeletedInRatingHub')",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "type": "boolean"
+                },
+                "message": {
+                  "type": "string"
+                },
+                "hubId": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "UpdateDeleteResponse": {
+          "runAfter": {
+            "ParseJSON-MarkGroupDeletedInRatingHub": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "6b9860a1-7cb0-4149-bf48-bd19d075befd"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "UpdateOnlyRecord",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "accounts",
+              "recordId": "@triggerBody()['text']",
+              "item/er_ratinghubgroupid": "@if(equals(body('ParseJSON-MarkGroupDeletedInRatingHub')?['success'], true), null, outputs('GetGroup')?['body/er_ratinghubgroupid'])",
+              "item/er_ratinghublastresponse": "@body('ParseJSON-MarkGroupDeletedInRatingHub')?['message']",
+              "item/er_ratinghublastresponsedate": "@utcNow()"
+            },
+            "authentication": {
+              "type": "Raw",
+              "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+            }
+          }
+        },
+        "RespondToParentFlow": {
+          "runAfter": {
+            "UpdateDeleteResponse": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "c74c7c2d-816d-43ac-8dcf-d4e71ada9e87"
+          },
+          "type": "Response",
+          "kind": "PowerApp",
+          "inputs": {
+            "statusCode": 200,
+            "body": {
+              "message": "Group Marked as Deleted."
+            },
+            "schema": {
+              "type": "object",
+              "properties": {
+                "message": {
+                  "title": "Message",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "outputs": {}
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

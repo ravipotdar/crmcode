@@ -1,0 +1,173 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_Email_Added_from_a_Lead": {
+          "metadata": {
+            "operationMetadataId": "0249ff7d-e3e0-4d14-93a4-eef231e3b914"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 1,
+              "subscriptionRequest/entityname": "email",
+              "subscriptionRequest/scope": 4
+            },
+            "authentication": "@parameters('$authentication')"
+          },
+          "conditions": [
+            {
+              "expression": "@equals(triggerBody()?['_regardingobjectid_type'], 'leads')"
+            }
+          ]
+        }
+      },
+      "actions": {
+        "Condition_check_Regard_Object_is_a_Lead": {
+          "actions": {
+            "Get_Lead": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "5e6717e2-ec3e-4219-86ad-90b29a6baf3f"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "GetItem",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "leads",
+                  "recordId": "@triggerOutputs()?['body/_regardingobjectid_value']"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Get_User": {
+              "runAfter": {
+                "Get_Lead": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "a80805eb-6bb9-4961-a3dc-886320f03fda"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "GetItem",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "systemusers",
+                  "recordId": "@outputs('Get_Lead')?['body/_ownerid_value']"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Condition": {
+              "actions": {
+                "Update_Initial_Outreach_of_Lead": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "1015218a-c15c-4805-bc09-9cc0353ed0bf"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "UpdateOnlyRecord",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "leads",
+                      "recordId": "@outputs('Get_Lead')?['body/leadid']",
+                      "item/er_initialoutreach": "@utcNow()"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              },
+              "runAfter": {
+                "Get_User": [
+                  "Succeeded"
+                ]
+              },
+              "expression": {
+                "and": [
+                  {
+                    "not": {
+                      "equals": [
+                        "@outputs('Get_lead')?['body/er_leadtypecode@OData.Community.Display.V1.FormattedValue']",
+                        "Medicare"
+                      ]
+                    }
+                  },
+                  {
+                    "equals": [
+                      "@outputs('Get_Lead')?['body/er_initialoutreach']",
+                      "@null"
+                    ]
+                  },
+                  {
+                    "equals": [
+                      "@outputs('Get_User')?['body/internalemailaddress']",
+                      "@triggerOutputs()?['body/sender']"
+                    ]
+                  }
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "ad4b6c64-e69c-42e9-97a9-fb8b8be78d11"
+              },
+              "type": "If"
+            }
+          },
+          "runAfter": {},
+          "expression": {
+            "equals": [
+              "@triggerOutputs()?['body/_regardingobjectid_type']",
+              "leads"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "08af37e7-24a6-41f3-b476-5638de28ce1b"
+          },
+          "type": "If"
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

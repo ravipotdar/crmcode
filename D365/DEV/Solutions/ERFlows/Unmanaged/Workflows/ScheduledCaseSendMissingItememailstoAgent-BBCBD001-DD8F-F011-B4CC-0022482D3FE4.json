@@ -1,0 +1,661 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "Recurrence": {
+          "recurrence": {
+            "frequency": "Day",
+            "interval": 1,
+            "timeZone": "Eastern Standard Time",
+            "startTime": "2025-09-12T04:30:00Z"
+          },
+          "evaluatedRecurrence": {
+            "frequency": "Day",
+            "interval": 1,
+            "timeZone": "Eastern Standard Time",
+            "startTime": "2025-09-12T04:30:00Z"
+          },
+          "metadata": {
+            "operationMetadataId": "847eaee0-65e9-4797-8458-4724e14fa697"
+          },
+          "type": "Recurrence"
+        }
+      },
+      "actions": {
+        "Condition_2": {
+          "actions": {},
+          "runAfter": {
+            "Initialize_variable_3": [
+              "Succeeded"
+            ]
+          },
+          "else": {
+            "actions": {
+              "List_Cases": {
+                "runAfter": {},
+                "metadata": {
+                  "operationMetadataId": "0f5d0e6b-8e15-48be-8474-81eff1f2f80f"
+                },
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "host": {
+                    "connectionName": "shared_commondataserviceforapps",
+                    "operationId": "ListRecords",
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                  },
+                  "parameters": {
+                    "entityName": "incidents",
+                    "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"true\">\n<entity name=\"incident\">\n<attribute name=\"title\"/>\n<attribute name=\"ticketnumber\"/>\n<attribute name=\"createdon\"/>\n<attribute name=\"incidentid\"/>\n<attribute name=\"caseorigincode\"/>\n<order attribute=\"title\" descending=\"false\"/>\n<filter type=\"and\">\n<condition attribute=\"statecode\" operator=\"eq\" value=\"0\"/>\n<condition attribute=\"er_sendnextmiemailon\" operator=\"on-or-before\" value=\"@{utcNow()}\"/>\n</filter>\n<link-entity name=\"er_casemissingitem\" from=\"er_caseid\" to=\"incidentid\" link-type=\"inner\" alias=\"ah\">\n<filter type=\"and\">\n<condition attribute=\"er_ismissingitemreceived\" operator=\"eq\" value=\"0\"/>\n</filter>\n</link-entity>\n</entity>\n</fetch>"
+                  },
+                  "authentication": "@parameters('$authentication')"
+                }
+              },
+              "Apply_to_each_3": {
+                "foreach": "@outputs('List_Cases')?['body/value']",
+                "actions": {
+                  "Get_a_Case": {
+                    "runAfter": {},
+                    "metadata": {
+                      "operationMetadataId": "461d159d-5874-47aa-91aa-14a41c1175d5"
+                    },
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "host": {
+                        "connectionName": "shared_commondataserviceforapps",
+                        "operationId": "GetItem",
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                      },
+                      "parameters": {
+                        "entityName": "incidents",
+                        "recordId": "@items('Apply_to_each_3')?['incidentid']"
+                      },
+                      "authentication": "@parameters('$authentication')"
+                    }
+                  },
+                  "Condition_7": {
+                    "actions": {
+                      "Apply_to_each_2": {
+                        "foreach": "@outputs('List_Contact_Relationship')?['body/value']",
+                        "actions": {
+                          "Condition_6": {
+                            "actions": {
+                              "Append_to_array_variable": {
+                                "runAfter": {
+                                  "Get_User": [
+                                    "Succeeded"
+                                  ]
+                                },
+                                "metadata": {
+                                  "operationMetadataId": "7c7d2cb7-b0f0-4cab-8615-89653620b67d"
+                                },
+                                "type": "AppendToArrayVariable",
+                                "inputs": {
+                                  "name": "Contact Relationship",
+                                  "value": {
+                                    "partyid_systemuser@odata.bind": "systemusers(@{outputs('Get_User')?['body/systemuserid']})",
+                                    "participationtypemask": 3
+                                  }
+                                }
+                              },
+                              "Get_a_row_by_ID_2": {
+                                "runAfter": {},
+                                "metadata": {
+                                  "operationMetadataId": "dbe9966d-6cbd-444f-8337-edcdd5fba281"
+                                },
+                                "type": "OpenApiConnection",
+                                "inputs": {
+                                  "host": {
+                                    "connectionName": "shared_commondataserviceforapps",
+                                    "operationId": "GetItem",
+                                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                  },
+                                  "parameters": {
+                                    "entityName": "er_contactrelationships",
+                                    "recordId": "@items('Apply_to_each_2')?['er_contactrelationshipid']"
+                                  },
+                                  "authentication": "@parameters('$authentication')"
+                                }
+                              },
+                              "Get_User": {
+                                "runAfter": {
+                                  "Get_a_row_by_ID_2": [
+                                    "Succeeded"
+                                  ]
+                                },
+                                "metadata": {
+                                  "operationMetadataId": "3a9cb7cf-fcac-48ab-a5d9-93a2f54674b1"
+                                },
+                                "type": "OpenApiConnection",
+                                "inputs": {
+                                  "host": {
+                                    "connectionName": "shared_commondataserviceforapps",
+                                    "operationId": "GetItem",
+                                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                  },
+                                  "parameters": {
+                                    "entityName": "systemusers",
+                                    "recordId": "@items('Apply_to_each_2')?['_er_relatedcontactoruserid_value']"
+                                  },
+                                  "authentication": "@parameters('$authentication')"
+                                }
+                              }
+                            },
+                            "runAfter": {},
+                            "else": {
+                              "actions": {
+                                "Append_to_array_variable_2": {
+                                  "runAfter": {
+                                    "Get_Contact": [
+                                      "Succeeded"
+                                    ]
+                                  },
+                                  "metadata": {
+                                    "operationMetadataId": "4425ec6a-558a-4df7-bc01-37fb1c19bb14"
+                                  },
+                                  "type": "AppendToArrayVariable",
+                                  "inputs": {
+                                    "name": "Contact Relationship",
+                                    "value": {
+                                      "partyid_contact@odata.bind": "contacts(@{outputs('Get_Contact')?['body/contactid']})",
+                                      "participationtypemask": 3
+                                    }
+                                  }
+                                },
+                                "Get_a_row_by_ID": {
+                                  "runAfter": {},
+                                  "metadata": {
+                                    "operationMetadataId": "9475b1cc-e084-470c-9b44-579e0e44ad4f"
+                                  },
+                                  "type": "OpenApiConnection",
+                                  "inputs": {
+                                    "host": {
+                                      "connectionName": "shared_commondataserviceforapps",
+                                      "operationId": "GetItem",
+                                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                    },
+                                    "parameters": {
+                                      "entityName": "er_contactrelationships",
+                                      "recordId": "@items('Apply_to_each_2')?['er_contactrelationshipid']"
+                                    },
+                                    "authentication": "@parameters('$authentication')"
+                                  }
+                                },
+                                "Get_Contact": {
+                                  "runAfter": {
+                                    "Get_a_row_by_ID": [
+                                      "Succeeded"
+                                    ]
+                                  },
+                                  "metadata": {
+                                    "operationMetadataId": "51eeeb55-1859-4422-8ba8-0a483a6aace9"
+                                  },
+                                  "type": "OpenApiConnection",
+                                  "inputs": {
+                                    "host": {
+                                      "connectionName": "shared_commondataserviceforapps",
+                                      "operationId": "GetItem",
+                                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                    },
+                                    "parameters": {
+                                      "entityName": "contacts",
+                                      "recordId": "@outputs('Get_a_row_by_ID')?['body/_er_relatedcontactoruserid_value']"
+                                    },
+                                    "authentication": "@parameters('$authentication')"
+                                  }
+                                }
+                              }
+                            },
+                            "expression": {
+                              "equals": [
+                                "@items('Apply_to_each_2')?['_er_relatedcontactoruserid_value@Microsoft.Dynamics.CRM.lookuplogicalname']",
+                                "systemuser"
+                              ]
+                            },
+                            "metadata": {
+                              "operationMetadataId": "170f0e5f-723b-4732-a674-c3dd16d9b668"
+                            },
+                            "type": "If"
+                          }
+                        },
+                        "runAfter": {},
+                        "metadata": {
+                          "operationMetadataId": "ccc64fd9-4ac5-4cd6-b6d6-bff9cc3c9cc4"
+                        },
+                        "type": "Foreach"
+                      },
+                      "Condition_5": {
+                        "actions": {
+                          "Condition_3": {
+                            "actions": {
+                              "Perform_an_unbound_action_2": {
+                                "runAfter": {},
+                                "metadata": {
+                                  "operationMetadataId": "275ea07b-1006-4f3f-960c-3c605df5310a"
+                                },
+                                "type": "OpenApiConnection",
+                                "inputs": {
+                                  "host": {
+                                    "connectionName": "shared_commondataserviceforapps",
+                                    "operationId": "PerformUnboundAction",
+                                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                  },
+                                  "parameters": {
+                                    "actionName": "SendEmailFromTemplate",
+                                    "item/TemplateId": "@variables('Missing Major Items')",
+                                    "item/Regarding": "incidents(@{items('Apply_to_each_3')?['incidentid']})",
+                                    "item/Target": {
+                                      "email_activity_parties": "@variables('Contact Relationship')",
+                                      "@@odata.type": "Microsoft.Dynamics.CRM.email"
+                                    }
+                                  },
+                                  "authentication": "@parameters('$authentication')"
+                                }
+                              }
+                            },
+                            "runAfter": {
+                              "Set_variable_3": [
+                                "Succeeded"
+                              ]
+                            },
+                            "expression": {
+                              "not": {
+                                "equals": [
+                                  "@outputs('Get_a_Case')?['body/er_missingitems_major']",
+                                  "@null"
+                                ]
+                              }
+                            },
+                            "metadata": {
+                              "operationMetadataId": "803ccdb1-8193-422b-bfaf-2d7c8a8674e1"
+                            },
+                            "type": "If"
+                          },
+                          "List_Email_Templates_4": {
+                            "runAfter": {
+                              "Compose_2": [
+                                "Succeeded"
+                              ]
+                            },
+                            "metadata": {
+                              "operationMetadataId": "9e86f1a3-8a68-40d3-9fe7-f16901d49f88"
+                            },
+                            "type": "OpenApiConnection",
+                            "inputs": {
+                              "host": {
+                                "connectionName": "shared_commondataserviceforapps",
+                                "operationId": "ListRecords",
+                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                              },
+                              "parameters": {
+                                "entityName": "templates",
+                                "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"false\">\n<entity name=\"template\">\n<attribute name=\"title\"/>\n<attribute name=\"templatetypecode\"/>\n<attribute name=\"ispersonal\"/>\n<attribute name=\"languagecode\"/>\n<attribute name=\"templateid\"/>\n<order attribute=\"title\" descending=\"false\"/>\n<filter type=\"and\">\n<condition attribute=\"title\" operator=\"like\" value=\"%CI: 2b Scrubbing Notification - Scrubbing Application - Minor Missing Items%\"/>\n</filter>\n</entity>\n</fetch>"
+                              },
+                              "authentication": "@parameters('$authentication')"
+                            }
+                          },
+                          "Compose_2": {
+                            "runAfter": {},
+                            "metadata": {
+                              "operationMetadataId": "5169e9e4-cc2b-4de1-9b3f-e32260473814"
+                            },
+                            "type": "Compose",
+                            "inputs": "@outputs('Get_Agent')?['body/emailaddress1']"
+                          },
+                          "List_Email_Templates": {
+                            "runAfter": {
+                              "Compose_2": [
+                                "Succeeded"
+                              ]
+                            },
+                            "metadata": {
+                              "operationMetadataId": "9e86f1a3-8a68-40d3-9fe7-f16901d49f88"
+                            },
+                            "type": "OpenApiConnection",
+                            "inputs": {
+                              "host": {
+                                "connectionName": "shared_commondataserviceforapps",
+                                "operationId": "ListRecords",
+                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                              },
+                              "parameters": {
+                                "entityName": "templates",
+                                "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"false\">\n<entity name=\"template\">\n<attribute name=\"title\"/>\n<attribute name=\"templatetypecode\"/>\n<attribute name=\"ispersonal\"/>\n<attribute name=\"languagecode\"/>\n<attribute name=\"templateid\"/>\n<order attribute=\"title\" descending=\"false\"/>\n<filter type=\"and\">\n<condition attribute=\"title\" operator=\"like\" value=\"%CI: 2a Scrubbing Notification - Scrubbing Application - Major Missing Items%\"/>\n</filter>\n</entity>\n</fetch>"
+                              },
+                              "authentication": "@parameters('$authentication')"
+                            }
+                          },
+                          "Condition": {
+                            "actions": {
+                              "Perform_an_unbound_action": {
+                                "runAfter": {},
+                                "metadata": {
+                                  "operationMetadataId": "275ea07b-1006-4f3f-960c-3c605df5310a"
+                                },
+                                "type": "OpenApiConnection",
+                                "inputs": {
+                                  "host": {
+                                    "connectionName": "shared_commondataserviceforapps",
+                                    "operationId": "PerformUnboundAction",
+                                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                  },
+                                  "parameters": {
+                                    "actionName": "SendEmailFromTemplate",
+                                    "item/TemplateId": "@variables('Template')",
+                                    "item/Regarding": "incidents(@{items('Apply_to_each_3')?['incidentid']})",
+                                    "item/Target": {
+                                      "email_activity_parties": "@variables('Contact Relationship')",
+                                      "@@odata.type": "Microsoft.Dynamics.CRM.email"
+                                    }
+                                  },
+                                  "authentication": "@parameters('$authentication')"
+                                }
+                              }
+                            },
+                            "runAfter": {
+                              "Set_variable": [
+                                "Succeeded"
+                              ]
+                            },
+                            "expression": {
+                              "not": {
+                                "equals": [
+                                  "@outputs('Get_a_Case')?['body/er_missingitems_minor']",
+                                  "@null"
+                                ]
+                              }
+                            },
+                            "metadata": {
+                              "operationMetadataId": "14030d3c-88a8-4586-9033-62e098191ec3"
+                            },
+                            "type": "If"
+                          },
+                          "Set_variable": {
+                            "runAfter": {
+                              "List_Email_Templates_4": [
+                                "Succeeded"
+                              ]
+                            },
+                            "metadata": {
+                              "operationMetadataId": "03f301a4-94bb-41fb-b3ed-3a182088a82e"
+                            },
+                            "type": "SetVariable",
+                            "inputs": {
+                              "name": "Template",
+                              "value": "@{first(outputs('List_Email_Templates_4')?['body/value'])?['templateid']}"
+                            }
+                          },
+                          "Set_variable_3": {
+                            "runAfter": {
+                              "List_Email_Templates": [
+                                "Succeeded"
+                              ]
+                            },
+                            "metadata": {
+                              "operationMetadataId": "03f301a4-94bb-41fb-b3ed-3a182088a82e"
+                            },
+                            "type": "SetVariable",
+                            "inputs": {
+                              "name": "Missing Major Items",
+                              "value": "@{first(outputs('List_Email_Templates')?['body/value'])?['templateid']}"
+                            }
+                          }
+                        },
+                        "runAfter": {
+                          "Apply_to_each_2": [
+                            "Succeeded"
+                          ]
+                        },
+                        "expression": {
+                          "not": {
+                            "equals": [
+                              "@outputs('Get_Agent')?['body/emailaddress1']",
+                              "@null"
+                            ]
+                          }
+                        },
+                        "metadata": {
+                          "operationMetadataId": "38f2a282-83a2-45c3-aded-a2dacb596562"
+                        },
+                        "type": "If"
+                      }
+                    },
+                    "runAfter": {
+                      "Append_to_array_variable_4": [
+                        "Succeeded"
+                      ]
+                    },
+                    "expression": {
+                      "not": {
+                        "equals": [
+                          "@outputs('Get_a_Case')?['body/_er_agentid_value']",
+                          "@null"
+                        ]
+                      }
+                    },
+                    "metadata": {
+                      "operationMetadataId": "fd5ea6d7-b2f7-4ff0-8d4b-ce97480e2708"
+                    },
+                    "type": "If"
+                  },
+                  "List_Contact_Relationship": {
+                    "runAfter": {
+                      "Get_Agent": [
+                        "Succeeded"
+                      ]
+                    },
+                    "metadata": {
+                      "operationMetadataId": "27119640-2cb5-4e49-ac91-07e8953885db"
+                    },
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "host": {
+                        "connectionName": "shared_commondataserviceforapps",
+                        "operationId": "ListRecords",
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                      },
+                      "parameters": {
+                        "entityName": "er_contactrelationships",
+                        "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"false\">\n  <entity name=\"er_contactrelationship\">\n    <attribute name=\"er_contactrelationshipid\" />\n    <attribute name=\"er_relatedcontactoruserid\" />\n    <attribute name=\"er_name\" />\n    <attribute name=\"createdon\" />\n    <order attribute=\"er_name\" descending=\"false\" />\n    <filter type=\"and\">\n      <condition attribute=\"er_parentcontactid\" operator=\"eq\" value=\"@{outputs('Get_Agent')?['body/contactid']}\" />\n      <condition attribute=\"er_contactrelationshiptypecode\" operator=\"eq\" value=\"122210002\" />\n    </filter>\n  </entity>\n</fetch>"
+                      },
+                      "authentication": "@parameters('$authentication')"
+                    }
+                  },
+                  "Get_Agent": {
+                    "runAfter": {
+                      "Get_a_Case": [
+                        "Succeeded"
+                      ]
+                    },
+                    "metadata": {
+                      "operationMetadataId": "12ba88c0-9640-48fb-9b6c-43226590750c"
+                    },
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "host": {
+                        "connectionName": "shared_commondataserviceforapps",
+                        "operationId": "GetItem",
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                      },
+                      "parameters": {
+                        "entityName": "contacts",
+                        "recordId": "@outputs('Get_a_Case')?['body/_er_agentid_value']"
+                      },
+                      "authentication": "@parameters('$authentication')"
+                    }
+                  },
+                  "Append_to_array_variable_4": {
+                    "runAfter": {
+                      "List_Contact_Relationship": [
+                        "Succeeded"
+                      ]
+                    },
+                    "metadata": {
+                      "operationMetadataId": "d2be7dc3-079b-4fce-9770-696aba5c8506"
+                    },
+                    "type": "AppendToArrayVariable",
+                    "inputs": {
+                      "name": "Contact Relationship",
+                      "value": {
+                        "partyid_contact@odata.bind": "/contacts(@{outputs('Get_Agent')?['body/contactid']})",
+                        "participationtypemask": 2
+                      }
+                    }
+                  }
+                },
+                "runAfter": {
+                  "List_Cases": [
+                    "Succeeded"
+                  ]
+                },
+                "metadata": {
+                  "operationMetadataId": "8fbe8103-c4ea-4877-8683-bd17673aaab0"
+                },
+                "type": "Foreach"
+              }
+            }
+          },
+          "expression": {
+            "and": [
+              {
+                "equals": [
+                  "@dayOfWeek(utcNow())",
+                  0
+                ]
+              },
+              {
+                "equals": [
+                  "@dayOfWeek(utcNow())",
+                  6
+                ]
+              }
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "0cffb504-8dce-43c7-848f-4d89b2a28289"
+          },
+          "type": "If"
+        },
+        "Compose": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "5d1f8289-6d78-446c-b7e7-d28b3ab663a2"
+          },
+          "type": "Compose",
+          "inputs": "@dayOfWeek(utcNow())"
+        },
+        "Initialize_variable": {
+          "runAfter": {
+            "Compose": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "ad5601bc-7e78-49bc-b08f-9d6653df188b"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Template",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "Initialize_variable_2": {
+          "runAfter": {
+            "Initialize_variable": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "7ec4f5a6-3807-43ee-95b3-dcb8d3e2afe2"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Missing Major Items",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "Initialize_variable_3": {
+          "runAfter": {
+            "List_Users_-_SVC_Account": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "b3c3623d-44ce-4abc-ada7-f2cdd6bbf95b"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Contact Relationship",
+                "type": "array",
+                "value": [
+                  {
+                    "partyid_systemuser@odata.bind": "/systemusers(@{first(outputs('List_Users_-_SVC_Account')?['body/value'])?['systemuserid']})",
+                    "participationtypemask": 1
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "List_Users_-_SVC_Account": {
+          "runAfter": {
+            "Initialize_variable_2": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "ca974f84-00bf-45e9-9676-837cc803a98f"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "systemusers",
+              "$filter": "domainname eq 'er-d365.svcaccount@usi.com'",
+              "$top": 1
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

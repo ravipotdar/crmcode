@@ -1,0 +1,264 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_67800"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_a_row_is_added,_modified_or_deleted": {
+          "metadata": {
+            "operationMetadataId": "34cc0b2c-be76-4ba5-9047-daa2978d34ce"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 4,
+              "subscriptionRequest/entityname": "account",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "er_association",
+              "subscriptionRequest/filterexpression": "_er_association_value ne null"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Get_Account": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "fe1be96d-ec70-48cf-a4c9-63523882d71f"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "GetItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "accounts",
+              "recordId": "@triggerOutputs()?['body/accountid']",
+              "$expand": "er_Association($select=name)"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "List_Account_Association_match": {
+          "runAfter": {
+            "Get_Account": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "fc3024de-440a-4a0d-b9bb-bd2267f22516"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "er_accountassociations",
+              "fetchXml": "<fetch version=\"1.0\" mapping=\"logical\" distinct=\"true\">\n<entity name=\"er_accountassociation\">\n<attribute name=\"er_name\"/>\n<attribute name=\"er_accountassociationid\"/>\n<attribute name=\"er_accountid\"/>\n<attribute name=\"er_isprimary\"/>\n<attribute name=\"er_associationid\"/>\n<attribute name=\"statecode\"/>\n<order attribute=\"er_isprimary\" descending=\"true\"/>\n<order attribute=\"er_associationid\" descending=\"false\"/>\n<filter type=\"and\">\n<condition attribute=\"statecode\" operator=\"eq\" value=\"0\"/>\n<condition attribute=\"er_accountid\" operator=\"eq\" value=\"@{outputs('Get_Account')?['body/accountid']}\" uitype=\"account\"/>\n<condition attribute=\"er_associationid\" operator=\"eq\" value=\"@{outputs('Get_Account')?['body/_er_association_value']}\" uitype=\"account\"/>\n</filter>\n</entity>\n</fetch>",
+              "$top": 1
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Condition_List_Returns_a_Matching_Account_Association": {
+          "actions": {
+            "Apply_to_each": {
+              "foreach": "@outputs('List_Account_Association_match')?['body/value']",
+              "actions": {
+                "Condition_Check_if_Returned_record_is_Primary_Yes": {
+                  "actions": {
+                    "Update_Account_Association_is_Primary_to_Yes": {
+                      "runAfter": {},
+                      "metadata": {
+                        "operationMetadataId": "406031e3-dcb5-41b2-b4b3-9a0159489c3c"
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "connectionName": "shared_commondataserviceforapps",
+                          "operationId": "UpdateOnlyRecord",
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                        },
+                        "parameters": {
+                          "entityName": "er_accountassociations",
+                          "recordId": "@items('Apply_to_each')?['er_accountassociationid']",
+                          "item/er_isprimary": true
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      }
+                    }
+                  },
+                  "runAfter": {},
+                  "expression": {
+                    "not": {
+                      "equals": [
+                        "@items('Apply_to_each')?['er_isprimary']",
+                        true
+                      ]
+                    }
+                  },
+                  "metadata": {
+                    "operationMetadataId": "9397ea60-c2da-47bf-ba75-4cfb76be3865"
+                  },
+                  "type": "If"
+                }
+              },
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "c106628c-2782-4b14-abe4-0db19baf26ac"
+              },
+              "type": "Foreach"
+            }
+          },
+          "runAfter": {
+            "List_Account_Association_match": [
+              "Succeeded"
+            ]
+          },
+          "else": {
+            "actions": {
+              "Create_Account_Association_and_set_Is_Primary_Yes": {
+                "runAfter": {},
+                "metadata": {
+                  "operationMetadataId": "2491b81e-607a-4c43-9190-ef60e3c81384"
+                },
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "host": {
+                    "connectionName": "shared_commondataserviceforapps",
+                    "operationId": "CreateRecord",
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                  },
+                  "parameters": {
+                    "entityName": "er_accountassociations",
+                    "item/er_accountid@odata.bind": "accounts(@{outputs('Get_Account')?['body/accountid']})",
+                    "item/er_associationid@odata.bind": "accounts(@{outputs('Get_Account')?['body/_er_association_value']})",
+                    "item/er_name": "@outputs('Get_Account')?['body/er_association/name']",
+                    "item/er_isprimary": true
+                  },
+                  "authentication": "@parameters('$authentication')"
+                }
+              }
+            }
+          },
+          "expression": {
+            "greater": [
+              "@length(outputs('List_Account_Association_match')?['body/value'])",
+              0
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "bb6fb694-8eb5-4ab9-a11c-08ae6c25c6be"
+          },
+          "type": "If"
+        },
+        "List_Other_Account_Associations_with_Is_Primary_Yes": {
+          "runAfter": {
+            "Condition_List_Returns_a_Matching_Account_Association": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "f85bd7fa-5f62-4bfb-8789-b3c068170f6f"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "er_accountassociations",
+              "fetchXml": "<fetch version=\"1.0\" mapping=\"logical\" distinct=\"true\">\n<entity name=\"er_accountassociation\">\n<attribute name=\"er_name\"/>\n<attribute name=\"er_accountassociationid\"/>\n<attribute name=\"er_accountid\"/>\n<attribute name=\"er_isprimary\"/>\n<attribute name=\"er_associationid\"/>\n<attribute name=\"statecode\"/>\n<order attribute=\"er_isprimary\" descending=\"true\"/>\n<order attribute=\"er_associationid\" descending=\"false\"/>\n<filter type=\"and\">\n<condition attribute=\"statecode\" operator=\"eq\" value=\"0\"/>\n<condition attribute=\"er_accountid\" operator=\"eq\" value=\"@{outputs('Get_Account')?['body/accountid']}\" uitype=\"account\"/>\n<condition attribute=\"er_associationid\" operator=\"ne\" value=\"@{outputs('Get_Account')?['body/_er_association_value']}\" uitype=\"account\"/>\n<condition attribute=\"er_isprimary\" operator=\"eq\" value=\"1\"/>\n</filter>\n</entity>\n</fetch>"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Condition_List_Returns_Other_Account_Associations_with_Is_Primary_Yes": {
+          "actions": {
+            "Apply_to_each_Set_Is_Primary_to_No": {
+              "foreach": "@outputs('List_Other_Account_Associations_with_Is_Primary_Yes')?['body/value']",
+              "actions": {
+                "Update_Account_Associations_Is_Primary_to_No": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "c57334b3-2400-4940-bbe1-7604d9e8e8fe"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "UpdateOnlyRecord",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "er_accountassociations",
+                      "recordId": "@items('Apply_to_each_Set_Is_Primary_to_No')?['er_accountassociationid']",
+                      "item/er_isprimary": false
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              },
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "43363626-158f-453b-a787-e15a992d4625"
+              },
+              "type": "Foreach"
+            }
+          },
+          "runAfter": {
+            "List_Other_Account_Associations_with_Is_Primary_Yes": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "greater": [
+              "@length(outputs('List_Other_Account_Associations_with_Is_Primary_Yes')?['body/value'])",
+              0
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "45f588bc-96a7-4b9c-b031-cc768df2d614"
+          },
+          "type": "If"
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

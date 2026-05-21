@@ -1,0 +1,208 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps_1": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_Lead_SOA_Captured": {
+          "metadata": {
+            "operationMetadataId": "03cfc72f-1136-4af4-92ee-9af01caeaf99"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "lead",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "er_soacapturedyn",
+              "subscriptionRequest/filterexpression": "er_soacapturedyn eq true"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Set_Approved_Communication_to_Yes": {
+          "runAfter": {
+            "Create_a_Phone_Call": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "32ad8b02-95e6-4f46-b6fc-ca562fff89a6"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "UpdateOnlyRecord",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "leads",
+              "recordId": "@triggerOutputs()?['body/leadid']",
+              "item/er_communicationallowedyn": true
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "QualifyLead": {
+          "runAfter": {
+            "Set_Approved_Communication_to_Yes": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "6b846ccd-7d3c-441c-96bf-e5d971961074"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "PerformBoundAction",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "leads",
+              "actionName": "Microsoft.Dynamics.CRM.QualifyLead",
+              "recordId": "@outputs('Set_Approved_Communication_to_Yes')?['body/leadid']",
+              "item/CreateAccount": true,
+              "item/CreateContact": true,
+              "item/CreateOpportunity": true,
+              "item/Status": 3
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "CreateInAppNotification": {
+          "runAfter": {
+            "GetLeadUpdatedData": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "4c44aff4-31bb-4124-8085-b20e07970087"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "CreateRecord",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "appnotifications",
+              "item/title": "Medicare Prospect Created!",
+              "item/body": "The Lead **@{outputs('Set_Approved_Communication_to_Yes')?['body/firstname']} @{outputs('Set_Approved_Communication_to_Yes')?['body/lastname']}** has been qualified into an account. Please access the Account [@{outputs('GetLeadUpdatedData')?['body/companyname']}](?pagetype=entityrecord&etn=account&id=@{outputs('GetLeadUpdatedData')?['body/_parentaccountid_value']}&formid=3dacfee0-0fcd-ef11-b8e8-002248029cb0) to see more details and communication on potential plan options is now allowed.",
+              "item/ttlinseconds": 1209600,
+              "item/icontype": 100000000,
+              "item/ownerid@odata.bind": "systemusers(@{triggerOutputs()?['body/_ownerid_value']})"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "GetLeadUpdatedData": {
+          "runAfter": {
+            "QualifyLead": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "c21295c6-60b5-4267-a15d-ea7f7ca0d455"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "GetItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "leads",
+              "recordId": "@triggerOutputs()?['body/leadid']"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Delay_48_Hours": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "0d3cad5d-f57f-4a7c-ad1a-34ceecb0633a"
+          },
+          "type": "Wait",
+          "inputs": {
+            "interval": {
+              "count": 2,
+              "unit": "Minute"
+            }
+          }
+        },
+        "Create_a_Phone_Call": {
+          "runAfter": {
+            "Delay_48_Hours": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "e30bc61a-79a2-4a98-a56c-56374d0b0146"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "CreateRecord",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "phonecalls",
+              "item/subject": "SOA Signed Communication",
+              "item/scheduledend": "@addHours(triggerOutputs()?['body/er_soalastsignedon'],72)",
+              "item/ownerid_phonecall@odata.bind": "/systemusers/@{triggerOutputs()?['body/_ownerid_value']}",
+              "item/phonenumber": "@triggerOutputs()?['body/telephone1']",
+              "item/regardingobjectid_lead_phonecall@odata.bind": "/leads/@{triggerOutputs()?['body/leadid']}",
+              "item/activitypointer_activity_parties": [
+                {
+                  "participationtypemask": 1,
+                  "partyid@odata.bind": "/systemusers/@{triggerOutputs()?['body/_ownerid_value']}"
+                },
+                {
+                  "participationtypemask": 2,
+                  "partyid@odata.bind": "/leads/@{triggerOutputs()?['body/leadid']}"
+                }
+              ]
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

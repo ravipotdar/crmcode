@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{d749c452-7e05-49a5-a62a-0500674b8e7e}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="er_name" select="1" icon="1" preview="1">
+        <row name="result" id="er_agencyofficeid">
+          <cell name="er_name" width="300" />
+          <cell name="er_agencyid" width="250" />
+          <cell name="er_officeid" width="250" />
+          <cell name="createdon" width="150" />
+          <cell name="statecode" width="125" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="er_agencyoffice">
+          <attribute name="er_agencyofficeid" />
+          <attribute name="er_name" />
+          <attribute name="createdon" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="1" />
+          </filter>
+          <attribute name="er_agencyid" />
+          <attribute name="er_officeid" />
+          <order attribute="er_name" descending="false" />
+          <attribute name="statecode" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Inactive Agency ER Offices" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

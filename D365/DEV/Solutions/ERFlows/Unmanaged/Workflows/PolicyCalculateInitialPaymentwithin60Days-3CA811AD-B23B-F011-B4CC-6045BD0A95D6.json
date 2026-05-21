@@ -1,0 +1,193 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_Last_Paid_to_Updated": {
+          "metadata": {
+            "operationMetadataId": "498f7a2a-64b5-4e16-ba53-d16285d6324a"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "hsl_policy",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "er_lastpaidto",
+              "subscriptionRequest/filterexpression": "er_initialpaymentwithin60days eq null and er_legacyid eq null"
+            },
+            "authentication": "@parameters('$authentication')"
+          },
+          "conditions": [
+            {
+              "expression": "@and(    not(equals(triggerOutputs()?['body/er_lastpaidto'], null)),    equals(triggerOutputs()?['body/er_lastpaidtoprevious'], null) )"
+            }
+          ]
+        }
+      },
+      "actions": {
+        "Compare_Last_Paid_To_with_Effective_Date": {
+          "actions": {
+            "Update_Initial_Payment_within_60_days_to_YES": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "fcb5c91d-05c6-46b0-8c3b-047be894c776"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "UpdateOnlyRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "hsl_policies",
+                  "recordId": "@triggerOutputs()?['body/hsl_policyid']",
+                  "item/er_initialpaymentwithin60days": 1
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            }
+          },
+          "runAfter": {},
+          "else": {
+            "actions": {
+              "Update_Initial_Payment_within_60_days_to_NO": {
+                "runAfter": {},
+                "metadata": {
+                  "operationMetadataId": "4e6c0b2d-125d-4a90-b3ee-a4a143173e7d"
+                },
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "host": {
+                    "connectionName": "shared_commondataserviceforapps",
+                    "operationId": "UpdateOnlyRecord",
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                  },
+                  "parameters": {
+                    "entityName": "hsl_policies",
+                    "recordId": "@triggerOutputs()?['body/hsl_policyid']",
+                    "item/er_initialpaymentwithin60days": 2
+                  },
+                  "authentication": "@parameters('$authentication')"
+                }
+              }
+            }
+          },
+          "expression": {
+            "and": [
+              {
+                "less": [
+                  "@triggerOutputs()?['body/er_lastpaidto']",
+                  "@addDays(triggerOutputs()?['body/hsl_effectivedate'], 60)"
+                ]
+              },
+              {
+                "equals": [
+                  "@triggerOutputs()?['body/_er_parentpolicyid_value']",
+                  "@null"
+                ]
+              }
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "afd65d4b-a0c5-4cd2-8fe3-90346045a938"
+          },
+          "type": "If"
+        },
+        "Condition": {
+          "actions": {
+            "Update_Last_Paid_To_Previous_": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "6385d5d7-f3ab-45c7-8500-4c74fe6db183"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "UpdateOnlyRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "hsl_policies",
+                  "recordId": "@triggerOutputs()?['body/hsl_policyid']",
+                  "item/er_initialpaymentdate": "@triggerOutputs()?['body/er_lastpaidto']"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            }
+          },
+          "runAfter": {
+            "Compare_Last_Paid_To_with_Effective_Date": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "equals": [
+              "@triggerOutputs()?['body/er_initialpaymentdate']",
+              "@null"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "843de585-0d57-4975-9b83-186070ed3530"
+          },
+          "type": "If"
+        },
+        "Update_Initial_Payment": {
+          "runAfter": {
+            "Condition": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "e2033f08-06e2-44bb-b568-edf4c29f4509"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "UpdateOnlyRecord",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "hsl_policies",
+              "recordId": "@triggerOutputs()?['body/hsl_policyid']",
+              "item/er_lastpaidtoprevious": "@triggerOutputs()?['body/er_lastpaidto']"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

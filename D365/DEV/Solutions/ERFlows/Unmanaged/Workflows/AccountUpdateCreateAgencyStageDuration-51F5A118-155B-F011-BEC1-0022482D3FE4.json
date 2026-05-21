@@ -1,0 +1,168 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps_1": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "OnAgencyStageUpdate": {
+          "metadata": {
+            "operationMetadataId": "60cb5fd6-36cc-4eb6-8bf3-2b9f62820a20"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 4,
+              "subscriptionRequest/entityname": "account",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "er_agencystage",
+              "subscriptionRequest/filterexpression": "er_agencystage ne null",
+              "subscriptionRequest/runas": 1
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "ListAgencyStageDurations": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "6d46c0c8-162e-44e4-b71b-729cd2b69802"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "er_agencystagedurations",
+              "$filter": "statecode eq 0 and _er_agencyid_value eq @{triggerOutputs()?['body/accountid']} and er_stageexitdate eq null and er_stageentrydate ne null",
+              "$top": 1
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Condition": {
+          "actions": {
+            "UpdatewithExitDate": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "89dd8cd8-5415-4dd0-b12b-fe16928b5382"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps_1",
+                  "operationId": "UpdateOnlyRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "er_agencystagedurations",
+                  "recordId": "@first(outputs('ListAgencyStageDurations')?['body/value'])?['er_agencystagedurationid']",
+                  "item/er_stageexitdate": "@utcNow()"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "CreateAgencyStageDuration": {
+              "runAfter": {
+                "UpdatewithExitDate": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "f09030c7-544a-4dee-a39f-eb880404c1b2"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps_1",
+                  "operationId": "CreateRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "er_agencystagedurations",
+                  "item/er_name": "@triggerOutputs()?['body/_er_agencystage_label']",
+                  "item/er_agencyid@odata.bind": "/accounts(@{triggerOutputs()?['body/accountid']})",
+                  "item/er_stageentrydate": "@utcNow()"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            }
+          },
+          "runAfter": {
+            "ListAgencyStageDurations": [
+              "Succeeded"
+            ]
+          },
+          "else": {
+            "actions": {
+              "CreateAgencyStageDuration_2": {
+                "runAfter": {},
+                "metadata": {
+                  "operationMetadataId": "15d32c5b-caac-41c8-b5fb-d0666a54d5da"
+                },
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "host": {
+                    "connectionName": "shared_commondataserviceforapps_1",
+                    "operationId": "CreateRecord",
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                  },
+                  "parameters": {
+                    "entityName": "er_agencystagedurations",
+                    "item/er_name": "@triggerOutputs()?['body/_er_agencystage_label']",
+                    "item/er_agencyid@odata.bind": "/accounts(@{triggerOutputs()?['body/accountid']})",
+                    "item/er_stageentrydate": "@utcNow()"
+                  },
+                  "authentication": "@parameters('$authentication')"
+                }
+              }
+            }
+          },
+          "expression": {
+            "not": {
+              "equals": [
+                "@length(outputs('ListAgencyStageDurations')?['body/value'])",
+                0
+              ]
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "17ba61a5-fb4f-48f6-93f0-e64ea295098a"
+          },
+          "type": "If"
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

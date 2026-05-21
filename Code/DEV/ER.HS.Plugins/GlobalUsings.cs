@@ -1,0 +1,9 @@
+global using ER.HS.Dataverse.Model;
+global using ER.HS.Plugins.BusinessLogic.Data;
+global using ER.HS.Plugins.BusinessLogic;
+global using Hsl.Logging;
+global using Hsl.Xrm.Sdk.Plugin;
+global using Microsoft.Xrm.Sdk;
+global using System;
+global using System.Linq;
+global using System.Text.Json;

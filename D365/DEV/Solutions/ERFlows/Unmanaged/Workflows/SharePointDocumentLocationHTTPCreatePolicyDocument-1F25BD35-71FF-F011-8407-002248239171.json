@@ -1,0 +1,112 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps_1": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "metadata": {
+            "operationMetadataId": "46204ad1-ed98-4d88-9141-637c5d7271f0"
+          },
+          "type": "Request",
+          "kind": "Http",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "policyid": {
+                  "type": "string"
+                },
+                "accountid": {
+                  "type": "string"
+                }
+              }
+            },
+            "triggerAuthenticationType": "All"
+          }
+        }
+      },
+      "actions": {
+        "GetListOfPolicyDocumentLocations": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "dcd7052d-34a8-4d46-9a2b-32dbc79b4ecd"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "sharepointdocumentlocations",
+              "fetchXml": "<fetch>\n  <entity name=\"sharepointdocumentlocation\">\n    <attribute name=\"parentsiteorlocation\" />\n    <attribute name=\"sharepointdocumentlocationid\" />\n    <filter>\n      <condition attribute=\"regardingobjectid\" operator=\"eq\" value=\"@{triggerBody()?['policyid']}\" />\n      <condition entityname=\"grandparentsp\" attribute=\"regardingobjectid\" operator=\"eq\" value=\"@{triggerBody()?['accountid']}\" />\n      <condition entityname=\"grandparentsp\" attribute=\"regardingobjecttypecode\" operator=\"eq\" value=\"1\" />\n    </filter>\n    <link-entity name=\"sharepointdocumentlocation\" from=\"sharepointdocumentlocationid\" to=\"parentsiteorlocation\" link-type=\"inner\" alias=\"parentsp\">\n      <attribute name=\"relativeurl\" alias=\"parent_relativeurl\" />\n      <link-entity name=\"sharepointdocumentlocation\" from=\"sharepointdocumentlocationid\" to=\"parentsiteorlocation\" link-type=\"inner\" alias=\"grandparentsp\">\n        <attribute name=\"regardingobjectid\" alias=\"gparent_regardingobjectid\" />\n        <attribute name=\"relativeurl\" alias=\"gparent_relativeurl\" />\n      </link-entity>\n    </link-entity>\n  </entity>\n</fetch>"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Condition": {
+          "actions": {
+            "Run_a_Child_Flow_|__Create_Policy_Document_Location": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "004f2726-db36-4312-be58-86e5de12ed31"
+              },
+              "type": "Workflow",
+              "inputs": {
+                "host": {
+                  "workflowReferenceName": "75afa4b4-1071-f011-bec2-6045bdef42fa"
+                },
+                "body": {
+                  "text": "hsl_policy",
+                  "text_1": "@triggerBody()?['policyid']",
+                  "text_2": "@triggerBody()?['accountid']"
+                }
+              }
+            }
+          },
+          "runAfter": {
+            "GetListOfPolicyDocumentLocations": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "equals": [
+              "@length(outputs('GetListOfPolicyDocumentLocations')?['body/value'])",
+              0
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "91f27a84-5465-4945-be22-09533fcc01f2"
+          },
+          "type": "If"
+        }
+      },
+      "outputs": {}
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

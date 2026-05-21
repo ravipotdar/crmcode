@@ -1,0 +1,198 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps_1": {
+        "impersonation": {},
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "undefined",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "Recurrence": {
+          "recurrence": {
+            "frequency": "Day",
+            "interval": 1,
+            "timeZone": "Eastern Standard Time",
+            "startTime": "2025-02-06T04:30:00Z",
+            "schedule": {
+              "hours": [
+                "1"
+              ]
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "06dbb440-db57-40db-bfb3-88060a2b4fd1"
+          },
+          "type": "Recurrence"
+        }
+      },
+      "actions": {
+        "List_Segments": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "0ecc6119-9c70-4bd7-a606-a31dbb2ff696"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "msdynmkt_virtualsegments",
+              "$filter": "msdynmkt_statuscode eq 0 or msdynmkt_statuscode eq 4"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "ApplyToEachSegment": {
+          "foreach": "@outputs('List_Segments')?['body/value']",
+          "actions": {
+            "GetSegmentMembers": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "dc3cc7c1-5a97-49fe-b64f-f08675892a2b"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps_1",
+                  "operationId": "PerformUnboundAction",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "actionName": "msdynmkt_MembersList",
+                  "item/SegmentId": "@items('ApplyToEachSegment')?['msdynmkt_virtualsegmentid']"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Parse_JSON": {
+              "runAfter": {
+                "GetSegmentMembers": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "cf42d8ad-d010-4b84-92e3-ea640700aeee"
+              },
+              "type": "ParseJson",
+              "inputs": {
+                "content": "@json(outputs('GetSegmentMembers')?['body/ResultText'])",
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "baseEntityLogicalName": {
+                      "type": "string"
+                    },
+                    "primaryKeyColumnName": {
+                      "type": "string"
+                    },
+                    "members": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": {
+                      "type": "object",
+                      "properties": {}
+                    }
+                  }
+                }
+              }
+            },
+            "ApplyToEachSegMember": {
+              "foreach": "@body('Parse_JSON')?['members']",
+              "actions": {
+                "CreateSegmentMemberships": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "351b3d71-4568-42c0-9780-f525a426e079"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps_1",
+                      "operationId": "CreateRecord",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "er_segmentmemberses",
+                      "item/er_name": "Segment Membership - @{items('ApplyToEachSegment')?['msdynmkt_virtualsegmentid']} - @{items('ApplyToEachSegMember')}",
+                      "item/er_segmentid": "@items('ApplyToEachSegment')?['msdynmkt_virtualsegmentid']",
+                      "item/er_targetentity": "@body('Parse_JSON')?['baseEntityLogicalName']",
+                      "item/er_targetid": "@items('ApplyToEachSegMember')"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                },
+                "Compose": {
+                  "runAfter": {
+                    "CreateSegmentMemberships": [
+                      "Failed"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "8ab894b1-4c4b-4847-9aa9-8e88f2b385fe"
+                  },
+                  "type": "Compose",
+                  "inputs": "@items('ApplyToEachSegMember')"
+                }
+              },
+              "runAfter": {
+                "Parse_JSON": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "587525b6-64e9-460e-8720-675d3c8efc8c"
+              },
+              "type": "Foreach",
+              "runtimeConfiguration": {
+                "concurrency": {
+                  "repetitions": 50
+                }
+              }
+            }
+          },
+          "runAfter": {
+            "List_Segments": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "0818996b-18d0-4733-ae0a-cb893c8a6817"
+          },
+          "type": "Foreach",
+          "runtimeConfiguration": {
+            "concurrency": {
+              "repetitions": 50
+            }
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

@@ -1,0 +1,158 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "envCaseSubject_Commission (er_envCaseSubject_Commission)": {
+          "defaultValue": "14e4119f-c66c-f011-bec2-7ced8d21b8eb",
+          "type": "String",
+          "metadata": {
+            "schemaName": "er_envCaseSubject_Commission",
+            "description": "Case Subject Commissions"
+          }
+        }
+      },
+      "triggers": {
+        "When_a_Comet_Agent_ID_is_Modified": {
+          "metadata": {
+            "operationMetadataId": "bfe32491-cab7-4a2b-a8e9-ac57e00a0dd2"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "er_agent",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "er_accountid,er_cometid",
+              "subscriptionRequest/filterexpression": "_er_accountid_value ne null and er_cometid ne null"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Condition": {
+          "actions": {
+            "Get_Agency": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "a08e490d-20a5-4de2-8a6d-2e5b3f1f53de"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "GetItem",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "accounts",
+                  "recordId": "@triggerOutputs()?['body/_er_accountid_value']"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "List_related_Commission_Cases": {
+              "runAfter": {
+                "Get_Agency": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "5353cec4-7e69-437b-a4b8-19132607b388"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "incidents",
+                  "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"true\">\n<entity name=\"incident\">\n<attribute name=\"title\"/>\n<attribute name=\"incidentid\"/>\n<attribute name=\"statecode\"/>\n<attribute name=\"createdon\"/>\n<attribute name=\"ticketnumber\"/>\n<attribute name=\"subjectid\"/>\n<attribute name=\"er_agencyid\"/>\n<attribute name=\"ownerid\"/>\n<attribute name=\"er_officeid\"/>\n<attribute name=\"er_territoryid\"/>\n<attribute name=\"er_groupindividualid\"/>\n<filter type=\"and\">\n<condition attribute=\"statecode\" operator=\"eq\" value=\"0\"/>\n<condition attribute=\"er_agencyid\" operator=\"eq\" value=\"@{outputs('Get_Agency')?['body/accountid']}\" uitype=\"account\"/>\n<condition attribute=\"subjectid\" operator=\"eq\" value=\"@{parameters('envCaseSubject_Commission (er_envCaseSubject_Commission)')}\" uitype=\"subject\"/>\n</filter>\n</entity>\n</fetch>"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Apply_to_each": {
+              "foreach": "@outputs('List_related_Commission_Cases')?['body/value']",
+              "actions": {
+                "Close_Case": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "f7cf9060-23ba-4806-a654-167cdd4717f0"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "CreateRecord",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "incidentresolutions",
+                      "item/subject": "Agency Created in Comet",
+                      "item/resolutiontypecode": 5,
+                      "item/incidentid@odata.bind": "incidents(@{items('Apply_to_each')?['incidentid']})"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              },
+              "runAfter": {
+                "List_related_Commission_Cases": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "ceb33831-409d-4b6f-9f00-2a80db39df9a"
+              },
+              "type": "Foreach"
+            }
+          },
+          "runAfter": {},
+          "expression": {
+            "not": {
+              "equals": [
+                "@triggerOutputs()?['body/_er_accountid_value']",
+                "@null"
+              ]
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "a5991e3f-603b-4af7-93c8-1e71e04a4b5e"
+          },
+          "type": "If"
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

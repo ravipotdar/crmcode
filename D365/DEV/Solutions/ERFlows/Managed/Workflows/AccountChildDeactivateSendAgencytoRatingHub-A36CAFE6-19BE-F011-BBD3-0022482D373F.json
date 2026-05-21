@@ -1,0 +1,214 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_er-5frating-20hub-5f28b286a4a29c72d8": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_RatingHub"
+        },
+        "api": {
+          "name": "shared_er-5frating-20hub-5f28b286a4a29c72d8",
+          "logicalName": "er_5Frating-20hub"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "metadata": {
+            "operationMetadataId": "50301f51-e004-4ba6-b965-bce27a224607"
+          },
+          "type": "Request",
+          "kind": "Button",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "title": "AccountId",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "Please enter your input",
+                  "x-ms-content-hint": "TEXT"
+                }
+              },
+              "required": [
+                "text"
+              ]
+            }
+          }
+        }
+      },
+      "actions": {
+        "GetAgency": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "53aa45ad-f81d-4446-8284-8b5fd17cd633"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "accounts",
+              "fetchXml": "<fetch top=\"1\">\n  <entity name=\"account\">\n    <attribute name=\"accountid\" />\n    <attribute name=\"address1_city\" />\n    <attribute name=\"address1_line1\" />\n    <attribute name=\"address1_line2\" />\n    <attribute name=\"address1_line3\" />\n    <attribute name=\"address1_postalcode\" />\n    <attribute name=\"address1_stateorprovince\" />\n    <attribute name=\"createdon\" />\n    <attribute name=\"er_agencynpn\" />\n    <attribute name=\"er_agencystage\" />\n    <attribute name=\"er_ancillaryaeid\" />\n    <attribute name=\"er_disabilityaeid\" />\n    <attribute name=\"er_externalid\" />\n    <attribute name=\"er_individualaeid\" />\n    <attribute name=\"er_medicalaeid\" />\n    <attribute name=\"er_medicareaeid\" />\n    <attribute name=\"er_officeid\" />\n    <attribute name=\"er_specialtyaeid\" />\n    <attribute name=\"fax\" />\n    <attribute name=\"hsl_stateid\" />\n    <attribute name=\"modifiedon\" />\n    <attribute name=\"name\" />\n    <attribute name=\"parentaccountid\" />\n    <attribute name=\"telephone1\" />\n   <attribute name=\"statecode\" />\n   <attribute name=\"merged\" />\n   <attribute name=\"masterid\" />\n<attribute name=\"er_ratinghubagencyid\" />\n    <filter>\n      <condition attribute=\"accountid\" operator=\"eq\" value=\"@{triggerBody()['text']}\" />\n    </filter>\n    <link-entity name=\"er_office\" from=\"er_officeid\" to=\"er_officeid\" link-type=\"outer\" alias=\"office\">\n      <attribute name=\"er_externalid\" />\n    </link-entity>\n    <link-entity name=\"systemuser\" from=\"systemuserid\" to=\"er_medicalaeid\" link-type=\"outer\" alias=\"medicalaeid\">\n      <attribute name=\"er_externalid\" />\n    </link-entity>\n    <link-entity name=\"systemuser\" from=\"systemuserid\" to=\"er_ancillaryaeid\" link-type=\"outer\" alias=\"ancillaryaeid\">\n      <attribute name=\"er_externalid\" />\n    </link-entity>\n    <link-entity name=\"systemuser\" from=\"systemuserid\" to=\"er_specialtyaeid\" link-type=\"outer\" alias=\"specialtyaeid\">\n      <attribute name=\"er_externalid\" />\n    </link-entity>\n    <link-entity name=\"systemuser\" from=\"systemuserid\" to=\"er_disabilityaeid\" link-type=\"outer\" alias=\"disabilityaeid\">\n      <attribute name=\"er_externalid\" />\n    </link-entity>\n    <link-entity name=\"systemuser\" from=\"systemuserid\" to=\"er_medicareaeid\" link-type=\"outer\" alias=\"medicareaeid\">\n      <attribute name=\"er_externalid\" />\n    </link-entity>\n    <link-entity name=\"systemuser\" from=\"systemuserid\" to=\"er_individualaeid\" link-type=\"outer\" alias=\"individualaeid\">\n      <attribute name=\"er_externalid\" />\n    </link-entity>\n    <link-entity name=\"account\" from=\"accountid\" to=\"parentaccountid\" link-type=\"outer\" alias=\"parentaccount\">\n      <attribute name=\"er_externalid\" />\n    </link-entity>\n    <link-entity name=\"businessunit\" from=\"businessunitid\" to=\"owningbusinessunit\" link-type=\"outer\" alias=\"bu\">\n      <attribute name=\"name\" />\n    </link-entity>\n    <link-entity name=\"hsl_state\" from=\"hsl_stateid\" to=\"hsl_stateid\" link-type=\"outer\" alias=\"stateabr\">\n      <attribute name=\"hsl_abbreviation\" />\n    </link-entity>\n<link-entity name=\"account\" from=\"accountid\" to=\"masterid\" link-type=\"outer\" alias=\"merge\">\n      <attribute name=\"er_externalid\" />\n    </link-entity>\n  </entity>\n</fetch>",
+              "$top": 1
+            },
+            "authentication": {
+              "type": "Raw",
+              "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+            },
+            "retryPolicy": {
+              "type": "none"
+            }
+          }
+        },
+        "MarkAgencyDeletedInRatingHub": {
+          "runAfter": {
+            "GetAgency": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "861e4c06-1936-477c-aa84-0437c38417da"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_er-5frating-20hub-5f28b286a4a29c72d8",
+              "operationId": "update-agency",
+              "apiId": ""
+            },
+            "parameters": {
+              "body/sfId": "@first(body('GetAgency')?['value'])?['er_externalid']",
+              "body/name": "delete",
+              "body/stateId": "delete",
+              "body/regionalOfficeId": "delete",
+              "body/mergedId": "@first(body('GetAgency')?['value'])?['merge.er_externalid']",
+              "body/deleted": true
+            },
+            "authentication": {
+              "type": "Raw",
+              "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+            },
+            "retryPolicy": {
+              "type": "none"
+            }
+          }
+        },
+        "ParseJSON-MarkAgencyDeletedInRatingHub": {
+          "runAfter": {
+            "MarkAgencyDeletedInRatingHub": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "330feb17-adc0-4859-a8c0-dcff8bb5c716"
+          },
+          "type": "ParseJson",
+          "inputs": {
+            "content": "@body('MarkAgencyDeletedInRatingHub')",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "type": "boolean"
+                },
+                "message": {
+                  "type": "string"
+                },
+                "hubId": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "UpdateDeleteResponse": {
+          "runAfter": {
+            "ParseJSON-MarkAgencyDeletedInRatingHub": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "6b9860a1-7cb0-4149-bf48-bd19d075befd"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "UpdateOnlyRecord",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "accounts",
+              "recordId": "@triggerBody()['text']",
+              "item/er_ratinghubagencyid": "@if(equals(body('ParseJSON-MarkAgencyDeletedInRatingHub')?['success'], true), null, outputs('GetAgency')?['body/er_ratinghubagencyid'])",
+              "item/er_ratinghublastresponse": "@body('ParseJSON-MarkAgencyDeletedInRatingHub')?['message']",
+              "item/er_ratinghublastresponsedate": "@utcNow()"
+            },
+            "authentication": {
+              "type": "Raw",
+              "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+            }
+          }
+        },
+        "RespondToParentFlow": {
+          "runAfter": {
+            "UpdateDeleteResponse": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "c74c7c2d-816d-43ac-8dcf-d4e71ada9e87"
+          },
+          "type": "Response",
+          "kind": "PowerApp",
+          "inputs": {
+            "statusCode": 200,
+            "body": {
+              "message": "Agency Marked as Deleted."
+            },
+            "schema": {
+              "type": "object",
+              "properties": {
+                "message": {
+                  "title": "Message",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "outputs": {}
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

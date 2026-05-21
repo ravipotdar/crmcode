@@ -1,0 +1,70 @@
+{
+  "properties": {
+    "connectionParameters": {
+      "host": {
+        "type": "string",
+        "uiDefinition": {
+          "displayName": "Host Name",
+          "description": "xchange.reged.com or ext.xchange.reged.com",
+          "tooltip": "This is typically xchange.reged.com for production and ext.xchange.reged.com for QA/UAT.",
+          "constraints": {
+            "tabIndex": 2,
+            "clearText": true,
+            "required": "true"
+          }
+        }
+      },
+      "accountid": {
+        "type": "string",
+        "uiDefinition": {
+          "displayName": "RegEd Account ID",
+          "description": "Account Id",
+          "tooltip": "Speak to your RegEd Implementation Manager to get the Account Id, Username, & Password.",
+          "constraints": {
+            "tabIndex": 3,
+            "clearText": true,
+            "required": "true"
+          }
+        }
+      },
+      "username": {
+        "type": "securestring",
+        "uiDefinition": {
+          "displayName": "Username",
+          "description": "Username",
+          "tooltip": "Speak to your RegEd Implementation Manager to get the Account Id, Username, & Password.",
+          "constraints": {
+            "tabIndex": 4,
+            "clearText": true,
+            "required": "true"
+          }
+        }
+      },
+      "password": {
+        "type": "securestring",
+        "uiDefinition": {
+          "displayName": "Password",
+          "description": "Password",
+          "tooltip": "Speak to your RegEd Implementation Manager to get the Account Id, Username, & Password.",
+          "constraints": {
+            "tabIndex": 5,
+            "clearText": false,
+            "required": "true"
+          }
+        }
+      }
+    },
+    "iconBrandColor": "#8d00e5",
+    "capabilities": [],
+    "policyTemplateInstances": [
+      {
+        "templateId": "dynamichosturl",
+        "title": "Url to environment based on the RegEd Environment(host) and RegEd Account Id",
+        "parameters": {
+          "x-ms-apimTemplateParameter.urlTemplate": "https://@connectionParameters('host')/api/accounts/@connectionParameters('accountid')"
+        }
+      }
+    ],
+    "publisher": "Eric Labashosky"
+  }
+}

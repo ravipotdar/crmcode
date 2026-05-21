@@ -1,0 +1,387 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "envLOBGroupMedical (er_envLOBGroupMedical)": {
+          "defaultValue": "d4cab9f1-3ad7-ef11-8eea-6045bd08d329",
+          "type": "String",
+          "metadata": {
+            "schemaName": "er_envLOBGroupMedical",
+            "description": "Line of Business Group Medical GUID"
+          }
+        }
+      },
+      "triggers": {
+        "Recurrence": {
+          "recurrence": {
+            "frequency": "Day",
+            "interval": 1,
+            "timeZone": "Eastern Standard Time",
+            "schedule": {
+              "hours": [
+                "0"
+              ],
+              "minutes": [
+                30
+              ]
+            }
+          },
+          "evaluatedRecurrence": {
+            "frequency": "Day",
+            "interval": 1,
+            "timeZone": "Eastern Standard Time",
+            "schedule": {
+              "hours": [
+                "0"
+              ],
+              "minutes": [
+                30
+              ]
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "bb8abf95-88c4-4906-8bd8-67765f3210c4"
+          },
+          "type": "Recurrence"
+        }
+      },
+      "actions": {
+        "List_Policies_Ready_For_Renewal": {
+          "runAfter": {
+            "Initialize_variable_-_UniqueKeys": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "6724940e-349d-46bb-b019-0b643260d544"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "hsl_policies",
+              "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"true\">\n<entity name=\"hsl_policy\">\n<attribute name=\"statecode\"/>\n<attribute name=\"hsl_groupid\"/>\n<attribute name=\"er_renewaldate\"/>\n<attribute name=\"hsl_policyid\"/>\n<attribute name=\"er_renewalcaseid\"/>\n<attribute name=\"hsl_lineofbusinessid\"/>\n<attribute name=\"er_iscreaterenewalcase\"/>\n<attribute name=\"er_insurancecarrierid\"/>\n<attribute name=\"er_branch\"/>\n<filter type=\"and\">\n<condition attribute=\"statecode\" operator=\"eq\" value=\"0\"/>\n<condition attribute=\"hsl_groupid\" operator=\"not-null\"/>\n<condition attribute=\"er_insurancecarrierid\" operator=\"not-null\"/>\n<condition attribute=\"hsl_lineofbusinessid\" operator=\"not-null\"/>\n<condition attribute=\"er_renewaldate\" operator=\"on-or-after\" value=\"@{addDays(utcNow(), 115, 'yyyy-MM-dd')}\"/>\n<condition attribute=\"er_renewaldate\" operator=\"on-or-before\" value=\"@{addDays(utcNow(), 120, 'yyyy-MM-dd')}\"/>\n<condition attribute=\"er_iscreaterenewalcase\" operator=\"ne\" value=\"1\"/>\n<condition attribute=\"er_renewalcaseid\" operator=\"null\"/>\n</filter>\n<order attribute=\"er_renewaldate\" descending=\"false\"/>\n<order attribute=\"hsl_groupid\" descending=\"false\"/>\n<order attribute=\"er_insurancecarrierid\" descending=\"false\"/>\n</entity>\n</fetch>",
+              "$expand": "hsl_groupid($select=accountid,er_BenefitsServiceTeamId)"
+            },
+            "authentication": "@parameters('$authentication')"
+          },
+          "description": "for when Renewal Case = Null",
+          "runtimeConfiguration": {
+            "paginationPolicy": {
+              "minimumItemCount": 100000
+            }
+          }
+        },
+        "List_Policies_Ready_For_Renewal_with_Renewal_Case": {
+          "runAfter": {
+            "Condition_List_Returns_Policies_Ready_for_Renewal": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "6724940e-349d-46bb-b019-0b643260d544"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "hsl_policies",
+              "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"true\">\n<entity name=\"hsl_policy\">\n<attribute name=\"statecode\"/>\n<attribute name=\"hsl_groupid\"/>\n<attribute name=\"er_renewaldate\"/>\n<attribute name=\"hsl_policyid\"/>\n<attribute name=\"er_renewalcaseid\"/>\n<attribute name=\"hsl_lineofbusinessid\"/>\n<attribute name=\"er_iscreaterenewalcase\"/>\n<attribute name=\"er_insurancecarrierid\"/>\n<attribute name=\"er_branch\"/>\n<filter type=\"and\">\n<condition attribute=\"statecode\" operator=\"eq\" value=\"0\"/>\n<condition attribute=\"hsl_groupid\" operator=\"not-null\"/>\n<condition attribute=\"er_insurancecarrierid\" operator=\"not-null\"/>\n<condition attribute=\"hsl_lineofbusinessid\" operator=\"not-null\"/>\n<condition attribute=\"er_renewaldate\" operator=\"on-or-after\" value=\"@{addDays(utcNow(), 115, 'yyyy-MM-dd')}\"/>\n<condition attribute=\"er_renewaldate\" operator=\"on-or-before\" value=\"@{addDays(utcNow(), 120, 'yyyy-MM-dd')}\"/>\n<condition attribute=\"er_iscreaterenewalcase\" operator=\"ne\" value=\"1\"/>\n<condition attribute=\"er_renewalcaseid\" operator=\"not-null\"/>\n</filter>\n<link-entity name=\"incident\" alias=\"aa\" link-type=\"inner\" from=\"incidentid\" to=\"er_renewalcaseid\">\n<filter type=\"and\">\n<condition attribute=\"statecode\" operator=\"ne\" value=\"0\"/>\n</filter>\n</link-entity>\n<order attribute=\"er_renewaldate\" descending=\"false\"/>\n<order attribute=\"hsl_groupid\" descending=\"false\"/>\n<order attribute=\"er_insurancecarrierid\" descending=\"false\"/>\n</entity>\n</fetch>",
+              "$expand": "hsl_groupid($select=accountid,er_BenefitsServiceTeamId)"
+            },
+            "authentication": "@parameters('$authentication')"
+          },
+          "description": "for when Renewal Case contains data AND Status not Active",
+          "runtimeConfiguration": {
+            "paginationPolicy": {
+              "minimumItemCount": 100000
+            }
+          }
+        },
+        "Initialize_variable_-_UniqueKeys": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "5b380b9c-2efa-4809-9d05-8c28a6c4cd60"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "UniqueKeys",
+                "type": "array"
+              }
+            ]
+          }
+        },
+        "Condition_List_Returns_Policies_Ready_for_Renewal": {
+          "actions": {
+            "Apply_to_each": {
+              "foreach": "@outputs('List_Policies_Ready_For_Renewal')?['body/value']",
+              "actions": {
+                "Condition_is_MBA_Group_Medical": {
+                  "actions": {},
+                  "runAfter": {},
+                  "else": {
+                    "actions": {
+                      "Condition_UniqueKeys_Does_not_Contain_UniqueKey": {
+                        "actions": {
+                          "Append_to_array_variable": {
+                            "runAfter": {},
+                            "metadata": {
+                              "operationMetadataId": "81efbab6-e865-49a1-b9ac-5533579020ab"
+                            },
+                            "type": "AppendToArrayVariable",
+                            "inputs": {
+                              "name": "UniqueKeys",
+                              "value": "@concat(items('Apply_to_each')?['_hsl_groupid_value'], '|', items('Apply_to_each')?['_er_insurancecarrierid_value'], '|', items('Apply_to_each')?['er_renewaldate'])"
+                            }
+                          },
+                          "Update_Policy_Create_Renewal_Case_to_Yes": {
+                            "runAfter": {
+                              "Append_to_array_variable": [
+                                "Succeeded"
+                              ]
+                            },
+                            "metadata": {
+                              "operationMetadataId": "f62f24ab-efef-428f-ab54-c2e4c4fd4b0b"
+                            },
+                            "type": "OpenApiConnection",
+                            "inputs": {
+                              "host": {
+                                "connectionName": "shared_commondataserviceforapps",
+                                "operationId": "UpdateOnlyRecord",
+                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                              },
+                              "parameters": {
+                                "entityName": "hsl_policies",
+                                "recordId": "@items('Apply_to_each')?['hsl_policyid']",
+                                "item/er_crclastupdatedon": "@null",
+                                "item/er_iscreaterenewalcase": true
+                              },
+                              "authentication": "@parameters('$authentication')"
+                            }
+                          }
+                        },
+                        "runAfter": {},
+                        "expression": {
+                          "not": {
+                            "contains": [
+                              "@variables('UniqueKeys')",
+                              "@concat(items('Apply_to_each')?['_hsl_groupid_value'], '|', items('Apply_to_each')?['_er_insurancecarrierid_value'], '|', items('Apply_to_each')?['er_renewaldate'])"
+                            ]
+                          }
+                        },
+                        "metadata": {
+                          "operationMetadataId": "1981d769-14e9-4e12-8025-77a7e28abbb3"
+                        },
+                        "type": "If"
+                      }
+                    }
+                  },
+                  "expression": {
+                    "and": [
+                      {
+                        "equals": [
+                          "@items('Apply_to_each')?['er_branch']",
+                          52
+                        ]
+                      },
+                      {
+                        "equals": [
+                          "@items('Apply_to_each')?['_hsl_lineofbusinessid_value']",
+                          "@parameters('envLOBGroupMedical (er_envLOBGroupMedical)')"
+                        ]
+                      },
+                      {
+                        "not": {
+                          "equals": [
+                            "@items('Apply_to_each')?['hsl_groupid/er_benefitsserviceteamid']",
+                            "@null"
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "6cb898c4-9c68-48c0-902e-d7f4f9a0ce9f"
+                  },
+                  "type": "If"
+                }
+              },
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "0554a4ad-0283-460d-8fdd-210848c44d99"
+              },
+              "type": "Foreach"
+            }
+          },
+          "runAfter": {
+            "List_Policies_Ready_For_Renewal": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "greater": [
+              "@length(outputs('List_Policies_Ready_For_Renewal')?['body/value'])",
+              0
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "52831e1e-35bd-424e-8e2f-3ed65610299a"
+          },
+          "type": "If"
+        },
+        "Condition_List_Returns_Policies_Ready_for_Renewal_with_Inactive_Renewal_Cases": {
+          "actions": {
+            "Apply_to_each_2": {
+              "foreach": "@outputs('List_Policies_Ready_For_Renewal_with_Renewal_Case')?['body/value']",
+              "actions": {
+                "Condition_is_MBA_Group_Medical_2": {
+                  "actions": {},
+                  "runAfter": {},
+                  "else": {
+                    "actions": {
+                      "Condition_UniqueKeys_Does_not_Contain_UniqueKey_2": {
+                        "actions": {
+                          "Append_to_array_variable_2": {
+                            "runAfter": {},
+                            "metadata": {
+                              "operationMetadataId": "5ff57111-f7bf-454b-b94c-8fff2c46aed3"
+                            },
+                            "type": "AppendToArrayVariable",
+                            "inputs": {
+                              "name": "UniqueKeys",
+                              "value": "@concat(items('Apply_to_each_2')?['_hsl_groupid_value'], '|', items('Apply_to_each_2')?['_er_insurancecarrierid_value'], '|', items('Apply_to_each_2')?['er_renewaldate'])"
+                            }
+                          },
+                          "Update_Policy_Create_Renewal_Case_to_Yes_2": {
+                            "runAfter": {
+                              "Append_to_array_variable_2": [
+                                "Succeeded"
+                              ]
+                            },
+                            "metadata": {
+                              "operationMetadataId": "1402f93a-b9ea-4ef8-93b3-d342b64a1aae"
+                            },
+                            "type": "OpenApiConnection",
+                            "inputs": {
+                              "host": {
+                                "connectionName": "shared_commondataserviceforapps",
+                                "operationId": "UpdateOnlyRecord",
+                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                              },
+                              "parameters": {
+                                "entityName": "hsl_policies",
+                                "recordId": "@items('Apply_to_each_2')?['hsl_policyid']",
+                                "item/er_crclastupdatedon": "@null",
+                                "item/er_iscreaterenewalcase": true
+                              },
+                              "authentication": "@parameters('$authentication')"
+                            }
+                          }
+                        },
+                        "runAfter": {},
+                        "expression": {
+                          "not": {
+                            "contains": [
+                              "@variables('UniqueKeys')",
+                              "@concat(items('Apply_to_each_2')?['_hsl_groupid_value'], '|', items('Apply_to_each_2')?['_er_insurancecarrierid_value'], '|', items('Apply_to_each_2')?['er_renewaldate'])"
+                            ]
+                          }
+                        },
+                        "metadata": {
+                          "operationMetadataId": "7593e57e-61ab-45ac-83e4-1d41ac29033a"
+                        },
+                        "type": "If"
+                      }
+                    }
+                  },
+                  "expression": {
+                    "and": [
+                      {
+                        "equals": [
+                          "@items('Apply_to_each_2')?['er_branch']",
+                          52
+                        ]
+                      },
+                      {
+                        "equals": [
+                          "@items('Apply_to_each_2')?['_hsl_lineofbusinessid_value']",
+                          "@parameters('envLOBGroupMedical (er_envLOBGroupMedical)')"
+                        ]
+                      },
+                      {
+                        "not": {
+                          "equals": [
+                            "@items('Apply_to_each_2')?['hsl_groupid/er_benefitsserviceteamid']",
+                            "@null"
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "68ed28ef-c4dc-421f-83c9-14fcccc01ca0"
+                  },
+                  "type": "If"
+                }
+              },
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "fd9166e9-9427-4e80-ad8e-09d707a8126c"
+              },
+              "type": "Foreach"
+            }
+          },
+          "runAfter": {
+            "List_Policies_Ready_For_Renewal_with_Renewal_Case": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "greater": [
+              "@length(outputs('List_Policies_Ready_For_Renewal_with_Renewal_Case')?['body/value'])",
+              0
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "3f0d8fbf-2653-4d18-b7bb-bdb76cf1ab7c"
+          },
+          "type": "If"
+        }
+      },
+      "outputs": {}
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

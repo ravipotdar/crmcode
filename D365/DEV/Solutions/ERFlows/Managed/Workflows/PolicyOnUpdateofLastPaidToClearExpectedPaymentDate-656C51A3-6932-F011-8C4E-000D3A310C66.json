@@ -1,0 +1,83 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_Last_Paid_To_updates_and_Expected_payment_date_contains_data": {
+          "metadata": {
+            "operationMetadataId": "aeeb3a40-1ef4-4488-ac82-c57266f208f5"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "hsl_policy",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "er_lastpaidto",
+              "subscriptionRequest/filterexpression": "er_lastpaidto ne null"
+            },
+            "authentication": "@parameters('$authentication')"
+          },
+          "conditions": [
+            {
+              "expression": "@not(empty(triggerOutputs()?['body/er_expectedpaymentdate']))"
+            }
+          ]
+        }
+      },
+      "actions": {
+        "Clear_Expected_Payment_Date_on_the_Policy": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "63427946-0ec1-4ee8-b21f-80c82b3f15ac"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "UpdateOnlyRecord",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "hsl_policies",
+              "recordId": "@triggerOutputs()?['body/hsl_policyid']",
+              "item/er_expectedpaymentdate": "@null",
+              "item/er_expectedpaymentpastduecode": 122210000,
+              "item/er_paymentstatuscode": 122210001
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

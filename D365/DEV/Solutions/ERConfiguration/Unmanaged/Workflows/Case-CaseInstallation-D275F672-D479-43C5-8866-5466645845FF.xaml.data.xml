@@ -1,0 +1,137 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Workflow WorkflowId="{d275f672-d479-43c5-8866-5466645845ff}" Name="Case - Case Installation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <XamlFileName>/Workflows/Case-CaseInstallation-D275F672-D479-43C5-8866-5466645845FF.xaml</XamlFileName>
+  <Type>1</Type>
+  <Subprocess>0</Subprocess>
+  <Category>4</Category>
+  <Mode>0</Mode>
+  <Scope>4</Scope>
+  <OnDemand>0</OnDemand>
+  <TriggerOnCreate>1</TriggerOnCreate>
+  <TriggerOnDelete>0</TriggerOnDelete>
+  <AsyncAutodelete>0</AsyncAutodelete>
+  <SyncWorkflowLogOnFailure>0</SyncWorkflowLogOnFailure>
+  <StateCode>1</StateCode>
+  <StatusCode>2</StatusCode>
+  <processorder>1</processorder>
+  <RunAs>1</RunAs>
+  <UniqueName>er_casecaseinstallation</UniqueName>
+  <IsTransacted>1</IsTransacted>
+  <IntroducedVersion>1.0.20250822.95280</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <BusinessProcessType>0</BusinessProcessType>
+  <IsCustomProcessingStepAllowedForOtherPublishers>1</IsCustomProcessingStepAllowedForOtherPublishers>
+  <ProcessTriggerScope>1</ProcessTriggerScope>
+  <ModernFlowType>0</ModernFlowType>
+  <PrimaryEntity>Incident</PrimaryEntity>
+  <LocalizedNames>
+    <LocalizedName languagecode="1033" description="Case - Case Installation" />
+  </LocalizedNames>
+  <labels>
+    <steplabels id="{f609809e-5acd-4b25-beeb-ef3ce4fe03eb}">
+      <label languagecode="1033" description="New" />
+    </steplabels>
+    <steplabels id="{bf9c3f13-5b09-4073-8b88-cefdae82d950}">
+      <label languagecode="1033" description="Date Application Received" />
+    </steplabels>
+    <steplabels id="{b251c451-7094-4d37-b75f-1f8ceac4dd64}">
+      <label languagecode="1033" description="Initial Review" />
+    </steplabels>
+    <steplabels id="{33c4cf85-0273-4763-8372-e402fbd6c4ed}">
+      <label languagecode="1033" description="Account Executive" />
+    </steplabels>
+    <steplabels id="{b9c03edd-3afa-46d1-99b2-778ad7d9cc47}">
+      <label languagecode="1033" description="Effective Date" />
+    </steplabels>
+    <steplabels id="{c728db22-6bb3-4fad-adff-c27c79c62ab5}">
+      <label languagecode="1033" description="Insurance Carrier" />
+    </steplabels>
+    <steplabels id="{52cc5e16-e837-4184-b117-3f935cd9de82}">
+      <label languagecode="1033" description="Missing Major Items?" />
+    </steplabels>
+    <steplabels id="{da13403b-7455-4e2a-8206-931490b8fb4c}">
+      <label languagecode="1033" description="Missing Major Items" />
+    </steplabels>
+    <steplabels id="{fcbef78c-af07-47bc-bab1-52d7f461f026}">
+      <label languagecode="1033" description="Account Executive" />
+    </steplabels>
+    <steplabels id="{79c8297e-0687-425f-a143-8acc07873215}">
+      <label languagecode="1033" description="Scrubbing" />
+    </steplabels>
+    <steplabels id="{e9d66d27-68ef-494a-829c-107c7bef566b}">
+      <label languagecode="1033" description="Missing Items? " />
+    </steplabels>
+    <steplabels id="{9012f359-140a-4beb-8566-90b8dacde896}">
+      <label languagecode="1033" description="Pending Missing Info" />
+    </steplabels>
+    <steplabels id="{5a4f0f28-3cf3-484d-969a-88ace2197cf0}">
+      <label languagecode="1033" description="Account Executive" />
+    </steplabels>
+    <steplabels id="{9c3e0d2a-547e-4af8-bfb5-05e8a0be3a13}">
+      <label languagecode="1033" description="Submitted" />
+    </steplabels>
+    <steplabels id="{834b5745-fb11-46c7-aeea-40c347ee7ee4}">
+      <label languagecode="1033" description="Carrier Info Needed?" />
+    </steplabels>
+    <steplabels id="{a176b719-1a0f-46ec-90c2-1433912c143d}">
+      <label languagecode="1033" description="Final Decision" />
+    </steplabels>
+    <steplabels id="{fddd24d6-d45e-48d6-adc0-71cc39be85b2}">
+      <label languagecode="1033" description="Carrier Info Needed" />
+    </steplabels>
+    <steplabels id="{6b5a52ed-4fbd-4a94-b92e-c3eac3465733}">
+      <label languagecode="1033" description="Carrier Info Needed Text" />
+    </steplabels>
+    <steplabels id="{65595702-62d1-4e06-bc1f-fa6d61eadd2e}">
+      <label languagecode="1033" description="Final Decision" />
+    </steplabels>
+    <steplabels id="{02b41c44-358d-4133-9c0e-b27724a892a2}">
+      <label languagecode="1033" description="Approved" />
+    </steplabels>
+    <steplabels id="{9a107fed-3db9-4602-ba08-861884a423cf}">
+      <label languagecode="1033" description="Date Welcome Letter Received" />
+    </steplabels>
+    <steplabels id="{d16eb028-7793-4dba-ac03-19b4be3efce0}">
+      <label languagecode="1033" description="Policy Status Updated" />
+    </steplabels>
+    <steplabels id="{90a70f27-6a54-40f3-97d7-5d5573052d0c}">
+      <label languagecode="1033" description="Declined" />
+    </steplabels>
+    <steplabels id="{be2e1d2d-8ef7-4560-b4cf-ad8379fcab2a}">
+      <label languagecode="1033" description="Reason Declined" />
+    </steplabels>
+    <steplabels id="{8bbafbd5-c037-4689-81ca-7d768a96024c}">
+      <label languagecode="1033" description="Withdrawn" />
+    </steplabels>
+    <steplabels id="{194fb58f-f98b-4b9b-aa1d-786d500f1bec}">
+      <label languagecode="1033" description="Date Withdrawn" />
+    </steplabels>
+    <steplabels id="{b8573960-b5ec-41fc-82d3-463b9734cdc2}">
+      <label languagecode="1033" description="Reason Withdrawn" />
+    </steplabels>
+    <steplabels id="{49de8d63-8cbd-448e-8d2c-8d1a23de75e7}">
+      <label languagecode="1033" description="Approved" />
+    </steplabels>
+    <steplabels id="{a939afac-08eb-48ed-a964-88736212be38}">
+      <label languagecode="1033" description="Date Welcome Letter Received" />
+    </steplabels>
+    <steplabels id="{5fc00dcd-a399-4263-966e-5df3e1937de7}">
+      <label languagecode="1033" description="Policy Status Updated" />
+    </steplabels>
+    <steplabels id="{c3464c19-5ba6-40a2-9774-1b1c624263dd}">
+      <label languagecode="1033" description="Declined" />
+    </steplabels>
+    <steplabels id="{8382a952-fcc6-4a68-b41a-1a79671b7ec1}">
+      <label languagecode="1033" description="Reason Declined" />
+    </steplabels>
+    <steplabels id="{1bd9481a-250f-419c-9c45-f29c9c269061}">
+      <label languagecode="1033" description="Withdrawn" />
+    </steplabels>
+    <steplabels id="{ccbcc3e1-f22c-41c9-a55b-918709c06ed9}">
+      <label languagecode="1033" description="Date Withdrawn" />
+    </steplabels>
+    <steplabels id="{cf1f7315-7787-4961-b8a1-b5b608065230}">
+      <label languagecode="1033" description="Reason Withdrawn" />
+    </steplabels>
+  </labels>
+</Workflow>

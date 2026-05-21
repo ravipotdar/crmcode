@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<SdkMessageProcessingStep Name="ER.HS.Plugins.Entities.Email.PostCreateAsync: Create of email" SdkMessageProcessingStepId="{e3edb0a8-f3b0-f011-bbd3-6045bded4dba}" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <SdkMessageId>9ebdbb1b-ea3e-db11-86a7-000a3a5473e8</SdkMessageId>
+  <PluginTypeName>ER.HS.Plugins.Entities.Email.PostCreateAsync, ER.HS.Plugins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=128cd59a8ca0fe54</PluginTypeName>
+  <PluginTypeId>efa801fe-bc3b-4efd-bb88-e75f6d89cc8b</PluginTypeId>
+  <PrimaryEntity>email</PrimaryEntity>
+  <AsyncAutoDelete>1</AsyncAutoDelete>
+  <Configuration>{
+    "TraceConfiguration": {
+        "LogLevel": "Trace",
+        "Indent": "  ",
+        "LogContext": false,
+    },
+    "ITEmailAddress": "it.servicedesk@usi.com",
+    "PhishingEmailSubject": "Suspected Phishing Email",
+    "DefaultCaseAccountId": "e71cba4d-14a9-f011-bbd3-6045bded4dba"
+}</Configuration>
+  <Description>ER.HS.Plugins.Entities.Email.PostCreateAsync: Create of email</Description>
+  <FilteringAttributes></FilteringAttributes>
+  <InvocationSource>1</InvocationSource>
+  <Mode>1</Mode>
+  <Rank>1</Rank>
+  <EventHandlerTypeCode>4602</EventHandlerTypeCode>
+  <Stage>40</Stage>
+  <IsCustomizable>1</IsCustomizable>
+  <IsHidden>0</IsHidden>
+  <SupportedDeployment>0</SupportedDeployment>
+  <IntroducedVersion>1.0</IntroducedVersion>
+  <SdkMessageProcessingStepImages />
+</SdkMessageProcessingStep>

@@ -1,0 +1,106 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_Account_is_Created_Or_Modified": {
+          "metadata": {
+            "operationMetadataId": "261f370c-2465-411e-a251-991148c45594"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 4,
+              "subscriptionRequest/entityname": "account",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "er_officeid"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Check_for_Account_Status_and_Type": {
+          "actions": {
+            "Send_Broker_Info_To_Rating_Hub": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "25b1a025-7974-4001-be1b-be3c0aba30b0"
+              },
+              "type": "Workflow",
+              "inputs": {
+                "host": {
+                  "workflowReferenceName": "4bcfca25-fabe-f011-bbd3-7ced8d21b8eb"
+                },
+                "body": {
+                  "text": "@triggerOutputs()?['body/accountid']"
+                }
+              }
+            }
+          },
+          "runAfter": {},
+          "expression": {
+            "and": [
+              {
+                "equals": [
+                  "@triggerOutputs()?['body/statecode']",
+                  0
+                ]
+              },
+              {
+                "or": [
+                  {
+                    "equals": [
+                      "@triggerOutputs()?['body/er_accounttypechoice']",
+                      1
+                    ]
+                  },
+                  {
+                    "equals": [
+                      "@triggerOutputs()?['body/er_accounttypechoice']",
+                      2
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "5ad60ab0-5655-4e80-86ba-666d4a53908f"
+          },
+          "type": "If"
+        }
+      },
+      "outputs": {}
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

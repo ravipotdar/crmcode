@@ -1,0 +1,48 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{aa338d7d-76ab-f011-bbd3-002248244160}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="name" select="1" icon="1" preview="1">
+        <row name="result" id="queueid">
+          <cell name="name" width="300" />
+          <cell name="emailaddress" width="295" />
+          <cell name="defaultmailbox" width="300" />
+          <cell name="a_7a49470b29644a1291cc000bc5c590ff.outgoingemailstatus" width="228" />
+          <cell name="a_7a49470b29644a1291cc000bc5c590ff.incomingemailstatus" width="229" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical" distinct="true">
+        <entity name="queue">
+          <attribute name="name" />
+          <attribute name="queueid" />
+          <attribute name="emailaddress" />
+          <attribute name="defaultmailbox" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+            <condition attribute="name" operator="like" value="%Incoming Email%" />
+          </filter>
+          <link-entity alias="a_7a49470b29644a1291cc000bc5c590ff" name="mailbox" to="defaultmailbox" from="mailboxid" link-type="outer" visible="false">
+            <attribute name="outgoingemailstatus" />
+            <attribute name="incomingemailstatus" />
+          </link-entity>
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.20251017.106891</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="ER - Incoming Email Queues" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Incoming Email Queues for Emerson Rogers" languagecode="1033" />
+    </Descriptions>
+  </savedquery>
+</savedqueries>

@@ -1,0 +1,80 @@
+{
+    "EnvironmentVariables": [
+        {
+            "SchemaName": "er_envCRMAppURL",
+            "Value": "https://emersonrogers.crm.dynamics.com/"
+        }
+        ,
+        {
+          "SchemaName": "er_SharePointSite",
+          "Value": "https://usii.sharepoint.com/teams/ERCRM-PROD"
+        }
+        ,
+        {
+          "SchemaName": "er_envNCSCometERCDirectSQLServerName",
+          "Value": "SQLIPSQ101:11427"
+        }
+        ,
+        {
+            "SchemaName": "er_envNCSCometERCDirectSQLDatabaseName",
+            "Value": "ERCDirect"
+        }
+    ],
+    "ConnectionReferences": [
+        {
+            "LogicalName": "er_sharedcommondataserviceforapps_ccb53",
+            "ConnectionId": "shared-commondataser-16d65b88-c1d4-464e-8257-89c001be1063",
+            "ConnectorId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+        }
+        ,
+        {
+            "LogicalName": "er_sharedwebcontents_4da51",
+            "ConnectionId": "43097438c2ef4dd6b30aa9b40cd6f464",
+            "ConnectorId": "/providers/Microsoft.PowerApps/apis/shared_webcontents"
+        }
+        ,
+        {
+            "LogicalName": "er_sharedsharepointonline_67b3e",
+            "ConnectionId": "9b1dc9c7cb8e4caeb0cf66f1c398a23e",
+            "ConnectorId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+        }
+        ,
+        {
+          "LogicalName": "er_shareder5freged20import20api5f28b286a4a29c72d8_b5bbc",
+          "ConnectorId": "/providers/Microsoft.PowerApps/apis/shared_er-5freged-20import-20api-5f07f4a4dfbd7502d5",
+          "ConnectionId": "181750136a9e4d68a5e4a46e1a51eac1"
+        }
+        // DO NOT USE DocuSign Demo connection references in PROD
+        ,
+        {
+          "LogicalName": "new_sharedcommondataserviceforapps_4922d",
+          "ConnectorId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+          "ConnectionId": "9452104aae364ad9a5a70a6067a3d10a"
+        }
+        ,
+        {
+          "LogicalName": "er_SQLOnPremiseDataGatewayERCDirect",
+          "ConnectorId": "/providers/Microsoft.PowerApps/apis/shared_sql",
+          "ConnectionId": "0861ed711010404a883e9b7ff3536dcf"
+        }
+        ,
+        {
+          "LogicalName": "er_RatingHub",
+          "ConnectorId": "/providers/Microsoft.PowerApps/apis/shared_er-5frating-20hub-5f07f4a4dfbd7502d5",
+          "ConnectionId": "afcb43db3aa54d9e8823ec60a1bda780"
+        }
+        ,
+        {
+          "LogicalName": "er_sharedwordonlinebusiness_c68d1",
+          "ConnectorId": "/providers/Microsoft.PowerApps/apis/shared_wordonlinebusiness",
+          "ConnectionId": "06151e9e5bf94c1da8977fec2bf08d0b"
+        }
+        ,
+        {
+          "LogicalName": "er_sharedconversionservice_a1b08",
+          "ConnectorId": "/providers/Microsoft.PowerApps/apis/shared_conversionservice",
+          "ConnectionId": "e09e9926864944fe83b8c2d1f5d225b8"
+        }
+
+    ]
+}

@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{00917f76-1eb9-4292-ad0e-31b94bcef183}</savedqueryid>
+    <queryapi></queryapi>
+    <layoutxml>
+      <grid name="goals" jump="title" select="1" icon="1" preview="1">
+        <row name="goal" id="goalid">
+          <cell name="title" width="200" />
+          <cell name="metricid" width="150" />
+          <cell name="goalownerid" width="150" />
+          <cell name="fiscalperiod" width="120" />
+          <cell name="targetmoney" width="143" />
+          <cell name="percentage" width="150" />
+          <cell name="actualstring" disableSorting="1" width="150" />
+          <cell name="inprogressstring" disableSorting="1" width="150" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>2</querytype>
+    <fetchxml>
+      <fetch distinct="false" mapping="logical">
+        <entity name="goal">
+          <attribute name="goalid" />
+          <attribute name="title" />
+          <attribute name="metricid" />
+          <attribute name="goalownerid" />
+          <attribute name="fiscalperiod" />
+          <attribute name="percentage" />
+          <attribute name="actualstring" />
+          <attribute name="inprogressstring" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <order attribute="createdon" descending="true" />
+          <attribute name="targetmoney" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>5.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Goal Associated View" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Displays information about related goals in the detail form of any associated entity record." languagecode="1033" />
+    </Descriptions>
+  </savedquery>
+</savedqueries>

@@ -1,0 +1,73 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{139dc6dc-8673-4a09-a555-308dcbba3504}</savedqueryid>
+    <layoutxml>
+      <grid name="er_unassignedbusinesses" jump="er_name" select="1" icon="1" preview="1">
+        <row name="er_unassignedbusiness" id="er_unassignedbusinessid">
+          <cell name="er_name" width="300" />
+          <cell name="er_reportid" width="100" />
+          <cell name="er_carrier" width="157" />
+          <cell name="er_policynumber" width="126" />
+          <cell name="er_insured" width="159" />
+          <cell name="er_effectivedate" width="121" />
+          <cell name="er_coverage" width="100" />
+          <cell name="er_premium" width="100" />
+          <cell name="er_commission" width="111" />
+          <cell name="er_rate" width="100" />
+          <cell name="er_lives" width="100" />
+          <cell name="er_branch" width="100" />
+          <cell name="er_brokeronstatement" width="161" />
+          <cell name="ownerid" width="158" />
+          <cell name="er_mbacode" width="100" />
+          <cell name="statecode" width="100" />
+          <cell name="statuscode" width="119" />
+          <cell name="createdby" width="104" />
+          <cell name="createdon" width="105" />
+          <cell name="modifiedby" width="112" />
+          <cell name="modifiedon" width="113" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>2</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="er_unassignedbusiness">
+          <attribute name="er_unassignedbusinessid" />
+          <attribute name="er_name" />
+          <order attribute="er_name" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <attribute name="er_reportid" />
+          <attribute name="er_carrier" />
+          <attribute name="er_policynumber" />
+          <attribute name="er_insured" />
+          <attribute name="er_effectivedate" />
+          <attribute name="er_coverage" />
+          <attribute name="er_premium" />
+          <attribute name="er_commission" />
+          <attribute name="er_rate" />
+          <attribute name="er_lives" />
+          <attribute name="er_branch" />
+          <attribute name="er_brokeronstatement" />
+          <attribute name="ownerid" />
+          <attribute name="er_mbacode" />
+          <attribute name="statecode" />
+          <attribute name="statuscode" />
+          <attribute name="createdby" />
+          <attribute name="modifiedby" />
+          <attribute name="modifiedon" />
+          <attribute name="createdon" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Unapplied Business Associated View" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

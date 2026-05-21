@@ -1,0 +1,302 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps_1": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_sharepointonline": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedsharepointonline_67b3e"
+        },
+        "api": {
+          "name": "shared_sharepointonline"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "SharePointSite (er_SharePointSite)": {
+          "defaultValue": "https://usii.sharepoint.com/teams/ERCRM-DEV",
+          "type": "String",
+          "metadata": {
+            "schemaName": "er_SharePointSite"
+          }
+        }
+      },
+      "triggers": {
+        "Account_Send_QRG_Flag_Updated": {
+          "metadata": {
+            "operationMetadataId": "fb1d544f-ea08-4cd5-ab4f-63dc1e2e21b1"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "account",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "er_sendwelcomeemailwithqrgyn",
+              "subscriptionRequest/filterexpression": "er_sendwelcomeemailwithqrgyn eq true"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Get_Last_Opportunity_Won": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "9d68b8b8-3bfd-4773-b044-cd8bb8ec952e"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "GetItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "opportunities",
+              "recordId": "@triggerOutputs()?['body/_er_lastwonopportunityid_mbamedicare_value']"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "GetCustomerContact": {
+          "runAfter": {
+            "Get_Last_Opportunity_Won": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "45dce686-5912-43ee-8b79-75eb7022f15f"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "GetItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "contacts",
+              "recordId": "@outputs('Get_Last_Opportunity_Won')?['body/_parentcontactid_value']"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "GetAE": {
+          "runAfter": {
+            "GetCustomerContact": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "9b9ed1e7-d467-4ab1-9178-7696b6c64792"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "GetItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "systemusers",
+              "recordId": "@outputs('Get_Last_Opportunity_Won')?['body/_ownerid_value']"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "GetAccountManager": {
+          "runAfter": {
+            "GetAE": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "f5bea556-0a27-4f2e-b990-e00307b42ff5"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "GetItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "systemusers",
+              "recordId": "@outputs('GetAE')?['body/_er_accountmanagerid_value']"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Add_Attachment": {
+          "runAfter": {
+            "CreateWelcomeEmail": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "514985a3-3293-49d6-bb3a-e210318338db"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "CreateRecord",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "activitymimeattachments",
+              "item/attachmentid@odata.bind": "@null",
+              "item/objecttypecode": "email",
+              "item/objectid_email@odata.bind": "emails(@{outputs('CreateWelcomeEmail')?['body/activityid']})",
+              "item/body": "@base64(outputs('Get_file_content_using_path')?['body'])",
+              "item/filename": "Quick Reference Guide.pdf",
+              "item/mimetype": "@outputs('CreateWelcomeEmail')?['body/mimetype']"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "CreateWelcomeEmail": {
+          "runAfter": {
+            "Get_file_content_using_path": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "dadc5741-0e11-49d6-ba5c-708347e4c034"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "CreateRecord",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "emails",
+              "item/activitypointer_activity_parties": [
+                {
+                  "participationtypemask": 1,
+                  "partyid@odata.bind": "systemusers(@{outputs('GetAccountManager')?['body/systemuserid']})"
+                },
+                {
+                  "participationtypemask": 3,
+                  "partyid@odata.bind": "systemusers(@{outputs('GetAE')?['body/systemuserid']})"
+                },
+                {
+                  "participationtypemask": 2,
+                  "partyid@odata.bind": "contacts(@{outputs('Get_Last_Opportunity_Won')?['body/_parentcontactid_value']})"
+                }
+              ],
+              "item/description": "<div data-wrapper=\"true\" dir=\"ltr\" style=\"font-family: &quot;Segoe UI&quot;; font-size: 9pt;\">\n    <p style=\"-webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); box-sizing: border-box; color: rgb(0, 0, 0); font-family: Aptos, sans-serif; font-size: 12pt; font-style: normal; font-variant-caps: normal; font-variant-ligatures: normal; font-weight: 400; letter-spacing: normal; margin: 0in; orphans: 2; text-align: start; text-decoration-color: initial; text-decoration-style: initial; text-decoration-thickness: initial; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px;\">\n        Hi @{outputs('GetCustomerContact')?['body/firstname']},<br>\n        <br>\n        Your new insurance policies have been approved. I have attached a “cheat sheet” for you to use as a reference for your plans including some payment information. This document gives you initial payment information for each part of your Medicare coverage, as well as reminders for important dates.<br>\n        <br>\n        <span style=\"font-family:Aptos, sans-serif;\"><span style=\"box-sizing:border-box;\"><strong style=\"box-sizing:border-box;\">You can expect to receive a few pieces of mail from your new plans, if you haven’t already. ID cards may be mailed separately.</strong></span></span><br>\n        <br>\n        <span style=\"font-family:Aptos, sans-serif;\"><em style=\"box-sizing:border-box;\"><i><span style=\"box-sizing:border-box;\">*Most people will pay the standard premium amount for Part B and Part D. If your modified adjusted gross income (MAGI) is above pre-determined amounts, you may pay an Income Related Monthly Adjustment Amount (IRMAA). These amounts are determined by the IRS and will be deducted from your Social Security benefits or will be direct billed from Health &amp; Human Services (HHS). For Part D, these adjustments will be in addition to the premiums you pay the insurance company. The attached chart displays what we believe you will pay for IRMAA based on our conversations. You should be notified by the SSA what your Part B and Part D premium adjustments will be. Click the links below to view details of IRMAA.</span></i></em></span><br>\n    </p>\n    <ul style=\"-webkit-text-stroke-width:0px;background-color:rgb(255, 255, 255);box-sizing:border-box;color:rgb(0, 0, 0);font-family:&quot;Segoe UI VSS (Regular)&quot;, &quot;Segoe UI&quot;, -apple-system, BlinkMacSystemFont, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Ubuntu, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;;font-size:14px;font-style:normal;font-variant-caps:normal;font-variant-ligatures:normal;font-weight:400;letter-spacing:normal;margin-bottom:0in;orphans:2;text-align:start;text-decoration-color:initial;text-decoration-style:initial;text-decoration-thickness:initial;text-indent:0px;text-transform:none;white-space:normal;widows:2;word-spacing:0px;\">\n        <li style=\"box-sizing:border-box;font-family:Aptos, sans-serif;font-size:12pt;list-style:inherit;margin-bottom:0in;margin-right:0in;margin-top:0in;\">\n            <a style=\"box-sizing:border-box;color:rgb(0, 90, 158);cursor:pointer;\" href=\"https://www.medicare.gov/basics/costs/medicare-costs\"><span style=\"font-family:Aptos, sans-serif;\"><span style=\"box-sizing:border-box;\"><strong style=\"box-sizing:border-box;\"><u>Click Here</u></strong></span></span></a><span style=\"font-family:Aptos, sans-serif;\"><span style=\"box-sizing:border-box;\"><strong style=\"box-sizing:border-box;\"> for your <u style=\"box-sizing:border-box;\">Part B</u> premium calculation</strong></span></span>\n        </li>\n        <li style=\"box-sizing:border-box;font-family:Aptos, sans-serif;font-size:12pt;list-style:inherit;margin-bottom:0in;margin-right:0in;margin-top:0in;\">\n            <a style=\"box-sizing:border-box;color:rgb(0, 90, 158);cursor:pointer;\" href=\"https://www.medicare.gov/drug-coverage-part-d/costs-for-medicare-drug-coverage/monthly-premium-for-drug-plans\"><span style=\"font-family:Aptos, sans-serif;\"><span style=\"box-sizing:border-box;\"><strong style=\"box-sizing:border-box;\"><u>Click Here</u></strong></span></span></a><span style=\"font-family:Aptos, sans-serif;\"><span style=\"box-sizing:border-box;\"><strong style=\"box-sizing:border-box;\"> for your <u style=\"box-sizing:border-box;\">Part D</u> premium calculation</strong></span></span>\n        </li>\n    </ul>\n    <p style=\"-webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); box-sizing: border-box; color: rgb(0, 0, 0); font-family: Aptos, sans-serif; font-size: 12pt; font-style: normal; font-variant-caps: normal; font-variant-ligatures: normal; font-weight: 400; letter-spacing: normal; margin: 0in; orphans: 2; text-align: start; text-decoration-color: initial; text-decoration-style: initial; text-decoration-thickness: initial; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px;\">\n        &nbsp;\n    </p>\n    <p style=\"-webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); box-sizing: border-box; color: rgb(0, 0, 0); font-family: Aptos, sans-serif; font-size: 12pt; font-style: normal; font-variant-caps: normal; font-variant-ligatures: normal; font-weight: 400; letter-spacing: normal; margin: 0in; orphans: 2; text-align: start; text-decoration-color: initial; text-decoration-style: initial; text-decoration-thickness: initial; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px;\">\n        To help us continue improving our services, we would love to hear about your experience throughout this process.<br>\n        Please take a few minutes to complete our short survey. Thank you!<br>\n        <br>\n        Survey Link: <a style=\"box-sizing:border-box;color:rgb(0, 90, 158);cursor:pointer;\" href=\"https://fs30.formsite.com/emersonreid15/mbamedicareclientsurvey/index\"><u>https://fs30.formsite.com/emersonreid15/mbamedicareclientsurvey/index</u></a><br>\n        <br>\n        Should you have any questions moving forward, please don’t hesitate to reach out to me using the below contact info.<br>\n        &nbsp;\n    </p>\n    <p style=\"margin: 0; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); box-sizing: border-box; color: rgb(0, 0, 0); font-family: Aptos, sans-serif; font-size: 12pt; font-style: normal; font-variant-caps: normal; font-variant-ligatures: normal; font-weight: 400; letter-spacing: normal; margin-left: 0in; margin-right: 0in; orphans: 2; text-align: start; text-decoration-color: initial; text-decoration-style: initial; text-decoration-thickness: initial; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px;\">\n        @{outputs('GetAccountManager')?['body/er_emailsignature']}\n    </p>\n</div>",
+              "item/regardingobjectid_account_email@odata.bind": "/accounts(@{triggerOutputs()?['body/accountid']})",
+              "item/subject": "Important Information about your Medicare coverage"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Perform_a_bound_action": {
+          "runAfter": {
+            "Add_Attachment": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "37ee765e-1012-4331-8e3f-8a3455328f68"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "PerformBoundAction",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "emails",
+              "actionName": "Microsoft.Dynamics.CRM.SendEmail",
+              "recordId": "@outputs('CreateWelcomeEmail')?['body/activityid']",
+              "item/IssueSend": true
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Get_file_content_using_path": {
+          "runAfter": {
+            "GetAccountManager": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "6e77ee7d-ef83-4a2c-9e10-042fccd836c6"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_sharepointonline",
+              "operationId": "GetFileContentByPath",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+            },
+            "parameters": {
+              "dataset": "@parameters('SharePointSite (er_SharePointSite)')",
+              "path": "@triggerOutputs()?['body/er_qrgfilename']",
+              "inferContentType": true
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Update_Account": {
+          "runAfter": {
+            "Perform_a_bound_action": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "a2c9efb8-7b43-4331-8e08-f61653d1eb90"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "UpdateOnlyRecord",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "accounts",
+              "recordId": "@triggerOutputs()?['body/accountid']",
+              "item/er_qrglastcreatedon": "@null",
+              "item/er_sendwelcomeemailwithqrgyn": false,
+              "item/er_welcomeemailwithqrglastsentondate": "@utcNow()"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

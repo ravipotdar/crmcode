@@ -1,0 +1,76 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{37c20969-7d54-f111-bec7-7ced8d1e51eb}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="hsl_name" select="1" icon="1" preview="1">
+        <row name="result" id="hsl_policyid">
+          <cell name="er_paidinpast90dayscode" width="156" />
+          <cell name="er_lastpaidto" width="141" />
+          <cell name="er_dayssincelastpaid" width="160" />
+          <cell name="hsl_policynumber" width="126" />
+          <cell name="er_agencyid" width="100" />
+          <cell name="hsl_groupid" width="138" />
+          <cell name="er_commissioncarrierid" width="154" />
+          <cell name="er_insurancecarrierid" width="138" />
+          <cell name="hsl_lineofbusinessid" width="135" />
+          <cell name="er_est_prem" width="167" />
+          <cell name="er_est_comm" width="187" />
+          <cell name="hsl_effectivedate" width="196" />
+          <cell name="er_newbusinesseffectivedate" width="205" />
+          <cell name="er_renewaldate" width="119" />
+          <cell name="er_expectedpaymentdate" width="175" />
+          <cell name="er_isexpectedpaymentpastdue" width="199" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical" distinct="true">
+        <entity name="hsl_policy">
+          <attribute name="hsl_policyid" />
+          <attribute name="er_paidinpast90dayscode" />
+          <attribute name="er_lastpaidto" />
+          <attribute name="er_dayssincelastpaid" />
+          <attribute name="hsl_policynumber" />
+          <attribute name="er_agencyid" />
+          <attribute name="hsl_groupid" />
+          <attribute name="er_commissioncarrierid" />
+          <attribute name="er_insurancecarrierid" />
+          <attribute name="hsl_lineofbusinessid" />
+          <attribute name="er_est_prem" />
+          <attribute name="er_est_comm" />
+          <attribute name="hsl_effectivedate" />
+          <attribute name="er_newbusinesseffectivedate" />
+          <attribute name="er_renewaldate" />
+          <attribute name="er_expectedpaymentdate" />
+          <attribute name="er_isexpectedpaymentpastdue" />
+          <filter type="and">
+            <condition attribute="er_parentpolicyid" operator="null" />
+            <filter type="or">
+              <condition attribute="er_paidinpast90dayscode" operator="eq" value="122210000" />
+              <condition attribute="er_expectedpaymentpastduecode" operator="eq" value="122210001" />
+              <filter type="and">
+                <condition attribute="er_initialpaymentwithin60days" operator="eq" value="1" />
+                <condition attribute="er_paidinpast90dayscode" operator="null" />
+              </filter>
+            </filter>
+            <filter type="or">
+              <condition attribute="er_status" operator="null" />
+              <condition attribute="er_status" operator="like" value="A%" />
+            </filter>
+          </filter>
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.20260520.153478</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Policies - At Risk (Not Paid in Past 90 Days)" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

@@ -1,0 +1,661 @@
+{
+  "entityName": "phonecall",
+  "hasUnpublishedChanges": false,
+  "lastPublished": "2026-05-08T14:07:01.2101274Z",
+  "rules": [
+    {
+      "actions": [
+        {
+          "type": "SetFieldValue",
+          "attribute": "scheduledstart",
+          "autoTruncate": true,
+          "comment": null,
+          "deployment": 1,
+          "enabled": true,
+          "evaluateOnExistingRecordLoad": true,
+          "evaluateOnServerWhenAlreadySet": false,
+          "filterConditions": [],
+          "hideField": false,
+          "id": "fe7c20e4-a5a1-934b-f3b1-b80cbea89381",
+          "invertRule": false,
+          "priority": 1,
+          "value": {
+            "type": "AttributeValue",
+            "attributeName": "createdon"
+          },
+          "valueType": 0
+        }
+      ],
+      "alwaysExecute": true,
+      "childRules": [],
+      "comment": "Rule always on: On create- set Call Date = Created On",
+      "condition": null,
+      "enabled": false,
+      "id": "11da5caa-2255-b145-908b-e601e72b0da2",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "a91390a5-99bb-4d10-9eee-3a5c87f841f1",
+          "a80fb36c-353f-4310-a4cb-b8fa47d58b9b"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Phone Call | set Call Date",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "2e54fb62-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Marshal Stanes"
+        },
+        "createdOn": "2025-07-09T16:46:07.892Z",
+        "modifiedBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "modifiedOn": "2026-02-09T20:19:10.5242531Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "AttachEvent",
+          "actions": [
+            {
+              "type": "SetValue",
+              "attribute": "phonenumber",
+              "value": {
+                "type": "RelatedValue",
+                "attributeName": "mobilephone",
+                "lookupFields": [
+                  "regardingobjectid:account",
+                  "primarycontactid"
+                ]
+              }
+            }
+          ],
+          "comment": null,
+          "enabled": true,
+          "id": "969e4ad5-3d29-0640-d885-5aae0c6edfa8",
+          "invertRule": false,
+          "triggers": [
+            {
+              "type": "OnLoad",
+              "alwaysExecute": true,
+              "condition": null,
+              "loadType": 3
+            }
+          ]
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": "Regarding (Account) contains data: set Phone Number = Account's Primary Contact's Phone",
+      "condition": {
+        "type": "And",
+        "conditions": [
+          {
+            "type": "NullCheck",
+            "left": {
+              "type": "AttributeValue",
+              "attributeName": "regardingobjectid:account"
+            },
+            "notNull": true
+          },
+          {
+            "type": "NullCheck",
+            "left": {
+              "type": "AttributeValue",
+              "attributeName": "phonenumber"
+            },
+            "notNull": false
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "5f6d6711-39b0-8046-e19a-ef7115c1dac1",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "a91390a5-99bb-4d10-9eee-3a5c87f841f1",
+          "a80fb36c-353f-4310-a4cb-b8fa47d58b9b"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Phone Call | Set Phone Number (Account)",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "2e54fb62-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Marshal Stanes"
+        },
+        "createdOn": "2025-07-09T16:54:05.014Z",
+        "modifiedBy": {
+          "Id": "2e54fb62-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Marshal Stanes"
+        },
+        "modifiedOn": "2025-07-18T11:50:31.5953987Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "AttachEvent",
+          "actions": [
+            {
+              "type": "SetValue",
+              "attribute": "phonenumber",
+              "value": {
+                "type": "RelatedValue",
+                "attributeName": "mobilephone",
+                "lookupFields": [
+                  "regardingobjectid:contact"
+                ]
+              }
+            }
+          ],
+          "comment": null,
+          "enabled": true,
+          "id": "9d065fbd-fcf7-1a4d-61bb-863c5844b18e",
+          "invertRule": false,
+          "triggers": [
+            {
+              "type": "OnLoad",
+              "alwaysExecute": true,
+              "condition": null,
+              "loadType": 3
+            }
+          ]
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": "Regarding (Contact) contains data: set Phone Number = Contact's Phone",
+      "condition": {
+        "type": "And",
+        "conditions": [
+          {
+            "type": "NullCheck",
+            "left": {
+              "type": "AttributeValue",
+              "attributeName": "regardingobjectid:contact"
+            },
+            "notNull": true
+          },
+          {
+            "type": "NullCheck",
+            "left": {
+              "type": "AttributeValue",
+              "attributeName": "phonenumber"
+            },
+            "notNull": false
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "d261c4df-f5c9-4341-e790-bc97a2ce0147",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "a91390a5-99bb-4d10-9eee-3a5c87f841f1",
+          "a80fb36c-353f-4310-a4cb-b8fa47d58b9b"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Phone Call | Set Phone Number (Contact)",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "2e54fb62-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Marshal Stanes"
+        },
+        "createdOn": "2025-07-09T16:59:25.112Z",
+        "modifiedBy": {
+          "Id": "2e54fb62-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Marshal Stanes"
+        },
+        "modifiedOn": "2025-07-18T11:48:11.5870733Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "SetHidden",
+          "booleanClearMode": 1,
+          "clear": false,
+          "comment": null,
+          "enabled": true,
+          "fieldSet": {
+            "attributes": [
+              "regardingobjectid"
+            ],
+            "errorIfNotFound": false,
+            "formData": {
+              "a91390a5-99bb-4d10-9eee-3a5c87f841f1": {
+                "attributes": [],
+                "controls": [],
+                "sections": [],
+                "tabs": []
+              },
+              "a80fb36c-353f-4310-a4cb-b8fa47d58b9b": {
+                "attributes": [],
+                "controls": [],
+                "sections": [],
+                "tabs": []
+              }
+            }
+          },
+          "id": "2c451184-3052-5142-1dbc-7df69d7b7f21",
+          "invertRule": false,
+          "priority": 0
+        },
+        {
+          "type": "SetHidden",
+          "booleanClearMode": 1,
+          "clear": false,
+          "comment": null,
+          "enabled": true,
+          "fieldSet": {
+            "attributes": [
+              "er_regardingaccountid",
+              "er_regardingcontactid"
+            ],
+            "errorIfNotFound": false,
+            "formData": {
+              "a91390a5-99bb-4d10-9eee-3a5c87f841f1": {
+                "attributes": [],
+                "controls": [],
+                "sections": [],
+                "tabs": []
+              },
+              "a80fb36c-353f-4310-a4cb-b8fa47d58b9b": {
+                "attributes": [],
+                "controls": [],
+                "sections": [],
+                "tabs": []
+              }
+            }
+          },
+          "id": "906742f8-6f2f-af4a-64bb-08a6dd05d56b",
+          "invertRule": true,
+          "priority": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "Or",
+        "conditions": [
+          {
+            "type": "NullCheck",
+            "left": {
+              "type": "AttributeValue",
+              "attributeName": "regardingobjectid:account"
+            },
+            "notNull": true
+          },
+          {
+            "type": "NullCheck",
+            "left": {
+              "type": "AttributeValue",
+              "attributeName": "regardingobjectid:contact"
+            },
+            "notNull": true
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "3e1332c1-a73f-d444-6aae-a3306228f797",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "a91390a5-99bb-4d10-9eee-3a5c87f841f1",
+          "a80fb36c-353f-4310-a4cb-b8fa47d58b9b"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Phone Call | Show/Hide Regarding Account/ Contact",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "2e54fb62-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Marshal Stanes"
+        },
+        "createdOn": "2025-07-10T14:03:53.328Z",
+        "modifiedBy": {
+          "Id": "aae6e0f0-e6b6-ef11-b8e9-6045bd0511ab",
+          "LogicalName": "systemuser",
+          "Name": "Swapnil Ekhe"
+        },
+        "modifiedOn": "2026-01-27T14:26:20.0154607Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "SetFieldValue",
+          "attribute": "er_regardingaccountid",
+          "autoTruncate": true,
+          "comment": null,
+          "deployment": 1,
+          "enabled": true,
+          "evaluateOnExistingRecordLoad": true,
+          "evaluateOnServerWhenAlreadySet": false,
+          "filterConditions": [],
+          "hideField": false,
+          "id": "0b8bbf27-c0ef-854d-ada7-32c9fd330901",
+          "invertRule": false,
+          "priority": 1,
+          "value": {
+            "type": "AttributeValue",
+            "attributeName": "regardingobjectid:account"
+          },
+          "valueType": 0
+        },
+        {
+          "type": "SetFieldValue",
+          "attribute": "er_regardingcontactid",
+          "autoTruncate": true,
+          "comment": null,
+          "deployment": 1,
+          "enabled": true,
+          "evaluateOnExistingRecordLoad": true,
+          "evaluateOnServerWhenAlreadySet": false,
+          "filterConditions": [],
+          "hideField": false,
+          "id": "4db00a25-49b9-1544-f384-a75f33d852e0",
+          "invertRule": false,
+          "priority": 1,
+          "value": {
+            "type": "RelatedValue",
+            "attributeName": "primarycontactid",
+            "lookupFields": [
+              "regardingobjectid:account"
+            ]
+          },
+          "valueType": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "NullCheck",
+        "left": {
+          "type": "AttributeValue",
+          "attributeName": "regardingobjectid:account"
+        },
+        "notNull": true
+      },
+      "enabled": true,
+      "id": "d843d0f9-5938-0d40-b39b-ab68eeaafc4f",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "a91390a5-99bb-4d10-9eee-3a5c87f841f1",
+          "a80fb36c-353f-4310-a4cb-b8fa47d58b9b"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Phone Call | Set Regarding Account/Contact if created from Account",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "2e54fb62-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Marshal Stanes"
+        },
+        "createdOn": "2025-07-10T14:22:16.71Z",
+        "modifiedBy": {
+          "Id": "2e54fb62-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Marshal Stanes"
+        },
+        "modifiedOn": "2025-07-11T15:16:34.1435922Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "SetFieldValue",
+          "attribute": "er_regardingcontactid",
+          "autoTruncate": true,
+          "comment": null,
+          "deployment": 1,
+          "enabled": true,
+          "evaluateOnExistingRecordLoad": true,
+          "evaluateOnServerWhenAlreadySet": false,
+          "filterConditions": [],
+          "hideField": false,
+          "id": "574259d9-862f-c144-9bab-66194fe67e5b",
+          "invertRule": false,
+          "priority": 1,
+          "value": {
+            "type": "AttributeValue",
+            "attributeName": "regardingobjectid:contact"
+          },
+          "valueType": 0
+        },
+        {
+          "type": "SetFieldValue",
+          "attribute": "er_regardingaccountid",
+          "autoTruncate": true,
+          "comment": null,
+          "deployment": 1,
+          "enabled": true,
+          "evaluateOnExistingRecordLoad": true,
+          "evaluateOnServerWhenAlreadySet": false,
+          "filterConditions": [],
+          "hideField": false,
+          "id": "09ec000c-7fcd-8b44-9f85-a73319193010",
+          "invertRule": false,
+          "priority": 1,
+          "value": {
+            "type": "RelatedValue",
+            "attributeName": "parentcustomerid:account",
+            "lookupFields": [
+              "regardingobjectid:contact"
+            ]
+          },
+          "valueType": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "NullCheck",
+        "left": {
+          "type": "AttributeValue",
+          "attributeName": "regardingobjectid:contact"
+        },
+        "notNull": true
+      },
+      "enabled": true,
+      "id": "60d775fe-a00a-364b-9687-68e62e82e9d8",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "a91390a5-99bb-4d10-9eee-3a5c87f841f1",
+          "a80fb36c-353f-4310-a4cb-b8fa47d58b9b"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Phone Call | Set Regarding Account/Contact if created from Contact",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "2e54fb62-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Marshal Stanes"
+        },
+        "createdOn": "2025-07-10T14:36:25.304Z",
+        "modifiedBy": {
+          "Id": "2e54fb62-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Marshal Stanes"
+        },
+        "modifiedOn": "2025-07-10T14:36:30.7936525Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "AttachEvent",
+          "actions": [
+            {
+              "type": "SetValue",
+              "attribute": "actualdurationminutes",
+              "value": {
+                "type": "NullValue",
+                "expressionType": 1
+              }
+            }
+          ],
+          "comment": null,
+          "enabled": true,
+          "id": "3c06ec74-a182-2149-9790-594acabe4ee0",
+          "invertRule": false,
+          "triggers": [
+            {
+              "type": "OnLoad",
+              "alwaysExecute": true,
+              "condition": null,
+              "loadType": 1
+            }
+          ]
+        }
+      ],
+      "alwaysExecute": true,
+      "childRules": [],
+      "comment": "Phone Call | On create | Clear Duration",
+      "condition": {
+        "type": "AttributeValue",
+        "attributeName": null
+      },
+      "enabled": true,
+      "id": "9eb49fca-9033-204b-26a5-ed6500c52eae",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "a91390a5-99bb-4d10-9eee-3a5c87f841f1",
+          "a80fb36c-353f-4310-a4cb-b8fa47d58b9b"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Phone Call | On create | Clear Duration",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "80b54485-d7b6-ef11-b8e9-6045bd08d329",
+          "LogicalName": "systemuser",
+          "Name": "Pavani Kandanuru"
+        },
+        "createdOn": "2025-10-30T14:04:10.8519453Z",
+        "modifiedBy": {
+          "Id": "80b54485-d7b6-ef11-b8e9-6045bd08d329",
+          "LogicalName": "systemuser",
+          "Name": "Pavani Kandanuru"
+        },
+        "modifiedOn": "2025-10-30T14:04:10.8519453Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "SetFieldValue",
+          "attribute": "actualdurationminutes",
+          "autoTruncate": true,
+          "comment": null,
+          "deployment": 1,
+          "enabled": true,
+          "evaluateOnExistingRecordLoad": true,
+          "evaluateOnServerWhenAlreadySet": false,
+          "filterConditions": [],
+          "hideField": false,
+          "id": "5c0bccf4-20ab-f942-df9b-7b3b47f96f75",
+          "invertRule": false,
+          "priority": 1,
+          "value": {
+            "type": "DateDiff",
+            "from": {
+              "type": "AttributeValue",
+              "attributeName": "actualstart"
+            },
+            "to": {
+              "type": "AttributeValue",
+              "attributeName": "actualend"
+            },
+            "unit": 5
+          },
+          "valueType": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "And",
+        "conditions": [
+          {
+            "type": "NullCheck",
+            "left": {
+              "type": "AttributeValue",
+              "attributeName": "actualstart"
+            },
+            "notNull": true
+          },
+          {
+            "type": "NullCheck",
+            "left": {
+              "type": "AttributeValue",
+              "attributeName": "actualend"
+            },
+            "notNull": true
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "81b86a7a-28dc-4b4d-82ac-ea718398f8c4",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "a91390a5-99bb-4d10-9eee-3a5c87f841f1",
+          "a80fb36c-353f-4310-a4cb-b8fa47d58b9b"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Phone Call | When Start Time and End Time contain data | Set Duration",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "createdOn": "2026-05-08T14:06:31.2461386Z",
+        "modifiedBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "modifiedOn": "2026-05-08T14:06:31.2461386Z"
+      }
+    }
+  ],
+  "rulesEnabledFormIds": [
+    "a91390a5-99bb-4d10-9eee-3a5c87f841f1",
+    "a80fb36c-353f-4310-a4cb-b8fa47d58b9b"
+  ],
+  "serializationFormat": 0,
+  "showClearBooleansToNull": false,
+  "variables": [],
+  "versionNumber": 6
+}

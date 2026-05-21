@@ -1,0 +1,407 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_er-5frating-20hub-5f28b286a4a29c72d8": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_RatingHub"
+        },
+        "api": {
+          "name": "shared_er-5frating-20hub-5f28b286a4a29c72d8",
+          "logicalName": "er_5Frating-20hub"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "metadata": {
+            "operationMetadataId": "50301f51-e004-4ba6-b965-bce27a224607"
+          },
+          "type": "Request",
+          "kind": "Button",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "title": "AccountId",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "Please enter your input",
+                  "x-ms-content-hint": "TEXT"
+                }
+              },
+              "required": [
+                "text"
+              ]
+            }
+          }
+        }
+      },
+      "actions": {
+        "SetOfficeListArray": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "e4c3da13-042a-4edc-b405-f029a71445a7"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "OfficeListArray",
+                "type": "array"
+              }
+            ]
+          }
+        },
+        "GetAgency": {
+          "runAfter": {
+            "SetOfficeListArray": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "53aa45ad-f81d-4446-8284-8b5fd17cd633"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "accounts",
+              "fetchXml": "<fetch top=\"1\">\n  <entity name=\"account\">\n    <attribute name=\"accountid\" />\n    <attribute name=\"address1_city\" />\n    <attribute name=\"address1_line1\" />\n    <attribute name=\"address1_line2\" />\n    <attribute name=\"address1_line3\" />\n    <attribute name=\"address1_postalcode\" />\n    <attribute name=\"address1_stateorprovince\" />\n    <attribute name=\"createdon\" />\n    <attribute name=\"er_agencynpn\" />\n    <attribute name=\"er_agencystage\" />\n    <attribute name=\"er_ancillaryaeid\" />\n    <attribute name=\"er_disabilityaeid\" />\n    <attribute name=\"er_externalid\" />\n    <attribute name=\"er_individualaeid\" />\n    <attribute name=\"er_medicalaeid\" />\n    <attribute name=\"er_medicareaeid\" />\n    <attribute name=\"er_officeid\" />\n    <attribute name=\"er_specialtyaeid\" />\n    <attribute name=\"fax\" />\n    <attribute name=\"hsl_stateid\" />\n    <attribute name=\"modifiedon\" />\n    <attribute name=\"name\" />\n    <attribute name=\"parentaccountid\" />\n    <attribute name=\"telephone1\" />\n   <attribute name=\"statecode\" />\n   <attribute name=\"merged\" />\n   <attribute name=\"masterid\" />\n<attribute name=\"er_divisioncode\" />\n<attribute name=\"er_ratinghubagencyid\" />\n    <filter>\n      <condition attribute=\"accountid\" operator=\"eq\" value=\"@{triggerBody()['text']}\" />\n    </filter>\n    <link-entity name=\"er_office\" from=\"er_officeid\" to=\"er_officeid\" link-type=\"outer\" alias=\"office\">\n      <attribute name=\"er_externalid\" />\n    </link-entity>\n    <link-entity name=\"systemuser\" from=\"systemuserid\" to=\"er_medicalaeid\" link-type=\"outer\" alias=\"medicalaeid\">\n      <attribute name=\"er_externalid\" />\n    </link-entity>\n    <link-entity name=\"systemuser\" from=\"systemuserid\" to=\"er_ancillaryaeid\" link-type=\"outer\" alias=\"ancillaryaeid\">\n      <attribute name=\"er_externalid\" />\n    </link-entity>\n    <link-entity name=\"systemuser\" from=\"systemuserid\" to=\"er_specialtyaeid\" link-type=\"outer\" alias=\"specialtyaeid\">\n      <attribute name=\"er_externalid\" />\n    </link-entity>\n    <link-entity name=\"systemuser\" from=\"systemuserid\" to=\"er_disabilityaeid\" link-type=\"outer\" alias=\"disabilityaeid\">\n      <attribute name=\"er_externalid\" />\n    </link-entity>\n    <link-entity name=\"systemuser\" from=\"systemuserid\" to=\"er_medicareaeid\" link-type=\"outer\" alias=\"medicareaeid\">\n      <attribute name=\"er_externalid\" />\n    </link-entity>\n    <link-entity name=\"systemuser\" from=\"systemuserid\" to=\"er_individualaeid\" link-type=\"outer\" alias=\"individualaeid\">\n      <attribute name=\"er_externalid\" />\n    </link-entity>\n    <link-entity name=\"account\" from=\"accountid\" to=\"parentaccountid\" link-type=\"outer\" alias=\"parentaccount\">\n      <attribute name=\"er_externalid\" />\n    </link-entity>\n    <link-entity name=\"businessunit\" from=\"businessunitid\" to=\"owningbusinessunit\" link-type=\"outer\" alias=\"bu\">\n      <attribute name=\"name\" />\n    </link-entity>\n    <link-entity name=\"hsl_state\" from=\"hsl_stateid\" to=\"hsl_stateid\" link-type=\"outer\" alias=\"stateabr\">\n      <attribute name=\"hsl_abbreviation\" />\n    </link-entity>\n<link-entity name=\"account\" from=\"accountid\" to=\"masterid\" link-type=\"outer\" alias=\"merge\">\n      <attribute name=\"er_externalid\" />\n    </link-entity>\n  </entity>\n</fetch>",
+              "$top": 1
+            },
+            "authentication": {
+              "type": "Raw",
+              "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+            },
+            "retryPolicy": {
+              "type": "none"
+            }
+          }
+        },
+        "Condition": {
+          "actions": {
+            "GetBrokerOfficeRelationship": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "83c4ccec-4afa-42ea-8961-41e54b30d041"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "er_agencyoffices",
+                  "fetchXml": "<fetch>\n  <entity name=\"er_agencyoffice\">\n    <filter>\n      <condition attribute=\"er_agencyid\" operator=\"eq\" value=\"@{triggerBody()['text']}\" />\n<condition entityname=\"office\" attribute=\"er_externalid\" operator=\"not-null\" value=\"\" />\n      <condition attribute=\"statecode\" operator=\"eq\" value=\"0\" />\n    </filter>\n    <order attribute=\"createdon\" />\n    <link-entity name=\"er_office\" from=\"er_officeid\" to=\"er_officeid\" link-type=\"inner\" alias=\"office\">\n      <attribute name=\"er_externalid\" />\n    </link-entity>\n  </entity>\n</fetch>"
+                },
+                "authentication": {
+                  "type": "Raw",
+                  "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+                },
+                "retryPolicy": {
+                  "type": "none"
+                }
+              }
+            },
+            "EachOffice": {
+              "foreach": "@body('GetBrokerOfficeRelationship')?['value']",
+              "actions": {
+                "FormatOfficeName": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "a9aa4058-974c-4643-9c93-4879457c99e3"
+                  },
+                  "type": "Compose",
+                  "inputs": "@concat('',items('EachOffice')?['office.er_externalid'],'')"
+                },
+                "AppendToOfficeArray": {
+                  "runAfter": {
+                    "FormatOfficeName": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "9d16c200-7b15-457c-8a35-e820ac89340f"
+                  },
+                  "type": "AppendToArrayVariable",
+                  "inputs": {
+                    "name": "OfficeListArray",
+                    "value": "@outputs('FormatOfficeName')"
+                  }
+                }
+              },
+              "runAfter": {
+                "GetBrokerOfficeRelationship": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "7e768fef-8a34-4f11-ad04-da13b6b34dbb"
+              },
+              "type": "Foreach"
+            },
+            "JsonArrayOfOfficeList": {
+              "runAfter": {
+                "EachOffice": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "d62e0540-4b9c-4a0f-98a7-ac1babe7b160"
+              },
+              "type": "Compose",
+              "inputs": "@string(json(string(variables('OfficeListArray'))))"
+            },
+            "CreateOrUpdateAgency": {
+              "runAfter": {
+                "JsonArrayOfOfficeList": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "11add056-9be3-41c7-a770-b568e881270c"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_er-5frating-20hub-5f28b286a4a29c72d8",
+                  "operationId": "update-agency",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_er-5frating-20hub-5f28b286a4a29c72d8"
+                },
+                "parameters": {
+                  "body/sfId": "@first(body('GetAgency')?['value'])?['er_externalid']",
+                  "body/name": "@first(body('GetAgency')?['value'])?['name']",
+                  "body/city": "@first(body('GetAgency')?['value'])?['address1_city']",
+                  "body/stateId": "@first(body('GetAgency')?['value'])?['stateabr.hsl_abbreviation']",
+                  "body/street1": "@concat(first(body('GetAgency')?['value'])?['address1_line1'],', ',first(body('GetAgency')?['value'])?['address1_line2'],', ',first(body('GetAgency')?['value'])?['address1_line3'])",
+                  "body/postalCode": "@first(body('GetAgency')?['value'])?['address1_postalcode']",
+                  "body/fax": "@first(body('GetAgency')?['value'])?['fax']",
+                  "body/phone": "@first(body('GetAgency')?['value'])?['telephone1']",
+                  "body/npn": "@first(body('GetAgency')?['value'])?['er_agencynpn']",
+                  "body/regionalOfficeId": "@first(body('GetAgency')?['value'])?['office.er_externalid']",
+                  "body/createdDate": "@first(body('GetAgency')?['value'])?['createdon']",
+                  "body/modifiedDate": "@first(body('GetAgency')?['value'])?['modifiedon']",
+                  "body/medicalAEId": "@first(body('GetAgency')?['value'])?['medicalaeid.er_externalid']",
+                  "body/ancillaryAEId": "@first(body('GetAgency')?['value'])?['ancillaryaeid.er_externalid']",
+                  "body/specialityAEId": "@first(body('GetAgency')?['value'])?['specialtyaeid.er_externalid']",
+                  "body/disabilityAEId": "@first(body('GetAgency')?['value'])?['disabilityaeid.er_externalid']",
+                  "body/medicareAEId": "@first(body('GetAgency')?['value'])?['disabilityaeid.er_externalid']",
+                  "body/individualAEId": "@first(body('GetAgency')?['value'])?['individualaeid.er_externalid']",
+                  "body/parentAccountId": "@first(body('GetAgency')?['value'])?['parentaccount.er_externalid']",
+                  "body/officeIds": "@variables('OfficeListArray')",
+                  "body/mergedId": "@first(body('GetAgency')?['value'])?['merge.er_externalid']",
+                  "body/deleted": false
+                },
+                "authentication": {
+                  "type": "Raw",
+                  "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+                },
+                "retryPolicy": {
+                  "type": "none"
+                }
+              }
+            },
+            "ParseJSON-CreateUpdateAgencyInRatingHub": {
+              "runAfter": {
+                "CreateOrUpdateAgency": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "330feb17-adc0-4859-a8c0-dcff8bb5c716"
+              },
+              "type": "ParseJson",
+              "inputs": {
+                "content": "@body('CreateOrUpdateAgency')",
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "hubId": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            },
+            "UpdateAgencyWithCreateUpdateResponse": {
+              "runAfter": {
+                "ParseJSON-CreateUpdateAgencyInRatingHub": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "ec8971c1-056c-46a7-9632-e018bdcde7d1"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "UpdateOnlyRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "accounts",
+                  "recordId": "@triggerBody()['text']",
+                  "item/er_ratinghubagencyid": "@coalesce(body('ParseJSON-CreateUpdateAgencyInRatingHub')?['hubId'],outputs('GetAgency')?['body/er_ratinghubagencyid'])",
+                  "item/er_ratinghublastresponse": "@body('ParseJSON-CreateUpdateAgencyInRatingHub')?['message']",
+                  "item/er_ratinghublastresponsedate": "@utcNow()"
+                },
+                "authentication": {
+                  "type": "Raw",
+                  "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+                },
+                "retryPolicy": {
+                  "type": "none"
+                }
+              }
+            },
+            "RespondToParentFlow": {
+              "runAfter": {
+                "UpdateAgencyWithCreateUpdateResponse": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "c74c7c2d-816d-43ac-8dcf-d4e71ada9e87"
+              },
+              "type": "Response",
+              "kind": "PowerApp",
+              "inputs": {
+                "statusCode": 200,
+                "body": {
+                  "message": "Agency updated successfully."
+                },
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "title": "Message",
+                      "x-ms-dynamically-added": true,
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "runAfter": {
+            "GetAgency": [
+              "Succeeded"
+            ]
+          },
+          "else": {
+            "actions": {
+              "RespondToParentFlow_-_Criteria_not_Matched": {
+                "runAfter": {},
+                "metadata": {
+                  "operationMetadataId": "c74c7c2d-816d-43ac-8dcf-d4e71ada9e87"
+                },
+                "type": "Response",
+                "kind": "PowerApp",
+                "inputs": {
+                  "statusCode": 200,
+                  "body": {
+                    "message": "Agency not valid for Rating Hub."
+                  },
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "message": {
+                        "title": "Message",
+                        "x-ms-dynamically-added": true,
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "expression": {
+            "and": [
+              {
+                "equals": [
+                  "@contains(first(body('GetAgency')?['value'])?['er_divisioncode'],'51')",
+                  "@true"
+                ]
+              },
+              {
+                "equals": [
+                  "@first(body('GetAgency')?['value'])?['statecode']",
+                  0
+                ]
+              },
+              {
+                "not": {
+                  "equals": [
+                    "@first(body('GetAgency')?['value'])?['er_agencystage']",
+                    122210008
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "equals": [
+                    "@first(body('GetAgency')?['value'])?['er_agencystage']",
+                    122210009
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "equals": [
+                    "@first(body('GetAgency')?['value'])?['er_agencystage']",
+                    122210010
+                  ]
+                }
+              }
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "9c6ff4fc-a255-406a-a16f-27ea28654b4c"
+          },
+          "type": "If"
+        }
+      },
+      "outputs": {}
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

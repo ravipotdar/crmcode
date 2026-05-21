@@ -1,0 +1,379 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RibbonDiffXml xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <CustomActions>
+    <HideCustomAction HideActionId="er.Mscrm.Form.opportunity.MarkAsLost.Hide" Location="Mscrm.Form.opportunity.MarkAsLost" />
+    <HideCustomAction HideActionId="er.Mscrm.Form.opportunity.MarkAsWon.Hide" Location="Mscrm.Form.opportunity.MarkAsWon" />
+    <HideCustomAction HideActionId="er.Mscrm.HomepageGrid.opportunity.MarkAsLost.Hide" Location="Mscrm.HomepageGrid.opportunity.MarkAsLost" />
+    <HideCustomAction HideActionId="er.Mscrm.HomepageGrid.opportunity.MarkAsWon.Hide" Location="Mscrm.HomepageGrid.opportunity.MarkAsWon" />
+    <CustomAction Id="er.opportunity.Button.CallnAppointment.CustomAction" Location="Mscrm.Form.opportunity.MainTab.Save.Controls._children" Sequence="53">
+      <CommandUIDefinition>
+        <Button Alt="$LocLabels:er.opportunity.Button.CallnAppointment.Alt" Command="er.opportunity.CallAndAppointment.Command" Id="er.opportunity.Button.CallnAppointment" Image16by16="" LabelText="$LocLabels:er.opportunity.Button.CallnAppointment.LabelText" Sequence="53" TemplateAlias="o1" ToolTipTitle="$LocLabels:er.opportunity.Button.CallnAppointment.ToolTipTitle" ToolTipDescription="$LocLabels:er.opportunity.Button.CallnAppointment.ToolTipDescription" ModernImage="$webresource:er_/image/Call_Appt_Select.svg" />
+      </CommandUIDefinition>
+    </CustomAction>
+    <CustomAction Id="er.opportunity.Button.ClicktoCall.CustomAction" Location="Mscrm.Form.opportunity.MainTab.Save.Controls._children" Sequence="53">
+      <CommandUIDefinition>
+        <FlyoutAnchor Alt="$LocLabels:er.opportunity.Button.ClicktoCall.Alt" Command="er.opportunity.NoPhoneAvailable.Command" Id="er.opportunity.Button.ClicktoCall" LabelText="$LocLabels:er.opportunity.Button.ClicktoCall.LabelText" PopulateDynamically="true" PopulateQueryCommand="er.opportunity.PopulateDynamicMenu.Command" Sequence="53" TemplateAlias="o1" ToolTipTitle="$LocLabels:er.opportunity.Button.ClicktoCall.ToolTipTitle" ToolTipDescription="$LocLabels:er.opportunity.Button.ClicktoCall.ToolTipDescription" ModernImage="$webresource:er_/image/ClickToCall_Select.svg" />
+      </CommandUIDefinition>
+    </CustomAction>
+    <CustomAction Id="er.opportunity.Button.Clone.CustomAction" Location="Mscrm.Form.opportunity.MainTab.Save.Controls._children" Sequence="49">
+      <CommandUIDefinition>
+        <Button Alt="$LocLabels:er.opportunity.Button.Clone.Alt" Command="er.opportunity.Clone.Command" Id="er.opportunity.Button.Clone" LabelText="$LocLabels:er.opportunity.Button.Clone.LabelText" Sequence="49" TemplateAlias="o1" ToolTipTitle="$LocLabels:er.opportunity.Button.Clone.ToolTipTitle" ToolTipDescription="$LocLabels:er.opportunity.Button.Clone.ToolTipDescription" />
+      </CommandUIDefinition>
+    </CustomAction>
+    <CustomAction Id="er.opportunity.Button.ContactNoAppt.CustomAction" Location="Mscrm.Form.opportunity.MainTab.Save.Controls._children" Sequence="52">
+      <CommandUIDefinition>
+        <Button Alt="$LocLabels:er.opportunity.Button.ContactNoAppt.Alt" Command="er.opportunity.ContactNoAppt.Command" Id="er.opportunity.Button.ContactNoAppt" LabelText="$LocLabels:er.opportunity.Button.ContactNoAppt.LabelText" Sequence="52" TemplateAlias="o1" ToolTipTitle="$LocLabels:er.opportunity.Button.ContactNoAppt.ToolTipTitle" ToolTipDescription="$LocLabels:er.opportunity.Button.ContactNoAppt.ToolTipDescription" ModernImage="$webresource:er_/image/Contact_No_Appt_Select.svg" />
+      </CommandUIDefinition>
+    </CustomAction>
+    <CustomAction Id="er.opportunity.Button.NoContact.CustomAction" Location="Mscrm.Form.opportunity.MainTab.Save.Controls._children" Sequence="51">
+      <CommandUIDefinition>
+        <Button Alt="$LocLabels:er.opportunity.Button.NoContact.Alt" Command="er.opportunity.NoContact.Command" Id="er.opportunity.Button.NoContact" LabelText="$LocLabels:er.opportunity.Button.NoContact.LabelText" Sequence="51" TemplateAlias="o1" ToolTipTitle="$LocLabels:er.opportunity.Button.NoContact.ToolTipTitle" ToolTipDescription="$LocLabels:er.opportunity.Button.NoContact.ToolTipDescription" ModernImage="$webresource:er_/image/No_Contact_Select.svg" />
+      </CommandUIDefinition>
+    </CustomAction>
+    <CustomAction Id="er.opportunity.ClickToCallHide.CustomAction" Location="Mscrm.Form.opportunity.MainTab.Save.Controls._children" Sequence="531">
+      <CommandUIDefinition>
+        <FlyoutAnchor Command="Mscrm.Disabled" Id="er.opportunity.ClickToCallHide" LabelText="$LocLabels:er.opportunity.ClickToCallHide.LabelText" Sequence="531" TemplateAlias="o1">
+          <Menu Id="er.opportunity.ClickToCallHide.Menu">
+            <MenuSection Id="er.opportunity.Section3.Section" Sequence="5" DisplayMode="Menu16">
+              <Controls Id="er.opportunity.Section3.Section.Controls">
+                <Button Command="er.opportunity.ClickToCall.Command" Id="er.opportunity.HiddenFlyOutButton" LabelText="$LocLabels:er.opportunity.HiddenFlyOutButton.LabelText" Sequence="10" />
+              </Controls>
+            </MenuSection>
+          </Menu>
+        </FlyoutAnchor>
+      </CommandUIDefinition>
+    </CustomAction>
+    <CustomAction Id="er.opportunity.HomeButton.CallnAppointment.CustomAction" Location="Mscrm.HomepageGrid.opportunity.MainTab.Management.Controls._children" Sequence="43">
+      <CommandUIDefinition>
+        <Button Alt="$LocLabels:er.opportunity.HomeButton.CallnAppointment.Alt" Command="er.opportunity.HomeCallAndAppointment.Command" Id="er.opportunity.HomeButton.CallnAppointment" LabelText="$LocLabels:er.opportunity.HomeButton.CallnAppointment.LabelText" Sequence="43" TemplateAlias="o2" ToolTipTitle="$LocLabels:er.opportunity.HomeButton.CallnAppointment.ToolTipTitle" ToolTipDescription="$LocLabels:er.opportunity.HomeButton.CallnAppointment.ToolTipDescription" ModernImage="$webresource:er_/image/Call_Appt_Select.svg" />
+      </CommandUIDefinition>
+    </CustomAction>
+    <CustomAction Id="er.opportunity.HomeButton.ContactNoAppt.CustomAction" Location="Mscrm.HomepageGrid.opportunity.MainTab.Management.Controls._children" Sequence="40">
+      <CommandUIDefinition>
+        <Button Alt="$LocLabels:er.opportunity.HomeButton.ContactNoAppt.Alt" Command="er.opportunity.HomeContactNoAppt.Command" Id="er.opportunity.HomeButton.ContactNoAppt" LabelText="$LocLabels:er.opportunity.HomeButton.ContactNoAppt.LabelText" Sequence="40" TemplateAlias="o2" ToolTipTitle="$LocLabels:er.opportunity.HomeButton.ContactNoAppt.ToolTipTitle" ToolTipDescription="$LocLabels:er.opportunity.HomeButton.ContactNoAppt.ToolTipDescription" ModernImage="$webresource:er_/image/Contact_No_Appt_Select.svg" />
+      </CommandUIDefinition>
+    </CustomAction>
+    <CustomAction Id="er.opportunity.HomeButton.NoContact.CustomAction" Location="Mscrm.HomepageGrid.opportunity.MainTab.Management.Controls._children" Sequence="35">
+      <CommandUIDefinition>
+        <Button Alt="$LocLabels:er.opportunity.HomeButton.NoContact.Alt" Command="er.opportunity.HomeNoContact.Command" Id="er.opportunity.HomeButton.NoContact" LabelText="$LocLabels:er.opportunity.HomeButton.NoContact.LabelText" Sequence="35" TemplateAlias="o1" ToolTipTitle="$LocLabels:er.opportunity.HomeButton.NoContact.ToolTipTitle" ToolTipDescription="$LocLabels:er.opportunity.HomeButton.NoContact.ToolTipDescription" ModernImage="$webresource:er_/image/No_Contact_Select.svg" />
+      </CommandUIDefinition>
+    </CustomAction>
+  </CustomActions>
+  <Templates>
+    <RibbonTemplates Id="Mscrm.Templates"></RibbonTemplates>
+  </Templates>
+  <CommandDefinitions>
+    <CommandDefinition Id="er.opportunity.CallAndAppointment.Command">
+      <EnableRules>
+        <EnableRule Id="er.opportunity.EnableRule.Clone" />
+      </EnableRules>
+      <DisplayRules />
+      <Actions>
+        <JavaScriptFunction FunctionName="er.ribbon_opportunity.callAndAppointment" Library="$webresource:er_/scripts/ribbon_opportunity.js">
+          <CrmParameter Value="PrimaryControl" />
+        </JavaScriptFunction>
+      </Actions>
+    </CommandDefinition>
+    <CommandDefinition Id="er.opportunity.ClickToCall.Command">
+      <EnableRules>
+        <EnableRule Id="er.opportunity.EnableRule.Clone" />
+      </EnableRules>
+      <DisplayRules />
+      <Actions>
+        <JavaScriptFunction FunctionName="er.ribbon_opportunity.clickToCall" Library="$webresource:er_/scripts/ribbon_opportunity.js">
+          <CrmParameter Value="PrimaryControl" />
+          <CrmParameter Value="CommandProperties" />
+        </JavaScriptFunction>
+      </Actions>
+    </CommandDefinition>
+    <CommandDefinition Id="er.opportunity.Clone.Command">
+      <EnableRules />
+      <DisplayRules>
+        <DisplayRule Id="er.opportunity.DisplayRule0.DisplayRule" />
+      </DisplayRules>
+      <Actions>
+        <JavaScriptFunction FunctionName="er.ribbon_opportunity.cloneOpportunity" Library="$webresource:er_/scripts/ribbon_opportunity.js">
+          <CrmParameter Value="PrimaryControl" />
+        </JavaScriptFunction>
+      </Actions>
+    </CommandDefinition>
+    <CommandDefinition Id="er.opportunity.ContactNoAppt.Command">
+      <EnableRules>
+        <EnableRule Id="er.opportunity.EnableRule.Clone" />
+      </EnableRules>
+      <DisplayRules />
+      <Actions>
+        <JavaScriptFunction FunctionName="er.ribbon_opportunity.contactNoAppt" Library="$webresource:er_/scripts/ribbon_opportunity.js">
+          <CrmParameter Value="PrimaryControl" />
+        </JavaScriptFunction>
+      </Actions>
+    </CommandDefinition>
+    <CommandDefinition Id="er.opportunity.HomeCallAndAppointment.Command">
+      <EnableRules>
+        <EnableRule Id="er.opportunity.EnableRule.PhoneCallButton" />
+      </EnableRules>
+      <DisplayRules />
+      <Actions>
+        <JavaScriptFunction FunctionName="er.ribbon_opportunity.callAndAppointment" Library="$webresource:er_/scripts/ribbon_opportunity.js">
+          <CrmParameter Value="PrimaryControl" />
+          <CrmParameter Value="SelectedControlSelectedItemIds" />
+        </JavaScriptFunction>
+      </Actions>
+    </CommandDefinition>
+    <CommandDefinition Id="er.opportunity.HomeClickToCall.Command">
+      <EnableRules>
+        <EnableRule Id="er.opportunity.EnableRule.PhoneCallButton" />
+      </EnableRules>
+      <DisplayRules />
+      <Actions>
+        <JavaScriptFunction FunctionName="er.ribbon_opportunity.clickToCall" Library="$webresource:er_/scripts/ribbon_opportunity.js">
+          <CrmParameter Value="PrimaryControl" />
+          <CrmParameter Value="SelectedControlSelectedItemIds" />
+        </JavaScriptFunction>
+      </Actions>
+    </CommandDefinition>
+    <CommandDefinition Id="er.opportunity.HomeContactNoAppt.Command">
+      <EnableRules>
+        <EnableRule Id="er.opportunity.EnableRule.PhoneCallButton" />
+      </EnableRules>
+      <DisplayRules />
+      <Actions>
+        <JavaScriptFunction FunctionName="er.ribbon_opportunity.contactNoAppt" Library="$webresource:er_/scripts/ribbon_opportunity.js">
+          <CrmParameter Value="PrimaryControl" />
+          <CrmParameter Value="SelectedControlSelectedItemIds" />
+        </JavaScriptFunction>
+      </Actions>
+    </CommandDefinition>
+    <CommandDefinition Id="er.opportunity.HomeNoContact.Command">
+      <EnableRules>
+        <EnableRule Id="er.opportunity.EnableRule.PhoneCallButton" />
+      </EnableRules>
+      <DisplayRules />
+      <Actions>
+        <JavaScriptFunction FunctionName="er.ribbon_opportunity.noContact" Library="$webresource:er_/scripts/ribbon_opportunity.js">
+          <CrmParameter Value="PrimaryControl" />
+          <CrmParameter Value="SelectedControlSelectedItemIds" />
+        </JavaScriptFunction>
+      </Actions>
+    </CommandDefinition>
+    <CommandDefinition Id="er.opportunity.NoContact.Command">
+      <EnableRules>
+        <EnableRule Id="er.opportunity.EnableRule.Clone" />
+      </EnableRules>
+      <DisplayRules />
+      <Actions>
+        <JavaScriptFunction FunctionName="er.ribbon_opportunity.noContact" Library="$webresource:er_/scripts/ribbon_opportunity.js">
+          <CrmParameter Value="PrimaryControl" />
+        </JavaScriptFunction>
+      </Actions>
+    </CommandDefinition>
+    <CommandDefinition Id="er.opportunity.NoPhoneAvailable.Command">
+      <EnableRules>
+        <EnableRule Id="er.opportunity.NoPhoneAvailable.EnableRule" />
+      </EnableRules>
+      <DisplayRules />
+      <Actions />
+    </CommandDefinition>
+    <CommandDefinition Id="er.opportunity.PopulateDynamicMenu.Command">
+      <EnableRules />
+      <DisplayRules />
+      <Actions>
+        <JavaScriptFunction FunctionName="er.ribbon_opportunity.populateDynamicMenu" Library="$webresource:er_/scripts/ribbon_opportunity.js">
+          <CrmParameter Value="PrimaryControl" />
+          <CrmParameter Value="CommandProperties" />
+        </JavaScriptFunction>
+      </Actions>
+    </CommandDefinition>
+  </CommandDefinitions>
+  <RuleDefinitions>
+    <TabDisplayRules />
+    <DisplayRules>
+      <DisplayRule Id="er.opportunity.DisplayRule0.DisplayRule">
+        <FormStateRule State="Existing" />
+      </DisplayRule>
+    </DisplayRules>
+    <EnableRules>
+      <EnableRule Id="er.opportunity.EnableRule.Clone">
+        <FormStateRule State="Existing" />
+      </EnableRule>
+      <EnableRule Id="er.opportunity.EnableRule.PhoneCallButton">
+        <SelectionCountRule AppliesTo="SelectedEntity" Minimum="1" Maximum="1" />
+      </EnableRule>
+      <EnableRule Id="er.opportunity.NoPhoneAvailable.EnableRule">
+        <FormStateRule State="Existing" />
+      </EnableRule>
+    </EnableRules>
+  </RuleDefinitions>
+  <LocLabels>
+    <LocLabel Id="er.opportunity.Button.CallnAppointment.Alt">
+      <Titles>
+        <Title description="Call &amp; Appointment" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.opportunity.Button.CallnAppointment.LabelText">
+      <Titles>
+        <Title description="Call &amp; Appointment" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.opportunity.Button.CallnAppointment.ToolTipDescription">
+      <Titles>
+        <Title description="Call &amp; Appointment" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.opportunity.Button.CallnAppointment.ToolTipTitle">
+      <Titles>
+        <Title description="Call &amp; Appointment" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.opportunity.Button.ClicktoCall.Alt">
+      <Titles>
+        <Title description="Click To Call" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.opportunity.Button.ClicktoCall.LabelText">
+      <Titles>
+        <Title description="Click To Call" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.opportunity.Button.ClicktoCall.ToolTipDescription">
+      <Titles>
+        <Title description="Click To Call" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.opportunity.Button.ClicktoCall.ToolTipTitle">
+      <Titles>
+        <Title description="Click To Call" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.opportunity.Button.Clone.Alt">
+      <Titles>
+        <Title description="Clone" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.opportunity.Button.Clone.LabelText">
+      <Titles>
+        <Title description="Clone" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.opportunity.Button.Clone.ToolTipDescription">
+      <Titles>
+        <Title description="Clone" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.opportunity.Button.Clone.ToolTipTitle">
+      <Titles>
+        <Title description="Clone" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.opportunity.Button.ContactNoAppt.Alt">
+      <Titles>
+        <Title description="Contact No-Appt" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.opportunity.Button.ContactNoAppt.LabelText">
+      <Titles>
+        <Title description="Contact No-Appt" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.opportunity.Button.ContactNoAppt.ToolTipDescription">
+      <Titles>
+        <Title description="Contact No-Appt" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.opportunity.Button.ContactNoAppt.ToolTipTitle">
+      <Titles>
+        <Title description="Contact No-Appt" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.opportunity.Button.NoContact.Alt">
+      <Titles>
+        <Title description="No Contact" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.opportunity.Button.NoContact.LabelText">
+      <Titles>
+        <Title description="No Contact" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.opportunity.Button.NoContact.ToolTipDescription">
+      <Titles>
+        <Title description="No Contact" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.opportunity.Button.NoContact.ToolTipTitle">
+      <Titles>
+        <Title description="No Contact" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.opportunity.ClickToCallHide.LabelText">
+      <Titles>
+        <Title description="HideFlyOut" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.opportunity.HiddenFlyOutButton.LabelText">
+      <Titles>
+        <Title description="HideFlyoutButton" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.opportunity.HomeButton.CallnAppointment.Alt">
+      <Titles>
+        <Title description="Call &amp; Appointment" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.opportunity.HomeButton.CallnAppointment.LabelText">
+      <Titles>
+        <Title description="Call &amp; Appointment" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.opportunity.HomeButton.CallnAppointment.ToolTipDescription">
+      <Titles>
+        <Title description="Call &amp; Appointment" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.opportunity.HomeButton.CallnAppointment.ToolTipTitle">
+      <Titles>
+        <Title description="Call &amp; Appointment" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.opportunity.HomeButton.ContactNoAppt.Alt">
+      <Titles>
+        <Title description="Contact No-Appt" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.opportunity.HomeButton.ContactNoAppt.LabelText">
+      <Titles>
+        <Title description="Contact No-Appt" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.opportunity.HomeButton.ContactNoAppt.ToolTipDescription">
+      <Titles>
+        <Title description="Contact No-Appt" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.opportunity.HomeButton.ContactNoAppt.ToolTipTitle">
+      <Titles>
+        <Title description="Contact No-Appt" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.opportunity.HomeButton.NoContact.Alt">
+      <Titles>
+        <Title description="No Contact" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.opportunity.HomeButton.NoContact.LabelText">
+      <Titles>
+        <Title description="No Contact" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.opportunity.HomeButton.NoContact.ToolTipDescription">
+      <Titles>
+        <Title description="No Contact" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.opportunity.HomeButton.NoContact.ToolTipTitle">
+      <Titles>
+        <Title description="No Contact" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+  </LocLabels>
+</RibbonDiffXml>

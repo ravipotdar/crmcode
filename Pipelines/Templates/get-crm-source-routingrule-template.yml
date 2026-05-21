@@ -1,0 +1,125 @@
+parameters:
+  - name: RoutingRuleSourceEnvironmentSPN
+    type: string
+    default: 'PowerPlatformServicePrincipal-DEV'
+
+steps:
+  # Set Source PowerPlatform connection variables
+  - task: PowerPlatformSetConnectionVariables@2
+    name: SourcePowerPlatformAuth
+    inputs:
+       authenticationType: 'PowerPlatformSPN'
+       PowerPlatformSPN: ${{ parameters.RoutingRuleSourceEnvironmentSPN }}
+       #'PowerPlatformServicePrincipal-QA'
+
+  # Fetch Source Routing Rules and Items
+  - task: PowerShell@2
+    displayName: 'Fetch Source Routing Rules and Items'
+    env:
+      sourceServicePrincipalId: $(SourcePowerPlatformAuth.BuildTools.ApplicationId)
+      sourceServicePrincipalKey: $(SourcePowerPlatformAuth.BuildTools.ClientSecret)
+      sourceTenantId: $(SourcePowerPlatformAuth.BuildTools.TenantId)
+      sourceResourceUrl: $(SourcePowerPlatformAuth.BuildTools.DataverseConnectionString)
+    inputs:
+      targetType: 'inline'
+      script: |
+        $sourceClientId = $env:sourceServicePrincipalId
+        $sourceClientSecret = $env:sourceServicePrincipalKey
+        $sourceTenantId = $env:sourceTenantId
+        $sourceResourceUrl = $env:sourceResourceUrl
+
+        if ([string]::IsNullOrWhiteSpace($env:sourceResourceUrl)) {
+          Write-Error "Error: Source Resource URL is not set."
+          exit 1
+        }
+
+        # Extract URLs from connection strings
+        function ExtractUrl {
+            param ($connectionString)
+            $parts = $connectionString -split ";"
+            foreach ($part in $parts) {
+                if ($part -match "^url=(.+)$") {
+                    return $matches[1]
+                }
+            }
+            return $null
+        }
+
+        $sourceResourceUrl = ExtractUrl $env:sourceResourceUrl
+        Write-Host "Source Resource Url: $sourceResourceUrl"
+       
+        if ([string]::IsNullOrWhiteSpace($sourceResourceUrl)) {
+          Write-Error "Error: Source Resource URL is not set."
+          exit 1
+        }
+
+        function GetAccessToken {
+            param ($clientId, $clientSecret, $tenantId, $resourceUrl)
+            $tokenUrl = "https://login.microsoftonline.com/$tenantId/oauth2/v2.0/token"
+            $body = @{
+              client_id = $clientId
+              client_secret = $clientSecret
+              grant_type = "client_credentials"
+              scope = "$resourceUrl/.default"
+            } 
+
+            try 
+            {
+                $response = Invoke-RestMethod -Method Post -Uri $tokenUrl -Body $body  
+                return $response.access_token
+            } catch {
+                Write-Error "Failed to obtain access token: $_"
+                exit 1
+            }
+        }
+
+        $sourceAccessToken = GetAccessToken $sourceClientId $sourceClientSecret $sourceTenantId $sourceResourceUrl
+
+        $sourceApiUrl = "${sourceResourceUrl}/api/data/v9.2"
+        $sourceHeaders = @{
+          "Authorization" = "Bearer $sourceAccessToken"
+          "Content-Type"  = "application/json"
+          "OData-MaxVersion" = "4.0"
+          "OData-Version"    = "4.0"
+        }
+        
+        # Fetching Source Routing Rules
+        $sourceRules = (Invoke-RestMethod -Uri "$sourceApiUrl/routingrules" -Headers $sourceHeaders -Method Get).value
+        
+        # Initialize an array to hold all items
+        $allSourceItems = @()
+        
+        # Fetching Source Routing Rule Items
+        foreach ($rule in $sourceRules) {
+            $sourceItemsUrl = "$sourceApiUrl/routingruleitems?`$select=_routedqueueid_value,_routingruleid_value,routingruleitemid&`$filter=_routingruleid_value eq $($rule.routingruleid)"
+            $sourceItems = (Invoke-RestMethod -Uri $sourceItemsUrl -Headers $sourceHeaders -Method Get).value
+            
+            # Append items to the main collection
+            $allSourceItems += $sourceItems
+        }
+        
+        # Output Results
+        $results = @{
+            Rules = $sourceRules
+            Items = $allSourceItems
+        }
+        
+        # Validate content before converting
+        if ($results.Rules.Count -eq 0 -or $results.Items.Count -eq 0) {
+            Write-Error "No rules or items were fetched from the API."
+            exit 1
+        }
+        
+        # Convert to JSON and write to file
+        $resultsJson = $results | ConvertTo-Json -Compress
+        $resultsJson | Out-File -FilePath "sourceRoutingResults.json"
+        
+        New-Item -Path "$(Build.ArtifactStagingDirectory)/sourceRoutingResults.json" -ItemType "File" -Value "File Content Here"
+ 
+        $resultsJson | Out-File -FilePath "$(Build.ArtifactStagingDirectory)/sourceRoutingResults.json"  
+
+  - task: PublishPipelineArtifact@1
+    displayName: Publish Pipeline Artifact
+    inputs:
+       targetPath: '$(Build.ArtifactStagingDirectory)/sourceRoutingResults.json'
+       artifactName: "RoutingRuleArtifact"

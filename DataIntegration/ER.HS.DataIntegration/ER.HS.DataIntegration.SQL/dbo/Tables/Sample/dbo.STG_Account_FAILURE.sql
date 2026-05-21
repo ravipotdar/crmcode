@@ -1,0 +1,18 @@
+DROP TABLE IF EXISTS dbo.STG_Account_FAILURE
+GO
+
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+CREATE TABLE dbo.STG_Account_FAILURE
+(
+	RowId					UNIQUEIDENTIFIER,
+	RunDate					DATETIME,
+	ErrorCode				INT,
+	ErrorColumn				INT,
+	CrmErrorMessage			NVARCHAR(3000)
+)
+GO

@@ -1,0 +1,259 @@
+# VERSION: 1.2.0
+
+# DESCRIPTION:
+# A STAGES template used to build and deploy solutions and data
+
+# USAGE:
+# Create a new yml file and call this template by:
+    # trigger: none
+    # pr: none
+    # parameters:
+    #   ...
+    # stages:
+    #   - template: "Templates/deploy-crm-stages-template.yml"
+    #     parameters:
+    #       PowerPlatformSPN: ''
+    #       ...
+
+parameters:
+  # The list of solutions to export
+  # ex: 
+  # Solutions:
+  #   - SalesWebresources
+  #   - SalesConfiguration
+  #   - SalesPlugins
+  #   - SalesFlows
+  - name: Solutions
+    displayName: Solutions
+    type: object
+    default: []
+
+  # The path in the repo where all code is stored for a source environment
+  # ex: 
+  # CodeFolder: 'Code/DEV'
+  - name: CodeFolder
+    displayName: Code Folder
+    type: string
+    default: ''
+
+  # The yml template to call to build any code (plugins, web resources, 
+  # pcf controls, etc.)
+  # ex: 
+  # CodeBuildTemplate: 'dev-code-build.yml'
+  - name: CodeBuildTemplate
+    displayName: Code Build YML Template
+    type: string
+    default: 'build-crm-code-steps-template.yml'
+
+  # The path in the repo where solutions should be placed
+  # ex: 
+  # SolutionFolder: 'D365/DEV/Solutions'
+  - name: SolutionFolder
+    displayName: Solution Folder
+    type: string
+    default: ''
+
+  # The path in the repo where data should be placed
+  # ex: 
+  # DataFolder: 'D365/DEV/Data'
+  - name: DataFolder
+    displayName: Data Folder
+    type: string
+    default: ''
+
+  # The path in the repo where the version.txt file should be placed
+  # ex: 
+  # VersionFolder: 'D365/DEV'
+  - name: VersionFolder
+    displayName: Version Folder
+    type: string
+    default: ''
+
+  # The path in the repo where the mapping file is found
+  # ex: 
+  # MappingXmlFolder: 'D365/DEV'
+  - name: MappingXmlFolder
+    displayName: Mapping XML Folder
+    type: string
+    default: ''
+
+  # The file name of the mapping file
+  # ex: 
+  # MappingXmlFileName: 'mapping.xml'
+  - name: MappingXmlFileName
+    displayName: Mapping XML File Name
+    type: string
+    default: ''
+
+  # DO NOT USE (this has been replaced by the Environment Settings parameter in 1.2.0)
+  # The path in the repo where the deployment settings file is found
+  # ex: 
+  # DeploymentSettingsFolder: 'D365/DEV'
+  - name: DeploymentSettingsFolder
+    displayName: Deployment Settings Folder
+    type: string
+    default: ''
+
+  # DO NOT USE (this has been replaced by the Environment Settings parameter in 1.2.0)
+  # The file name of the deployment settings file
+  # ex: 
+  # DeploymentSettingsFileName: 'deploymentsettings.json'
+  - name: DeploymentSettingsFileName
+    displayName: Deployment Settings File Name
+    type: string
+    default: ''
+
+  # The path in the repo where the application list file is found
+  # ex: 
+  # ApplicationListFolder: 'D365/DEV'
+  - name: ApplicationListFolder
+    displayName: Application List Folder
+    type: string
+    default: ''
+
+  # The file name of the application list file
+  # ex: 
+  # ApplicationListFileName: 'applications.json'
+  - name: ApplicationListFileName
+    displayName: Application List File Name
+    type: string
+    default: ''
+
+  # The list of target environments to deploy to
+  # NOTE: Ideally, the name should match an Azure DevOps Environment that has been pre-created,
+  #       but this will create it if it hasn't.  Pre-creating the environment allows you to
+  #       setup deploy approvals so that things aren't auto-deployed (unless that's what you
+  #       want).
+  # ex:
+  # TargetEnvironments:
+  #  - name: DEV
+  #    PowerPlatformSPN: >-
+  #      William's Developer Environment
+  #    ManualValidation: false
+  #    DeploymentSettingsFolder: 'path/to/DEV'
+  #    DeploymentSettingsFileName: 'deploymentsettings.json'
+  #  - name: QA
+  #    PowerPlatformSPN: >-
+  #      William's Developer Environment
+  #    ManualValidation: true
+  #    DeploymentSettingsFolder: 'path/to/QA'
+  #    DeploymentSettingsFileName: 'deploymentsettings.json'
+  - name: TargetEnvironments
+    displayName: Target Environments
+    type: object
+    default: []
+
+  # Whether to perform an update or upgrade during solution import
+  # ex: 
+  # Mode: 'upgrade' or 'update'
+  - name: Mode
+    displayName: Solution Import Mode
+    type: string
+    default: 'update'
+    values:
+      - update
+      - upgrade
+      - Stage for upgrade
+
+  # The list of solutions to delete before the import
+  # WARNING: This should only be used for plugin solutions, 
+  #          but remember that secure config will be lost.
+  #          NEVER use this with a solution with table in it
+  #          or you may have data loss
+  # ex: 
+  # DeleteSolutions:
+  #   - SalesPlugins
+  - name: DeleteSolutions
+    type: object
+    default: []
+
+  # Whether to perform solution imports or not
+  # ex: 
+  # ExportSolutions: true
+  - name: ImportSolutions
+    displayName: Import Solutions?
+    type: boolean
+    default: true
+
+  # Whether to perform data import or not
+  # ex: 
+  # ExportData: false
+  - name: ImportData
+    displayName: Import Data?
+    type: boolean
+    default: false
+
+  # The solution version to use intead of the version in the repo
+  # ex: 
+  # SolutionVersionOverride: '1.0.0.0'
+  - name: SolutionVersionOverride
+    displayName: Solution Version Override
+    type: string
+    default: ''
+
+  # True if deployment to each environment should be performed in parallel
+  # ex: 
+  # DeployInParallel: false
+  - name: DeployInParallel
+    displayName: Deploy in Parallel
+    type: boolean
+    default: false
+
+  # The Power Platform Service Connection name for routing rules source
+  # for the environment to export from 
+  # RoutingRuleSourceEnvironmentSPN: 'My Connection Name'
+  - name: RoutingRuleSourceEnvironmentSPN
+    displayName: Routing Rule Source Environment SPN
+    type: string
+    default: ''
+
+  # The Routing Rules Solution's UniqueName
+  # RoutingRuleSolution: 'MyRoutingRules'
+  - name: RoutingRuleSolution
+    displayName: Routing Rule Solution
+    type: string
+    default: ''
+    
+stages:
+  - stage: Build
+    displayName: Build
+    jobs:
+      - template: "build-crm-jobs-template.yml"
+        parameters:
+          Solutions: ${{ parameters.Solutions }}
+          CodeFolder: '${{ parameters.CodeFolder }}'
+          CodeBuildTemplate: '${{ parameters.CodeBuildTemplate }}'
+          SolutionFolder: '${{ parameters.SolutionFolder }}'
+          DataFolder: '${{ parameters.DataFolder }}'
+          VersionFolder: '${{ parameters.VersionFolder }}'
+          MappingXmlFolder: '${{ parameters.MappingXmlFolder }}'
+          MappingXmlFileName: '${{ parameters.MappingXmlFileName }}'
+          TargetEnvironments: ${{ parameters.TargetEnvironments }}
+          # DO NOT USE (replaced by TargetEnvironments in 1.2.0)
+          # DeploymentSettingsFolder: '${{ parameters.DeploymentSettingsFolder }}'
+          # DeploymentSettingsFileName: '${{ parameters.DeploymentSettingsFileName }}'
+          ApplicationListFolder: '${{ parameters.ApplicationListFolder }}'
+          ApplicationListFileName: '${{ parameters.ApplicationListFileName }}'
+          SolutionVersionOverride: '${{ parameters.SolutionVersionOverride }}'
+          RoutingRuleSolution: ${{ parameters.RoutingRuleSolution }}
+          RoutingRuleSourceEnvironmentSPN: ${{ parameters.RoutingRuleSourceEnvironmentSPN }}
+
+  - ${{each TargetEnvironment in parameters.TargetEnvironments}}:
+    - stage: Deploy_${{ TargetEnvironment.name }}
+      displayName: Deploy To ${{ TargetEnvironment.name }}
+      ${{ if eq(parameters.DeployInParallel, true)}}:
+        dependsOn: Build
+      jobs:
+        - template: "deploy-crm-jobs-template.yml"
+          parameters:
+            PowerPlatformSPN: '${{ TargetEnvironment.PowerPlatformSPN }}'
+            EnvironmentName: '${{ TargetEnvironment.name }}'
+            Solutions: ${{ parameters.Solutions }}
+            DeploymentSettingsFileName: '${{ TargetEnvironment.DeploymentSettingsFileName }}'
+            Mode: ${{ parameters.Mode }}
+            ApplicationListFileName: '${{ parameters.ApplicationListFileName }}'
+            DeleteSolutions: ${{ parameters.DeleteSolutions }}
+            ImportSolutions: ${{ parameters.ImportSolutions }}
+            ImportData: ${{ parameters.ImportData }}
+            ManualValidation: ${{ TargetEnvironment.ManualValidation }}
+            RoutingRuleSolution: ${{ parameters.RoutingRuleSolution }}

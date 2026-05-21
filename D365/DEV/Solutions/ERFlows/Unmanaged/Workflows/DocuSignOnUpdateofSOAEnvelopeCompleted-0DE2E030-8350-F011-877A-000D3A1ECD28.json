@@ -1,0 +1,876 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_docusigndemo": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_shareddocusigndemo_57b33"
+        },
+        "api": {
+          "name": "shared_docusigndemo"
+        }
+      },
+      "shared_commondataserviceforapps_1": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "new_sharedcommondataserviceforapps_4922d"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_sharepointonline": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedsharepointonline_67b3e"
+        },
+        "api": {
+          "name": "shared_sharepointonline"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "SharePointSite (er_SharePointSite)": {
+          "defaultValue": "https://usii.sharepoint.com/teams/ERCRM-DEV",
+          "type": "String",
+          "metadata": {
+            "schemaName": "er_SharePointSite"
+          }
+        }
+      },
+      "triggers": {
+        "When_an_envelope_status_changes_(Connect)_(V3)": {
+          "metadata": {
+            "operationMetadataId": "ad56c18f-9ec9-4cb6-8e24-e830b717f0df"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_docusigndemo",
+              "operationId": "CreateHookEnvelopeV3",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_docusigndemo"
+            },
+            "parameters": {
+              "accountId": "3b2ef79a-5e7a-49a2-bd64-d5bd1e89daee",
+              "body/name": "Medicare SOA Completed",
+              "body/envelopeEvents": "envelope-completed"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Switch_on_Email_Subject": {
+          "runAfter": {
+            "Recipient_ID": [
+              "Succeeded"
+            ]
+          },
+          "cases": {
+            "Medicare_SOA": {
+              "case": "Medicare SOA",
+              "actions": {
+                "Get_documents_from_an_envelope_SOA": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "23e7f169-6235-4f02-84f2-f0540fefc2c0"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_docusigndemo",
+                      "operationId": "GetDocumentsV2",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_docusigndemo"
+                    },
+                    "parameters": {
+                      "accountId": "3b2ef79a-5e7a-49a2-bd64-d5bd1e89daee",
+                      "envelopeId": "@triggerOutputs()?['body/data/envelopeSummary/envelopeId']",
+                      "documentId": "Combined with COC : Get all documents as single pdf"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                },
+                "Condition": {
+                  "actions": {
+                    "Terminate_3": {
+                      "runAfter": {},
+                      "metadata": {
+                        "operationMetadataId": "02754386-c893-45a1-99f8-860213f5d93c"
+                      },
+                      "type": "Terminate",
+                      "inputs": {
+                        "runStatus": "Cancelled"
+                      }
+                    }
+                  },
+                  "runAfter": {
+                    "Compose_3": [
+                      "Succeeded"
+                    ]
+                  },
+                  "else": {
+                    "actions": {
+                      "List_DocuSign_Transaction_records": {
+                        "runAfter": {},
+                        "metadata": {
+                          "operationMetadataId": "9f1b7831-238d-40f9-8350-69a573415693"
+                        },
+                        "type": "OpenApiConnection",
+                        "inputs": {
+                          "host": {
+                            "connectionName": "shared_commondataserviceforapps_1",
+                            "operationId": "ListRecords",
+                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                          },
+                          "parameters": {
+                            "entityName": "docusign_statuses",
+                            "$filter": "docusign_envelopeid eq @{triggerOutputs()?['body/data/envelopeSummary/envelopeId']}",
+                            "$top": 1
+                          },
+                          "authentication": "@parameters('$authentication')"
+                        }
+                      },
+                      "Apply_to_each_3": {
+                        "foreach": "@outputs('List_DocuSign_Transaction_records')?['body/value']",
+                        "actions": {
+                          "Get_DocuSign_Transaction": {
+                            "runAfter": {},
+                            "metadata": {
+                              "operationMetadataId": "3e2c622e-b558-412d-a16d-4f8f0791069f"
+                            },
+                            "type": "OpenApiConnection",
+                            "inputs": {
+                              "host": {
+                                "connectionName": "shared_commondataserviceforapps",
+                                "operationId": "GetItem",
+                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                              },
+                              "parameters": {
+                                "entityName": "docusign_statuses",
+                                "recordId": "@items('Apply_to_each_3')?['docusign_statusid']"
+                              },
+                              "authentication": "@parameters('$authentication')"
+                            }
+                          },
+                          "Set_variable": {
+                            "runAfter": {
+                              "Get_DocuSign_Transaction": [
+                                "Succeeded"
+                              ]
+                            },
+                            "metadata": {
+                              "operationMetadataId": "b9d05365-120e-45d1-a3e7-b92cddf8934f"
+                            },
+                            "type": "SetVariable",
+                            "inputs": {
+                              "name": "Lead ID",
+                              "value": "@outputs('Get_DocuSign_Transaction')?['body/_docusign_parent_leadid_value']"
+                            }
+                          }
+                        },
+                        "runAfter": {
+                          "List_DocuSign_Transaction_records": [
+                            "Succeeded"
+                          ]
+                        },
+                        "metadata": {
+                          "operationMetadataId": "e6f6bb65-6f27-4fdd-992f-03d8bb50fcbf"
+                        },
+                        "type": "Foreach"
+                      },
+                      "DocuSign_Transaction_|_Create_on_Lead": {
+                        "runAfter": {
+                          "Get_Lead": [
+                            "Succeeded"
+                          ]
+                        },
+                        "metadata": {
+                          "operationMetadataId": "c29236a6-159c-4382-afcb-c769a080ecb7"
+                        },
+                        "type": "OpenApiConnection",
+                        "inputs": {
+                          "host": {
+                            "connectionName": "shared_commondataserviceforapps_1",
+                            "operationId": "CreateRecord",
+                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                          },
+                          "parameters": {
+                            "entityName": "docusign_statuses",
+                            "item/docusign_name": "   - Medicare SOA Paperwork Completed",
+                            "item/docusign_transactionaction": 506100001,
+                            "item/docusign_entitytype": "lead",
+                            "item/docusign_entityid": "lead",
+                            "item/docusign_envelopeid": "@triggerOutputs()?['body/data/envelopeSummary/envelopeId']",
+                            "item/docusign_envelopestatus": "Signed",
+                            "item/docusign_parent_leadid@odata.bind": "/leads/@{outputs('Get_Lead')?['body/leadid']}",
+                            "item/docusign_returnurlbase": "https://www.docusign.com"
+                          },
+                          "authentication": "@parameters('$authentication')"
+                        }
+                      },
+                      "Get_Lead": {
+                        "runAfter": {
+                          "Apply_to_each_3": [
+                            "Succeeded"
+                          ]
+                        },
+                        "metadata": {
+                          "operationMetadataId": "7b14660e-0007-44eb-a066-0993d7dfb39e"
+                        },
+                        "type": "OpenApiConnection",
+                        "inputs": {
+                          "host": {
+                            "connectionName": "shared_commondataserviceforapps",
+                            "operationId": "GetItem",
+                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                          },
+                          "parameters": {
+                            "entityName": "leads",
+                            "recordId": "@variables('Lead ID')"
+                          },
+                          "authentication": "@parameters('$authentication')"
+                        }
+                      },
+                      "List_Document_Locations": {
+                        "runAfter": {
+                          "Update_Lead": [
+                            "Succeeded"
+                          ]
+                        },
+                        "metadata": {
+                          "operationMetadataId": "aa9c4675-f936-4bbe-a6ba-36c26f93d42c"
+                        },
+                        "type": "OpenApiConnection",
+                        "inputs": {
+                          "host": {
+                            "connectionName": "shared_commondataserviceforapps",
+                            "operationId": "ListRecords",
+                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                          },
+                          "parameters": {
+                            "entityName": "sharepointdocumentlocations",
+                            "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"false\">\n<entity name=\"sharepointdocumentlocation\">\n<attribute name=\"name\"/>\n<attribute name=\"regardingobjectid\"/>\n<attribute name=\"parentsiteorlocation\"/>\n<attribute name=\"relativeurl\"/>\n<attribute name=\"absoluteurl\"/>\n<order attribute=\"name\" descending=\"false\"/>\n<filter type=\"and\">\n<condition attribute=\"locationtype\" operator=\"eq\" value=\"0\"/>\n<condition attribute=\"servicetype\" operator=\"eq\" value=\"0\"/>\n<condition attribute=\"regardingobjectid\" operator=\"eq\" uitype=\"lead\" value=\"{@{outputs('Get_Lead')?['body/leadid']}}\"/>\n</filter>\n</entity>\n</fetch>",
+                            "$top": 1
+                          },
+                          "authentication": "@parameters('$authentication')"
+                        }
+                      },
+                      "Condition_4": {
+                        "actions": {
+                          "Create_new_SP_folder_": {
+                            "runAfter": {},
+                            "metadata": {
+                              "operationMetadataId": "d97af3ce-0d09-42ab-b803-45820ae3b089"
+                            },
+                            "type": "SetVariable",
+                            "inputs": {
+                              "name": "SP Folder",
+                              "value": "@{outputs('Get_Lead')?['body/firstname']} @{outputs('Get_Lead')?['body/lastname']}_@{replace(outputs('Get_Lead')?['body/leadid'],'-','')}"
+                            }
+                          }
+                        },
+                        "runAfter": {
+                          "List_Document_Locations": [
+                            "Succeeded"
+                          ]
+                        },
+                        "else": {
+                          "actions": {
+                            "Apply_to_each_2": {
+                              "foreach": "@outputs('List_Document_Locations')?['body/value']",
+                              "actions": {
+                                "Set_SP_folder_based_on_Document_Location": {
+                                  "runAfter": {},
+                                  "metadata": {
+                                    "operationMetadataId": "063dd410-fd9a-4d27-a85a-97d81ff1c403"
+                                  },
+                                  "type": "SetVariable",
+                                  "inputs": {
+                                    "name": "SP Folder",
+                                    "value": "@items('Apply_to_each_2')?['relativeurl']"
+                                  }
+                                }
+                              },
+                              "runAfter": {},
+                              "metadata": {
+                                "operationMetadataId": "55f3f6c9-0d04-4187-a467-d8bf06a432e6"
+                              },
+                              "type": "Foreach"
+                            }
+                          }
+                        },
+                        "expression": {
+                          "equals": [
+                            "@length(outputs('List_Document_Locations')?['body/value'])",
+                            0
+                          ]
+                        },
+                        "metadata": {
+                          "operationMetadataId": "d917eebe-325c-4437-8a12-f80bbc745566"
+                        },
+                        "type": "If"
+                      },
+                      "Update_Lead": {
+                        "runAfter": {
+                          "DocuSign_Transaction_|_Create_on_Lead": [
+                            "Succeeded"
+                          ]
+                        },
+                        "metadata": {
+                          "operationMetadataId": "a630c9c1-63ef-43d3-ae09-bc4567480531"
+                        },
+                        "type": "OpenApiConnection",
+                        "inputs": {
+                          "host": {
+                            "connectionName": "shared_commondataserviceforapps",
+                            "operationId": "UpdateOnlyRecord",
+                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                          },
+                          "parameters": {
+                            "entityName": "leads",
+                            "recordId": "@variables('Lead ID')",
+                            "item/er_soafinalizedon": "@utcNow()",
+                            "item/er_issoafinalized": true
+                          },
+                          "authentication": "@parameters('$authentication')"
+                        }
+                      },
+                      "Scope": {
+                        "actions": {
+                          "Get_files_(properties_only)_2": {
+                            "runAfter": {},
+                            "metadata": {
+                              "operationMetadataId": "d79b4332-07b4-45a2-9a77-4620c0a29b2f"
+                            },
+                            "type": "OpenApiConnection",
+                            "inputs": {
+                              "host": {
+                                "connectionName": "shared_sharepointonline",
+                                "operationId": "GetFileItems",
+                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+                              },
+                              "parameters": {
+                                "dataset": "https://usii.sharepoint.com/teams/ERCRM-DEV",
+                                "table": "add8da52-546f-45f6-ae33-ec4119e3a11a",
+                                "folderPath": "@concat('/lead/',variables('SP Folder'))",
+                                "viewScopeOption": "Default",
+                                "$filter": "startswith(FileLeafRef, 'Medicare SOA')",
+                                "$orderby": "Created desc",
+                                "$top": 1000
+                              },
+                              "authentication": "@parameters('$authentication')"
+                            },
+                            "runtimeConfiguration": {
+                              "paginationPolicy": {
+                                "minimumItemCount": 1000
+                              }
+                            }
+                          }
+                        },
+                        "runAfter": {
+                          "Condition_4": [
+                            "Succeeded"
+                          ]
+                        },
+                        "metadata": {
+                          "operationMetadataId": "9cb2db15-10ad-4a3d-a8be-c1dd0224d984"
+                        },
+                        "type": "Scope"
+                      },
+                      "Scope_Pass": {
+                        "actions": {
+                          "Version_Number": {
+                            "runAfter": {},
+                            "metadata": {
+                              "operationMetadataId": "d71db552-a94d-40cc-8223-6090b8ec19d0"
+                            },
+                            "type": "Compose",
+                            "inputs": "@if(\r\n    empty(body('Get_files_(properties_only)_2')?['value']),\r\n    '0',\r\n    if(\r\n        and(\r\n            equals(length(body('Get_files_(properties_only)_2')?['value']), 1),\r\n            not(contains(first(body('Get_files_(properties_only)_2')?['value'])?['{Name}'], '_v'))\r\n        ),\r\n        '2',\r\n        if(\r\n            contains(first(body('Get_files_(properties_only)_2')?['value'])?['{Name}'], '_v'),\r\n            string(\r\n                add(\r\n                    int(\r\n                        substring(\r\n                            first(body('Get_files_(properties_only)_2')?['value'])?['{Name}'], \r\n                            add(indexOf(first(body('Get_files_(properties_only)_2')?['value'])?['{Name}'], '_v'), 2), \r\n                            sub(length(first(body('Get_files_(properties_only)_2')?['value'])?['{Name}']), \r\n                                add(indexOf(first(body('Get_files_(properties_only)_2')?['value'])?['{Name}'], '_v'), 2))\r\n                        )\r\n                    ), \r\n                    1\r\n                )\r\n            ),\r\n            '1'\r\n        )\r\n    )\r\n)\r\n"
+                          },
+                          "Condition_2": {
+                            "actions": {
+                              "SharePoint_|_Create_DocuSign_File_DEV_SOA_2": {
+                                "runAfter": {},
+                                "metadata": {
+                                  "operationMetadataId": "90f815c5-8f82-46b5-956d-f52f4e483339"
+                                },
+                                "type": "OpenApiConnection",
+                                "inputs": {
+                                  "host": {
+                                    "connectionName": "shared_sharepointonline",
+                                    "operationId": "CreateFile",
+                                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+                                  },
+                                  "parameters": {
+                                    "dataset": "@parameters('SharePointSite (er_SharePointSite)')",
+                                    "folderPath": "/lead/@{variables('SP Folder')}",
+                                    "name": "Medicare SOA.pdf",
+                                    "body": "@body('Get_documents_from_an_envelope_SOA')"
+                                  },
+                                  "authentication": "@parameters('$authentication')"
+                                },
+                                "runtimeConfiguration": {
+                                  "contentTransfer": {
+                                    "transferMode": "Chunked"
+                                  }
+                                }
+                              }
+                            },
+                            "runAfter": {
+                              "Version_Number": [
+                                "Succeeded"
+                              ]
+                            },
+                            "else": {
+                              "actions": {
+                                "Sharepoint_|_Create_DocuSign_File_Dev_SOA_versioning": {
+                                  "runAfter": {},
+                                  "metadata": {
+                                    "operationMetadataId": "413c1c2e-ebff-457e-86bf-9174cade3543"
+                                  },
+                                  "type": "OpenApiConnection",
+                                  "inputs": {
+                                    "host": {
+                                      "connectionName": "shared_sharepointonline",
+                                      "operationId": "CreateFile",
+                                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+                                    },
+                                    "parameters": {
+                                      "dataset": "@parameters('SharePointSite (er_SharePointSite)')",
+                                      "folderPath": "/lead/@{variables('SP Folder')}",
+                                      "name": "Medicare SOA_v@{outputs('Version_Number')}.pdf",
+                                      "body": "@body('Get_documents_from_an_envelope_SOA')"
+                                    },
+                                    "authentication": "@parameters('$authentication')"
+                                  },
+                                  "runtimeConfiguration": {
+                                    "contentTransfer": {
+                                      "transferMode": "Chunked"
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            "expression": {
+                              "equals": [
+                                "@length(outputs('Get_files_(properties_only)_2')?['body/value'])",
+                                0
+                              ]
+                            },
+                            "metadata": {
+                              "operationMetadataId": "c04fdd43-39ae-4162-82b4-63c07e851fe2"
+                            },
+                            "type": "If"
+                          },
+                          "Terminate": {
+                            "runAfter": {
+                              "Condition_2": [
+                                "Succeeded"
+                              ]
+                            },
+                            "metadata": {
+                              "operationMetadataId": "444abd2e-ad1b-4b03-ab12-3862fd6fbbf4"
+                            },
+                            "type": "Terminate",
+                            "inputs": {
+                              "runStatus": "Succeeded"
+                            }
+                          }
+                        },
+                        "runAfter": {
+                          "Scope": [
+                            "Succeeded"
+                          ]
+                        },
+                        "metadata": {
+                          "operationMetadataId": "ec3be64f-6c68-4d1e-88c3-752d206cbe16"
+                        },
+                        "type": "Scope"
+                      },
+                      "Scope_Fail": {
+                        "actions": {
+                          "SharePoint_|_Create_DocuSign_File_DEV_SOA": {
+                            "runAfter": {},
+                            "metadata": {
+                              "operationMetadataId": "90f815c5-8f82-46b5-956d-f52f4e483339"
+                            },
+                            "type": "OpenApiConnection",
+                            "inputs": {
+                              "host": {
+                                "connectionName": "shared_sharepointonline",
+                                "operationId": "CreateFile",
+                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+                              },
+                              "parameters": {
+                                "dataset": "@parameters('SharePointSite (er_SharePointSite)')",
+                                "folderPath": "/lead/@{variables('SP Folder')}",
+                                "name": "Medicare SOA.pdf",
+                                "body": "@body('Get_documents_from_an_envelope_SOA')"
+                              },
+                              "authentication": "@parameters('$authentication')"
+                            },
+                            "runtimeConfiguration": {
+                              "contentTransfer": {
+                                "transferMode": "Chunked"
+                              }
+                            }
+                          },
+                          "Terminate_4": {
+                            "runAfter": {
+                              "SharePoint_|_Create_DocuSign_File_DEV_SOA": [
+                                "Succeeded"
+                              ]
+                            },
+                            "metadata": {
+                              "operationMetadataId": "78505a24-3c44-48cb-b110-2a94b6d5f198"
+                            },
+                            "type": "Terminate",
+                            "inputs": {
+                              "runStatus": "Succeeded"
+                            }
+                          }
+                        },
+                        "runAfter": {
+                          "Scope": [
+                            "Failed"
+                          ]
+                        },
+                        "metadata": {
+                          "operationMetadataId": "7d8ef5fe-0e40-4c72-8559-fd743b47275b"
+                        },
+                        "type": "Scope"
+                      }
+                    }
+                  },
+                  "expression": {
+                    "and": [
+                      {
+                        "not": {
+                          "equals": [
+                            "@first(body('Filter_Lead'))?['status']",
+                            "completed"
+                          ]
+                        }
+                      },
+                      {
+                        "not": {
+                          "equals": [
+                            "@first(body('Filter_AE'))?['status']",
+                            "completed"
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "8f23971f-146e-49b4-8256-96690039c18c"
+                  },
+                  "type": "If"
+                },
+                "Parse_JSON_2": {
+                  "runAfter": {
+                    "Get_documents_from_an_envelope_SOA": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "bd75edbe-e7cf-43dc-aa02-8492990e3f1f"
+                  },
+                  "type": "ParseJson",
+                  "inputs": {
+                    "content": "@triggerOutputs()?['body/data/envelopeSummary/recipients/signers']",
+                    "schema": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "tabs": {
+                            "type": "object",
+                            "properties": {
+                              "Your Relationship to the Beneficiary": {
+                                "type": "string"
+                              },
+                              "RepresentativeName": {
+                                "type": "string"
+                              },
+                              "Beneficiary Phone": {
+                                "type": "string"
+                              },
+                              "ContactAddressCity": {
+                                "type": "string"
+                              },
+                              "ContactAddressLine1": {
+                                "type": "string"
+                              },
+                              "ContactAddressState": {
+                                "type": "string"
+                              },
+                              "ContactAddressPostalCode": {
+                                "type": "string"
+                              },
+                              "Name e9507941-b205-481c-ba04-d23fe2dc9e5c": {
+                                "type": "string"
+                              },
+                              "Date Signed c201d94b-b0a3-4346-8956-46aa79e3899a": {
+                                "type": "string"
+                              },
+                              "CheckboxMedigap": {
+                                "type": "string"
+                              },
+                              "CheckboxPDP": {
+                                "type": "string"
+                              },
+                              "CheckboxDentalVision": {
+                                "type": "string"
+                              },
+                              "CheckboxHMO": {
+                                "type": "string"
+                              },
+                              "CheckboxPPO": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "signInEachLocation": {
+                            "type": "string"
+                          },
+                          "creationReason": {
+                            "type": "string"
+                          },
+                          "isBulkRecipient": {
+                            "type": "string"
+                          },
+                          "requireUploadSignature": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "firstName": {
+                            "type": "string"
+                          },
+                          "lastName": {
+                            "type": "string"
+                          },
+                          "email": {
+                            "type": "string"
+                          },
+                          "recipientId": {
+                            "type": "string"
+                          },
+                          "recipientIdGuid": {
+                            "type": "string"
+                          },
+                          "requireIdLookup": {
+                            "type": "string"
+                          },
+                          "userId": {
+                            "type": "string"
+                          },
+                          "routingOrder": {
+                            "type": "string"
+                          },
+                          "note": {
+                            "type": "string"
+                          },
+                          "roleName": {
+                            "type": "string"
+                          },
+                          "status": {
+                            "type": "string"
+                          },
+                          "completedCount": {
+                            "type": "string"
+                          },
+                          "signedDateTime": {
+                            "type": "string"
+                          },
+                          "deliveredDateTime": {
+                            "type": "string"
+                          },
+                          "sentDateTime": {
+                            "type": "string"
+                          },
+                          "deliveryMethod": {
+                            "type": "string"
+                          },
+                          "templateRequired": {
+                            "type": "string"
+                          },
+                          "totalTabCount": {
+                            "type": "string"
+                          },
+                          "recipientType": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "tabs",
+                          "creationReason",
+                          "isBulkRecipient",
+                          "requireUploadSignature",
+                          "name",
+                          "email",
+                          "recipientId",
+                          "recipientIdGuid",
+                          "requireIdLookup",
+                          "userId",
+                          "routingOrder",
+                          "note",
+                          "roleName",
+                          "status",
+                          "completedCount",
+                          "sentDateTime",
+                          "deliveryMethod",
+                          "totalTabCount",
+                          "recipientType"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "Filter_Lead": {
+                  "runAfter": {
+                    "Parse_JSON_2": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "3a707790-2902-4a7f-a073-65a30e99ab51"
+                  },
+                  "type": "Query",
+                  "inputs": {
+                    "from": "@body('Parse_JSON_2')",
+                    "where": "@equals(item()['routingOrder'], string(1))"
+                  }
+                },
+                "Filter_AE": {
+                  "runAfter": {
+                    "Filter_Lead": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "5682cec1-4864-4519-a5fb-06bdacec6ab1"
+                  },
+                  "type": "Query",
+                  "inputs": {
+                    "from": "@body('Parse_JSON_2')",
+                    "where": "@equals(item()['routingOrder'], String(2))"
+                  }
+                },
+                "Compose_3": {
+                  "runAfter": {
+                    "Filter_AE": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "247dbf6d-c676-42b0-b722-19ab1034ca08"
+                  },
+                  "type": "Compose",
+                  "inputs": "Lead: @{first(body('Filter_Lead'))?['roleName']} @{first(body('Filter_Lead'))?['status']}@{first(body('Filter_Lead'))?['signedDateTime']}\nAE: @{first(body('Filter_AE'))?['roleName']} @{first(body('Filter_AE'))?['status']}"
+                }
+              }
+            }
+          },
+          "default": {
+            "actions": {
+              "Terminate_2": {
+                "runAfter": {},
+                "metadata": {
+                  "operationMetadataId": "4856d5f3-9c69-46a8-ab56-2c90e4fc6a56"
+                },
+                "type": "Terminate",
+                "inputs": {
+                  "runStatus": "Cancelled"
+                }
+              }
+            }
+          },
+          "expression": "@triggerOutputs()?['body/data/envelopeSummary/emailSubject']",
+          "metadata": {
+            "operationMetadataId": "39c595d5-71df-487b-a63c-d571b16b005a"
+          },
+          "type": "Switch"
+        },
+        "Initialize_variable_-_Lead_ID": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "964ead5c-bd4b-4e21-b1f6-4763e6b091c1"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Lead ID",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "Initialize_variable_-_SP_Folder": {
+          "runAfter": {
+            "Initialize_variable_-_Lead_ID": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "c339db31-bc5e-46c4-95b4-300b5d637616"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "SP Folder",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "Recipient_ID": {
+          "runAfter": {
+            "Initialize_variable_-_SP_Folder": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "353e4d0b-c7ec-4d64-9f9f-46326844cbd9"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Recipient ID",
+                "type": "string"
+              }
+            ]
+          }
+        }
+      },
+      "outputs": {}
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

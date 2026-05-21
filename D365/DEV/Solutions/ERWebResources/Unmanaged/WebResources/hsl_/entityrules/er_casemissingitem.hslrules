@@ -1,0 +1,173 @@
+{
+  "entityName": "er_casemissingitem",
+  "hasUnpublishedChanges": false,
+  "lastPublished": "2025-10-09T11:27:06.6344599Z",
+  "rules": [
+    {
+      "actions": [
+        {
+          "type": "AttachEvent",
+          "actions": [
+            {
+              "type": "SetValue",
+              "attribute": "er_type",
+              "value": {
+                "type": "ConstantOption",
+                "optionSetAttribute": "er_type",
+                "optionSetEntity": "er_casemissingitem",
+                "value": 1
+              }
+            }
+          ],
+          "comment": null,
+          "enabled": true,
+          "id": "af65a783-b1c8-3145-6db3-e0e4aea44208",
+          "invertRule": false,
+          "triggers": [
+            {
+              "type": "OnLoad",
+              "alwaysExecute": true,
+              "condition": null,
+              "loadType": 1
+            }
+          ]
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "In",
+        "left": {
+          "type": "RelatedValue",
+          "attributeName": "er_missingmajoritems",
+          "lookupFields": [
+            "er_caseid"
+          ]
+        },
+        "notIn": false,
+        "rightValues": [
+          {
+            "type": "ConstantBoolean",
+            "optionSetAttribute": "er_missingmajoritems",
+            "optionSetEntity": "incident",
+            "value": true
+          }
+        ]
+      },
+      "enabled": false,
+      "id": "eaea76de-57a1-bb4e-fab4-85528bdd56ca",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "236f4695-2fe2-4647-9d9a-bc363807d47a",
+          "48f7e690-b297-f011-b4cc-6045bdef42fa"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Case Missing Item | On Create | Update Type to Major",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "80b54485-d7b6-ef11-b8e9-6045bd08d329",
+          "LogicalName": "systemuser",
+          "Name": "Pavani Kandanuru"
+        },
+        "createdOn": "2025-08-25T19:05:25.253Z",
+        "modifiedBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "modifiedOn": "2025-10-09T11:25:44.3191029Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "AttachEvent",
+          "actions": [
+            {
+              "type": "SetValue",
+              "attribute": "er_type",
+              "value": {
+                "type": "ConstantOption",
+                "optionSetAttribute": "er_type",
+                "optionSetEntity": "er_casemissingitem",
+                "value": 2
+              }
+            }
+          ],
+          "comment": null,
+          "enabled": true,
+          "id": "b943f77c-6f54-0848-2ba5-17cf12448c7f",
+          "invertRule": false,
+          "triggers": [
+            {
+              "type": "OnLoad",
+              "alwaysExecute": true,
+              "condition": null,
+              "loadType": 1
+            }
+          ]
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "In",
+        "left": {
+          "type": "RelatedValue",
+          "attributeName": "er_missingitems",
+          "lookupFields": [
+            "er_caseid"
+          ]
+        },
+        "notIn": false,
+        "rightValues": [
+          {
+            "type": "ConstantBoolean",
+            "optionSetAttribute": "er_missingitems",
+            "optionSetEntity": "incident",
+            "value": true
+          }
+        ]
+      },
+      "enabled": false,
+      "id": "2b9d3af5-48ba-5a41-f7ba-2b27f3da6d59",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "236f4695-2fe2-4647-9d9a-bc363807d47a",
+          "48f7e690-b297-f011-b4cc-6045bdef42fa"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Case Missing Item | On Create | Update Type as Minor",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "80b54485-d7b6-ef11-b8e9-6045bd08d329",
+          "LogicalName": "systemuser",
+          "Name": "Pavani Kandanuru"
+        },
+        "createdOn": "2025-08-25T19:09:27.879Z",
+        "modifiedBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "modifiedOn": "2025-10-09T11:25:56.2554327Z"
+      }
+    }
+  ],
+  "rulesEnabledFormIds": [
+    "236f4695-2fe2-4647-9d9a-bc363807d47a",
+    "48f7e690-b297-f011-b4cc-6045bdef42fa"
+  ],
+  "serializationFormat": 0,
+  "showClearBooleansToNull": false,
+  "variables": [],
+  "versionNumber": 6
+}

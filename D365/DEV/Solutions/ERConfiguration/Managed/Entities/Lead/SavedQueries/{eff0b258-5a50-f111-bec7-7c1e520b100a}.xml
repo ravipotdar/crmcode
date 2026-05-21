@@ -1,0 +1,72 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{eff0b258-5a50-f111-bec7-7c1e520b100a}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="fullname" select="1" icon="1" preview="1">
+        <row name="result" id="leadid">
+          <cell name="er_leadstageagency" width="134" />
+          <cell name="createdon" width="105" />
+          <cell name="fullname" width="300" />
+          <cell name="leadsourcecode" width="111" />
+          <cell name="companyname" width="132" />
+          <cell name="firstname" width="103" />
+          <cell name="lastname" width="102" />
+          <cell name="er_state" width="100" />
+          <cell name="address1_county" width="145" />
+          <cell name="ownerid" width="100" />
+          <cell name="statuscode" width="119" />
+          <cell name="a_8928aedb43ed4cdd91c84ee7fbfd74a8.msdyn_score" width="177" />
+          <cell name="a_8928aedb43ed4cdd91c84ee7fbfd74a8.msdyn_scoretrend" width="210" />
+          <cell name="a_8928aedb43ed4cdd91c84ee7fbfd74a8.msdyn_grade" width="180" />
+          <cell name="er_branch" width="100" />
+          <cell name="er_leadtypecode" width="100" />
+          <cell name="er_relationshiptypecode" width="143" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical" distinct="true">
+        <entity name="lead">
+          <attribute name="fullname" />
+          <attribute name="leadid" />
+          <attribute name="er_leadstageagency" />
+          <attribute name="createdon" />
+          <attribute name="leadsourcecode" />
+          <attribute name="companyname" />
+          <attribute name="firstname" />
+          <attribute name="lastname" />
+          <attribute name="er_state" />
+          <attribute name="address1_county" />
+          <attribute name="ownerid" />
+          <attribute name="statuscode" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+            <condition attribute="er_leadtypecode" operator="eq" value="1" />
+            <condition attribute="er_leadstageagency" operator="eq" value="1" />
+            <condition attribute="er_relationshiptypecode" operator="eq" value="122210000" />
+          </filter>
+          <link-entity alias="a_8928aedb43ed4cdd91c84ee7fbfd74a8" name="msdyn_predictivescore" to="msdyn_predictivescoreid" from="msdyn_predictivescoreid" link-type="outer" visible="false">
+            <attribute name="msdyn_score" />
+            <attribute name="msdyn_scoretrend" />
+            <attribute name="msdyn_grade" />
+          </link-entity>
+          <attribute name="er_branch" />
+          <attribute name="er_leadtypecode" />
+          <attribute name="er_relationshiptypecode" />
+          <order attribute="createdon" descending="false" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.20260515.152421</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Leads - Agency - Purchased Suspect List" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

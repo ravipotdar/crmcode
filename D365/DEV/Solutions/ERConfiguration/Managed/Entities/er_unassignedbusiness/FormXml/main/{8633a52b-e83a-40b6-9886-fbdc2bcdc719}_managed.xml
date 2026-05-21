@@ -1,0 +1,637 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{8633a52b-e83a-40b6-9886-fbdc2bcdc719}</formid>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form headerdensity="HighWithControls">
+      <tabs>
+        <tab verticallayout="true" id="{4b24a84b-ba8a-443c-9c1a-4c0f9141a364}" IsUserDefined="1" name="tab_general" visible="false" ordinalvalue="1" solutionaction="Modified">
+          <columns>
+            <column width="68%" id="0" solutionaction="Modified">
+              <sections>
+                <section showlabel="true" showbar="false" IsUserDefined="0" id="{6d0961a8-b3de-4b17-9728-9c6b47ba2952}" name="tab_general" columns="11" ordinalvalue="0" solutionaction="Modified">
+                  <labels>
+                    <label description="Statement Details" languagecode="1033" solutionaction="Modified" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{75a154d9-a01b-42c4-a58d-0b4ac3e74dd7}" ordinalvalue="10000" solutionaction="Removed" />
+                    </row>
+                    <row>
+                      <cell id="{d158c25b-bb3f-4512-9673-5bed180b3b06}" ordinalvalue="10001" solutionaction="Removed" />
+                    </row>
+                    <row>
+                      <cell id="{96008e7d-1c71-4647-bbf6-8623dbdf4e2b}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10000" solutionaction="Added">
+                        <labels>
+                          <label description="Report ID" languagecode="1033" />
+                        </labels>
+                        <control id="er_reportid" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="er_reportid" disabled="true" />
+                      </cell>
+                      <cell id="{84ad3fe0-325b-4652-b3e3-5d5a03e28e0f}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="20001" solutionaction="Added">
+                        <labels>
+                          <label description="Premium" languagecode="1033" />
+                        </labels>
+                        <control id="er_premium" classid="{533B9E00-756B-4312-95A0-DC888637AC78}" datafieldname="er_premium" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{dd94919a-6b62-4c38-b2ec-8367bd48f808}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10002" solutionaction="Added">
+                        <labels>
+                          <label description="Policy Number" languagecode="1033" />
+                        </labels>
+                        <control id="er_policynumber" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="er_policynumber" disabled="true" />
+                      </cell>
+                      <cell id="{7ad85960-3959-4bee-87ab-b7f81bbfa6ba}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="20003" solutionaction="Added">
+                        <labels>
+                          <label description="Commission" languagecode="1033" />
+                        </labels>
+                        <control id="er_commission" classid="{533B9E00-756B-4312-95A0-DC888637AC78}" datafieldname="er_commission" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{571f1a78-5573-4e65-868f-3e9605a327a9}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10004" solutionaction="Added">
+                        <labels>
+                          <label description="Carrier on Statement" languagecode="1033" />
+                        </labels>
+                        <control id="er_carrier" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="er_carrier" disabled="true" />
+                      </cell>
+                      <cell id="{c6ed1a52-8dee-4a09-998b-e110dad8bab5}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="20005" solutionaction="Added">
+                        <labels>
+                          <label description="Rate" languagecode="1033" />
+                        </labels>
+                        <control id="er_rate" classid="{0D2C745A-E5A8-4C8F-BA63-C6D3BB604660}" datafieldname="er_rate" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{14682d15-4da0-4a94-8fd5-b84a6a3112b3}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10006" solutionaction="Added">
+                        <labels>
+                          <label description="Agency on Statement" languagecode="1033" />
+                        </labels>
+                        <control id="er_brokeronstatement" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="er_brokeronstatement" disabled="true" />
+                      </cell>
+                      <cell id="{eb87295f-73d6-47ef-861a-49473a8e0016}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="20007" solutionaction="Added">
+                        <labels>
+                          <label description="Lives" languagecode="1033" />
+                        </labels>
+                        <control id="er_lives" classid="{C6D124CA-7EDA-4A60-AEA9-7FB8D318B68F}" datafieldname="er_lives" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{84205715-3170-4105-8b69-8d9e819c8c24}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10008" solutionaction="Added">
+                        <labels>
+                          <label description="Insured on Statement" languagecode="1033" />
+                        </labels>
+                        <control id="er_insured" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="er_insured" disabled="true" />
+                      </cell>
+                      <cell id="{553c0632-0309-4232-b3a6-1f542dd05beb}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="20009" solutionaction="Added">
+                        <labels>
+                          <label description="Division" languagecode="1033" />
+                        </labels>
+                        <control id="er_branch" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="er_branch" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{552842ec-c3d5-47d0-8f7f-5174ecc03789}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10010" solutionaction="Added">
+                        <labels>
+                          <label description="Effective Date" languagecode="1033" />
+                        </labels>
+                        <control id="er_effectivedate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="er_effectivedate" disabled="true" />
+                      </cell>
+                      <cell id="{3a87fa33-e1a3-4c47-ae59-cd425dce6fb3}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="20011" solutionaction="Added">
+                        <labels>
+                          <label description="MBA" languagecode="1033" />
+                        </labels>
+                        <control id="er_mbacode" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="er_mbacode" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{2e5abd77-93e5-480a-bf0b-2378fa897c40}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10012" solutionaction="Added">
+                        <labels>
+                          <label description="Coverage" languagecode="1033" />
+                        </labels>
+                        <control id="er_coverage" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="er_coverage" disabled="true" />
+                      </cell>
+                      <cell id="{873830b1-8d07-4c08-aef1-d70761db1001}" showlabel="false" ordinalvalue="20013" solutionaction="Added">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+            <column width="32%" id="1" solutionaction="Added">
+              <sections>
+                <section name="tab_general_section_PolicyDetails" id="f916bcb0-891e-484c-8bb1-eb6edf22a0a7" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="0">
+                  <labels>
+                    <label description="Policy Details" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{bc60a103-58cb-42d3-9510-87c0b9eb80bb}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10000">
+                        <labels>
+                          <label description="Policy" languagecode="1033" />
+                        </labels>
+                        <control id="er_policyid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="er_policyid" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell locklevel="0" id="{793a7dd6-3db5-4c41-8516-b0193853db9c}" colspan="1" rowspan="1" ordinalvalue="10001">
+                        <labels>
+                          <label description="New QV control 1750801574951" languagecode="1033" />
+                        </labels>
+                        <control id="QuickviewControl1750801574951" classid="{5C5600E0-1D6E-4205-A272-BE80DA87FD42}" datafieldname="er_policyid">
+                          <parameters>
+                            <DisplayAsCustomer360Tile>false</DisplayAsCustomer360Tile>
+                            <QuickForms>&lt;QuickFormIds&gt;&lt;QuickFormId entityname="hsl_policy"&gt;7165925d-933c-f011-b4cc-6045bd036da6&lt;/QuickFormId&gt;&lt;/QuickFormIds&gt;</QuickForms>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="tab_general_section_6" id="76c42b70-f3ac-4645-ae57-d26969ee284e" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="1">
+                  <labels>
+                    <label description="Description of Fix" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{d20e0880-3c1b-4f4d-a17c-9c908ba539a0}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10000">
+                        <labels>
+                          <label description="Description" languagecode="1033" />
+                        </labels>
+                        <control id="er_descriptioncode" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="er_descriptioncode" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{75f2745f-7ea7-4022-8e9e-b0f4a0f0f0fa}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10001">
+                        <labels>
+                          <label description="Fixed By" languagecode="1033" />
+                        </labels>
+                        <control id="er_fixedbyid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="er_fixedbyid" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{31ae38b1-2b62-4666-a577-8d849df3666d}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10002">
+                        <labels>
+                          <label description="Fixed On" languagecode="1033" />
+                        </labels>
+                        <control id="er_fixedon" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="er_fixedon" disabled="true" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="tab_general_section_CompletionDetails" id="16ddbd37-ab45-4acc-9d2e-523538b1bcca" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="2">
+                  <labels>
+                    <label description="Completion Details" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{6442c372-f81a-4714-8b0f-92d6d01c24c1}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10000">
+                        <labels>
+                          <label description="Mark As Complete" languagecode="1033" />
+                        </labels>
+                        <control id="er_iscomplete" classid="{67FAC785-CD58-4F9F-ABB3-4B7DDC6ED5ED}" datafieldname="er_iscomplete" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{60a4ca35-4913-4132-a2fd-28b4abcd484a}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10001">
+                        <labels>
+                          <label description="Completed By" languagecode="1033" />
+                        </labels>
+                        <control id="er_completedbyid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="er_completedbyid" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{0eee04a5-9230-434d-8a72-f01713236193}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10002">
+                        <labels>
+                          <label description="Completed On" languagecode="1033" />
+                        </labels>
+                        <control id="er_completedon" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="er_completedon" disabled="true" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab name="tab_PolicySearch" id="4494568c-8f82-4d5b-af92-29914e4833f0" IsUserDefined="0" locklevel="0" showlabel="true" ordinalvalue="0" solutionaction="Added">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%" id="0">
+              <sections>
+                <section name="tab_DefaultData_section" id="348f2fda-db8e-46b2-b717-6942db068e66" IsUserDefined="0" locklevel="0" showlabel="false" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1111" labelwidth="75" ordinalvalue="0">
+                  <labels>
+                    <label description="Default Data" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{e39c5025-d8cb-4299-8d6f-a49ea2fcc4a9}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10000">
+                        <labels>
+                          <label description="Carrier" languagecode="1033" />
+                        </labels>
+                        <control id="er_carrier" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="er_carrier" disabled="true" />
+                      </cell>
+                      <cell id="{ef8a8c00-df85-4547-8efa-dcfd56e73d68}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="20001">
+                        <labels>
+                          <label description="Policy#" languagecode="1033" />
+                        </labels>
+                        <control id="er_policynumber" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="er_policynumber" disabled="true" />
+                      </cell>
+                      <cell id="{0c213abc-76d4-41bd-be1b-89ebae86c59e}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="30002">
+                        <labels>
+                          <label description="Agency" languagecode="1033" />
+                        </labels>
+                        <control id="er_brokeronstatement" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="er_brokeronstatement" disabled="true" />
+                      </cell>
+                      <cell id="{05d42608-a9f5-4268-a5c2-cb8029a4ac58}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="40003">
+                        <labels>
+                          <label description="Insured" languagecode="1033" />
+                        </labels>
+                        <control id="er_insured" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="er_insured" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{302ba8f2-a666-41a5-93c0-746d38735cae}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10004">
+                        <labels>
+                          <label description="Effective Date" languagecode="1033" />
+                        </labels>
+                        <control id="er_effectivedate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="er_effectivedate" disabled="true" />
+                      </cell>
+                      <cell id="{9a298d4c-eb80-4152-a491-145a3f821e80}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="20005">
+                        <labels>
+                          <label description="Division" languagecode="1033" />
+                        </labels>
+                        <control id="er_branch" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="er_branch" disabled="true" />
+                      </cell>
+                      <cell id="{16b28b1c-4dca-43dc-a2ed-b86ba6268a3b}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="30006">
+                        <labels>
+                          <label description="Lives" languagecode="1033" />
+                        </labels>
+                        <control id="er_lives" classid="{C6D124CA-7EDA-4A60-AEA9-7FB8D318B68F}" datafieldname="er_lives" disabled="true" />
+                      </cell>
+                      <cell id="{5ab896e6-ea87-4482-9832-8425e2db5151}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="40007">
+                        <labels>
+                          <label description="Rate" languagecode="1033" />
+                        </labels>
+                        <control id="er_rate" classid="{0D2C745A-E5A8-4C8F-BA63-C6D3BB604660}" datafieldname="er_rate" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{7601c7c3-b1e8-4594-8b4d-30a8233a91c1}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10008">
+                        <labels>
+                          <label description="Premium" languagecode="1033" />
+                        </labels>
+                        <control id="er_premium" classid="{533B9E00-756B-4312-95A0-DC888637AC78}" datafieldname="er_premium" disabled="true" />
+                      </cell>
+                      <cell id="{4ecfd219-1790-43ac-ab57-d0d79213db42}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="20009">
+                        <labels>
+                          <label description="Coverage" languagecode="1033" />
+                        </labels>
+                        <control id="er_coverage" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="er_coverage" disabled="true" />
+                      </cell>
+                      <cell id="{d3941633-44d7-40b0-bcbe-0db40b676f5a}" locklevel="0" colspan="2" rowspan="1" ordinalvalue="30010">
+                        <labels>
+                          <label description="Policy" languagecode="1033" />
+                        </labels>
+                        <control id="er_policyid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="er_policyid" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{714d3f3b-fa0d-476b-a7ad-bfb1422f56e1}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10011">
+                        <labels>
+                          <label description="Commission" languagecode="1033" />
+                        </labels>
+                        <control id="er_commission" classid="{533B9E00-756B-4312-95A0-DC888637AC78}" datafieldname="er_commission" disabled="true" />
+                      </cell>
+                      <cell id="{280d1381-246d-47b6-826f-a8ef4c5e1223}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="20012">
+                        <labels>
+                          <label description="Report ID" languagecode="1033" />
+                        </labels>
+                        <control id="er_reportid" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="er_reportid" disabled="true" />
+                      </cell>
+                      <cell id="{6047ac27-270e-4a9e-b161-77ee9bc369e3}" locklevel="0" colspan="2" rowspan="1" ordinalvalue="30013">
+                        <labels>
+                          <label description="Description of Fix" languagecode="1033" />
+                        </labels>
+                        <control id="er_descriptioncode" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="er_descriptioncode" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="tab_PolicySearch" id="cf88c294-1391-49d7-af46-c154989ef620" IsUserDefined="0" locklevel="0" showlabel="false" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="1">
+                  <labels>
+                    <label description="Policy Search" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{12110368-a15d-4c18-9bd3-13f287be7229}" locklevel="0" colspan="1" rowspan="1" showlabel="false" ordinalvalue="10000">
+                        <labels>
+                          <label description="Policies Pcf" languagecode="1033" />
+                        </labels>
+                        <control id="er_policiespcf" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" datafieldname="er_policiespcf" disabled="false" uniqueid="{2C23C350-F33E-435E-A61B-7D86B355B20B}" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="tab_PolicySearch_section_4" id="c07eec42-ea08-40e2-a345-2edb3ba0cec5" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="11" labelwidth="115" ordinalvalue="2">
+                  <labels>
+                    <label description="Fix and Completion Details" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{346125c3-f988-4409-a995-3a4beb65bafa}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10000">
+                        <labels>
+                          <label description="Fixed By" languagecode="1033" />
+                        </labels>
+                        <control id="er_fixedbyid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="er_fixedbyid" disabled="true" />
+                      </cell>
+                      <cell id="{4373c632-e41b-4975-b86c-3040aae43e5d}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="20001">
+                        <labels>
+                          <label description="Mark As Complete" languagecode="1033" />
+                        </labels>
+                        <control id="er_iscomplete" classid="{67FAC785-CD58-4F9F-ABB3-4B7DDC6ED5ED}" datafieldname="er_iscomplete" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{1f5e48ef-a739-4c50-bf56-7d8412695d49}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10002">
+                        <labels>
+                          <label description="Fixed On" languagecode="1033" />
+                        </labels>
+                        <control id="er_fixedon" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="er_fixedon" disabled="true" />
+                      </cell>
+                      <cell id="{0d85004f-d593-41ff-afff-c7ef84d667b9}" locklevel="0" colspan="1" rowspan="1" visible="false" ordinalvalue="20003">
+                        <labels>
+                          <label description="Completed By" languagecode="1033" />
+                        </labels>
+                        <control id="er_completedbyid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="er_completedbyid" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell locklevel="0" id="{24dee8d3-5580-4e69-91bf-6a776018c87e}" ordinalvalue="10004">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                      <cell id="{f96f7c9c-e109-4ab2-a9b8-635612d73da4}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="20005">
+                        <labels>
+                          <label description="Completed On" languagecode="1033" />
+                        </labels>
+                        <control id="er_completedon" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="er_completedon" disabled="true" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab name="tab_recordinfo" id="40d13b5b-13a9-4ec7-a9e1-80fcf3c8a849" IsUserDefined="0" locklevel="0" showlabel="true" ordinalvalue="2" solutionaction="Added">
+          <labels>
+            <label description="Record Information" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="50%" id="0">
+              <sections>
+                <section name="tab_2_section_1" id="b64e35ce-3db6-4042-8b27-691b5905fdae" IsUserDefined="0" locklevel="0" showlabel="false" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="11" labelwidth="115" ordinalvalue="0">
+                  <labels>
+                    <label description="Record info" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{75471cb9-d7cb-4ae2-b2cf-089224b7a9cd}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10000">
+                        <labels>
+                          <label description="Owning Business Unit" languagecode="1033" />
+                        </labels>
+                        <control id="owningbusinessunit" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="owningbusinessunit" disabled="false" />
+                      </cell>
+                      <cell locklevel="0" id="{f8999815-991d-47c0-8ede-dbf8240add62}" showlabel="false" ordinalvalue="20001">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{de6c6508-a919-4c5d-af09-3f18af404c21}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10002">
+                        <labels>
+                          <label description="Created By" languagecode="1033" />
+                        </labels>
+                        <control id="createdby" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="createdby" disabled="false" />
+                      </cell>
+                      <cell locklevel="0" id="{5a68ce5f-6417-4f51-b5c2-b69bad09ea8e}" ordinalvalue="20003">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{0fbe1fbb-718e-49ea-809f-e003a030e30b}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10004">
+                        <labels>
+                          <label description="Created On" languagecode="1033" />
+                        </labels>
+                        <control id="createdon" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="createdon" disabled="false" />
+                      </cell>
+                      <cell locklevel="0" id="{fd3e1f5b-011d-4344-8063-5106b36d4a8e}" ordinalvalue="20005">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+            <column width="50%" id="1">
+              <sections>
+                <section name="_section_417" id="f4c92cfb-19d7-4050-bf9a-1f7f2614af66" IsUserDefined="0" locklevel="0" showlabel="false" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="0">
+                  <labels>
+                    <label description="New Section" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{42222300-b973-4e63-bfa2-4bcec02162a1}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10000">
+                        <labels>
+                          <label description="Modified By" languagecode="1033" />
+                        </labels>
+                        <control id="modifiedby" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="modifiedby" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{59c34234-68be-4c6f-8cda-8d3a6953d3be}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10001">
+                        <labels>
+                          <label description="Modified On" languagecode="1033" />
+                        </labels>
+                        <control id="modifiedon" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="modifiedon" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{6a2c3f10-ff49-4d99-a543-d5ca1ff9000d}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10002">
+                        <labels>
+                          <label description="Status Reason" languagecode="1033" />
+                        </labels>
+                        <control id="statuscode" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="statuscode" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{307e0df3-3fc6-4f15-a53e-47ae84b4034e}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10003">
+                        <labels>
+                          <label description="MBA" languagecode="1033" />
+                        </labels>
+                        <control id="er_mbacode" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="er_mbacode" disabled="true" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <header id="{0a60f299-75a9-44b0-a375-549cd47dbd71}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left" solutionaction="Modified">
+        <rows>
+          <row>
+            <cell id="{47e9295b-fa8f-4b50-bdfc-96c79d98e317}" showlabel="false" ordinalvalue="10000" solutionaction="Removed" />
+            <cell id="{d35ed459-5ecc-4618-a198-8c4bb05651b5}" showlabel="false" ordinalvalue="20004" solutionaction="Modified" />
+            <cell id="{ae0d01db-edc1-4aa5-ae6f-a5ffa24e4552}" showlabel="false" ordinalvalue="30005" solutionaction="Modified" />
+          </row>
+          <row>
+            <cell id="{75a154d9-a01b-42c4-a58d-0b4ac3e74dd7}" colspan="1" rowspan="1" ordinalvalue="10000" solutionaction="Added">
+              <labels>
+                <label description="ID" languagecode="1033" />
+              </labels>
+              <control id="header_er_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="er_name" disabled="true" />
+            </cell>
+            <cell id="{71d21069-60a6-4147-9638-2f3854cb3c1e}" showlabel="false" ordinalvalue="20001" solutionaction="Added">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{eafda38e-c55e-40c5-840c-77d48d835455}" showlabel="false" ordinalvalue="30002" solutionaction="Added">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+          <row>
+            <cell id="{d158c25b-bb3f-4512-9673-5bed180b3b06}" colspan="1" rowspan="1" ordinalvalue="10003" solutionaction="Added">
+              <labels>
+                <label description="Commission Analyst" languagecode="1033" />
+              </labels>
+              <control id="header_ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" />
+            </cell>
+          </row>
+        </rows>
+      </header>
+      <footer id="{2b9ac882-2deb-45dd-b4a0-0ba9085374f1}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left" solutionaction="Modified">
+        <rows>
+          <row>
+            <cell id="{62281db6-b870-46a9-9146-8a18f9671168}" showlabel="false" ordinalvalue="10000" solutionaction="Removed" />
+            <cell id="{62420437-b231-488e-8dfb-6c77f2d3045e}" showlabel="false" ordinalvalue="20001" solutionaction="Removed" />
+            <cell id="{11779290-a67d-43b8-a0a9-270c974ad53e}" showlabel="false" ordinalvalue="30002" solutionaction="Removed" />
+          </row>
+        </rows>
+      </footer>
+      <DisplayConditions FallbackForm="true" Order="2" solutionaction="Modified" />
+      <formLibraries solutionaction="Added">
+        <Library name="hsl_/entityrules/er_unassignedbusiness_8633a52be83a40b69886fbdc2bcdc719.js" libraryUniqueId="{984400df-963e-5068-89d4-a9f4785e98fa}" />
+      </formLibraries>
+      <events solutionaction="Added">
+        <event name="onload" application="false" active="false">
+          <Handlers>
+            <Handler functionName="rulesEngineOnLoad$er_unassignedbusiness$8633a52be83a40b69886fbdc2bcdc719" libraryName="hsl_/entityrules/er_unassignedbusiness_8633a52be83a40b69886fbdc2bcdc719.js" handlerUniqueId="{8c2b1920-a0cc-5916-931a-7eae95b74b7a}" enabled="true" parameters="" passExecutionContext="true" ordinalvalue="0" />
+          </Handlers>
+        </event>
+      </events>
+      <controlDescriptions solutionaction="Added">
+        <controlDescription forControl="{2C23C350-F33E-435E-A61B-7D86B355B20B}">
+          <customControl id="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}">
+            <parameters>
+              <datafieldname>er_policiespcf</datafieldname>
+            </parameters>
+          </customControl>
+          <customControl formFactor="0" name="er_ER.HS.PCF.PolicySearch">
+            <parameters>
+              <carrierOnStatement type="SingleLine.Text">er_carrier</carrierOnStatement>
+              <policyNumber type="SingleLine.Text">er_policynumber</policyNumber>
+              <agencyOnStatement type="SingleLine.Text">er_brokeronstatement</agencyOnStatement>
+              <insuredOnStatement type="SingleLine.Text">er_insured</insuredOnStatement>
+              <effectiveDate type="DateAndTime.DateOnly">er_effectivedate</effectiveDate>
+              <policySearchConfiguration type="SingleLine.Text" static="true">{"pagesize":10,"resultsize":500,"filterdelay":300}</policySearchConfiguration>
+              <branch type="OptionSet">er_branch</branch>
+              <Policy type="SingleLine.Text">er_policiespcf</Policy>
+              <selectedPolicy type="Lookup.Simple">er_policyid</selectedPolicy>
+            </parameters>
+          </customControl>
+          <customControl formFactor="2" name="er_ER.HS.PCF.PolicySearch">
+            <parameters>
+              <carrierOnStatement type="SingleLine.Text">er_carrier</carrierOnStatement>
+              <policyNumber type="SingleLine.Text">er_policynumber</policyNumber>
+              <agencyOnStatement type="SingleLine.Text">er_brokeronstatement</agencyOnStatement>
+              <insuredOnStatement type="SingleLine.Text">er_insured</insuredOnStatement>
+              <effectiveDate type="DateAndTime.DateOnly">er_effectivedate</effectiveDate>
+              <policySearchConfiguration type="SingleLine.Text" static="true">{"pagesize":10,"resultsize":500,"filterdelay":300}</policySearchConfiguration>
+              <branch type="OptionSet">er_branch</branch>
+              <Policy type="SingleLine.Text">er_policiespcf</Policy>
+              <selectedPolicy type="Lookup.Simple">er_policyid</selectedPolicy>
+            </parameters>
+          </customControl>
+          <customControl formFactor="1" name="er_ER.HS.PCF.PolicySearch">
+            <parameters>
+              <carrierOnStatement type="SingleLine.Text">er_carrier</carrierOnStatement>
+              <policyNumber type="SingleLine.Text">er_policynumber</policyNumber>
+              <agencyOnStatement type="SingleLine.Text">er_brokeronstatement</agencyOnStatement>
+              <insuredOnStatement type="SingleLine.Text">er_insured</insuredOnStatement>
+              <effectiveDate type="DateAndTime.DateOnly">er_effectivedate</effectiveDate>
+              <policySearchConfiguration type="SingleLine.Text" static="true">{"pagesize":10,"resultsize":500,"filterdelay":300}</policySearchConfiguration>
+              <branch type="OptionSet">er_branch</branch>
+              <Policy type="SingleLine.Text">er_policiespcf</Policy>
+              <selectedPolicy type="Lookup.Simple">er_policyid</selectedPolicy>
+            </parameters>
+          </customControl>
+        </controlDescription>
+      </controlDescriptions>
+      <Navigation solutionaction="Added">
+        <NavBar />
+        <NavBarAreas>
+          <NavBarArea Id="Info">
+            <Titles>
+              <Title LCID="1033" Text="Common" />
+            </Titles>
+          </NavBarArea>
+          <NavBarArea Id="Sales">
+            <Titles>
+              <Title LCID="1033" Text="Sales" />
+            </Titles>
+          </NavBarArea>
+          <NavBarArea Id="Service">
+            <Titles>
+              <Title LCID="1033" Text="Service" />
+            </Titles>
+          </NavBarArea>
+          <NavBarArea Id="Marketing">
+            <Titles>
+              <Title LCID="1033" Text="Marketing" />
+            </Titles>
+          </NavBarArea>
+          <NavBarArea Id="ProcessCenter">
+            <Titles>
+              <Title LCID="1033" Text="Process Sessions" />
+            </Titles>
+          </NavBarArea>
+        </NavBarAreas>
+      </Navigation>
+    </form>
+    <LocalizedNames>
+      <LocalizedName description="ER | Main | Unapplied Business" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

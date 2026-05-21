@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{e34fe149-b9e8-4a03-b52d-8c589a105a47}</savedqueryid>
+    <queryapi></queryapi>
+    <layoutxml>
+      <grid name="goals" jump="title" select="1" icon="1" preview="1">
+        <row name="goal" id="goalid">
+          <cell name="title" width="200" />
+          <cell name="goalownerid" width="150" />
+          <cell name="targetmoney" width="143" />
+          <cell name="percentage" width="150" />
+          <cell name="actualstring" disableSorting="1" width="150" />
+          <cell name="inprogressstring" disableSorting="1" width="150" />
+          <cell name="statuscode" width="150" />
+          <cell name="fiscalperiod" width="150" />
+          <cell name="fiscalyear" width="150" />
+          <cell name="metricid" width="150" />
+          <cell name="parentgoalid" width="150" />
+          <cell name="goalstartdate" width="150" />
+          <cell name="goalenddate" width="150" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical" distinct="false">
+        <entity name="goal">
+          <attribute name="goalid" />
+          <attribute name="title" />
+          <attribute name="goalownerid" />
+          <attribute name="percentage" />
+          <attribute name="actualstring" />
+          <attribute name="inprogressstring" />
+          <attribute name="statuscode" />
+          <attribute name="fiscalperiod" />
+          <attribute name="fiscalyear" />
+          <attribute name="metricid" />
+          <attribute name="parentgoalid" />
+          <attribute name="goalstartdate" />
+          <attribute name="goalenddate" />
+          <order attribute="fiscalyear" descending="true" />
+          <order attribute="fiscalperiod" descending="false" />
+          <attribute name="targetmoney" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>5.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="All Goals" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

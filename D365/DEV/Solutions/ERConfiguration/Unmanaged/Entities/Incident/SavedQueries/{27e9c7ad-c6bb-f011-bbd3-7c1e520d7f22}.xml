@@ -1,0 +1,59 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{27e9c7ad-c6bb-f011-bbd3-7c1e520d7f22}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="title" select="1" icon="1" preview="1">
+        <row name="result" id="incidentid">
+          <cell name="ticketnumber" width="150" />
+          <cell name="subjectid" width="100" />
+          <cell name="er_policyid" width="100" />
+          <cell name="a_2015fdee8d624746b4bc9dfdc5d1b712.er_lastpaidto" width="160" />
+          <cell name="a_2015fdee8d624746b4bc9dfdc5d1b712.er_paymentstatuscode" width="176" />
+          <cell name="ownerid" width="150" />
+          <cell name="createdon" width="150" />
+          <cell name="modifiedby" width="100" />
+          <cell name="modifiedon" width="100" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical" distinct="false">
+        <entity name="incident">
+          <attribute name="ticketnumber" />
+          <attribute name="ownerid" />
+          <attribute name="createdon" />
+          <attribute name="er_policyid" />
+          <attribute name="modifiedon" />
+          <attribute name="modifiedby" />
+          <order attribute="ticketnumber" descending="false" />
+          <attribute name="incidentid" />
+          <attribute name="subjectid" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+            <condition attribute="subjectid" operator="eq" value="{394e9f42-c89d-f011-b41c-6045bded4dba}" uiname="Collections" uitype="subject" />
+          </filter>
+          <link-entity name="hsl_policy" alias="aa" link-type="inner" from="hsl_policyid" to="er_policyid">
+            <filter type="and">
+              <condition attribute="er_paymentstatuscode" operator="eq" value="122210000" />
+            </filter>
+          </link-entity>
+          <link-entity alias="a_2015fdee8d624746b4bc9dfdc5d1b712" name="hsl_policy" to="er_policyid" from="hsl_policyid" link-type="outer" visible="false">
+            <attribute name="er_lastpaidto" />
+            <attribute name="er_paymentstatuscode" />
+          </link-entity>
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.20251107.110804</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Collections Cases - New Business Never Paid" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

@@ -1,0 +1,157 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "metadata": {
+            "operationMetadataId": "121d8490-a062-44b7-ac8b-39acf5995818"
+          },
+          "type": "Request",
+          "kind": "Http",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "policyid": {
+                  "type": "string"
+                },
+                "triggeredby": {
+                  "type": "string"
+                }
+              }
+            },
+            "triggerAuthenticationType": "All"
+          }
+        }
+      },
+      "actions": {
+        "Run_a_Child_Flow": {
+          "runAfter": {
+            "Get_domain_name": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "77305154-e04f-4c5e-95a1-ece9571c11aa"
+          },
+          "type": "Workflow",
+          "inputs": {
+            "host": {
+              "workflowReferenceName": "b82f7b0a-e85c-f011-bec1-6045bded4dba"
+            },
+            "body": {
+              "text": "@triggerBody()?['policyid']",
+              "text_1": "@outputs('Get_domain_name')?['body/domainname']"
+            },
+            "retryPolicy": {
+              "type": "none"
+            }
+          }
+        },
+        "Check_Child_flow_Response": {
+          "actions": {
+            "Update_Policy": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "36fec172-a063-4a43-92b1-901361e00d55"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "UpdateOnlyRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "hsl_policies",
+                  "recordId": "@triggerBody()?['policyid']",
+                  "item/er_addpolicyinncs": false
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Terminate": {
+              "runAfter": {
+                "Update_Policy": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "bb26d9dc-0f79-4ae2-bffe-914ddef47171"
+              },
+              "type": "Terminate",
+              "inputs": {
+                "runStatus": "Failed",
+                "runError": {
+                  "code": "400",
+                  "message": "Sending policy to NCS failed. Please check child flow execution logs."
+                }
+              }
+            }
+          },
+          "runAfter": {
+            "Run_a_Child_Flow": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "equals": [
+              "@body('Run_a_Child_Flow')?['statuscode']",
+              400
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "b4d3b7a3-f47b-41b4-b8c8-2e6b16b4d176"
+          },
+          "type": "If"
+        },
+        "Get_domain_name": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "96f024ec-e662-456c-ae97-4a05838708c5"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "GetItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "systemusers",
+              "recordId": "@triggerBody()?['triggeredby']",
+              "$select": "domainname"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "outputs": {}
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

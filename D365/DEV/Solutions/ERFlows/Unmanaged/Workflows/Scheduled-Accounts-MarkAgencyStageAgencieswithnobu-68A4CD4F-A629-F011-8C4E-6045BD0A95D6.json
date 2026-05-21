@@ -1,0 +1,121 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "Recurrence": {
+          "recurrence": {
+            "frequency": "Day",
+            "interval": 1,
+            "startTime": "2025-05-05T04:30:00Z"
+          },
+          "evaluatedRecurrence": {
+            "frequency": "Day",
+            "interval": 1,
+            "startTime": "2025-05-05T04:30:00Z"
+          },
+          "metadata": {
+            "operationMetadataId": "be91c38d-a97a-4516-b171-d4f6c0be573f"
+          },
+          "type": "Recurrence"
+        }
+      },
+      "actions": {
+        "List_Agency_Records": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "ddd7ab2b-4abf-41c4-beda-6d6ea6a9206e"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "accounts",
+              "$orderby": "er_mostrecent_newbusiness desc",
+              "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"true\" no-lock=\"false\">\n<entity name=\"account\">\n<attribute name=\"entityimage_url\"/>\n<attribute name=\"statecode\"/>\n<attribute name=\"name\"/>\n<attribute name=\"ownerid\"/>\n<order attribute=\"name\" descending=\"false\"/>\n<attribute name=\"accountid\"/>\n<attribute name=\"er_agencystage\"/>\n<attribute name=\"er_bobmba\"/>\n<attribute name=\"er_bobwholesaleancillary\"/>\n<attribute name=\"er_bobwholesaledbl\"/>\n<attribute name=\"er_bobwholesalemedical\"/>\n<attribute name=\"er_bobwholesalemedicalindividualover65\"/>\n<attribute name=\"er_bobwholesalemedicalindividualunder65\"/>\n<attribute name=\"er_mostrecentnewbusiness_calculated\"/>\n<attribute name=\"er_mostrecentpolicy_calculated\"/>\n<attribute name=\"er_longestactivepolicy_calculated\"/>\n<attribute name=\"er_bobwholesaletoemersonrogers\"/>\n<filter type=\"and\">\n<condition attribute=\"statecode\" operator=\"eq\" value=\"0\"/>\n<condition attribute=\"er_accounttypechoice\" operator=\"eq\" value=\"1\"/>\n<condition attribute=\"er_mostrecentnewbusiness_calculated\" operator=\"olderthan-x-months\" value=\"24\"/>\n<condition attribute=\"er_agencystage\" operator=\"not-in\">\n<value>122210009</value>\n<value>122210010</value>\n</condition>\n</filter>\n</entity>\n</fetch>"
+            },
+            "authentication": "@parameters('$authentication')"
+          },
+          "description": "List Agent Records Older than 24 Months"
+        },
+        "Check_Agency_records_returned": {
+          "actions": {
+            "Apply_to_each": {
+              "foreach": "@outputs('List_Agency_Records')?['body/value']",
+              "actions": {
+                "Update_Agency_Stage_to_Inactive": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "41888d49-b828-4ee2-93d0-3a24a6a9d7ac"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "UpdateOnlyRecord",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "accounts",
+                      "recordId": "@items('Apply_to_each')?['accountid']",
+                      "item/er_agencystage": 122210009
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              },
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "25932c19-ad2d-469d-90f1-624223a1332a"
+              },
+              "type": "Foreach"
+            }
+          },
+          "runAfter": {
+            "List_Agency_Records": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "greater": [
+              "@length(outputs('List_Agency_Records')?['body/value'])",
+              0
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "144b17b1-4103-4c72-a444-64d710e1981a"
+          },
+          "type": "If"
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

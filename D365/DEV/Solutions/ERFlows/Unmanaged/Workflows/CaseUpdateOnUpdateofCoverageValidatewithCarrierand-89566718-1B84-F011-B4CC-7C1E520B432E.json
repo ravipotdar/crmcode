@@ -1,0 +1,358 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_a_Case_is_added,_modified": {
+          "metadata": {
+            "operationMetadataId": "a91c8fbf-6482-4312-b57c-fc364990fbbf"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 4,
+              "subscriptionRequest/entityname": "incident",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "er_linesofcoveragecode,er_insurancecarrierid"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Condition_3": {
+          "actions": {
+            "Get_Account": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "151673b5-c7bb-4bdc-9d1b-5d168c1655f8"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "GetItem",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "accounts",
+                  "recordId": "@triggerOutputs()?['body/_er_insurancecarrierid_value']"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Condition": {
+              "actions": {
+                "Filter_array_2": {
+                  "runAfter": {
+                    "GetCoverageFromCase": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "b4675b4d-9105-4f66-bc4b-505ee132cc96"
+                  },
+                  "type": "Query",
+                  "inputs": {
+                    "from": "@outputs('GetCoverageFromCase')",
+                    "where": "@contains(outputs('GetCoverageFromCarrier'), item())"
+                  }
+                },
+                "GetCoverageFromCarrier": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "010ec5a3-79a0-4827-b51f-168c74316d6d"
+                  },
+                  "type": "Compose",
+                  "inputs": "@split(outputs('Get_Account')?['body/er_linesofcoveragecode'], ',')"
+                },
+                "GetCoverageFromCase": {
+                  "runAfter": {
+                    "GetCoverageFromCarrier": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "50f270b6-8e62-4428-953c-b2c7ddfff17f"
+                  },
+                  "type": "Compose",
+                  "inputs": "@split(triggerOutputs()?['body/er_linesofcoveragecode'],',')"
+                },
+                "Compose": {
+                  "runAfter": {
+                    "Filter_array_2": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "010ec5a3-79a0-4827-b51f-168c74316d6d"
+                  },
+                  "type": "Compose",
+                  "inputs": "@join(body('Filter_array_2'),',')"
+                },
+                "Condition_2": {
+                  "actions": {
+                    "UpdateCase_2": {
+                      "runAfter": {},
+                      "metadata": {
+                        "operationMetadataId": "3caa236a-c54d-496d-a24a-2abffcc266e5"
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "connectionName": "shared_commondataserviceforapps",
+                          "operationId": "UpdateOnlyRecord",
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                        },
+                        "parameters": {
+                          "entityName": "incidents",
+                          "recordId": "@triggerOutputs()?['body/incidentid']",
+                          "item/er_linesofcoveragecode": "@null"
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      }
+                    }
+                  },
+                  "runAfter": {
+                    "Compose": [
+                      "Succeeded"
+                    ]
+                  },
+                  "else": {
+                    "actions": {
+                      "UpdateCase": {
+                        "runAfter": {},
+                        "metadata": {
+                          "operationMetadataId": "3caa236a-c54d-496d-a24a-2abffcc266e5"
+                        },
+                        "type": "OpenApiConnection",
+                        "inputs": {
+                          "host": {
+                            "connectionName": "shared_commondataserviceforapps",
+                            "operationId": "UpdateOnlyRecord",
+                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                          },
+                          "parameters": {
+                            "entityName": "incidents",
+                            "recordId": "@triggerOutputs()?['body/incidentid']",
+                            "item/er_linesofcoveragecode": "@join(body('Filter_array_2'),',')"
+                          },
+                          "authentication": "@parameters('$authentication')"
+                        }
+                      },
+                      "CaseHasOriginatingQuote": {
+                        "actions": {
+                          "Update_Coverage_Sold_on_Quote": {
+                            "runAfter": {},
+                            "metadata": {
+                              "operationMetadataId": "42400e8d-a44e-481e-92f6-23537e911ab8"
+                            },
+                            "type": "OpenApiConnection",
+                            "inputs": {
+                              "host": {
+                                "connectionName": "shared_commondataserviceforapps",
+                                "operationId": "UpdateOnlyRecord",
+                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                              },
+                              "parameters": {
+                                "entityName": "quotes",
+                                "recordId": "@outputs('UpdateCase')?['body/_er_originatingquoteid_value']",
+                                "item/er_linesofcoveragesoldcode": "@join(body('Filter_array_2'),',')"
+                              },
+                              "authentication": "@parameters('$authentication')"
+                            }
+                          }
+                        },
+                        "runAfter": {
+                          "UpdateCase": [
+                            "Succeeded"
+                          ]
+                        },
+                        "else": {
+                          "actions": {
+                            "Terminate_2": {
+                              "runAfter": {},
+                              "metadata": {
+                                "operationMetadataId": "91cb8550-bc87-4d10-b917-ab2877dc5872"
+                              },
+                              "type": "Terminate",
+                              "inputs": {
+                                "runStatus": "Cancelled"
+                              }
+                            }
+                          }
+                        },
+                        "expression": {
+                          "equals": [
+                            "@if(empty(triggerOutputs()?['body/_er_originatingquoteid_value']),0,1)",
+                            1
+                          ]
+                        },
+                        "metadata": {
+                          "operationMetadataId": "a9768ff8-389c-4ed6-951c-31927b6aa6ae"
+                        },
+                        "type": "If"
+                      }
+                    }
+                  },
+                  "expression": {
+                    "equals": [
+                      "@length(body('Filter_array_2'))",
+                      0
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "54864c84-7145-42c6-9b05-f09f8b56bc20"
+                  },
+                  "type": "If"
+                }
+              },
+              "runAfter": {
+                "Get_Account": [
+                  "Succeeded"
+                ]
+              },
+              "else": {
+                "actions": {
+                  "Update_a_row_2": {
+                    "runAfter": {},
+                    "metadata": {
+                      "operationMetadataId": "da4e1cb5-1926-49da-a3f4-0b7aa2e0ee67"
+                    },
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "host": {
+                        "connectionName": "shared_commondataserviceforapps",
+                        "operationId": "UpdateOnlyRecord",
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                      },
+                      "parameters": {
+                        "entityName": "incidents",
+                        "recordId": "@triggerOutputs()?['body/incidentid']",
+                        "item/er_linesofcoveragecode": "@null"
+                      },
+                      "authentication": "@parameters('$authentication')"
+                    }
+                  }
+                }
+              },
+              "expression": {
+                "and": [
+                  {
+                    "not": {
+                      "equals": [
+                        "@outputs('Get_Account')?['body/er_linesofcoveragecode']",
+                        "@null"
+                      ]
+                    }
+                  },
+                  {
+                    "equals": [
+                      "@outputs('Get_Account')?['body/er_accounttypechoice']",
+                      7
+                    ]
+                  }
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "87de9206-1a16-4e4a-a5d0-64768a87d71c"
+              },
+              "type": "If"
+            }
+          },
+          "runAfter": {
+            "Get_User_Name": [
+              "Succeeded"
+            ]
+          },
+          "else": {
+            "actions": {
+              "Terminate": {
+                "runAfter": {},
+                "metadata": {
+                  "operationMetadataId": "3dfb676c-bda1-4e01-8198-6e907c1b873a"
+                },
+                "type": "Terminate",
+                "inputs": {
+                  "runStatus": "Succeeded"
+                }
+              }
+            }
+          },
+          "expression": {
+            "not": {
+              "contains": [
+                "@outputs('Get_User')?['body/domainname']",
+                "Automate"
+              ]
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "b9860d97-7762-44c2-8a91-3f890263f74b"
+          },
+          "type": "If"
+        },
+        "Get_User_Name": {
+          "runAfter": {
+            "Get_User": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "a410f88a-ee46-4cfa-bda9-cb186cb6f01b"
+          },
+          "type": "Compose",
+          "inputs": "@outputs('Get_User')?['body/domainname']"
+        },
+        "Get_User": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "6a252d41-a191-47f6-a7a5-345d5ca7e5f2"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "GetItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "systemusers",
+              "recordId": "@triggerOutputs()?['body/_modifiedby_value']"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

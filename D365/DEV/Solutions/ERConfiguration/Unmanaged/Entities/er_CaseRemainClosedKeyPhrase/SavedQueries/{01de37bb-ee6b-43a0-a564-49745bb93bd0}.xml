@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery unmodified="1">
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{01de37bb-ee6b-43a0-a564-49745bb93bd0}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="er_name" select="1" icon="1" preview="1">
+        <row name="result" id="er_caseremainclosedkeyphraseid">
+          <cell name="er_name" width="300" />
+          <cell name="createdon" width="125" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="er_caseremainclosedkeyphrase">
+          <attribute name="er_caseremainclosedkeyphraseid" />
+          <attribute name="er_name" />
+          <attribute name="createdon" />
+          <order attribute="er_name" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="1" />
+          </filter>
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.20260128.126654</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Inactive Case Remain Closed Key Phrases" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

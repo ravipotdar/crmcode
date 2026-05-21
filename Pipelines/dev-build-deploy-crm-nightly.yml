@@ -1,0 +1,100 @@
+# VERSION: 1.2.0
+
+# Trigger on PR for automatic QA deployment
+trigger:
+  branches:
+    include:
+    - refs/heads/develop
+  paths:
+    include:
+    - D365/DEV/version.txt
+
+# Disable pull request (PR) triggers
+pr: none
+
+parameters:
+  # Whether to perform solution imports or not
+  # ex: 
+  # ImportSolutions: true
+  - name: ImportSolutions
+    displayName: Import Solutions?
+    type: boolean
+    default: true
+
+  # Whether to perform data import or not
+  # ex: 
+  # ImportData: false
+  - name: ImportData
+    displayName: Import Data?
+    type: boolean
+    default: false
+
+  # The solution import type https://learn.microsoft.com/en-us/power-platform/alm/solution-concepts-alm#solution-lifecycle
+  - name: Mode
+    displayName: Import Mode
+    type: string
+    default: 'update'
+    values:
+    - update
+    - upgrade
+
+stages:
+  - template: "Templates/deploy-crm-stages-template.yml"
+    parameters:
+      Solutions:
+       - ERVariables
+       - ERPCFJsonToYaml
+       - ERPCFPolicySearch 
+       - ERPCFCometAccountSearch
+       - ERPCFMultiselectRecords
+       - ERWebResources
+       - ERCustomConnectors       
+       - ERConfiguration
+       - ERPlugins
+       - ERFlows
+       - ERRoutingRules 
+       - ERApplications
+      CodeFolder: 'Code/DEV'
+      CodeBuildTemplate: '/Pipelines/dev-build-crm-code-steps-template.yml'
+      SolutionFolder: 'D365/DEV/Solutions'
+      DataFolder: 'D365/DEV/Data'
+      VersionFolder: 'D365/DEV'
+      MappingXmlFolder: 'D365/DEV'
+      MappingXmlFileName: 'mapping.xml'
+      # ApplicationListFolder: 'D365/DEV'
+      # ApplicationListFileName: 'applications.json'
+      TargetEnvironments:
+        - name: QA
+          PowerPlatformSPN: >-
+            PowerPlatformServicePrincipal-QA
+          ManualValidation: false
+          DeploymentSettingsFolder: 'D365/QA'
+          DeploymentSettingsFileName: 'deploymentsettings.json'
+        - name: SEED
+          PowerPlatformSPN: >-
+            PowerPlatformServicePrincipal-SEED
+          ManualValidation: false
+          DeploymentSettingsFolder: 'D365/SEED'
+          DeploymentSettingsFileName: 'deploymentsettings.json'
+        - name: QADM
+          PowerPlatformSPN: >-
+            PowerPlatformServicePrincipal-QADM
+          ManualValidation: false
+          DeploymentSettingsFolder: 'D365/QADM'
+          DeploymentSettingsFileName: 'deploymentsettings.json'
+        - name: DEVDM
+          PowerPlatformSPN: >-
+            PowerPlatformServicePrincipal-DEVDM
+          ManualValidation: false
+          DeploymentSettingsFolder: 'D365/DEVDM'
+          DeploymentSettingsFileName: 'deploymentsettings.json'
+      Mode: '${{ parameters.Mode }}'
+      # DeleteSolutions:
+      # This project currently maintains the Guids for plugin types and steps and therefore doesn't need to remove the plugin solution prior to updating it.
+      #  - ERPlugins
+      RoutingRuleSolution: 'ERRoutingRules'
+      RoutingRuleSourceEnvironmentSPN: 'PowerPlatformServicePrincipal-DEV'
+      ImportSolutions: ${{ parameters.ImportSolutions }}
+      ImportData: ${{ parameters.ImportData }}
+      SolutionVersionOverride: ''
+      DeployInParallel: true

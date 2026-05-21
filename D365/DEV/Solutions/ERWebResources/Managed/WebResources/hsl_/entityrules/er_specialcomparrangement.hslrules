@@ -1,0 +1,75 @@
+{
+  "entityName": "er_specialcomparrangement",
+  "hasUnpublishedChanges": false,
+  "lastPublished": "2025-06-13T15:00:29.5992094Z",
+  "rules": [
+    {
+      "actions": [
+        {
+          "type": "SetDisabled",
+          "comment": null,
+          "enabled": true,
+          "fieldSet": {
+            "attributes": [
+              "er_accountid",
+              "er_compnotes",
+              "er_name"
+            ],
+            "errorIfNotFound": false,
+            "formData": {
+              "3eb7113a-f0df-4eb3-9931-13d35378a4f7": {
+                "attributes": [],
+                "controls": [],
+                "sections": [],
+                "tabs": []
+              }
+            }
+          },
+          "id": "66fa9f30-12c5-fc4b-7fad-3ed2cc895834",
+          "invertRule": true
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "FormMode",
+        "formModes": [
+          1
+        ]
+      },
+      "enabled": true,
+      "id": "a188dc12-dfa4-fb41-73bf-fcbf1d2735bf",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "3eb7113a-f0df-4eb3-9931-13d35378a4f7"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Comp Arrangement | Make form ready only",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "createdOn": "2025-05-30T10:10:47.3521603Z",
+        "modifiedBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "modifiedOn": "2025-05-30T10:10:47.3521603Z"
+      }
+    }
+  ],
+  "rulesEnabledFormIds": [
+    "3eb7113a-f0df-4eb3-9931-13d35378a4f7"
+  ],
+  "serializationFormat": 0,
+  "showClearBooleansToNull": false,
+  "variables": [],
+  "versionNumber": 6
+}

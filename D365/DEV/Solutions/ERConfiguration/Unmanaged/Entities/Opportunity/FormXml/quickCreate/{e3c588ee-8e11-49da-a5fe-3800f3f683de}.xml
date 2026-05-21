@@ -1,0 +1,300 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{e3c588ee-8e11-49da-a5fe-3800f3f683de}</formid>
+    <IntroducedVersion>6.0.0.0</IntroducedVersion>
+    <FormPresentation>0</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form maxWidth="1920" solutionaction="Modified">
+      <tabs>
+        <tab id="{52babf2f-d598-41df-9754-dfebfc94b670}" name="newOpportunity" locklevel="0" expanded="true" showlabel="false" IsUserDefined="0" labelid="{771117c5-baa1-4013-a4ea-ac5b831c2891}" ordinalvalue="0">
+          <columns>
+            <column width="33%" id="0">
+              <sections>
+                <section id="{08041ef6-f9f8-44b4-b84b-94e0250dcac8}" name="quickOpportunity_column1" columns="1" showlabel="true" showbar="false" IsUserDefined="0" labelid="{c9bc4a89-6c8e-4caa-9542-23058e106faf}" ordinalvalue="0">
+                  <rows>
+                    <row>
+                      <cell id="{61aee087-89b8-d9b0-01ee-4bb4d2251d8b}" showlabel="true" locklevel="0" labelid="{653b1b6b-56b2-4133-b458-3104b3efb183}" visible="false" ordinalvalue="10000" solutionaction="Modified">
+                        <labels>
+                          <label description="Topic" languagecode="1033" solutionaction="Added" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{219ae953-a7d6-b3e5-571d-d2806b44713a}" showlabel="true" locklevel="0" labelid="{9cf692e3-9b45-4ed6-8045-5212d3eb2c8a}" colspan="1" rowspan="1" ordinalvalue="10003" solutionaction="Modified">
+                        <labels>
+                          <label description="Customer Contact" languagecode="1033" solutionaction="Added" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{5b78d293-803a-ed67-38d4-84d150b2a932}" showlabel="true" locklevel="0" labelid="{bc23a503-67f3-4920-870f-f9f67f011378}" ordinalvalue="10002" solutionaction="Removed" />
+                    </row>
+                    <row>
+                      <cell id="{3ea5b87e-97c8-4bd6-98ac-32580102965f}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10001" solutionaction="Added">
+                        <labels>
+                          <label description="Division" languagecode="1033" />
+                        </labels>
+                        <control id="er_branchcode" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="er_branchcode" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{7f133139-1b88-4730-8c9e-39e37137866e}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10002" solutionaction="Added">
+                        <labels>
+                          <label description="Potential Customer" languagecode="1033" />
+                        </labels>
+                        <control id="customerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="customerid" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{be59a501-1e75-daac-5e29-be34cc9c95e2}" showlabel="true" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10004" solutionaction="Added">
+                        <labels>
+                          <label description="Agency" languagecode="1033" />
+                        </labels>
+                        <control id="er_agency" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="er_agency" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{f4f60230-01df-4b41-a6ce-4d1ab4b0f61e}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10005" solutionaction="Added">
+                        <labels>
+                          <label description="Agent" languagecode="1033" />
+                        </labels>
+                        <control id="er_agentid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="er_agentid" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{e5bee8df-6141-4fe5-a02a-79e49d7a79fb}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10006" solutionaction="Added">
+                        <labels>
+                          <label description="ER Office" languagecode="1033" />
+                        </labels>
+                        <control id="er_officeid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="er_officeid" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{a2e25458-5dca-425b-8432-3dc9929cf58f}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10007" solutionaction="Added">
+                        <labels>
+                          <label description="Team" languagecode="1033" />
+                        </labels>
+                        <control id="er_teamcode" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="er_teamcode" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{779e3b31-be43-9573-d784-389b6aa25581}" showlabel="true" locklevel="0" ordinalvalue="10008" solutionaction="Added">
+                        <labels>
+                          <label description="Opportunity Type" languagecode="1033" />
+                        </labels>
+                        <control id="hsl_opportunitytypecode" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="hsl_opportunitytypecode" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{de3df314-4c1d-4c92-9836-9d186d8a18ad}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10009" solutionaction="Added">
+                        <labels>
+                          <label description="Opportunity Sub-Type" languagecode="1033" />
+                        </labels>
+                        <control id="er_opportunitysubtypecode" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="er_opportunitysubtypecode" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{477a3f38-d333-4bd4-859e-e894ba8c530f}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10010" solutionaction="Added">
+                        <labels>
+                          <label description="Group Size" languagecode="1033" />
+                        </labels>
+                        <control id="er_marketsegmentsizecode" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="er_marketsegmentsizecode" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{44c27ea0-78a1-4faa-833a-07da8ae6ad8b}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10011" solutionaction="Added">
+                        <labels>
+                          <label description="# Employees Eligible" languagecode="1033" />
+                        </labels>
+                        <control id="er_numeeeligible" classid="{C6D124CA-7EDA-4A60-AEA9-7FB8D318B68F}" datafieldname="er_numeeeligible" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{19fb8875-ddbf-4c63-b73b-850a1431232e}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10012" solutionaction="Added">
+                        <labels>
+                          <label description="Line(s) of Business" languagecode="1033" />
+                        </labels>
+                        <control id="er_linesofcoveragecode" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" datafieldname="er_linesofcoveragecode" disabled="false" uniqueid="{7CE7CC2B-C1AE-49B8-9753-9D150EAD6438}" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{0ebf3005-1cdc-44dd-9836-a8603662eff1}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10013" solutionaction="Added">
+                        <labels>
+                          <label description="Requested Effective Date" languagecode="1033" />
+                        </labels>
+                        <control id="hsl_plannedeffectivedate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="hsl_plannedeffectivedate" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{78af7f4c-309d-4ea5-a19c-e642cd5422d8}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10014" solutionaction="Added">
+                        <labels>
+                          <label description="State" languagecode="1033" />
+                        </labels>
+                        <control id="er_stateid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="er_stateid" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{66f2c818-a750-4a84-ab0c-e3f0ccd10bc3}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10015" solutionaction="Added">
+                        <labels>
+                          <label description="County" languagecode="1033" />
+                        </labels>
+                        <control id="er_county" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="er_county" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{b727cd0f-9d51-4806-90ca-2c02e72cecab}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10016" solutionaction="Added">
+                        <labels>
+                          <label description="Zip Code" languagecode="1033" />
+                        </labels>
+                        <control id="er_zip" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="er_zip" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{69048cb1-7ae9-41bd-92bd-c94d018d1a2a}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10017" solutionaction="Added">
+                        <labels>
+                          <label description="SIC Code" languagecode="1033" />
+                        </labels>
+                        <control id="er_siccode" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="er_siccode" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{bce2f6af-8af8-46c0-a656-e8b496b784d9}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10018" solutionaction="Added">
+                        <labels>
+                          <label description="Primary Association" languagecode="1033" />
+                        </labels>
+                        <control id="er_primaryassociation" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="er_primaryassociation" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{f134b227-bcaa-47aa-b60d-42bb6eedbf5c}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10019" solutionaction="Added">
+                        <labels>
+                          <label description="Referred by Association" languagecode="1033" />
+                        </labels>
+                        <control id="er_association" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="er_association" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{d36bc34e-f732-431d-8a6f-3c3f204e9cf9}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10020" solutionaction="Added">
+                        <labels>
+                          <label description="Quote Outsource Vendor" languagecode="1033" />
+                        </labels>
+                        <control id="er_quoteoutsourcevendorcode" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="er_quoteoutsourcevendorcode" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{aaec6472-6616-4388-a5f3-54213683c9cc}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10021" solutionaction="Added">
+                        <labels>
+                          <label description="Quote Due Date from Vendor" languagecode="1033" />
+                        </labels>
+                        <control id="er_quoteduedatefromvendor" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="er_quoteduedatefromvendor" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{a970f501-bef4-47d1-9151-18372ac1cc05}" locklevel="0" colspan="1" rowspan="1" visible="false" ordinalvalue="10022" solutionaction="Added">
+                        <labels>
+                          <label description="Account" languagecode="1033" />
+                        </labels>
+                        <control id="parentaccountid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="parentaccountid" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+            <column width="33%" id="1">
+              <sections>
+                <section id="{5d946dc3-8850-4e43-a6d4-7b5ceaa4d013}" name="quickOpportunity_column2" columns="1" showlabel="false" showbar="false" IsUserDefined="0" labelid="{a599908c-1a57-4482-b379-9bd5504733c3}" ordinalvalue="0">
+                  <rows>
+                    <row>
+                      <cell id="{93860c62-4108-6534-bb78-a9543b111bee}" showlabel="true" locklevel="0" labelid="{3e41ecd5-27da-4a13-b128-dddecebc4f9d}" ordinalvalue="10001" solutionaction="Removed" />
+                    </row>
+                    <row>
+                      <cell id="{9665b409-e439-cb10-e334-8899aeeb5cce}" showlabel="true" locklevel="0" labelid="{a1dc8b76-1674-4545-afb1-67b8b82bcc51}" ordinalvalue="10002" solutionaction="Removed" />
+                    </row>
+                    <row>
+                      <cell id="{49a3e4cc-dabe-16b4-0ad6-b011d4750726}" showlabel="true" locklevel="0" labelid="{12337aca-24e7-431b-8fe5-d999509fc506}" ordinalvalue="10003" solutionaction="Removed" />
+                    </row>
+                    <row>
+                      <cell id="{01a8bc93-9aad-8032-6b6d-630c2db26e1a}" showlabel="true" locklevel="1" visible="false" ordinalvalue="10001" solutionaction="Added">
+                        <labels>
+                          <label description="Owning Business Unit" languagecode="1033" />
+                        </labels>
+                        <control id="owningbusinessunit" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="owningbusinessunit" disabled="false" uniqueid="{52d9c8a4-91b1-3579-d37b-63ec4ac7d3e8}">
+                          <parameters>
+                            <AutoResolve>true</AutoResolve>
+                            <DisableMru>false</DisableMru>
+                            <DisableQuickFind>false</DisableQuickFind>
+                            <DisableViewPicker>false</DisableViewPicker>
+                            <DefaultViewId>{408041F8-B27C-4741-9F7A-85EB1714E6A5}</DefaultViewId>
+                            <AllowFilterOff>false</AllowFilterOff>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+            <column width="34%" id="2">
+              <sections>
+                <section id="{d4962dcf-e1f0-4158-8439-f49597a92b78}" name="quickOpportunity_column3" columns="1" showlabel="true" showbar="false" IsUserDefined="0" labelid="{7bb37f4e-0ac9-46ef-97b8-ad9f3fb9c360}" ordinalvalue="0">
+                  <rows>
+                    <row>
+                      <cell id="{55988d72-9e9e-0968-dc28-7ecb6b0051e3}" showlabel="false" locklevel="0" rowspan="3" ordinalvalue="10000">
+                        <labels>
+                          <label description="Customer Need" languagecode="1033" solutionaction="Added" />
+                        </labels>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <events>
+        <event name="onload" application="true" active="true">
+          <Handlers solutionaction="Added">
+            <Handler functionName="rulesEngineOnLoad$opportunity$e3c588ee8e1149daa5fe3800f3f683de" libraryName="hsl_/entityrules/opportunity_e3c588ee8e1149daa5fe3800f3f683de.js" handlerUniqueId="{a33c444d-6fd4-5e15-920b-5d512e294cf2}" enabled="true" parameters="" passExecutionContext="true" ordinalvalue="0" />
+          </Handlers>
+        </event>
+      </events>
+      <DisplayConditions FallbackForm="true" Order="1" solutionaction="Modified" />
+      <formLibraries solutionaction="Added">
+        <Library name="hsl_/entityrules/opportunity_e3c588ee8e1149daa5fe3800f3f683de.js" libraryUniqueId="{977a8ed4-b885-5fb3-9399-ad92a24a0eda}" />
+      </formLibraries>
+      <controlDescriptions solutionaction="Added">
+        <controlDescription forControl="{7CE7CC2B-C1AE-49B8-9753-9D150EAD6438}">
+          <customControl id="{4AA28AB7-9C13-4F57-A73D-AD894D048B5F}">
+            <parameters>
+              <datafieldname>er_linesofcoveragecode</datafieldname>
+            </parameters>
+          </customControl>
+          <customControl formFactor="0" name="MsdynmktControls.FieldControls.MultiOptionSetControl">
+            <parameters>
+              <value type="MultiSelectOptionSet">er_linesofcoveragecode</value>
+            </parameters>
+          </customControl>
+          <customControl formFactor="2" name="MsdynmktControls.FieldControls.MultiOptionSetControl">
+            <parameters>
+              <value type="MultiSelectOptionSet">er_linesofcoveragecode</value>
+            </parameters>
+          </customControl>
+          <customControl formFactor="1" name="MsdynmktControls.FieldControls.MultiOptionSetControl">
+            <parameters>
+              <value type="MultiSelectOptionSet">er_linesofcoveragecode</value>
+            </parameters>
+          </customControl>
+        </controlDescription>
+      </controlDescriptions>
+    </form>
+    <LocalizedNames>
+      <LocalizedName description="Opportunity Quick Create" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Default quick create form for Opportunity" languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

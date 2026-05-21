@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{e321086b-20f4-ef11-9342-6045bd0511ab}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="name" select="1" icon="1" preview="1">
+        <row name="result" id="opportunityid">
+          <cell name="name" width="300" />
+          <cell name="customerid" width="256" />
+          <cell name="hsl_annualincome" width="151" />
+          <cell name="parentcontactid" width="173" />
+          <cell name="opportunityratingcode" width="100" />
+          <cell name="ownerid" width="206" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical" distinct="false">
+        <entity name="opportunity">
+          <attribute name="name" />
+          <attribute name="customerid" />
+          <attribute name="opportunityratingcode" />
+          <attribute name="parentcontactid" />
+          <attribute name="ownerid" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <link-entity name="account" from="accountid" to="parentaccountid" alias="aa">
+            <filter type="and">
+              <condition attribute="er_accounttypechoice" operator="eq" value="6" />
+            </filter>
+          </link-entity>
+          <attribute name="opportunityid" />
+          <attribute name="hsl_annualincome" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.20250226.62590</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Open Medicare Opportunities" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

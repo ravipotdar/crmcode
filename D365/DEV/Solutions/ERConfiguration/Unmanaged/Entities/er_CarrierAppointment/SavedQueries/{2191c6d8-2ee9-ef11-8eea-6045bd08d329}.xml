@@ -1,0 +1,46 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{2191c6d8-2ee9-ef11-8eea-6045bd08d329}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="er_name" select="1" preview="1" icon="1">
+        <row name="result" id="er_carrierappointmentid">
+          <cell name="er_name" width="150" />
+          <cell name="createdon" width="100" />
+          <cell name="er_regedappointmentid" width="100" />
+          <cell name="er_regedprofileid" width="100" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical" distinct="false">
+        <entity name="er_carrierappointment">
+          <attribute name="er_name" />
+          <attribute name="er_regedprofileid" />
+          <attribute name="er_regedappointmentid" />
+          <attribute name="createdon" />
+          <order attribute="er_name" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <link-entity name="er_regedprofile" from="er_regedprofileid" to="er_regedprofileid" alias="aa">
+            <filter type="and">
+              <condition attribute="er_profiletypechoice" operator="eq" value="122210000" />
+            </filter>
+          </link-entity>
+          <attribute name="er_carrierappointmentid" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.20250212.60169</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Licensed Contact Carrier Appointments" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

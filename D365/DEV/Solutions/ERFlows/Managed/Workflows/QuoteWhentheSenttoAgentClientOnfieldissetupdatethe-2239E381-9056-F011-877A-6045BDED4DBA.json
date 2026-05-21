@@ -1,0 +1,113 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps_1": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_Sent_to_Agent_Client_Updated": {
+          "metadata": {
+            "operationMetadataId": "c2df7ed4-7b1e-4b3f-9b4d-aa76db7f7a8d"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "quote",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "er_senttoagentclienton"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Get_related_Opportunities": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "2af1e6d4-d02f-44c7-9fed-d28324019f31"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "GetItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "opportunities",
+              "recordId": "@triggerOutputs()?['body/_opportunityid_value']"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Compare_Quote_Sent_on_and_Sent_on_Agent_Client": {
+          "actions": {
+            "Update_Opportunity": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "1580bd6f-0f42-407e-9a89-827145117eed"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps_1",
+                  "operationId": "UpdateOnlyRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "opportunities",
+                  "recordId": "@triggerOutputs()?['body/_opportunityid_value']",
+                  "item/er_quotesenton": "@triggerOutputs()?['body/er_senttoagentclienton']"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            }
+          },
+          "runAfter": {
+            "Get_related_Opportunities": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "greater": [
+              "@formatDateTime(triggerOutputs()?['body/er_senttoagentclienton'])",
+              "@formatDateTime(outputs('Get_related_Opportunities')?['body/er_quotesenton'])"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "f5c51593-16ca-440c-89fd-da1fc42b85f5"
+          },
+          "type": "If"
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

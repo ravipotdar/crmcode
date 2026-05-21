@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{65ffaf9a-e8c5-432d-860b-32f841b00d87}</savedqueryid>
+    <queryapi></queryapi>
+    <layoutxml>
+      <grid name="resultset" jump="name" select="1" icon="1" preview="1">
+        <row name="result" id="accountid">
+          <cell name="name" width="300" />
+          <cell name="owningbusinessunit" width="167" />
+          <cell name="statecode" width="100" />
+          <cell name="er_accounttypechoice" width="144" />
+          <cell name="primarycontactid" width="150" />
+          <cell name="territoryid" width="102" />
+          <cell name="er_officeid" width="185" />
+          <cell name="ownerid" width="150" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical">
+        <entity name="account">
+          <attribute name="name" />
+          <attribute name="primarycontactid" />
+          <attribute name="statecode" />
+          <attribute name="accountid" />
+          <attribute name="ownerid" />
+          <attribute name="owningbusinessunit" />
+          <attribute name="er_accounttypechoice" />
+          <attribute name="territoryid" />
+          <order attribute="territoryid" descending="true" />
+          <attribute name="er_officeid" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>9.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="All Accounts" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

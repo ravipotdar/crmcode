@@ -1,0 +1,140 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_Office_User_is_Added,_Updated_or_Deleted": {
+          "metadata": {
+            "operationMetadataId": "b8cf99d3-9a1a-43cb-9253-8d60598a517a"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 7,
+              "subscriptionRequest/entityname": "er_officeuser",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "er_systemuserid,er_officeid,er_isdefaultoffice,statecode"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Get_a_System_User_by_ID": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "b9f67a18-2044-4d77-a1b5-7e8c893da854"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "GetItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "systemusers",
+              "recordId": "@triggerOutputs()?['body/_er_systemuserid_value']",
+              "$select": "accessmode"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Check_User_Access_Mode": {
+          "actions": {
+            "Send_User_Info_to_Rating_Hub": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "a3e9490c-368c-4024-a2b1-e4f1399711c0"
+              },
+              "type": "Workflow",
+              "inputs": {
+                "host": {
+                  "workflowReferenceName": "e1066317-eca8-f011-bbd3-6045bded4dba"
+                },
+                "body": {
+                  "text": "@triggerOutputs()?['body/_er_systemuserid_value']"
+                }
+              }
+            }
+          },
+          "runAfter": {
+            "Get_a_System_User_by_ID": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "and": [
+              {
+                "not": {
+                  "equals": [
+                    "@outputs('Get_a_System_User_by_ID')?['body/accessmode']",
+                    1
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "equals": [
+                    "@outputs('Get_a_System_User_by_ID')?['body/accessmode']",
+                    3
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "equals": [
+                    "@outputs('Get_a_System_User_by_ID')?['body/accessmode']",
+                    4
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "equals": [
+                    "@outputs('Get_a_System_User_by_ID')?['body/accessmode']",
+                    5
+                  ]
+                }
+              }
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "d551cc49-302f-4941-9ef6-6684d3a87988"
+          },
+          "type": "If"
+        }
+      },
+      "outputs": {}
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

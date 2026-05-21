@@ -1,0 +1,120 @@
+{
+  "properties": {
+    "connectionReferences": {},
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "metadata": {
+            "operationMetadataId": "5548fb2f-e9ee-4977-af2d-eaf3ecd14350"
+          },
+          "type": "Request",
+          "kind": "Button",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "title": "InputString",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "Please enter your input",
+                  "x-ms-content-hint": "TEXT"
+                }
+              },
+              "required": [
+                "text"
+              ]
+            }
+          }
+        }
+      },
+      "actions": {
+        "Compose_varUnwantedChar": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "a6e18dc7-37c6-4744-be86-637c5adc4e0d"
+          },
+          "type": "Compose",
+          "inputs": "~`!@#$%^&*()+{}[]<>/\\?;:.,\""
+        },
+        "Compose_String_to_Validate": {
+          "runAfter": {
+            "Compose_varUnwantedChar": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "d4a88b76-d331-4974-a2a0-a81e9737be8e"
+          },
+          "type": "Compose",
+          "inputs": "@replace(triggerBody()['text'],'|','-')"
+        },
+        "Generate_array_with_no_Special_Char": {
+          "runAfter": {
+            "Compose_String_to_Validate": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "c8deaaea-d136-40e7-b0b7-96ecf0bf2754"
+          },
+          "type": "Select",
+          "inputs": {
+            "from": "@range(0,length(outputs('Compose_String_to_Validate')))",
+            "select": "@if(contains(outputs('Compose_varUnwantedChar'),substring(outputs('Compose_String_to_Validate'),item(),1)),'',substring(outputs('Compose_String_to_Validate'),item(),1))"
+          }
+        },
+        "ConvertintoString": {
+          "runAfter": {
+            "Generate_array_with_no_Special_Char": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "df95f27e-a5a3-4b74-832b-3625b9c71dcf"
+          },
+          "type": "Compose",
+          "inputs": "@join(body('Generate_array_with_no_Special_Char'),'')"
+        },
+        "Respond_to_a_Power_App_or_flow": {
+          "runAfter": {
+            "ConvertintoString": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "e4627806-acb6-4eb4-ad62-03b54894a85a"
+          },
+          "type": "Response",
+          "kind": "PowerApp",
+          "inputs": {
+            "statusCode": 200,
+            "body": {
+              "cleanname": "@{outputs('ConvertintoString')}"
+            },
+            "schema": {
+              "type": "object",
+              "properties": {
+                "cleanname": {
+                  "title": "CleanName",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

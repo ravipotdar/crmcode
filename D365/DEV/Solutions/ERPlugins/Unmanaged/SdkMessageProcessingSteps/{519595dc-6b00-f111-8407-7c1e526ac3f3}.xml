@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<SdkMessageProcessingStep Name="ER.HS.Plugins.Entities.Agent.PreUpdateSync: UpdateMultiple of er_agent" SdkMessageProcessingStepId="{519595dc-6b00-f111-8407-7c1e526ac3f3}" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <SdkMessageId>e2ac2e19-aea0-47a3-b024-f7a7015b4d60</SdkMessageId>
+  <PluginTypeName>ER.HS.Plugins.Entities.Agent.PreUpdateSync, ER.HS.Plugins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=128cd59a8ca0fe54</PluginTypeName>
+  <PluginTypeId>65c34081-82a9-4cc8-b1cc-fbddf44617e3</PluginTypeId>
+  <PrimaryEntity>er_agent</PrimaryEntity>
+  <AsyncAutoDelete>0</AsyncAutoDelete>
+  <Configuration>{"TraceConfiguration": {
+  "LogLevel": "Trace", 
+  "Indent": "  ", 
+  "LogContext": false,
+ },
+}</Configuration>
+  <Description>ER.HS.Plugins.Entities.Agent.PreUpdateSync: UpdateMultiple of er_agent</Description>
+  <FilteringAttributes>er_branchchoice</FilteringAttributes>
+  <InvocationSource>1</InvocationSource>
+  <Mode>0</Mode>
+  <Rank>1</Rank>
+  <EventHandlerTypeCode>4602</EventHandlerTypeCode>
+  <Stage>20</Stage>
+  <IsCustomizable>1</IsCustomizable>
+  <IsHidden>0</IsHidden>
+  <SupportedDeployment>0</SupportedDeployment>
+  <IntroducedVersion>1.0</IntroducedVersion>
+  <SdkMessageProcessingStepImages>
+    <SdkMessageProcessingStepImage Name="Target">
+      <SdkMessageProcessingStepImageId>{5c7f2102-7000-f111-8406-7c1e527ee24f}</SdkMessageProcessingStepImageId>
+      <Attributes>er_branchchoice</Attributes>
+      <EntityAlias>Target</EntityAlias>
+      <ImageType>0</ImageType>
+      <MessagePropertyName>Targets</MessagePropertyName>
+      <IsCustomizable>1</IsCustomizable>
+    </SdkMessageProcessingStepImage>
+  </SdkMessageProcessingStepImages>
+</SdkMessageProcessingStep>

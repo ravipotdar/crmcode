@@ -1,0 +1,359 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_er-5freged-20import-20api-5f28b286a4a29c72d8_1": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_shareder5freged20import20api5f28b286a4a29c72d8_b5bbc"
+        },
+        "api": {
+          "name": "shared_er-5freged-20import-20api-5f28b286a4a29c72d8",
+          "logicalName": "er_5Freged-20import-20api"
+        }
+      },
+      "shared_commondataserviceforapps_1": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "On_Create_of_RegEd_Profile": {
+          "metadata": {
+            "operationMetadataId": "23178605-4eac-4a64-8220-11b30969f2a0"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 1,
+              "subscriptionRequest/entityname": "er_regedprofile",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filterexpression": "statuscode eq 1"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Switch_-_Firm_Or_Individual": {
+          "runAfter": {
+            "Get_RegEd_Profile_Data": [
+              "Succeeded"
+            ]
+          },
+          "cases": {
+            "Case_-_Firm": {
+              "case": 122210001,
+              "actions": {
+                "Create_Firm": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "c7526418-ce2c-44c7-9abe-92a192ea5f49"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_er-5freged-20import-20api-5f28b286a4a29c72d8_1",
+                      "operationId": "Firm",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_er-5freged-20import-20api-5f28b286a4a29c72d8"
+                    },
+                    "parameters": {
+                      "body/PROFILEKEY": "@outputs('Get_RegEd_Profile_Data')?['body/er_profilekey']",
+                      "body/TIN": "@outputs('Get_RegEd_Profile_Data')?['body/er_tin']",
+                      "body/DEMOGRAPHIC/STATUS": "7040",
+                      "body/DEMOGRAPHIC/FIRMNAME": "@outputs('Get_RegEd_Profile_Data')?['body/er_name']",
+                      "body/DEMOGRAPHIC/NIPR": "@outputs('Get_RegEd_Profile_Data')?['body/er_npn']"
+                    },
+                    "authentication": "@parameters('$authentication')",
+                    "retryPolicy": {
+                      "type": "fixed",
+                      "count": 20,
+                      "interval": "PT30S"
+                    }
+                  }
+                },
+                "Create_Firm_Error__-_Update_RegEd_Profile_with_Error_Status": {
+                  "runAfter": {
+                    "Create_Firm": [
+                      "Failed",
+                      "TimedOut"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "f9d574d1-7641-4d2b-9a80-7edcaca8389a"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps_1",
+                      "operationId": "UpdateOnlyRecord",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "er_regedprofiles",
+                      "recordId": "@triggerOutputs()?['body/er_regedprofileid']",
+                      "item/statecode": 0,
+                      "item/statuscode": 500
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                },
+                "Create_Firm_Success__-_Update_Submitted_Status": {
+                  "runAfter": {
+                    "Create_Firm": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "152e65bc-f96b-4681-af4b-ca133b64d2b7"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps_1",
+                      "operationId": "UpdateOnlyRecord",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "er_regedprofiles",
+                      "recordId": "@triggerOutputs()?['body/er_regedprofileid']",
+                      "item/statecode": 0,
+                      "item/statuscode": 2
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              }
+            },
+            "Case_-_Individual": {
+              "case": 122210000,
+              "actions": {
+                "Condition_-_Non_Empty_First_Last_and_Email": {
+                  "actions": {
+                    "Individual": {
+                      "runAfter": {},
+                      "metadata": {
+                        "operationMetadataId": "95cda81e-f51f-4172-9dd4-77e127756a11"
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "connectionName": "shared_er-5freged-20import-20api-5f28b286a4a29c72d8_1",
+                          "operationId": "Individual",
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_er-5freged-20import-20api-5f28b286a4a29c72d8"
+                        },
+                        "parameters": {
+                          "body/PROFILEKEY": "@outputs('Get_RegEd_Profile_Data')?['body/er_profilekey']",
+                          "body/SSN": "@outputs('Get_RegEd_Profile_Data')?['body/er_tin']",
+                          "body/DEMOGRAPHIC/EMPSTATUS": "7040",
+                          "body/DEMOGRAPHIC/LASTNAME": "@outputs('Get_RegEd_Profile_Data')?['body/er_lastname']",
+                          "body/DEMOGRAPHIC/FIRSTNAME": "@outputs('Get_RegEd_Profile_Data')?['body/er_firstname']",
+                          "body/DEMOGRAPHIC/NIPRNUMBER": "@outputs('Get_RegEd_Profile_Data')?['body/er_npn']",
+                          "body/DEMOGRAPHIC/EMPLOYERID": "@outputs('Get_RegEd_Profile_Data')?['body/er_profilekey']",
+                          "body/CONTACT/BUSINESSEMAILADDRESS": "@outputs('Get_RegEd_Profile_Data')?['body/er_email']"
+                        },
+                        "authentication": "@parameters('$authentication')",
+                        "retryPolicy": {
+                          "type": "fixed",
+                          "count": 20,
+                          "interval": "PT30S"
+                        }
+                      }
+                    },
+                    "Create_Individual_Error__-_Update_RegEd_Profile_with_Error_Status": {
+                      "runAfter": {
+                        "Individual": [
+                          "Failed",
+                          "TimedOut"
+                        ]
+                      },
+                      "metadata": {
+                        "operationMetadataId": "b44cd03f-2309-4203-b4b2-520df1efea14"
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "connectionName": "shared_commondataserviceforapps_1",
+                          "operationId": "UpdateOnlyRecord",
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                        },
+                        "parameters": {
+                          "entityName": "er_regedprofiles",
+                          "recordId": "@triggerOutputs()?['body/er_regedprofileid']",
+                          "item/statecode": 0,
+                          "item/statuscode": 500
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      }
+                    },
+                    "Create_Individual_Success__-_Update_Submitted_Status": {
+                      "runAfter": {
+                        "Individual": [
+                          "Succeeded"
+                        ]
+                      },
+                      "metadata": {
+                        "operationMetadataId": "a36b7d6b-be27-44d3-8267-52fb9873fc4a"
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "connectionName": "shared_commondataserviceforapps_1",
+                          "operationId": "UpdateOnlyRecord",
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                        },
+                        "parameters": {
+                          "entityName": "er_regedprofiles",
+                          "recordId": "@triggerOutputs()?['body/er_regedprofileid']",
+                          "item/statecode": 0,
+                          "item/statuscode": 2
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      }
+                    }
+                  },
+                  "runAfter": {},
+                  "else": {
+                    "actions": {
+                      "Individual_Empty_Check-_Update_RegEd_Profile_with_Error_Status": {
+                        "runAfter": {},
+                        "metadata": {
+                          "operationMetadataId": "572a9bfd-2fbb-469b-a210-910f73564e15"
+                        },
+                        "type": "OpenApiConnection",
+                        "inputs": {
+                          "host": {
+                            "connectionName": "shared_commondataserviceforapps_1",
+                            "operationId": "UpdateOnlyRecord",
+                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                          },
+                          "parameters": {
+                            "entityName": "er_regedprofiles",
+                            "recordId": "@triggerOutputs()?['body/er_regedprofileid']",
+                            "item/statecode": 0,
+                            "item/statuscode": 500
+                          },
+                          "authentication": "@parameters('$authentication')"
+                        }
+                      },
+                      "Terminate": {
+                        "runAfter": {
+                          "Individual_Empty_Check-_Update_RegEd_Profile_with_Error_Status": [
+                            "Succeeded"
+                          ]
+                        },
+                        "metadata": {
+                          "operationMetadataId": "4c12367c-fb13-401a-bf43-c5eb3bceb5ae"
+                        },
+                        "type": "Terminate",
+                        "inputs": {
+                          "runStatus": "Failed",
+                          "runError": {
+                            "code": "0",
+                            "message": "To create the RegEd Profile of Individual Type, along with other details, First Name,Last Name and Email is required. Please provide and try again."
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "expression": {
+                    "and": [
+                      {
+                        "equals": [
+                          "@equals(trim(string(outputs('Get_RegEd_Profile_Data')?['body/er_firstname'])),'')",
+                          false
+                        ]
+                      },
+                      {
+                        "equals": [
+                          "@equals(trim(string(outputs('Get_RegEd_Profile_Data')?['body/er_lastname'])),'')",
+                          false
+                        ]
+                      },
+                      {
+                        "equals": [
+                          "@equals(trim(string(outputs('Get_RegEd_Profile_Data')?['body/er_email'])),'')",
+                          false
+                        ]
+                      }
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "e0fd4522-c199-4d85-b110-c52e6f707593"
+                  },
+                  "type": "If"
+                }
+              }
+            }
+          },
+          "default": {
+            "actions": {
+              "Terminate_-_Invalid_RegEd_Profile_Data": {
+                "runAfter": {},
+                "metadata": {
+                  "operationMetadataId": "a26ad92c-699c-4435-85e0-0113110007a9"
+                },
+                "type": "Terminate",
+                "inputs": {
+                  "runStatus": "Failed",
+                  "runError": {
+                    "code": "2",
+                    "message": "Invalid RegEd Profile. No Profile Type Found."
+                  }
+                }
+              }
+            }
+          },
+          "expression": "@triggerOutputs()?['body/er_profiletypechoice']",
+          "metadata": {
+            "operationMetadataId": "a49b392e-ad46-43cb-89ee-be9120e36101"
+          },
+          "type": "Switch"
+        },
+        "Get_RegEd_Profile_Data": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "dcb779ed-c357-4388-bda3-785f206c0ea7"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "GetItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "er_regedprofiles",
+              "recordId": "@triggerOutputs()?['body/er_regedprofileid']"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

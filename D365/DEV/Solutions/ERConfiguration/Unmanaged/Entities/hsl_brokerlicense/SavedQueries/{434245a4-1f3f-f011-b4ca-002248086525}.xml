@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{434245a4-1f3f-f011-b4ca-002248086525}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="hsl_name" select="1" icon="1" preview="1">
+        <row name="result" id="hsl_brokerlicenseid">
+          <cell name="hsl_contactid" width="135" />
+          <cell name="a_3de192dd81564bb1aabca1d4e2a8f167.parentcustomerid" width="184" />
+          <cell name="hsl_licensestateid" width="116" />
+          <cell name="er_lineofauthority" width="139" />
+          <cell name="hsl_licensenumber" width="133" />
+          <cell name="er_license" width="115" />
+          <cell name="hsl_effectivedate" width="121" />
+          <cell name="hsl_expirationdate" width="150" />
+          <cell name="statecode" width="100" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical" distinct="true">
+        <entity name="hsl_brokerlicense">
+          <attribute name="hsl_brokerlicenseid" />
+          <attribute name="hsl_contactid" />
+          <filter type="and">
+            <condition attribute="hsl_expirationdate" operator="next-x-days" value="14" />
+          </filter>
+          <link-entity alias="a_3de192dd81564bb1aabca1d4e2a8f167" name="contact" to="hsl_contactid" from="contactid" link-type="outer" visible="false">
+            <attribute name="parentcustomerid" />
+          </link-entity>
+          <attribute name="hsl_licensestateid" />
+          <attribute name="er_lineofauthority" />
+          <attribute name="hsl_licensenumber" />
+          <attribute name="er_license" />
+          <attribute name="hsl_effectivedate" />
+          <attribute name="hsl_expirationdate" />
+          <attribute name="statecode" />
+          <order attribute="hsl_contactid" descending="false" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.20250531.79904</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Licenses Near Expiration" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

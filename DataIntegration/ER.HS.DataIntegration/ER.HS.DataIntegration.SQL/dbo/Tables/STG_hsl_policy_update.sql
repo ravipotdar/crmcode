@@ -1,0 +1,25 @@
+﻿CREATE TABLE [dbo].[STG_hsl_policy_update] (
+    [hsl_policyid]                  UNIQUEIDENTIFIER NULL,
+    [HeaderId]                      UNIQUEIDENTIFIER NULL,
+    [LogId]                         UNIQUEIDENTIFIER NULL,
+    [RowId]                         UNIQUEIDENTIFIER CONSTRAINT [DF_STG_hsl_policy_update_RowId] DEFAULT (newsequentialid()) NULL,
+    [er_carrier_customer_id_update] NVARCHAR (100)   NULL,
+    [er_commissioncarrierid_update] UNIQUEIDENTIFIER NULL,
+    [er_departmentid_update]        UNIQUEIDENTIFIER NULL,
+    [er_effectivedate_update]       DATETIME         NULL,
+    [er_eligibleemployees_update]   INT              NULL,
+    [er_insurancecarrierid_update]  UNIQUEIDENTIFIER NULL,
+    [er_numenrolled_update]         INT              NULL,
+    [er_associationid_update]       UNIQUEIDENTIFIER NULL,
+    [er_paymentfrequencyid_update]  UNIQUEIDENTIFIER NULL,
+    [er_policynumberupdate]         NVARCHAR (100)   NULL,
+    [er_renewaldate_update]         DATETIME         NULL,
+    [er_ncsrequeststatus]           NVARCHAR (1000)  NULL,
+    [er_ncsrequestid]               NVARCHAR (100)   NULL,
+    [RunDate]                       DATETIME         NULL,
+    [RowAction]                     NVARCHAR (255)   NULL,
+    [Error]                         NVARCHAR (MAX)   NULL,
+    [SourceId]                      NVARCHAR (255)   NULL,
+    [SourceName]                    NVARCHAR (255)   NULL
+);
+

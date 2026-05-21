@@ -1,0 +1,181 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps_1": {
+        "impersonation": {},
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "QuoetSourceUpdated": {
+          "metadata": {
+            "operationMetadataId": "3e5f10e4-c8db-4200-b6f5-0785e4e03a85"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "SubscribeWebhookTrigger"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 4,
+              "subscriptionRequest/entityname": "quote",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "er_quotesourcecode",
+              "subscriptionRequest/filterexpression": "er_quotesourcecode ne null or er_quotesourcecode eq null",
+              "subscriptionRequest/name": "2f3df871-e587-f011-b4cc-6045bded4dba"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "GetOpportunity": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "29373722-bd45-477e-8464-0b15614250f0"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "GetItem"
+            },
+            "parameters": {
+              "entityName": "opportunities",
+              "recordId": "@triggerOutputs()?['body/_opportunityid_value']"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "List_-_Quotes": {
+          "runAfter": {
+            "GetOpportunity": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "5224d019-14f7-41e3-b629-3efe50d4a0e9"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "ListRecords"
+            },
+            "parameters": {
+              "entityName": "quotes",
+              "$filter": "er_quotesourcecode ne null and _opportunityid_value eq @{outputs('GetOpportunity')?['body/opportunityid']}"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Initialize_varOppQuoSource": {
+          "runAfter": {
+            "List_-_Quotes": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "e0dabd2f-f0af-43b6-995b-1c0db944e950"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "varOppQuoSource",
+                "type": "array"
+              }
+            ]
+          }
+        },
+        "Apply_to_each_Quote": {
+          "foreach": "@outputs('List_-_Quotes')?['body/value']",
+          "actions": {
+            "Append_to_varOppQuoSource": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "5e5ed993-9347-496a-befb-adf5d9403f5d"
+              },
+              "type": "AppendToArrayVariable",
+              "inputs": {
+                "name": "varOppQuoSource",
+                "value": "@items('Apply_to_each_Quote')?['er_quotesourcecode']"
+              }
+            }
+          },
+          "runAfter": {
+            "Initialize_varOppQuoSource": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "a1e55451-df16-463a-8790-2727d938c01d"
+          },
+          "type": "Foreach"
+        },
+        "RemoveDuplicates_and_convert_to_String": {
+          "runAfter": {
+            "Apply_to_each_Quote": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "b60507c1-7ebd-41f7-90bc-b12021651719"
+          },
+          "type": "Compose",
+          "inputs": "@join(union(variables('varOppQuoSource'),variables('varOppQuoSource')),',')",
+          "description": "join(union(variables('varOppQuoSource'),variables('varOppQuoSource')),',')"
+        },
+        "UpdateOpportunity": {
+          "runAfter": {
+            "RemoveDuplicates_and_convert_to_String": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "b806d349-6ca7-4af8-a824-124668c7c954"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "UpdateOnlyRecord"
+            },
+            "parameters": {
+              "entityName": "opportunities",
+              "recordId": "@triggerOutputs()?['body/_opportunityid_value']",
+              "item/er_quotedsourcescode": "@outputs('RemoveDuplicates_and_convert_to_String')"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

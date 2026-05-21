@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{9951b6fb-a0a7-4c38-8336-d3a0e86b108b}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="hsl_name" select="1" icon="1" preview="1">
+        <row name="result" id="hsl_naicsid">
+          <cell name="hsl_levelcode" width="100" />
+          <cell name="hsl_parentnaicsid" width="150" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
+          <cell name="hsl_naicscode" width="150" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
+          <cell name="hsl_name" width="300" />
+          <cell name="hsl_naicsgroup" width="100" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="hsl_naics">
+          <attribute name="hsl_name" />
+          <order attribute="hsl_naicscode" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <attribute name="hsl_parentnaicsid" />
+          <attribute name="hsl_naicsgroup" />
+          <attribute name="hsl_levelcode" />
+          <attribute name="hsl_naicscode" />
+          <attribute name="hsl_naicsid" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active NAICS" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

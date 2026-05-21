@@ -1,0 +1,102 @@
+{
+    "EnvironmentVariables": [
+        {
+            "SchemaName": "er_envCRMAppURL",
+            "Value": "https://emersonrogers-uat.crm.dynamics.com/"
+        }
+        ,
+        {
+            "SchemaName": "er_SharePointSite",
+            "Value": "https://usii.sharepoint.com/teams/ERCRM-UAT"
+        }
+        ,
+        {
+            "SchemaName": "er_envJourneyParticipationPowerBI",
+            "Value": "{\"group\":{\"id\":\"8d1350be-88dc-418b-ada5-eaed1fb2bdb3\",\"name\":\"UAT - Emerson Rogers\"},\"component\":{\"id\":\"951c40e4-5fda-4c9c-b3bb-27987c5a2fa3\",\"name\":\"Segment Membership\",\"type\":\"Report\",\"embedUrl\":\"https://app.powerbi.com/reportEmbed\"}}"
+        }
+        ,
+        {
+          "SchemaName": "er_envAgencyTrendPowerBI",
+          "Value": "{\"group\":{\"id\":\"8d1350be-88dc-418b-ada5-eaed1fb2bdb3\",\"name\":\"UAT - Emerson Rogers\"},\"component\":{\"id\":\"cc1495d7-8e6f-43f2-b34a-1e162a12e306\",\"name\":\"Agency Trending\",\"type\":\"Report\",\"embedUrl\":\"https://app.powerbi.com/reportEmbed\"}}"
+        }
+        ,
+        {
+          "SchemaName": "er_envNCSCometERCDirectSQLServerName",
+          "Value": "DC111209sSQ101:11427"
+        }
+        ,
+        {
+            "SchemaName": "er_envNCSCometERCDirectSQLDatabaseName",
+            "Value": "ERCDirect"
+        }
+    ],
+    "ConnectionReferences": [
+        {
+            "LogicalName": "er_sharedcommondataserviceforapps_ccb53",
+            "ConnectionId": "shared-commondataser-882295db-e6a9-4799-a042-c36f5879f92a",
+            "ConnectorId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+        }
+        ,
+        {
+            "LogicalName": "er_sharedwebcontents_4da51",
+            "ConnectionId": "a52642f858234904ba2ee88198b4d9c9",
+            "ConnectorId": "/providers/Microsoft.PowerApps/apis/shared_webcontents"
+        }
+        ,
+        {
+            "LogicalName": "er_sharedsharepointonline_67b3e",
+            "ConnectionId": "a0ba267a4444416789ddc0d823b404ad",
+            "ConnectorId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+        }
+        ,
+        {
+          "LogicalName": "er_shareder5freged20import20api5f28b286a4a29c72d8_b5bbc",
+          "ConnectorId": "/providers/Microsoft.PowerApps/apis/shared_er-5freged-20import-20api-5f5010403a6650ed83",
+          "ConnectionId": "f2e6a55029af49a09943f91cbfc24ddc"
+        }
+        ,
+        {
+          // DO NOT USE DocuSign Demo connection references in PRODUCTION
+          "LogicalName": "er_shareddocusigndemo_57b33",
+          "ConnectorId": "/providers/Microsoft.PowerApps/apis/shared_docusigndemo",
+          "ConnectionId": "12166311ed744b79b741e4581154d165"
+        }
+        , 
+        {
+          // DO NOT USE DocuSign Demo connection references in PRODUCTION
+          "LogicalName": "er_DocuSign_MBA_NONPRODUCTION_Demo",
+          "ConnectorId": "/providers/Microsoft.PowerApps/apis/shared_docusigndemo",
+          "ConnectionId": "d38cab00d501496aad01fc82099d0553"
+        }
+        ,
+        {
+          "LogicalName": "new_sharedcommondataserviceforapps_4922d",
+          "ConnectorId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+          "ConnectionId": "54413221e0a5407cb1152aa5844bd81b"
+        }
+        ,
+        {
+          "LogicalName": "er_SQLOnPremiseDataGatewayERCDirect",
+          "ConnectorId": "/providers/Microsoft.PowerApps/apis/shared_sql",
+          "ConnectionId": "d048ce7c2fba49feadd4f095a7f3d7bf"
+        }
+        ,
+        {
+          "LogicalName": "er_RatingHub",
+          "ConnectorId": "/providers/Microsoft.PowerApps/apis/shared_er-5frating-20hub-5f5010403a6650ed83",
+          "ConnectionId": "1eaa4769977d4124a6d5989e57906996"
+        }
+        ,
+        {
+          "LogicalName": "er_sharedwordonlinebusiness_c68d1",
+          "ConnectorId": "/providers/Microsoft.PowerApps/apis/shared_wordonlinebusiness",
+          "ConnectionId": "2d3b528f31334cbea3ce4a97e89e5904"
+        }
+        ,
+        {
+          "LogicalName": "er_sharedconversionservice_a1b08",
+          "ConnectorId": "/providers/Microsoft.PowerApps/apis/shared_conversionservice",
+          "ConnectionId": "8f7125728a7a48fdb901951855bfa53f"
+        }
+    ]
+}

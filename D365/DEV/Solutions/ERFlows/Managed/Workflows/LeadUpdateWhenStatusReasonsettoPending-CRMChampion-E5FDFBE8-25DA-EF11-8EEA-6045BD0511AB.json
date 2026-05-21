@@ -1,0 +1,426 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps_1": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "envUsertosendEmail (er_envUsertosendEmail)": {
+          "defaultValue": "er-d365.svcaccount@usi.com",
+          "type": "String",
+          "metadata": {
+            "schemaName": "er_envUsertosendEmail"
+          }
+        }
+      },
+      "triggers": {
+        "When_a_lead_is_sent_for_approval": {
+          "metadata": {
+            "operationMetadataId": "84fb6394-1773-4800-8277-82d9bb75ce1f"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "lead",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "statuscode",
+              "subscriptionRequest/filterexpression": "statuscode eq 122210004"
+            },
+            "authentication": "@parameters('$authentication')"
+          },
+          "description": "Status Reason is Pending - CRM Champion"
+        }
+      },
+      "actions": {
+        "List_CRMChampions": {
+          "runAfter": {
+            "Initialize_variable_-_varOwnerName": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "fa7b7d93-ccf2-4d0b-b5a5-6fb15f668b3c"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "systemusers",
+              "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"true\">\n  <entity name=\"systemuser\">\n    <attribute name=\"fullname\" />\n    <attribute name=\"businessunitid\" />\n    <attribute name=\"title\" />\n    <attribute name=\"address1_telephone1\" />\n    <attribute name=\"positionid\" />\n    <attribute name=\"systemuserid\" />\n    <attribute name=\"internalemailaddress\" />\n    <order attribute=\"fullname\" descending=\"false\" />\n    <link-entity name=\"teammembership\" from=\"systemuserid\" to=\"systemuserid\" visible=\"false\" intersect=\"true\">\n      <link-entity name=\"team\" from=\"teamid\" to=\"teamid\" alias=\"ac\">\n        <filter type=\"and\">\n          <condition attribute=\"name\" operator=\"eq\" value=\"CRM Champion\" />\n        </filter>\n      </link-entity>\n    </link-entity>\n  </entity>\n</fetch>"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Condition": {
+          "actions": {
+            "Apply_to_each_User": {
+              "foreach": "@outputs('List_CRMChampions')?['body/value']",
+              "actions": {
+                "Append_to_variable_-_varActivityParties": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "6b7bd49b-8266-4d70-9a2d-31cf8bb88b23"
+                  },
+                  "type": "AppendToArrayVariable",
+                  "inputs": {
+                    "name": "varActivityParties",
+                    "value": {
+                      "participationtypemask": 2,
+                      "partyid@odata.bind": "systemusers(@{items('Apply_to_each_User')?['systemuserid']})"
+                    }
+                  }
+                }
+              },
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "4129258b-1609-40c1-8599-b8d3747b3dcf"
+              },
+              "type": "Foreach"
+            },
+            "GetLead": {
+              "runAfter": {
+                "Apply_to_each_User": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "e169ca70-a89e-4cab-9f3b-a53c76c544b3"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps_1",
+                  "operationId": "GetItem",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "leads",
+                  "recordId": "@triggerOutputs()?['body/leadid']",
+                  "$select": "er_interestedlobcode,er_interestedlobsubsetcode,fullname,ownerid"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "GetAppId": {
+              "runAfter": {
+                "GetLead": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "40abd85d-c917-4a36-adb1-820413bf3eee"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps_1",
+                  "operationId": "ListRecords",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "appmodules",
+                  "$select": "appmoduleid",
+                  "$filter": "uniquename eq 'hsl_GroupandIndividualSalesManagement'",
+                  "$top": 1
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Check_Owner_Type": {
+              "actions": {
+                "GetLeadOwningUser": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "0b53f2c8-55ec-468f-b4ad-83d006e1e50d"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps_1",
+                      "operationId": "GetItem",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "systemusers",
+                      "recordId": "@triggerOutputs()?['body/_ownerid_value']"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                },
+                "Set_variable_-_varOwnerName": {
+                  "runAfter": {
+                    "GetLeadOwningUser": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "85fca047-a79b-45fd-a802-1437f01e639b"
+                  },
+                  "type": "SetVariable",
+                  "inputs": {
+                    "name": "varOwnerName",
+                    "value": "@outputs('GetLeadOwningUser')?['body/fullname']"
+                  }
+                }
+              },
+              "runAfter": {
+                "GetAppId": [
+                  "Succeeded"
+                ]
+              },
+              "else": {
+                "actions": {
+                  "GetLeadOwningTeam": {
+                    "runAfter": {},
+                    "metadata": {
+                      "operationMetadataId": "8969b4e3-6f81-44f9-a32c-5ae180801f94"
+                    },
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "host": {
+                        "connectionName": "shared_commondataserviceforapps_1",
+                        "operationId": "GetItem",
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                      },
+                      "parameters": {
+                        "entityName": "teams",
+                        "recordId": "@triggerOutputs()?['body/_ownerid_value']"
+                      },
+                      "authentication": "@parameters('$authentication')"
+                    }
+                  },
+                  "Set_variable_-_varOwnerName_2": {
+                    "runAfter": {
+                      "GetLeadOwningTeam": [
+                        "Succeeded"
+                      ]
+                    },
+                    "metadata": {
+                      "operationMetadataId": "309fd660-8e24-4567-bb83-e80f9d981747"
+                    },
+                    "type": "SetVariable",
+                    "inputs": {
+                      "name": "varOwnerName",
+                      "value": "@outputs('GetLeadOwningTeam')?['body/name']"
+                    }
+                  }
+                }
+              },
+              "expression": {
+                "equals": [
+                  "@triggerOutputs()?['body/_ownerid_type']",
+                  "systemusers"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "74f22faf-3624-46ec-b341-b529959cfcff"
+              },
+              "type": "If"
+            },
+            "OrgURL": {
+              "runAfter": {
+                "Check_Owner_Type": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "bd018e0f-6c58-418c-9866-02d89d4ca18e"
+              },
+              "type": "Compose",
+              "inputs": "@first(split(first(outputs('GetAppId')?['body/value'])?['@odata.id'],'/api'))"
+            },
+            "RecordURL": {
+              "runAfter": {
+                "OrgURL": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "f41f3a30-11a3-4660-a0bf-a18372c636e8"
+              },
+              "type": "Compose",
+              "inputs": " @{outputs('OrgURL')}/main.aspx?appid=@{first(outputs('GetAppId')?['body/value'])?['appmoduleid']}&pagetype=entityrecord&etn=lead&id=@{triggerOutputs()?['body/leadid']}"
+            },
+            "CreateEmailNotification": {
+              "runAfter": {
+                "RecordURL": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "6ec830cf-91bc-4a63-bb77-22a1a62da325"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps_1",
+                  "operationId": "CreateRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "emails",
+                  "item/activitypointer_activity_parties": "@variables('varActivityParties')",
+                  "item/description": "Hi CRM Champion,<br><br>\n\nA New Agency Lead has been sent to you for approval. Please review the details below and access the link provided to Qualify and move forward with creating a Prospect account.<br><br>\n\nName: <b>@{triggerOutputs()?['body/fullname']}</b><br>\nInterested LOB: <b>@{triggerOutputs()?['body/_er_interestedlobcode_label']}</b><br>\nSub-set LOB: <b>@{triggerOutputs()?['body/_er_interestedlobsubsetcode_label']}</b><br>\nOwner: <b>@{variables('varOwnerName')}</b><br>\n<html><p>Link to Lead:  <a href='@{outputs('RecordURL')}' ><b>Click Here</b></a><p></html>\n\n<br><br>Thanks.",
+                  "item/regardingobjectid_lead_email@odata.bind": "/leads(@{triggerOutputs()?['body/leadid']})",
+                  "item/subject": "New Agency Lead has been sent to you for approval"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Send_Email": {
+              "runAfter": {
+                "CreateEmailNotification": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "ab9236c4-1afe-46b0-8306-6238e8e5cdd8"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps_1",
+                  "operationId": "PerformBoundAction",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "emails",
+                  "actionName": "Microsoft.Dynamics.CRM.SendEmail",
+                  "recordId": "@outputs('CreateEmailNotification')?['body/activityid']",
+                  "item/IssueSend": true
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            }
+          },
+          "runAfter": {
+            "List_CRMChampions": [
+              "Succeeded"
+            ]
+          },
+          "else": {
+            "actions": {
+              "Terminate": {
+                "runAfter": {},
+                "metadata": {
+                  "operationMetadataId": "281da255-46a2-4dac-991f-2ac5d85e8b3d"
+                },
+                "type": "Terminate",
+                "inputs": {
+                  "runStatus": "Cancelled"
+                }
+              }
+            }
+          },
+          "expression": {
+            "greaterOrEquals": [
+              "@length(outputs('List_CRMChampions')?['body/value'])",
+              0
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "3320ac71-75b2-4c56-ba08-5544c0262779"
+          },
+          "type": "If"
+        },
+        "GetSender": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "4833e974-dbdc-45af-a281-9715aa130408"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "systemusers",
+              "$filter": "domainname eq '@{parameters('envUsertosendEmail (er_envUsertosendEmail)')}'"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Initialize_variable_-_varActivityParties": {
+          "runAfter": {
+            "GetSender": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "ee6333bd-8850-453b-9aa2-f27ef57efd9b"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "varActivityParties",
+                "type": "array",
+                "value": [
+                  {
+                    "participationtypemask": 1,
+                    "partyid@odata.bind": "systemusers(@{first(outputs('GetSender')?['body/value'])?['systemuserid']})"
+                  },
+                  {
+                    "participationtypemask": 2,
+                    "partyid@odata.bind": "systemusers(@{first(outputs('GetSender')?['body/value'])?['systemuserid']})"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "Initialize_variable_-_varOwnerName": {
+          "runAfter": {
+            "Initialize_variable_-_varActivityParties": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "b64e0a20-7ca3-4399-be9f-d61db8f6301c"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "varOwnerName",
+                "type": "string"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

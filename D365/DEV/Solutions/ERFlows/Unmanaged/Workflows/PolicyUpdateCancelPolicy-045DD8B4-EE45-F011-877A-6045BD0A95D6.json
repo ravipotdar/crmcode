@@ -1,0 +1,101 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "On_Policy_cancel": {
+          "metadata": {
+            "operationMetadataId": "d43e40f0-38a6-419d-b182-b0f58078bc98"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "hsl_policy",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "er_cancellationreasonid,er_case_cov_id,er_cancellationdate",
+              "subscriptionRequest/filterexpression": "er_case_cov_id ne null and _er_cancellationreasonid_value ne null and er_cancellationdate ne null"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Get_Domain_name": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "4dacbc09-3eeb-4ebe-8e38-f3d2b8382cd1"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "GetItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "systemusers",
+              "recordId": "@triggerOutputs()?['body/_modifiedby_value']",
+              "$select": "domainname,systemuserid"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Run_a_Child_Flow": {
+          "runAfter": {
+            "Get_Domain_name": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "0958b563-f34e-445b-9e74-b21e9fd51e19"
+          },
+          "type": "Workflow",
+          "inputs": {
+            "host": {
+              "workflowReferenceName": "c3a7d102-f445-f011-877a-6045bd0a95d6"
+            },
+            "body": {
+              "text": "@triggerOutputs()?['body/hsl_policyid']",
+              "date": "@formatDateTime(triggerOutputs()?['body/modifiedon'],'yyyy-MM-dd')",
+              "text_1": "@outputs('Get_Domain_name')?['body/domainname']"
+            },
+            "retryPolicy": {
+              "type": "none"
+            }
+          }
+        }
+      },
+      "outputs": {}
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

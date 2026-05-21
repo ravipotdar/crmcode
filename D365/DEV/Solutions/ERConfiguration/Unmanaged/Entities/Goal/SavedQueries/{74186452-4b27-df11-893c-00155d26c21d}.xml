@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{74186452-4b27-df11-893c-00155d26c21d}</savedqueryid>
+    <queryapi></queryapi>
+    <layoutxml>
+      <grid name="goals" jump="title" select="1" icon="1" preview="1">
+        <row name="goal" id="goalid">
+          <cell name="statecode" width="100" />
+          <cell name="ownerid" width="251" />
+          <cell name="goalownerid" width="245" />
+          <cell name="er_fiscalyear" width="103" />
+          <cell name="title" width="300" />
+          <cell name="targetmoney" width="151" />
+          <cell name="er_agencylocation" width="100" />
+          <cell name="er_startingagencystage" width="166" />
+          <cell name="er_currentagencystage" width="165" />
+          <cell name="goalstartdate" width="100" />
+          <cell name="goalenddate" width="100" />
+          <cell name="createdon" width="105" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical" distinct="false">
+        <entity name="goal">
+          <attribute name="goalid" />
+          <attribute name="title" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="1" />
+          </filter>
+          <attribute name="statecode" />
+          <attribute name="ownerid" />
+          <attribute name="goalownerid" />
+          <attribute name="er_fiscalyear" />
+          <attribute name="targetmoney" />
+          <attribute name="er_agencylocation" />
+          <attribute name="er_startingagencystage" />
+          <attribute name="er_currentagencystage" />
+          <attribute name="goalstartdate" />
+          <attribute name="goalenddate" />
+          <attribute name="createdon" />
+          <order attribute="er_fiscalyear" descending="false" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>5.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Goals - All Inactive Goals" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

@@ -1,0 +1,153 @@
+{
+  "entityName": "er_accountrelationship",
+  "hasUnpublishedChanges": false,
+  "lastPublished": "2026-03-25T15:19:35.1486778Z",
+  "rules": [
+    {
+      "actions": [
+        {
+          "type": "SetRequired",
+          "comment": null,
+          "enabled": true,
+          "fieldSet": {
+            "attributes": [
+              "er_name"
+            ],
+            "errorIfNotFound": false,
+            "formData": {
+              "3df46910-8f29-4aa6-9f7c-32efb7674f85": {
+                "attributes": [],
+                "controls": [],
+                "sections": [],
+                "tabs": []
+              },
+              "5fcbebcd-dae0-4c54-a025-78b803307f6c": {
+                "attributes": [],
+                "controls": [],
+                "sections": [],
+                "tabs": []
+              }
+            }
+          },
+          "id": "5714790a-8f43-524f-09bd-043657098022",
+          "invertRule": true
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "FormMode",
+        "formModes": [
+          1
+        ]
+      },
+      "enabled": true,
+      "id": "2ca4f61a-0713-0947-a7b9-c9c8f534b381",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "3df46910-8f29-4aa6-9f7c-32efb7674f85",
+          "5fcbebcd-dae0-4c54-a025-78b803307f6c"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Account Relationship | On create | Set Name as Optional",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "80b54485-d7b6-ef11-b8e9-6045bd08d329",
+          "LogicalName": "systemuser",
+          "Name": "Pavani Kandanuru"
+        },
+        "createdOn": "2025-12-01T15:30:06.979Z",
+        "modifiedBy": {
+          "Id": "80b54485-d7b6-ef11-b8e9-6045bd08d329",
+          "LogicalName": "systemuser",
+          "Name": "Pavani Kandanuru"
+        },
+        "modifiedOn": "2025-12-01T15:31:03.2253275Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "AttachEvent",
+          "actions": [
+            {
+              "type": "SetValue",
+              "attribute": "er_releatedaccountid",
+              "value": {
+                "type": "NullValue",
+                "expressionType": 6
+              }
+            }
+          ],
+          "comment": null,
+          "enabled": true,
+          "id": "144c37ce-ea01-2f4c-d09d-08101dba84b1",
+          "invertRule": false,
+          "triggers": [
+            {
+              "type": "OnLoad",
+              "alwaysExecute": true,
+              "condition": null,
+              "loadType": 3
+            }
+          ]
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "In",
+        "left": {
+          "type": "AttributeValue",
+          "attributeName": "er_releatedaccountid"
+        },
+        "notIn": false,
+        "rightValues": [
+          {
+            "type": "AttributeValue",
+            "attributeName": "er_primaryaccountid"
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "3b100fd2-9177-6342-f3aa-0702418b567c",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "3df46910-8f29-4aa6-9f7c-32efb7674f85",
+          "5fcbebcd-dae0-4c54-a025-78b803307f6c"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Account Relationship | On Load clear the Related Account if it is the same as the Primary Account",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "createdOn": "2026-03-25T15:16:03.948Z",
+        "modifiedBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "modifiedOn": "2026-03-25T15:19:25.4222422Z"
+      }
+    }
+  ],
+  "rulesEnabledFormIds": [
+    "3df46910-8f29-4aa6-9f7c-32efb7674f85",
+    "5fcbebcd-dae0-4c54-a025-78b803307f6c"
+  ],
+  "serializationFormat": 0,
+  "showClearBooleansToNull": false,
+  "variables": [],
+  "versionNumber": 6
+}

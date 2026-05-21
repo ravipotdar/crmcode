@@ -1,0 +1,205 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps_1": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "erMBAIndividualLeadsOwner (er_erMBAIndividualLeadsOwner)": {
+          "defaultValue": "jim.pitts@usi.com",
+          "type": "String",
+          "metadata": {
+            "schemaName": "er_erMBAIndividualLeadsOwner"
+          }
+        }
+      },
+      "triggers": {
+        "When_a_Lead_is_Added_or_Modified": {
+          "metadata": {
+            "operationMetadataId": "ceb55992-0175-477a-8038-9c7358075432"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 4,
+              "subscriptionRequest/entityname": "lead",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "er_leadtypecode,er_interestedlobcode,er_branch",
+              "subscriptionRequest/filterexpression": "er_leadtypecode eq 5 and er_interestedlobcode ne null and er_interestedlobcode ne 122210002 and er_branch eq 52"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Condition": {
+          "actions": {
+            "List_Users": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "26adf941-563f-4b14-8ad8-8c045099a73a"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps_1",
+                  "operationId": "ListRecords",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "systemusers",
+                  "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"true\">\n<entity name=\"systemuser\">\n<attribute name=\"fullname\" />\n<attribute name=\"businessunitid\" />\n<attribute name=\"title\" />\n<attribute name=\"address1_telephone1\" />\n<attribute name=\"positionid\" />\n<attribute name=\"systemuserid\" />\n<order attribute=\"fullname\" descending=\"false\" />\n<filter type=\"and\">\n<condition attribute=\"systemuserid\" operator=\"eq\" value=\"@{triggerOutputs()?['body/_createdby_value']}\" />\n</filter>\n<link-entity name=\"systemuserroles\" from=\"systemuserid\" to=\"systemuserid\" visible=\"false\" intersect=\"true\">\n<link-entity name=\"role\" from=\"roleid\" to=\"roleid\" alias=\"ab\">\n<filter type=\"and\">\n<filter type=\"or\">\n<condition attribute=\"name\" operator=\"eq\" value=\"ER - Account Executive\" />\n<condition attribute=\"name\" operator=\"eq\" value=\"ER - Market Leader - Sales\" />\n</filter>\n</filter>\n</link-entity>\n</link-entity>\n</entity>\n</fetch>"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Condition_3": {
+              "actions": {},
+              "runAfter": {
+                "List_Users": [
+                  "Succeeded"
+                ]
+              },
+              "else": {
+                "actions": {
+                  "List_Users_-_Filter_Jim": {
+                    "runAfter": {},
+                    "metadata": {
+                      "operationMetadataId": "3331af0e-e652-4263-8742-79d310cfc402"
+                    },
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "host": {
+                        "connectionName": "shared_commondataserviceforapps_1",
+                        "operationId": "ListRecords",
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                      },
+                      "parameters": {
+                        "entityName": "systemusers",
+                        "$filter": "domainname eq '@{parameters('erMBAIndividualLeadsOwner (er_erMBAIndividualLeadsOwner)')}'"
+                      },
+                      "authentication": "@parameters('$authentication')"
+                    }
+                  },
+                  "Apply_to_each": {
+                    "foreach": "@outputs('List_Users_-_Filter_Jim')?['body/value']",
+                    "actions": {
+                      "Update_Lead_Owner_to_Jim_Pitts": {
+                        "runAfter": {},
+                        "metadata": {
+                          "operationMetadataId": "791fff93-f109-4ad4-b21d-35e561ef91c1"
+                        },
+                        "type": "OpenApiConnection",
+                        "inputs": {
+                          "host": {
+                            "connectionName": "shared_commondataserviceforapps_1",
+                            "operationId": "UpdateRecord",
+                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                          },
+                          "parameters": {
+                            "entityName": "leads",
+                            "recordId": "@triggerOutputs()?['body/leadid']",
+                            "item/ownerid@odata.bind": "systemusers(@{items('Apply_to_each')?['systemuserid']})"
+                          },
+                          "authentication": "@parameters('$authentication')"
+                        }
+                      }
+                    },
+                    "runAfter": {
+                      "List_Users_-_Filter_Jim": [
+                        "Succeeded"
+                      ]
+                    },
+                    "metadata": {
+                      "operationMetadataId": "4f43e00d-5780-4217-a4c3-921b36f57c9c"
+                    },
+                    "type": "Foreach"
+                  }
+                }
+              },
+              "expression": {
+                "greater": [
+                  "@length(outputs('List_Users')?['body/value'])",
+                  0
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "81622678-f779-4ce4-a0a0-ee8cb9541a74"
+              },
+              "type": "If"
+            }
+          },
+          "runAfter": {
+            "Get_Owning_BU": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "or": [
+              {
+                "equals": [
+                  "@outputs('Get_Owning_BU')?['body/name']",
+                  "MBA"
+                ]
+              },
+              {
+                "equals": [
+                  "@triggerOutputs()?['body/er_branch']",
+                  52
+                ]
+              }
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "272ec479-a2c6-4e96-a4da-07ed0bc204b5"
+          },
+          "type": "If"
+        },
+        "Get_Owning_BU": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "bb87ac27-b138-4058-ac31-624bd1ad5aeb"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "GetItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "businessunits",
+              "recordId": "@triggerOutputs()?['body/_owningbusinessunit_value']"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

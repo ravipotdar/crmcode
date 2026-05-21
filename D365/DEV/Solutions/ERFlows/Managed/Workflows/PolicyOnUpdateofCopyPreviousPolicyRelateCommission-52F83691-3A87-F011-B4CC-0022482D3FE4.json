@@ -1,0 +1,341 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_a_Policy_is_updated": {
+          "metadata": {
+            "operationMetadataId": "fb2dd4b4-de96-410d-aa3c-adde9c69299c"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "hsl_policy",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "er_iscopypreviouspolicydetails",
+              "subscriptionRequest/filterexpression": "er_iscopypreviouspolicydetails eq true"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Condition": {
+          "actions": {
+            "Apply_to_each": {
+              "foreach": "@outputs('List_Commissions')?['body/value']",
+              "actions": {
+                "Get_Commissions": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "9b5d6d96-f9b7-4b5c-9fb8-aa8f748b8b24"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "GetItem",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "er_commissionses",
+                      "recordId": "@items('Apply_to_each')?['er_commissionsid']"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                },
+                "Condition_3": {
+                  "actions": {
+                    "Condition_4": {
+                      "actions": {
+                        "Add_Commissions_2": {
+                          "runAfter": {},
+                          "metadata": {
+                            "operationMetadataId": "ddc1690d-0caf-40f1-a5b5-cf9f2726ad41"
+                          },
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "host": {
+                              "connectionName": "shared_commondataserviceforapps",
+                              "operationId": "CreateRecord",
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                            },
+                            "parameters": {
+                              "entityName": "er_commissionses",
+                              "item/er_agentrole": "@items('Apply_to_each')?['er_agentrole']",
+                              "item/er_AgentId@odata.bind": "er_agents(@{items('Apply_to_each')?['_er_agentid_value']})",
+                              "item/er_commissiontype": "@outputs('Get_Commissions')?['body/er_commissiontype']",
+                              "item/er_effectivedate": "@items('Apply_to_each')?['er_effectivedate']",
+                              "item/er_expirationdate": "@items('Apply_to_each')?['er_expirationdate']",
+                              "item/er_name": "@items('Apply_to_each')?['er_name']",
+                              "item/er_nonpay": "@items('Apply_to_each')?['er_nonpay']",
+                              "item/ownerid@odata.bind": "/teams(@{triggerOutputs()?['body/_ownerid_value']})",
+                              "item/er_percentof": "@items('Apply_to_each')?['er_percentof']",
+                              "item/er_PolicyId@odata.bind": "/hsl_policies(@{triggerOutputs()?['body/hsl_policyid']})"
+                            },
+                            "authentication": "@parameters('$authentication')"
+                          }
+                        }
+                      },
+                      "runAfter": {},
+                      "else": {
+                        "actions": {
+                          "Add_new_Commissions_2": {
+                            "runAfter": {},
+                            "metadata": {
+                              "operationMetadataId": "bef1eb88-3c3a-4dce-9f3a-b98a6f54c83f"
+                            },
+                            "type": "OpenApiConnection",
+                            "inputs": {
+                              "host": {
+                                "connectionName": "shared_commondataserviceforapps",
+                                "operationId": "CreateRecord",
+                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                              },
+                              "parameters": {
+                                "entityName": "er_commissionses",
+                                "item/er_commissiontype": "@outputs('Get_Commissions')?['body/er_commissiontype']",
+                                "item/er_effectivedate": "@items('Apply_to_each')?['er_effectivedate']",
+                                "item/er_expirationdate": "@items('Apply_to_each')?['er_expirationdate']",
+                                "item/er_name": "@items('Apply_to_each')?['er_name']",
+                                "item/er_nonpay": "@items('Apply_to_each')?['er_nonpay']",
+                                "item/ownerid@odata.bind": "/teams(@{triggerOutputs()?['body/_ownerid_value']})",
+                                "item/er_percentof": "@items('Apply_to_each')?['er_percentof']",
+                                "item/er_PolicyId@odata.bind": "/hsl_policies(@{triggerOutputs()?['body/hsl_policyid']})"
+                              },
+                              "authentication": "@parameters('$authentication')"
+                            }
+                          }
+                        }
+                      },
+                      "expression": {
+                        "not": {
+                          "equals": [
+                            "@outputs('Get_Commissions')?['body/_er_agentid_value']",
+                            "@null"
+                          ]
+                        }
+                      },
+                      "metadata": {
+                        "operationMetadataId": "8f7af251-0d52-4acf-bb03-1780a6f33cf5"
+                      },
+                      "type": "If"
+                    }
+                  },
+                  "runAfter": {
+                    "Get_Commissions": [
+                      "Succeeded"
+                    ]
+                  },
+                  "else": {
+                    "actions": {
+                      "Condition_2": {
+                        "actions": {
+                          "Add_Commissions": {
+                            "runAfter": {},
+                            "metadata": {
+                              "operationMetadataId": "ddc1690d-0caf-40f1-a5b5-cf9f2726ad41"
+                            },
+                            "type": "OpenApiConnection",
+                            "inputs": {
+                              "host": {
+                                "connectionName": "shared_commondataserviceforapps",
+                                "operationId": "CreateRecord",
+                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                              },
+                              "parameters": {
+                                "entityName": "er_commissionses",
+                                "item/er_agentrole": "@items('Apply_to_each')?['er_agentrole']",
+                                "item/er_AgentId@odata.bind": "er_agents(@{items('Apply_to_each')?['_er_agentid_value']})",
+                                "item/er_commissiontype": "@outputs('Get_Commissions')?['body/er_commissiontype']",
+                                "item/er_effectivedate": "@items('Apply_to_each')?['er_effectivedate']",
+                                "item/er_expirationdate": "@items('Apply_to_each')?['er_expirationdate']",
+                                "item/er_name": "@items('Apply_to_each')?['er_name']",
+                                "item/er_nonpay": "@items('Apply_to_each')?['er_nonpay']",
+                                "item/ownerid@odata.bind": "/systemusers(@{triggerOutputs()?['body/_ownerid_value']})",
+                                "item/er_percentof": "@items('Apply_to_each')?['er_percentof']",
+                                "item/er_PolicyId@odata.bind": "/hsl_policies(@{triggerOutputs()?['body/hsl_policyid']})"
+                              },
+                              "authentication": "@parameters('$authentication')"
+                            }
+                          }
+                        },
+                        "runAfter": {},
+                        "else": {
+                          "actions": {
+                            "Add_new_Commissions": {
+                              "runAfter": {},
+                              "metadata": {
+                                "operationMetadataId": "bef1eb88-3c3a-4dce-9f3a-b98a6f54c83f"
+                              },
+                              "type": "OpenApiConnection",
+                              "inputs": {
+                                "host": {
+                                  "connectionName": "shared_commondataserviceforapps",
+                                  "operationId": "CreateRecord",
+                                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                },
+                                "parameters": {
+                                  "entityName": "er_commissionses",
+                                  "item/er_commissiontype": "@outputs('Get_Commissions')?['body/er_commissiontype']",
+                                  "item/er_effectivedate": "@items('Apply_to_each')?['er_effectivedate']",
+                                  "item/er_expirationdate": "@items('Apply_to_each')?['er_expirationdate']",
+                                  "item/er_name": "@items('Apply_to_each')?['er_name']",
+                                  "item/er_nonpay": "@items('Apply_to_each')?['er_nonpay']",
+                                  "item/ownerid@odata.bind": "/systemusers(@{triggerOutputs()?['body/_ownerid_value']})",
+                                  "item/er_percentof": "@items('Apply_to_each')?['er_percentof']",
+                                  "item/er_PolicyId@odata.bind": "/hsl_policies(@{triggerOutputs()?['body/hsl_policyid']})"
+                                },
+                                "authentication": "@parameters('$authentication')"
+                              }
+                            }
+                          }
+                        },
+                        "expression": {
+                          "not": {
+                            "equals": [
+                              "@outputs('Get_Commissions')?['body/_er_agentid_value']",
+                              "@null"
+                            ]
+                          }
+                        },
+                        "metadata": {
+                          "operationMetadataId": "8f7af251-0d52-4acf-bb03-1780a6f33cf5"
+                        },
+                        "type": "If"
+                      }
+                    }
+                  },
+                  "expression": {
+                    "not": {
+                      "equals": [
+                        "@triggerOutputs()?['body/_ownerid_value@Microsoft.Dynamics.CRM.lookuplogicalname']",
+                        "systemuser"
+                      ]
+                    }
+                  },
+                  "metadata": {
+                    "operationMetadataId": "fcc5ede7-a331-487e-992e-9b335472a72d"
+                  },
+                  "type": "If"
+                }
+              },
+              "runAfter": {
+                "List_Commissions": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "5ef30d7a-92a9-4a3f-991e-e90d820ca172"
+              },
+              "type": "Foreach"
+            },
+            "Get_Previous_Policy": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "7ebd2dff-b0d5-4e43-b877-08cd31f80f80"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "GetItem",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "hsl_policies",
+                  "recordId": "@triggerOutputs()?['body/_er_previouspolicyid_value']"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "List_Commissions": {
+              "runAfter": {
+                "Get_Previous_Policy": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "3780070a-727a-4304-813d-f35821776617"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "er_commissionses",
+                  "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"false\">\n<entity name=\"er_commissions\">\n<attribute name=\"er_commissionsid\"/>\n<attribute name=\"er_name\"/>\n<attribute name=\"er_agentid\"/>\n<attribute name=\"er_effectivedate\"/>\n<attribute name=\"er_expirationdate\"/>\n<attribute name=\"er_agentrole\"/>\n<attribute name=\"er_nonpay\"/>\n<attribute name=\"er_percentof\"/>\n<attribute name=\"createdon\"/>\n<order attribute=\"er_name\" descending=\"false\"/>\n<filter type=\"and\">\n<condition attribute=\"er_policyid\" operator=\"eq\" value=\"@{triggerOutputs()?['body/_er_previouspolicyid_value']}\"/>\n</filter>\n</entity>\n</fetch>"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            }
+          },
+          "runAfter": {},
+          "expression": {
+            "and": [
+              {
+                "equals": [
+                  "@triggerOutputs()?['body/er_case_cov_id']",
+                  "@null"
+                ]
+              },
+              {
+                "or": [
+                  {
+                    "equals": [
+                      "@triggerOutputs()?['body/er_rewritereasoncode']",
+                      2
+                    ]
+                  },
+                  {
+                    "equals": [
+                      "@triggerOutputs()?['body/er_rewritereasoncode']",
+                      1
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "f59ef2a8-816d-4648-962b-14fbd646cf3f"
+          },
+          "type": "If"
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

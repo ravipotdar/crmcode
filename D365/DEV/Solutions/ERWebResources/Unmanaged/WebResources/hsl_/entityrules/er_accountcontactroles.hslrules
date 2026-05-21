@@ -1,0 +1,607 @@
+{
+  "entityName": "er_accountcontactroles",
+  "hasUnpublishedChanges": false,
+  "lastPublished": "2026-01-20T20:00:23.4082612Z",
+  "rules": [
+    {
+      "actions": [
+        {
+          "type": "HidePicklistOptions",
+          "attribute": "er_contactrolescode",
+          "comment": null,
+          "enabled": true,
+          "id": "bc692f48-c225-794d-7099-59e0a1666871",
+          "invertRule": false,
+          "isWhitelist": true,
+          "items": [
+            3,
+            0,
+            1,
+            5,
+            6,
+            2,
+            12,
+            4,
+            122210012,
+            122210010
+          ],
+          "selectedOptionBehavior": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": "If Account Type = Vendor, Carrier Location, Agency or Agency Location; Update Contact Role(s) options",
+      "condition": {
+        "type": "In",
+        "left": {
+          "type": "RelatedValue",
+          "attributeName": "er_accounttypechoice",
+          "lookupFields": [
+            "er_accountid"
+          ]
+        },
+        "notIn": false,
+        "rightValues": [
+          {
+            "type": "ConstantOption",
+            "optionSetAttribute": "er_accounttypechoice",
+            "optionSetEntity": "account",
+            "value": 1
+          },
+          {
+            "type": "ConstantOption",
+            "optionSetAttribute": "er_accounttypechoice",
+            "optionSetEntity": "account",
+            "value": 2
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "6bbc3a95-2fea-0241-f685-fb6cf84a3081",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "586159ee-abf8-4a5e-9b68-4dc4dbbc0380"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Contact Roles | Account Type = Vendor, Carrier Location, Agency or Agency Location",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "2e54fb62-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Marshal Stanes"
+        },
+        "createdOn": "2025-06-17T22:12:52.946Z",
+        "modifiedBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "modifiedOn": "2025-12-22T17:24:01.5865086Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "HidePicklistOptions",
+          "attribute": "er_contactrolescode",
+          "comment": null,
+          "enabled": true,
+          "id": "7de27ab3-cf33-7b4f-61a5-7f1c48632784",
+          "invertRule": false,
+          "isWhitelist": true,
+          "items": [
+            10,
+            9,
+            11,
+            122210017,
+            122210012,
+            122210010
+          ],
+          "selectedOptionBehavior": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": "If Account Type = Individual or Medicare; Update Contact Role(s) options",
+      "condition": {
+        "type": "In",
+        "left": {
+          "type": "RelatedValue",
+          "attributeName": "er_accounttypechoice",
+          "lookupFields": [
+            "er_accountid"
+          ]
+        },
+        "notIn": false,
+        "rightValues": [
+          {
+            "type": "ConstantOption",
+            "optionSetAttribute": "er_accounttypechoice",
+            "optionSetEntity": "account",
+            "value": 5
+          },
+          {
+            "type": "ConstantOption",
+            "optionSetAttribute": "er_accounttypechoice",
+            "optionSetEntity": "account",
+            "value": 6
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "dee13d57-8716-3246-82b9-f51873f41110",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "586159ee-abf8-4a5e-9b68-4dc4dbbc0380"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Contact Roles | Account Type = Individual or Medicare",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "2e54fb62-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Marshal Stanes"
+        },
+        "createdOn": "2025-06-17T22:17:22.255Z",
+        "modifiedBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "modifiedOn": "2025-12-22T15:59:06.6909626Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "HidePicklistOptions",
+          "attribute": "er_contactrolescode",
+          "comment": null,
+          "enabled": true,
+          "id": "5caa8f1b-9c40-3640-2981-1b62a76e07b2",
+          "invertRule": false,
+          "isWhitelist": true,
+          "items": [
+            0,
+            1,
+            2,
+            5,
+            7,
+            8,
+            122210011,
+            122210013,
+            122210014,
+            122210015,
+            122210016,
+            122210018,
+            122210012,
+            122210010
+          ],
+          "selectedOptionBehavior": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": "If Account Type = Employer Group; Update Contact Role(s) options",
+      "condition": {
+        "type": "In",
+        "left": {
+          "type": "RelatedValue",
+          "attributeName": "er_accounttypechoice",
+          "lookupFields": [
+            "er_accountid"
+          ]
+        },
+        "notIn": false,
+        "rightValues": [
+          {
+            "type": "ConstantOption",
+            "optionSetAttribute": "er_accounttypechoice",
+            "optionSetEntity": "account",
+            "value": 4
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "3b4ecf67-8c95-de49-73b8-2e4b6813ae31",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "586159ee-abf8-4a5e-9b68-4dc4dbbc0380"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Contact Roles | Account Type = Employer Group",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "2e54fb62-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Marshal Stanes"
+        },
+        "createdOn": "2025-06-17T22:22:32.047Z",
+        "modifiedBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "modifiedOn": "2026-01-20T20:00:15.2198866Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "HidePicklistOptions",
+          "attribute": "er_contactrolescode",
+          "comment": null,
+          "enabled": true,
+          "id": "c0a55b92-e430-da42-25a2-f6e69fc52522",
+          "invertRule": false,
+          "isWhitelist": true,
+          "items": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            122210001,
+            12,
+            122210012,
+            122210010,
+            122210014
+          ],
+          "selectedOptionBehavior": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": "If Account Type = Carrier; Update Contact Role(s) options",
+      "condition": {
+        "type": "In",
+        "left": {
+          "type": "RelatedValue",
+          "attributeName": "er_accounttypechoice",
+          "lookupFields": [
+            "er_accountid"
+          ]
+        },
+        "notIn": false,
+        "rightValues": [
+          {
+            "type": "ConstantOption",
+            "optionSetAttribute": "er_accounttypechoice",
+            "optionSetEntity": "account",
+            "value": 7
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "01213af3-ce01-f341-26af-3cc9defc4862",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "586159ee-abf8-4a5e-9b68-4dc4dbbc0380"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Contact Roles | Account Type = Carrier",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "2e54fb62-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Marshal Stanes"
+        },
+        "createdOn": "2025-06-19T07:19:22.894Z",
+        "modifiedBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "modifiedOn": "2025-12-22T16:01:51.944138Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "HidePicklistOptions",
+          "attribute": "er_contactrolescode",
+          "comment": null,
+          "enabled": true,
+          "id": "ff312d7a-5653-fb48-1582-c521908de5a4",
+          "invertRule": false,
+          "isWhitelist": true,
+          "items": [
+            122210002,
+            122210003,
+            122210004,
+            122210005,
+            122210006,
+            122210007,
+            122210008,
+            122210009,
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            12,
+            122210010,
+            122210012
+          ],
+          "selectedOptionBehavior": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": "If Account Type = Associations  AND Account's BU ne MBA; Filter Contact Role(s) options",
+      "condition": {
+        "type": "And",
+        "conditions": [
+          {
+            "type": "In",
+            "left": {
+              "type": "RelatedValue",
+              "attributeName": "er_accounttypechoice",
+              "lookupFields": [
+                "er_accountid"
+              ]
+            },
+            "notIn": false,
+            "rightValues": [
+              {
+                "type": "ConstantOption",
+                "optionSetAttribute": "er_accounttypechoice",
+                "optionSetEntity": "account",
+                "value": 10
+              }
+            ]
+          },
+          {
+            "type": "In",
+            "left": {
+              "type": "RelatedValue",
+              "attributeName": "owningbusinessunit",
+              "lookupFields": [
+                "er_accountid"
+              ]
+            },
+            "notIn": true,
+            "rightValues": [
+              {
+                "type": "ConstantEntityReference",
+                "value": {
+                  "Id": "758c6c31-7fbc-ef11-b8e9-6045bd0511ab",
+                  "LogicalName": "businessunit",
+                  "Name": "MBA"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "d2114880-1074-4541-f7a0-d99d0bf14bbb",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "586159ee-abf8-4a5e-9b68-4dc4dbbc0380"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Contact Roles | Account Type = Associations  AND Account's BU ne MBA",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "2e54fb62-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Marshal Stanes"
+        },
+        "createdOn": "2025-09-20T15:56:06.73Z",
+        "modifiedBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "modifiedOn": "2025-12-22T17:25:56.6601408Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "HidePicklistOptions",
+          "attribute": "er_contactrolescode",
+          "comment": null,
+          "enabled": true,
+          "id": "01e34ade-7e17-504f-0db9-0e4789dc21f4",
+          "invertRule": false,
+          "isWhitelist": true,
+          "items": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            12,
+            122210002,
+            122210003,
+            122210004,
+            122210005,
+            122210006,
+            122210007,
+            122210008,
+            122210009,
+            122210010,
+            122210012
+          ],
+          "selectedOptionBehavior": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": "If Account Type = Associations  AND Account's BU = MBA; Filter Contact Role(s) options",
+      "condition": {
+        "type": "And",
+        "conditions": [
+          {
+            "type": "In",
+            "left": {
+              "type": "RelatedValue",
+              "attributeName": "er_accounttypechoice",
+              "lookupFields": [
+                "er_accountid"
+              ]
+            },
+            "notIn": false,
+            "rightValues": [
+              {
+                "type": "ConstantOption",
+                "optionSetAttribute": "er_accounttypechoice",
+                "optionSetEntity": "account",
+                "value": 10
+              }
+            ]
+          },
+          {
+            "type": "In",
+            "left": {
+              "type": "RelatedValue",
+              "attributeName": "owningbusinessunit",
+              "lookupFields": [
+                "er_accountid"
+              ]
+            },
+            "notIn": false,
+            "rightValues": [
+              {
+                "type": "ConstantEntityReference",
+                "value": {
+                  "Id": "758c6c31-7fbc-ef11-b8e9-6045bd0511ab",
+                  "LogicalName": "businessunit",
+                  "Name": "MBA"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "38c1dd87-1379-9042-8eab-c8cdb4f42d2b",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "586159ee-abf8-4a5e-9b68-4dc4dbbc0380"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Contact Roles | Account Type = Associations  AND Account's BU = MBA",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "2e54fb62-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Marshal Stanes"
+        },
+        "createdOn": "2025-09-25T10:52:16.887Z",
+        "modifiedBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "modifiedOn": "2025-12-22T17:25:27.7601832Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "HidePicklistOptions",
+          "attribute": "er_contactrolescode",
+          "comment": null,
+          "enabled": true,
+          "id": "f1130816-0f08-e04c-2e97-51a62c6b74fe",
+          "invertRule": false,
+          "isWhitelist": true,
+          "items": [
+            122210006,
+            122210007,
+            122210008,
+            12,
+            122210002,
+            122210003,
+            122210004,
+            122210005,
+            5,
+            122210009
+          ],
+          "selectedOptionBehavior": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": "If Account Type = Association; Update Contact Role(s) options",
+      "condition": {
+        "type": "In",
+        "left": {
+          "type": "RelatedValue",
+          "attributeName": "er_accounttypechoice",
+          "lookupFields": [
+            "er_accountid"
+          ]
+        },
+        "notIn": false,
+        "rightValues": [
+          {
+            "type": "ConstantOption",
+            "optionSetAttribute": "er_accounttypechoice",
+            "optionSetEntity": "account",
+            "value": 10
+          }
+        ]
+      },
+      "enabled": false,
+      "id": "eaa6c1c9-b697-4444-95b1-8a7bbe3bfe52",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "586159ee-abf8-4a5e-9b68-4dc4dbbc0380"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Contact Roles | Account Type =Association - Display Contact Roles",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "createdOn": "2025-12-08T08:18:39.872Z",
+        "modifiedBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "modifiedOn": "2025-12-12T14:55:00.5270852Z"
+      }
+    }
+  ],
+  "rulesEnabledFormIds": [
+    "586159ee-abf8-4a5e-9b68-4dc4dbbc0380"
+  ],
+  "serializationFormat": 0,
+  "showClearBooleansToNull": false,
+  "variables": [],
+  "versionNumber": 6
+}

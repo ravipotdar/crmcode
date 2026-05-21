@@ -1,0 +1,802 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "impersonation": {},
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "envVarPaymentFreq_Annual (er_envVarPaymentFreq_Annual)": {
+          "defaultValue": "58afd796-5057-f011-8779-00224823d955",
+          "type": "String",
+          "metadata": {
+            "schemaName": "er_envVarPaymentFreq_Annual",
+            "description": "Payment Frequency - Annual GUID"
+          }
+        },
+        "envVarPaymentFreq_Quarterly (er_envVarPaymentFreq_Quarterly)": {
+          "defaultValue": "64afd796-5057-f011-8779-00224823d955",
+          "type": "String",
+          "metadata": {
+            "schemaName": "er_envVarPaymentFreq_Quarterly",
+            "description": "Payment Frequency - Quarterly GUID"
+          }
+        },
+        "envVarPaymentFreq_SemiAnnual (er_envVarPaymentFreq_SemiAnnual)": {
+          "defaultValue": "66afd796-5057-f011-8779-00224823d955",
+          "type": "String",
+          "metadata": {
+            "schemaName": "er_envVarPaymentFreq_SemiAnnual",
+            "description": "Payment Frequency - Semi Annual GUID"
+          }
+        },
+        "envVarPaymentFreq_Monthly (er_envVarPaymentFreq_Monthly)": {
+          "defaultValue": "5cafd796-5057-f011-8779-00224823d955",
+          "type": "String",
+          "metadata": {
+            "schemaName": "er_envVarPaymentFreq_Monthly",
+            "description": "Payment Frequency - Monthly GUID"
+          }
+        }
+      },
+      "triggers": {
+        "When_a_Policy_is_added_or_modified": {
+          "metadata": {
+            "operationMetadataId": "fa99a130-730a-4381-b6ce-83d8003fd00c"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 4,
+              "subscriptionRequest/entityname": "hsl_policy",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "hsl_effectivedate, er_paymentfrequencyid, hsl_lineofbusinessid, er_lastpaidto",
+              "subscriptionRequest/filterexpression": "er_paymentstatuscode ne 122210003 and _hsl_lineofbusinessid_value ne null and _er_paymentfrequencyid_value ne null"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Get_Policy": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "6f082de0-01fc-4235-95ed-053bb67436d2"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "GetItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "hsl_policies",
+              "recordId": "@triggerOutputs()?['body/hsl_policyid']"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Get_LOB": {
+          "runAfter": {
+            "Get_Policy": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "28d538df-f813-425f-802e-0171f1710044"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "GetItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "hsl_lineofbusinesses",
+              "recordId": "@outputs('Get_Policy')?['body/_hsl_lineofbusinessid_value']"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Condition_check_LOB_is_Disability": {
+          "actions": {
+            "Last_Paid_to_=_Null": {
+              "actions": {
+                "Mode_=_Annual": {
+                  "actions": {
+                    "Update_Policy's_Criteria_Cancel_Date": {
+                      "runAfter": {},
+                      "metadata": {
+                        "operationMetadataId": "4004e5f1-901f-4aa1-a7f3-25e880ec5721"
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "connectionName": "shared_commondataserviceforapps",
+                          "operationId": "UpdateOnlyRecord",
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                        },
+                        "parameters": {
+                          "entityName": "hsl_policies",
+                          "recordId": "@triggerOutputs()?['body/hsl_policyid']",
+                          "item/er_criteriacanceldate": "@addToTime(outputs('Get_Policy')?['body/hsl_effectivedate'], 24, 'Month')"
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      }
+                    }
+                  },
+                  "runAfter": {},
+                  "else": {
+                    "actions": {
+                      "Mode_=_Semi-Annual": {
+                        "actions": {
+                          "Update_Policy's_Criteria_Cancel_Date_2": {
+                            "runAfter": {},
+                            "metadata": {
+                              "operationMetadataId": "4004e5f1-901f-4aa1-a7f3-25e880ec5721"
+                            },
+                            "type": "OpenApiConnection",
+                            "inputs": {
+                              "host": {
+                                "connectionName": "shared_commondataserviceforapps",
+                                "operationId": "UpdateOnlyRecord",
+                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                              },
+                              "parameters": {
+                                "entityName": "hsl_policies",
+                                "recordId": "@triggerOutputs()?['body/hsl_policyid']",
+                                "item/er_criteriacanceldate": "@addToTime(outputs('Get_Policy')?['body/hsl_effectivedate'], 18, 'Month')"
+                              },
+                              "authentication": "@parameters('$authentication')"
+                            }
+                          }
+                        },
+                        "runAfter": {},
+                        "else": {
+                          "actions": {
+                            "Mode_=_Quarterly": {
+                              "actions": {
+                                "Update_Policy's_Criteria_Cancel_Date_3": {
+                                  "runAfter": {},
+                                  "metadata": {
+                                    "operationMetadataId": "4004e5f1-901f-4aa1-a7f3-25e880ec5721"
+                                  },
+                                  "type": "OpenApiConnection",
+                                  "inputs": {
+                                    "host": {
+                                      "connectionName": "shared_commondataserviceforapps",
+                                      "operationId": "UpdateOnlyRecord",
+                                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                    },
+                                    "parameters": {
+                                      "entityName": "hsl_policies",
+                                      "recordId": "@triggerOutputs()?['body/hsl_policyid']",
+                                      "item/er_criteriacanceldate": "@addToTime(outputs('Get_Policy')?['body/hsl_effectivedate'], 15, 'Month')"
+                                    },
+                                    "authentication": "@parameters('$authentication')"
+                                  }
+                                }
+                              },
+                              "runAfter": {},
+                              "else": {
+                                "actions": {
+                                  "Mode_=_Monthly": {
+                                    "actions": {
+                                      "Update_Policy's_Criteria_Cancel_Date_4": {
+                                        "runAfter": {},
+                                        "metadata": {
+                                          "operationMetadataId": "4004e5f1-901f-4aa1-a7f3-25e880ec5721"
+                                        },
+                                        "type": "OpenApiConnection",
+                                        "inputs": {
+                                          "host": {
+                                            "connectionName": "shared_commondataserviceforapps",
+                                            "operationId": "UpdateOnlyRecord",
+                                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                          },
+                                          "parameters": {
+                                            "entityName": "hsl_policies",
+                                            "recordId": "@triggerOutputs()?['body/hsl_policyid']",
+                                            "item/er_criteriacanceldate": "@addToTime(outputs('Get_Policy')?['body/hsl_effectivedate'], 12, 'Month')"
+                                          },
+                                          "authentication": "@parameters('$authentication')"
+                                        }
+                                      }
+                                    },
+                                    "runAfter": {},
+                                    "expression": {
+                                      "equals": [
+                                        "@outputs('Get_Policy')?['body/_er_paymentfrequencyid_value']",
+                                        "@parameters('envVarPaymentFreq_Monthly (er_envVarPaymentFreq_Monthly)')"
+                                      ]
+                                    },
+                                    "metadata": {
+                                      "operationMetadataId": "4a6490c7-54c7-4468-a7db-8cf3626ff8a5"
+                                    },
+                                    "type": "If"
+                                  }
+                                }
+                              },
+                              "expression": {
+                                "equals": [
+                                  "@outputs('Get_Policy')?['body/_er_paymentfrequencyid_value']",
+                                  "@parameters('envVarPaymentFreq_Quarterly (er_envVarPaymentFreq_Quarterly)')"
+                                ]
+                              },
+                              "metadata": {
+                                "operationMetadataId": "b8d28e3d-330a-4786-a1bc-57a729598b8e"
+                              },
+                              "type": "If"
+                            }
+                          }
+                        },
+                        "expression": {
+                          "equals": [
+                            "@outputs('Get_Policy')?['body/_er_paymentfrequencyid_value']",
+                            "@parameters('envVarPaymentFreq_SemiAnnual (er_envVarPaymentFreq_SemiAnnual)')"
+                          ]
+                        },
+                        "metadata": {
+                          "operationMetadataId": "044f4d1f-60f6-4316-8f68-c8c8157f94b4"
+                        },
+                        "type": "If"
+                      }
+                    }
+                  },
+                  "expression": {
+                    "equals": [
+                      "@outputs('Get_Policy')?['body/_er_paymentfrequencyid_value']",
+                      "@parameters('envVarPaymentFreq_Annual (er_envVarPaymentFreq_Annual)')"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "6edef7f6-097f-45d4-af17-88270e490831"
+                  },
+                  "type": "If"
+                }
+              },
+              "runAfter": {},
+              "else": {
+                "actions": {
+                  "Mode_=_Annual_2": {
+                    "actions": {
+                      "Update_Policy's_Criteria_Cancel_Date_8": {
+                        "runAfter": {},
+                        "metadata": {
+                          "operationMetadataId": "4004e5f1-901f-4aa1-a7f3-25e880ec5721"
+                        },
+                        "type": "OpenApiConnection",
+                        "inputs": {
+                          "host": {
+                            "connectionName": "shared_commondataserviceforapps",
+                            "operationId": "UpdateOnlyRecord",
+                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                          },
+                          "parameters": {
+                            "entityName": "hsl_policies",
+                            "recordId": "@triggerOutputs()?['body/hsl_policyid']",
+                            "item/er_criteriacanceldate": "@addToTime(outputs('Get_Policy')?['body/er_lastpaidto'], 24, 'Month')"
+                          },
+                          "authentication": "@parameters('$authentication')"
+                        }
+                      }
+                    },
+                    "runAfter": {},
+                    "else": {
+                      "actions": {
+                        "Mode_=_Semi-Annual_2": {
+                          "actions": {
+                            "Update_Policy's_Criteria_Cancel_Date_5": {
+                              "runAfter": {},
+                              "metadata": {
+                                "operationMetadataId": "4004e5f1-901f-4aa1-a7f3-25e880ec5721"
+                              },
+                              "type": "OpenApiConnection",
+                              "inputs": {
+                                "host": {
+                                  "connectionName": "shared_commondataserviceforapps",
+                                  "operationId": "UpdateOnlyRecord",
+                                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                },
+                                "parameters": {
+                                  "entityName": "hsl_policies",
+                                  "recordId": "@triggerOutputs()?['body/hsl_policyid']",
+                                  "item/er_criteriacanceldate": "@addToTime(outputs('Get_Policy')?['body/er_lastpaidto'], 18, 'Month')"
+                                },
+                                "authentication": "@parameters('$authentication')"
+                              }
+                            }
+                          },
+                          "runAfter": {},
+                          "else": {
+                            "actions": {
+                              "Mode_=_Quarterly_2": {
+                                "actions": {
+                                  "Update_Policy's_Criteria_Cancel_Date_6": {
+                                    "runAfter": {},
+                                    "metadata": {
+                                      "operationMetadataId": "4004e5f1-901f-4aa1-a7f3-25e880ec5721"
+                                    },
+                                    "type": "OpenApiConnection",
+                                    "inputs": {
+                                      "host": {
+                                        "connectionName": "shared_commondataserviceforapps",
+                                        "operationId": "UpdateOnlyRecord",
+                                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                      },
+                                      "parameters": {
+                                        "entityName": "hsl_policies",
+                                        "recordId": "@triggerOutputs()?['body/hsl_policyid']",
+                                        "item/er_criteriacanceldate": "@addToTime(outputs('Get_Policy')?['body/er_lastpaidto'], 15, 'Month')"
+                                      },
+                                      "authentication": "@parameters('$authentication')"
+                                    }
+                                  }
+                                },
+                                "runAfter": {},
+                                "else": {
+                                  "actions": {
+                                    "Mode_=_Monthly_2": {
+                                      "actions": {
+                                        "Update_Policy's_Criteria_Cancel_Date_7": {
+                                          "runAfter": {},
+                                          "metadata": {
+                                            "operationMetadataId": "4004e5f1-901f-4aa1-a7f3-25e880ec5721"
+                                          },
+                                          "type": "OpenApiConnection",
+                                          "inputs": {
+                                            "host": {
+                                              "connectionName": "shared_commondataserviceforapps",
+                                              "operationId": "UpdateOnlyRecord",
+                                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                            },
+                                            "parameters": {
+                                              "entityName": "hsl_policies",
+                                              "recordId": "@triggerOutputs()?['body/hsl_policyid']",
+                                              "item/er_criteriacanceldate": "@addToTime(outputs('Get_Policy')?['body/er_lastpaidto'], 12, 'Month')"
+                                            },
+                                            "authentication": "@parameters('$authentication')"
+                                          }
+                                        }
+                                      },
+                                      "runAfter": {},
+                                      "expression": {
+                                        "equals": [
+                                          "@outputs('Get_Policy')?['body/_er_paymentfrequencyid_value']",
+                                          "@parameters('envVarPaymentFreq_Monthly (er_envVarPaymentFreq_Monthly)')"
+                                        ]
+                                      },
+                                      "metadata": {
+                                        "operationMetadataId": "4a6490c7-54c7-4468-a7db-8cf3626ff8a5"
+                                      },
+                                      "type": "If"
+                                    }
+                                  }
+                                },
+                                "expression": {
+                                  "equals": [
+                                    "@outputs('Get_Policy')?['body/_er_paymentfrequencyid_value']",
+                                    "@parameters('envVarPaymentFreq_Quarterly (er_envVarPaymentFreq_Quarterly)')"
+                                  ]
+                                },
+                                "metadata": {
+                                  "operationMetadataId": "b8d28e3d-330a-4786-a1bc-57a729598b8e"
+                                },
+                                "type": "If"
+                              }
+                            }
+                          },
+                          "expression": {
+                            "equals": [
+                              "@outputs('Get_Policy')?['body/_er_paymentfrequencyid_value']",
+                              "@parameters('envVarPaymentFreq_SemiAnnual (er_envVarPaymentFreq_SemiAnnual)')"
+                            ]
+                          },
+                          "metadata": {
+                            "operationMetadataId": "044f4d1f-60f6-4316-8f68-c8c8157f94b4"
+                          },
+                          "type": "If"
+                        }
+                      }
+                    },
+                    "expression": {
+                      "equals": [
+                        "@outputs('Get_Policy')?['body/_er_paymentfrequencyid_value']",
+                        "@parameters('envVarPaymentFreq_Annual (er_envVarPaymentFreq_Annual)')"
+                      ]
+                    },
+                    "metadata": {
+                      "operationMetadataId": "6edef7f6-097f-45d4-af17-88270e490831"
+                    },
+                    "type": "If"
+                  }
+                }
+              },
+              "expression": {
+                "equals": [
+                  "@outputs('Get_Policy')?['body/er_lastpaidto']",
+                  "@null"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "0080dbaf-9e38-4bff-b9a8-0b7c1dda7fb9"
+              },
+              "type": "If"
+            }
+          },
+          "runAfter": {
+            "Get_LOB": [
+              "Succeeded"
+            ]
+          },
+          "else": {
+            "actions": {
+              "Last_Paid_to_=_Null_2": {
+                "actions": {
+                  "Mode_=_Annual_4": {
+                    "actions": {
+                      "Update_Policy's_Criteria_Cancel_Date_13": {
+                        "runAfter": {},
+                        "metadata": {
+                          "operationMetadataId": "4004e5f1-901f-4aa1-a7f3-25e880ec5721"
+                        },
+                        "type": "OpenApiConnection",
+                        "inputs": {
+                          "host": {
+                            "connectionName": "shared_commondataserviceforapps",
+                            "operationId": "UpdateOnlyRecord",
+                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                          },
+                          "parameters": {
+                            "entityName": "hsl_policies",
+                            "recordId": "@triggerOutputs()?['body/hsl_policyid']",
+                            "item/er_criteriacanceldate": "@addToTime(outputs('Get_Policy')?['body/hsl_effectivedate'], 15, 'Month')"
+                          },
+                          "authentication": "@parameters('$authentication')"
+                        }
+                      }
+                    },
+                    "runAfter": {},
+                    "else": {
+                      "actions": {
+                        "Mode_=_Semi-Annual_4": {
+                          "actions": {
+                            "Update_Policy's_Criteria_Cancel_Date_14": {
+                              "runAfter": {},
+                              "metadata": {
+                                "operationMetadataId": "4004e5f1-901f-4aa1-a7f3-25e880ec5721"
+                              },
+                              "type": "OpenApiConnection",
+                              "inputs": {
+                                "host": {
+                                  "connectionName": "shared_commondataserviceforapps",
+                                  "operationId": "UpdateOnlyRecord",
+                                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                },
+                                "parameters": {
+                                  "entityName": "hsl_policies",
+                                  "recordId": "@triggerOutputs()?['body/hsl_policyid']",
+                                  "item/er_criteriacanceldate": "@addToTime(outputs('Get_Policy')?['body/hsl_effectivedate'], 10, 'Month')"
+                                },
+                                "authentication": "@parameters('$authentication')"
+                              }
+                            }
+                          },
+                          "runAfter": {},
+                          "else": {
+                            "actions": {
+                              "Mode_=_Quarterly_4": {
+                                "actions": {
+                                  "Update_Policy's_Criteria_Cancel_Date_15": {
+                                    "runAfter": {},
+                                    "metadata": {
+                                      "operationMetadataId": "4004e5f1-901f-4aa1-a7f3-25e880ec5721"
+                                    },
+                                    "type": "OpenApiConnection",
+                                    "inputs": {
+                                      "host": {
+                                        "connectionName": "shared_commondataserviceforapps",
+                                        "operationId": "UpdateOnlyRecord",
+                                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                      },
+                                      "parameters": {
+                                        "entityName": "hsl_policies",
+                                        "recordId": "@triggerOutputs()?['body/hsl_policyid']",
+                                        "item/er_criteriacanceldate": "@addToTime(outputs('Get_Policy')?['body/hsl_effectivedate'], 6, 'Month')"
+                                      },
+                                      "authentication": "@parameters('$authentication')"
+                                    }
+                                  }
+                                },
+                                "runAfter": {},
+                                "else": {
+                                  "actions": {
+                                    "Mode_=_Monthly_4": {
+                                      "actions": {
+                                        "Update_Policy's_Criteria_Cancel_Date_16": {
+                                          "runAfter": {},
+                                          "metadata": {
+                                            "operationMetadataId": "4004e5f1-901f-4aa1-a7f3-25e880ec5721"
+                                          },
+                                          "type": "OpenApiConnection",
+                                          "inputs": {
+                                            "host": {
+                                              "connectionName": "shared_commondataserviceforapps",
+                                              "operationId": "UpdateOnlyRecord",
+                                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                            },
+                                            "parameters": {
+                                              "entityName": "hsl_policies",
+                                              "recordId": "@triggerOutputs()?['body/hsl_policyid']",
+                                              "item/er_criteriacanceldate": "@addToTime(outputs('Get_Policy')?['body/hsl_effectivedate'], 4, 'Month')"
+                                            },
+                                            "authentication": "@parameters('$authentication')"
+                                          }
+                                        }
+                                      },
+                                      "runAfter": {},
+                                      "expression": {
+                                        "equals": [
+                                          "@outputs('Get_Policy')?['body/_er_paymentfrequencyid_value']",
+                                          "@parameters('envVarPaymentFreq_Monthly (er_envVarPaymentFreq_Monthly)')"
+                                        ]
+                                      },
+                                      "metadata": {
+                                        "operationMetadataId": "4a6490c7-54c7-4468-a7db-8cf3626ff8a5"
+                                      },
+                                      "type": "If"
+                                    }
+                                  }
+                                },
+                                "expression": {
+                                  "equals": [
+                                    "@outputs('Get_Policy')?['body/_er_paymentfrequencyid_value']",
+                                    "@parameters('envVarPaymentFreq_Quarterly (er_envVarPaymentFreq_Quarterly)')"
+                                  ]
+                                },
+                                "metadata": {
+                                  "operationMetadataId": "b8d28e3d-330a-4786-a1bc-57a729598b8e"
+                                },
+                                "type": "If"
+                              }
+                            }
+                          },
+                          "expression": {
+                            "equals": [
+                              "@outputs('Get_Policy')?['body/_er_paymentfrequencyid_value']",
+                              "@parameters('envVarPaymentFreq_SemiAnnual (er_envVarPaymentFreq_SemiAnnual)')"
+                            ]
+                          },
+                          "metadata": {
+                            "operationMetadataId": "044f4d1f-60f6-4316-8f68-c8c8157f94b4"
+                          },
+                          "type": "If"
+                        }
+                      }
+                    },
+                    "expression": {
+                      "equals": [
+                        "@outputs('Get_Policy')?['body/_er_paymentfrequencyid_value']",
+                        "@parameters('envVarPaymentFreq_Annual (er_envVarPaymentFreq_Annual)')"
+                      ]
+                    },
+                    "metadata": {
+                      "operationMetadataId": "6edef7f6-097f-45d4-af17-88270e490831"
+                    },
+                    "type": "If"
+                  }
+                },
+                "runAfter": {},
+                "else": {
+                  "actions": {
+                    "Mode_=_Annual_3": {
+                      "actions": {
+                        "Update_Policy's_Criteria_Cancel_Date_9": {
+                          "runAfter": {},
+                          "metadata": {
+                            "operationMetadataId": "4004e5f1-901f-4aa1-a7f3-25e880ec5721"
+                          },
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "host": {
+                              "connectionName": "shared_commondataserviceforapps",
+                              "operationId": "UpdateOnlyRecord",
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                            },
+                            "parameters": {
+                              "entityName": "hsl_policies",
+                              "recordId": "@triggerOutputs()?['body/hsl_policyid']",
+                              "item/er_criteriacanceldate": "@addToTime(outputs('Get_Policy')?['body/er_lastpaidto'], 15, 'Month')"
+                            },
+                            "authentication": "@parameters('$authentication')"
+                          }
+                        }
+                      },
+                      "runAfter": {},
+                      "else": {
+                        "actions": {
+                          "Mode_=_Semi-Annual_3": {
+                            "actions": {
+                              "Update_Policy's_Criteria_Cancel_Date_10": {
+                                "runAfter": {},
+                                "metadata": {
+                                  "operationMetadataId": "4004e5f1-901f-4aa1-a7f3-25e880ec5721"
+                                },
+                                "type": "OpenApiConnection",
+                                "inputs": {
+                                  "host": {
+                                    "connectionName": "shared_commondataserviceforapps",
+                                    "operationId": "UpdateOnlyRecord",
+                                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                  },
+                                  "parameters": {
+                                    "entityName": "hsl_policies",
+                                    "recordId": "@triggerOutputs()?['body/hsl_policyid']",
+                                    "item/er_criteriacanceldate": "@addToTime(outputs('Get_Policy')?['body/er_lastpaidto'], 10, 'Month')"
+                                  },
+                                  "authentication": "@parameters('$authentication')"
+                                }
+                              }
+                            },
+                            "runAfter": {},
+                            "else": {
+                              "actions": {
+                                "Mode_=_Quarterly_3": {
+                                  "actions": {
+                                    "Update_Policy's_Criteria_Cancel_Date_11": {
+                                      "runAfter": {},
+                                      "metadata": {
+                                        "operationMetadataId": "4004e5f1-901f-4aa1-a7f3-25e880ec5721"
+                                      },
+                                      "type": "OpenApiConnection",
+                                      "inputs": {
+                                        "host": {
+                                          "connectionName": "shared_commondataserviceforapps",
+                                          "operationId": "UpdateOnlyRecord",
+                                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                        },
+                                        "parameters": {
+                                          "entityName": "hsl_policies",
+                                          "recordId": "@triggerOutputs()?['body/hsl_policyid']",
+                                          "item/er_criteriacanceldate": "@addToTime(outputs('Get_Policy')?['body/er_lastpaidto'], 6, 'Month')"
+                                        },
+                                        "authentication": "@parameters('$authentication')"
+                                      }
+                                    }
+                                  },
+                                  "runAfter": {},
+                                  "else": {
+                                    "actions": {
+                                      "Mode_=_Monthly_3": {
+                                        "actions": {
+                                          "Update_Policy's_Criteria_Cancel_Date_12": {
+                                            "runAfter": {},
+                                            "metadata": {
+                                              "operationMetadataId": "4004e5f1-901f-4aa1-a7f3-25e880ec5721"
+                                            },
+                                            "type": "OpenApiConnection",
+                                            "inputs": {
+                                              "host": {
+                                                "connectionName": "shared_commondataserviceforapps",
+                                                "operationId": "UpdateOnlyRecord",
+                                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                              },
+                                              "parameters": {
+                                                "entityName": "hsl_policies",
+                                                "recordId": "@triggerOutputs()?['body/hsl_policyid']",
+                                                "item/er_criteriacanceldate": "@addToTime(outputs('Get_Policy')?['body/er_lastpaidto'], 4, 'Month')"
+                                              },
+                                              "authentication": "@parameters('$authentication')"
+                                            }
+                                          }
+                                        },
+                                        "runAfter": {},
+                                        "expression": {
+                                          "equals": [
+                                            "@outputs('Get_Policy')?['body/_er_paymentfrequencyid_value']",
+                                            "@parameters('envVarPaymentFreq_Monthly (er_envVarPaymentFreq_Monthly)')"
+                                          ]
+                                        },
+                                        "metadata": {
+                                          "operationMetadataId": "4a6490c7-54c7-4468-a7db-8cf3626ff8a5"
+                                        },
+                                        "type": "If"
+                                      }
+                                    }
+                                  },
+                                  "expression": {
+                                    "equals": [
+                                      "@outputs('Get_Policy')?['body/_er_paymentfrequencyid_value']",
+                                      "@parameters('envVarPaymentFreq_Quarterly (er_envVarPaymentFreq_Quarterly)')"
+                                    ]
+                                  },
+                                  "metadata": {
+                                    "operationMetadataId": "b8d28e3d-330a-4786-a1bc-57a729598b8e"
+                                  },
+                                  "type": "If"
+                                }
+                              }
+                            },
+                            "expression": {
+                              "equals": [
+                                "@outputs('Get_Policy')?['body/_er_paymentfrequencyid_value']",
+                                "@parameters('envVarPaymentFreq_SemiAnnual (er_envVarPaymentFreq_SemiAnnual)')"
+                              ]
+                            },
+                            "metadata": {
+                              "operationMetadataId": "044f4d1f-60f6-4316-8f68-c8c8157f94b4"
+                            },
+                            "type": "If"
+                          }
+                        }
+                      },
+                      "expression": {
+                        "equals": [
+                          "@outputs('Get_Policy')?['body/_er_paymentfrequencyid_value']",
+                          "@parameters('envVarPaymentFreq_Annual (er_envVarPaymentFreq_Annual)')"
+                        ]
+                      },
+                      "metadata": {
+                        "operationMetadataId": "6edef7f6-097f-45d4-af17-88270e490831"
+                      },
+                      "type": "If"
+                    }
+                  }
+                },
+                "expression": {
+                  "equals": [
+                    "@outputs('Get_Policy')?['body/er_lastpaidto']",
+                    "@null"
+                  ]
+                },
+                "metadata": {
+                  "operationMetadataId": "0080dbaf-9e38-4bff-b9a8-0b7c1dda7fb9"
+                },
+                "type": "If"
+              }
+            }
+          },
+          "expression": {
+            "equals": [
+              "@outputs('Get_LOB')?['body/er_isdisabilitylob']",
+              "@true"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "af0d27f2-76eb-46b0-b85b-ba46314f3e9a"
+          },
+          "type": "If",
+          "description": "Checking if LOB is Disability related or others"
+        }
+      },
+      "outputs": {}
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

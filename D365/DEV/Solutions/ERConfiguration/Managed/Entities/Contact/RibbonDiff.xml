@@ -1,0 +1,425 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RibbonDiffXml xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <CustomActions>
+    <CustomAction Id="er.contact.Button.Form.ClickToCallOpenFlyout.CustomAction" Location="Mscrm.Form.contact.MainTab.Save.Controls._children" Sequence="48">
+      <CommandUIDefinition>
+        <FlyoutAnchor Alt="$LocLabels:er.contact.Button.Form.ClickToCallOpenFlyout.Alt" Command="er.contact.NoPhoneAvailable.Command" Id="er.contact.Button.Form.ClickToCallOpenFlyout" LabelText="$LocLabels:er.contact.Button.Form.ClickToCallOpenFlyout.LabelText" PopulateDynamically="true" PopulateQueryCommand="er.contact.Command.Form.PopulateClickToCallFlyout" Sequence="48" TemplateAlias="o1" ToolTipTitle="$LocLabels:er.contact.Button.Form.ClickToCallOpenFlyout.ToolTipTitle" ToolTipDescription="$LocLabels:er.contact.Button.Form.ClickToCallOpenFlyout.ToolTipDescription" ModernImage="$webresource:er_/image/ClickToCall_Select.svg" />
+      </CommandUIDefinition>
+    </CustomAction>
+    <CustomAction Id="er.contact.Button.Form.HiddenFlyout.CustomAction" Location="Mscrm.Form.contact.MainTab.Save.Controls._children" Sequence="46">
+      <CommandUIDefinition>
+        <FlyoutAnchor Command="Mscrm.Disabled" Id="er.contact.Button.Form.HiddenFlyout" LabelText="$LocLabels:er.contact.Button.Form.HiddenFlyout.LabelText" PopulateOnlyOnce="true" Sequence="46" TemplateAlias="o1">
+          <Menu Id="er.contact.Button.Form.HiddenFlyout.Menu">
+            <MenuSection Id="er.contact.Section8.Section" Sequence="5" DisplayMode="Menu16">
+              <Controls Id="er.contact.Section8.Section.Controls">
+                <Button Command="er.contact.Command.ClickToCall" Id="er.contact.Button.Form.FlyoutHiddenButton" LabelText="$LocLabels:er.contact.Button.Form.FlyoutHiddenButton.LabelText" Sequence="10" />
+              </Controls>
+            </MenuSection>
+          </Menu>
+        </FlyoutAnchor>
+      </CommandUIDefinition>
+    </CustomAction>
+    <CustomAction Id="er.contact.Button2.Button.Mscrm.HomepageGrid.contact.modern.SendDirectEmail.CustomAction" Location="Mscrm.HomepageGrid.contact.MainTab.Collaborate.Controls._children" Sequence="11">
+      <CommandUIDefinition>
+        <Button Alt="$Resources:Ribbon.HomepageGrid.SendDirectEmail" Command="Mscrm.modern.AddEmailToSelectedRecord" Id="er.contact.Button2.Button.Mscrm.HomepageGrid.contact.modern.SendDirectEmail" Image32by32="/_imgs/ribbon/Email_32.png" Image16by16="/_imgs/ribbon/AddEmail_16.png" LabelText="$Resources:Ribbon.HomepageGrid.SendDirectEmail" Sequence="11" TemplateAlias="o1" ToolTipTitle="$Resources:Ribbon.HomepageGrid.SendDirectEmail.ToolTip" ToolTipDescription="$Resources(EntityDisplayName):Ribbon.Tooltip.DirectEmail" ModernImage="EmailLink" />
+      </CommandUIDefinition>
+    </CustomAction>
+    <CustomAction Id="er.contact.CallAppt.Button.CustomAction" Location="Mscrm.Form.contact.MainTab.Save.Controls._children" Sequence="47">
+      <CommandUIDefinition>
+        <Button Alt="$LocLabels:er.contact.CallAppt.Button.Alt" Command="er.contact.CallAppt.Command" Id="er.contact.CallAppt.Button" LabelText="$LocLabels:er.contact.CallAppt.Button.LabelText" Sequence="47" TemplateAlias="o1" ToolTipTitle="$LocLabels:er.contact.CallAppt.Button.ToolTipTitle" ToolTipDescription="$LocLabels:er.contact.CallAppt.Button.ToolTipDescription" ModernImage="$webresource:er_/image/Call_Appt_Select.svg" />
+      </CommandUIDefinition>
+    </CustomAction>
+    <CustomAction Id="er.contact.ContactNoAppt.Button.CustomAction" Location="Mscrm.Form.contact.MainTab.Save.Controls._children" Sequence="46">
+      <CommandUIDefinition>
+        <Button Alt="$LocLabels:er.contact.ContactNoAppt.Button.Alt" Command="er.contact.ContactNoAppt.Command" Id="er.contact.ContactNoAppt.Button" LabelText="$LocLabels:er.contact.ContactNoAppt.Button.LabelText" Sequence="46" TemplateAlias="o1" ToolTipTitle="$LocLabels:er.contact.ContactNoAppt.Button.ToolTipTitle" ToolTipDescription="$LocLabels:er.contact.ContactNoAppt.Button.ToolTipDescription" ModernImage="$webresource:er_/image/Contact_No_Appt_Select.svg" />
+      </CommandUIDefinition>
+    </CustomAction>
+    <CustomAction Id="er.contact.HomeCallAppt.Button.CustomAction" Location="Mscrm.HomepageGrid.contact.MainTab.Management.Controls._children" Sequence="39">
+      <CommandUIDefinition>
+        <Button Alt="$LocLabels:er.contact.HomeCallAppt.Button.Alt" Command="er.contact.HomeCallAppt.Command" Id="er.contact.HomeCallAppt.Button" LabelText="$LocLabels:er.contact.HomeCallAppt.Button.LabelText" Sequence="39" TemplateAlias="o2" ToolTipTitle="$LocLabels:er.contact.HomeCallAppt.Button.ToolTipTitle" ToolTipDescription="$LocLabels:er.contact.HomeCallAppt.Button.ToolTipDescription" ModernImage="$webresource:er_/image/Call_Appt_Select.svg" />
+      </CommandUIDefinition>
+    </CustomAction>
+    <CustomAction Id="er.contact.HomeContactNoAppt.Button.CustomAction" Location="Mscrm.HomepageGrid.contact.MainTab.Management.Controls._children" Sequence="38">
+      <CommandUIDefinition>
+        <Button Alt="$LocLabels:er.contact.HomeContactNoAppt.Button.Alt" Command="er.contact.HomeContactNoAppt.Command" Id="er.contact.HomeContactNoAppt.Button" LabelText="$LocLabels:er.contact.HomeContactNoAppt.Button.LabelText" Sequence="38" TemplateAlias="o2" ToolTipTitle="$LocLabels:er.contact.HomeContactNoAppt.Button.ToolTipTitle" ToolTipDescription="$LocLabels:er.contact.HomeContactNoAppt.Button.ToolTipDescription" ModernImage="$webresource:er_/image/Contact_No_Appt_Select.svg" />
+      </CommandUIDefinition>
+    </CustomAction>
+    <CustomAction Id="er.contact.HomeNoContact.Button.CustomAction" Location="Mscrm.HomepageGrid.contact.MainTab.Management.Controls._children" Sequence="35">
+      <CommandUIDefinition>
+        <Button Alt="$LocLabels:er.contact.HomeNoContact.Button.Alt" Command="er.contact.HomeNoContact.Command" Id="er.contact.HomeNoContact.Button" LabelText="$LocLabels:er.contact.HomeNoContact.Button.LabelText" Sequence="35" TemplateAlias="o2" ToolTipTitle="$LocLabels:er.contact.HomeNoContact.Button.ToolTipTitle" ToolTipDescription="$LocLabels:er.contact.HomeNoContact.Button.ToolTipDescription" ModernImage="$webresource:er_/image/No_Contact_Select.svg" />
+      </CommandUIDefinition>
+    </CustomAction>
+    <CustomAction Id="er.contact.NoContact.Button.CustomAction" Location="Mscrm.Form.contact.MainTab.Save.Controls._children" Sequence="45">
+      <CommandUIDefinition>
+        <Button Alt="$LocLabels:er.contact.NoContact.Button.Alt" Command="er.contact.NoContact.Command" Id="er.contact.NoContact.Button" LabelText="$LocLabels:er.contact.NoContact.Button.LabelText" Sequence="45" TemplateAlias="o1" ToolTipTitle="$LocLabels:er.contact.NoContact.Button.ToolTipTitle" ToolTipDescription="$LocLabels:er.contact.NoContact.Button.ToolTipDescription" ModernImage="$webresource:er_/image/No_Contact_Select.svg" />
+      </CommandUIDefinition>
+    </CustomAction>
+    <HideCustomAction HideActionId="er.Mscrm.HomepageGrid.contact.modern.SendDirectEmail.Hide" Location="Mscrm.HomepageGrid.contact.modern.SendDirectEmail" />
+  </CustomActions>
+  <Templates>
+    <RibbonTemplates Id="Mscrm.Templates"></RibbonTemplates>
+  </Templates>
+  <CommandDefinitions>
+    <CommandDefinition Id="er.contact.CallAppt.Command">
+      <EnableRules>
+        <EnableRule Id="er.contact.EnableRule.Existing" />
+      </EnableRules>
+      <DisplayRules />
+      <Actions>
+        <JavaScriptFunction FunctionName="er.ribbon_contact.callAndAppointment" Library="$webresource:er_/scripts/ribbon_contact.js">
+          <CrmParameter Value="PrimaryControl" />
+        </JavaScriptFunction>
+      </Actions>
+    </CommandDefinition>
+    <CommandDefinition Id="er.contact.Command.ClickToCall">
+      <EnableRules />
+      <DisplayRules />
+      <Actions>
+        <JavaScriptFunction FunctionName="er.ribbon_contact.clickToCall" Library="$webresource:er_/scripts/ribbon_contact.js">
+          <CrmParameter Value="CommandProperties" />
+          <CrmParameter Value="PrimaryControl" />
+          <CrmParameter Value="SelectedControlSelectedItemIds" />
+        </JavaScriptFunction>
+      </Actions>
+    </CommandDefinition>
+    <CommandDefinition Id="er.contact.Command.ClickToCallExisting">
+      <EnableRules>
+        <EnableRule Id="er.contact.EnableRule.Existing" />
+      </EnableRules>
+      <DisplayRules />
+      <Actions />
+    </CommandDefinition>
+    <CommandDefinition Id="er.contact.Command.Form.PopulateClickToCallFlyout">
+      <EnableRules />
+      <DisplayRules />
+      <Actions>
+        <JavaScriptFunction FunctionName="er.ribbon_contact.OpenClickToCallFlyout" Library="$webresource:er_/scripts/ribbon_contact.js">
+          <CrmParameter Value="CommandProperties" />
+          <CrmParameter Value="PrimaryControl" />
+          <CrmParameter Value="SelectedControlSelectedItemIds" />
+        </JavaScriptFunction>
+      </Actions>
+    </CommandDefinition>
+    <CommandDefinition Id="er.contact.ContactNoAppt.Command">
+      <EnableRules>
+        <EnableRule Id="er.contact.EnableRule.Existing" />
+      </EnableRules>
+      <DisplayRules />
+      <Actions>
+        <JavaScriptFunction FunctionName="er.ribbon_contact.contactNoAppt" Library="$webresource:er_/scripts/ribbon_contact.js">
+          <CrmParameter Value="PrimaryControl" />
+        </JavaScriptFunction>
+      </Actions>
+    </CommandDefinition>
+    <CommandDefinition Id="er.contact.HomeCallAppt.Command">
+      <EnableRules>
+        <EnableRule Id="er.contact.EnableRule.EnablePhoneCall" />
+      </EnableRules>
+      <DisplayRules />
+      <Actions>
+        <JavaScriptFunction FunctionName="er.ribbon_contact.callAndAppointment" Library="$webresource:er_/scripts/ribbon_contact.js">
+          <CrmParameter Value="PrimaryControl" />
+          <CrmParameter Value="SelectedControlSelectedItemIds" />
+        </JavaScriptFunction>
+      </Actions>
+    </CommandDefinition>
+    <CommandDefinition Id="er.contact.HomeContactNoAppt.Command">
+      <EnableRules>
+        <EnableRule Id="er.contact.EnableRule.EnablePhoneCall" />
+      </EnableRules>
+      <DisplayRules />
+      <Actions>
+        <JavaScriptFunction FunctionName="er.ribbon_contact.contactNoAppt" Library="$webresource:er_/scripts/ribbon_contact.js">
+          <CrmParameter Value="PrimaryControl" />
+          <CrmParameter Value="SelectedControlSelectedItemIds" />
+        </JavaScriptFunction>
+      </Actions>
+    </CommandDefinition>
+    <CommandDefinition Id="er.contact.HomeNoContact.Command">
+      <EnableRules>
+        <EnableRule Id="er.contact.EnableRule.EnablePhoneCall" />
+      </EnableRules>
+      <DisplayRules />
+      <Actions>
+        <JavaScriptFunction FunctionName="er.ribbon_contact.noContact" Library="$webresource:er_/scripts/ribbon_contact.js">
+          <CrmParameter Value="PrimaryControl" />
+          <CrmParameter Value="SelectedControlSelectedItemIds" />
+        </JavaScriptFunction>
+      </Actions>
+    </CommandDefinition>
+    <CommandDefinition Id="er.contact.NoContact.Command">
+      <EnableRules>
+        <EnableRule Id="er.contact.EnableRule.Existing" />
+      </EnableRules>
+      <DisplayRules />
+      <Actions>
+        <JavaScriptFunction FunctionName="er.ribbon_contact.noContact" Library="$webresource:er_/scripts/ribbon_contact.js">
+          <CrmParameter Value="PrimaryControl" />
+        </JavaScriptFunction>
+      </Actions>
+    </CommandDefinition>
+    <CommandDefinition Id="er.contact.NoPhoneAvailable.Command">
+      <EnableRules>
+        <EnableRule Id="er.contact.EnableRule.Existing" />
+      </EnableRules>
+      <DisplayRules />
+      <Actions />
+    </CommandDefinition>
+    <CommandDefinition Id="Mscrm.modern.AddEmailToSelectedRecord">
+      <EnableRules>
+        <EnableRule Id="Mscrm.SelectionCountAtLeastOne" />
+        <EnableRule Id="Mscrm.VisualizationPaneNotMaximized" />
+        <EnableRule Id="Mscrm.IsBulkEmailInUciEnabled" />
+        <EnableRule Id="er.contact.SendEmailButtonForMyActiveCOntact.EnableRule" />
+      </EnableRules>
+      <DisplayRules>
+        <DisplayRule Id="Mscrm.WriteActivityPermission" />
+        <DisplayRule Id="Mscrm.SelectedEntityIsListedForSendDirectEmailOrEmailable" />
+        <DisplayRule Id="Mscrm.ShowOnlyOnModern" />
+      </DisplayRules>
+      <Actions>
+        <JavaScriptFunction FunctionName="Activities.BulkEmailDialog.openBulkEmailDialog" Library="$webresource:Activities/SystemLibraries/InsertEmailTemplate.js">
+          <CrmParameter Value="SelectedControl" />
+          <CrmParameter Value="SelectedControlSelectedItemIds" />
+          <CrmParameter Value="SelectedEntityTypeCode" />
+          <CrmParameter Value="SelectedControlAllItemCount" />
+        </JavaScriptFunction>
+      </Actions>
+    </CommandDefinition>
+  </CommandDefinitions>
+  <RuleDefinitions>
+    <TabDisplayRules />
+    <DisplayRules>
+      <DisplayRule Id="Mscrm.SelectedEntityIsListedForSendDirectEmailOrEmailable">
+        <OrRule>
+          <Or>
+            <EntityRule EntityName="lead" AppliesTo="SelectedEntity" Default="false" />
+          </Or>
+          <Or>
+            <EntityRule EntityName="opportunity" AppliesTo="SelectedEntity" Default="false" />
+          </Or>
+          <Or>
+            <EntityRule EntityName="account" AppliesTo="SelectedEntity" Default="false" />
+          </Or>
+          <Or>
+            <EntityRule EntityName="contact" AppliesTo="SelectedEntity" Default="false" />
+          </Or>
+          <Or>
+            <EntityRule EntityName="socialprofile" AppliesTo="SelectedEntity" Default="false" />
+          </Or>
+          <Or>
+            <EntityRule EntityName="incident" AppliesTo="SelectedEntity" Default="false" />
+          </Or>
+          <Or>
+            <EntityRule EntityName="contract" AppliesTo="SelectedEntity" Default="false" />
+          </Or>
+          <Or>
+            <EntityRule EntityName="quote" AppliesTo="SelectedEntity" Default="false" />
+          </Or>
+          <Or>
+            <EntityRule EntityName="salesorder" AppliesTo="SelectedEntity" Default="false" />
+          </Or>
+          <Or>
+            <EntityRule EntityName="invoice" AppliesTo="SelectedEntity" Default="false" />
+          </Or>
+          <Or>
+            <EntityRule EntityName="systemuser" AppliesTo="SelectedEntity" Default="false" />
+          </Or>
+          <Or>
+            <EntityPropertyRule AppliesTo="SelectedEntity" PropertyName="IsActivityParty" PropertyValue="true" />
+            <EntityPropertyRule AppliesTo="SelectedEntity" PropertyName="HasEmailAddresses" PropertyValue="true" />
+          </Or>
+        </OrRule>
+      </DisplayRule>
+      <DisplayRule Id="Mscrm.ShowOnlyOnModern">
+        <CommandClientTypeRule Type="Modern" />
+      </DisplayRule>
+      <DisplayRule Id="Mscrm.WriteActivityPermission">
+        <EntityPrivilegeRule PrivilegeType="Write" PrivilegeDepth="Basic" EntityName="activitypointer" />
+      </DisplayRule>
+    </DisplayRules>
+    <EnableRules>
+      <EnableRule Id="er.contact.EnableRule.EnablePhoneCall">
+        <SelectionCountRule AppliesTo="SelectedEntity" Minimum="1" Maximum="1" />
+      </EnableRule>
+      <EnableRule Id="er.contact.EnableRule.Existing">
+        <FormStateRule State="Existing" />
+      </EnableRule>
+      <EnableRule Id="er.contact.SendEmailButtonForMyActiveCOntact.EnableRule">
+        <CustomRule FunctionName="er.ribbon_contact.IsValidViewToShowSendEmailButton" Library="$webresource:er_/scripts/ribbon_contact.js">
+          <CrmParameter Value="PrimaryControl" />
+        </CustomRule>
+      </EnableRule>
+      <EnableRule Id="Mscrm.IsBulkEmailInUciEnabled">
+        <CustomRule FunctionName="Activities.BulkEmailDialog.IsSendBulkEmailInUciEnabled" Library="$webresource:Activities/SystemLibraries/InsertEmailTemplate.js" />
+      </EnableRule>
+      <EnableRule Id="Mscrm.SelectionCountAtLeastOne">
+        <SelectionCountRule AppliesTo="SelectedEntity" Minimum="1" />
+      </EnableRule>
+      <EnableRule Id="Mscrm.VisualizationPaneNotMaximized">
+        <OrRule>
+          <Or>
+            <CommandClientTypeRule Type="Modern" />
+          </Or>
+          <Or>
+            <CustomRule FunctionName="Mscrm.GridCommandActions.disableButtonsWhenChartMaximized" Library="/_static/_common/scripts/CommandBarActions.js">
+              <CrmParameter Value="SelectedControl" />
+            </CustomRule>
+          </Or>
+        </OrRule>
+      </EnableRule>
+    </EnableRules>
+  </RuleDefinitions>
+  <LocLabels>
+    <LocLabel Id="er.contact.Button.Form.ClickToCallOpenFlyout.Alt">
+      <Titles>
+        <Title description="Click To Call" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.contact.Button.Form.ClickToCallOpenFlyout.LabelText">
+      <Titles>
+        <Title description="Click To Call" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.contact.Button.Form.ClickToCallOpenFlyout.ToolTipDescription">
+      <Titles>
+        <Title description="Click To Call" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.contact.Button.Form.ClickToCallOpenFlyout.ToolTipTitle">
+      <Titles>
+        <Title description="Click To Call" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.contact.Button.Form.FlyoutHiddenButton.LabelText">
+      <Titles>
+        <Title description="FormFyoutHiddenButton" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.contact.Button.Form.HiddenFlyout.LabelText">
+      <Titles>
+        <Title description="FlyoutHidden" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.contact.CallAppt.Button.Alt">
+      <Titles>
+        <Title description="Call &amp; Appointment" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.contact.CallAppt.Button.LabelText">
+      <Titles>
+        <Title description="Call &amp; Appointment" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.contact.CallAppt.Button.ToolTipDescription">
+      <Titles>
+        <Title description="Call &amp; Appointment" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.contact.CallAppt.Button.ToolTipTitle">
+      <Titles>
+        <Title description="Call &amp; Appointment" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.contact.ContactNoAppt.Button.Alt">
+      <Titles>
+        <Title description="Contact No-Appt" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.contact.ContactNoAppt.Button.LabelText">
+      <Titles>
+        <Title description="Contact No-Appt" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.contact.ContactNoAppt.Button.ToolTipDescription">
+      <Titles>
+        <Title description="Contact No-Appt" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.contact.ContactNoAppt.Button.ToolTipTitle">
+      <Titles>
+        <Title description="Contact No-Appt" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.contact.HomeCallAppt.Button.Alt">
+      <Titles>
+        <Title description="Call &amp; Appointment" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.contact.HomeCallAppt.Button.LabelText">
+      <Titles>
+        <Title description="Call &amp; Appointment" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.contact.HomeCallAppt.Button.ToolTipDescription">
+      <Titles>
+        <Title description="Call &amp; Appointment" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.contact.HomeCallAppt.Button.ToolTipTitle">
+      <Titles>
+        <Title description="Call &amp; Appointment" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.contact.HomeContactNoAppt.Button.Alt">
+      <Titles>
+        <Title description="Contact No-Appt" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.contact.HomeContactNoAppt.Button.LabelText">
+      <Titles>
+        <Title description="Contact No-Appt" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.contact.HomeContactNoAppt.Button.ToolTipDescription">
+      <Titles>
+        <Title description="Contact No-Appt" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.contact.HomeContactNoAppt.Button.ToolTipTitle">
+      <Titles>
+        <Title description="Contact No-Appt" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.contact.HomeNoContact.Button.Alt">
+      <Titles>
+        <Title description="No Contact'" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.contact.HomeNoContact.Button.LabelText">
+      <Titles>
+        <Title description="No Contact'" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.contact.HomeNoContact.Button.ToolTipDescription">
+      <Titles>
+        <Title description="No Contact'" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.contact.HomeNoContact.Button.ToolTipTitle">
+      <Titles>
+        <Title description="No Contact'" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.contact.NoContact.Button.Alt">
+      <Titles>
+        <Title description="No Contact" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.contact.NoContact.Button.LabelText">
+      <Titles>
+        <Title description="No Contact" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.contact.NoContact.Button.ToolTipDescription">
+      <Titles>
+        <Title description="No Contact" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.contact.NoContact.Button.ToolTipTitle">
+      <Titles>
+        <Title description="No Contact" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+  </LocLabels>
+</RibbonDiffXml>

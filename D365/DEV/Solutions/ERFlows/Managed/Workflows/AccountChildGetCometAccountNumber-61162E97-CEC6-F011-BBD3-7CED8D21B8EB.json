@@ -1,0 +1,396 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps_1": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_sql": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_SQLOnPremiseDataGatewayERCDirect"
+        },
+        "api": {
+          "name": "shared_sql"
+        }
+      },
+      "shared_commondataserviceforapps_2": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "new_sharedcommondataserviceforapps_4922d"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "ERCDirect Database (er_envNCSCometERCDirectSQLDatabaseName)": {
+          "defaultValue": "ERCDirect",
+          "type": "String",
+          "metadata": {
+            "schemaName": "er_envNCSCometERCDirectSQLDatabaseName"
+          }
+        },
+        "ERCDirect Server (er_envNCSCometERCDirectSQLServerName)": {
+          "defaultValue": "DC111209dSQ101:11427",
+          "type": "String",
+          "metadata": {
+            "schemaName": "er_envNCSCometERCDirectSQLServerName",
+            "description": "If there is a Port# you can append to the server name with a comma  (eg DC111209dSQ101, 11427)"
+          }
+        }
+      },
+      "triggers": {
+        "manual": {
+          "metadata": {
+            "operationMetadataId": "c71a0291-fc73-45ea-8ab0-ae2f23a06f2c"
+          },
+          "type": "Request",
+          "kind": "Button",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "title": "accountid",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "Please enter your input",
+                  "x-ms-content-hint": "TEXT"
+                }
+              },
+              "required": [
+                "text"
+              ]
+            }
+          }
+        }
+      },
+      "actions": {
+        "Get_Account_By_Id": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "4c901f39-c984-4937-828b-8b1e9d25de95"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "GetItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "accounts",
+              "recordId": "@triggerBody()['text']",
+              "$select": "accountid,address1_postalcode,er_accounttypechoice,er_employergroupname,_hsl_stateid_value,_primarycontactid_value",
+              "$expand": "primarycontactid($select=firstname,lastname),hsl_stateid($select=hsl_abbreviation)"
+            },
+            "authentication": {
+              "type": "Raw",
+              "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+            }
+          }
+        },
+        "Try": {
+          "actions": {
+            "Check_Account_Type": {
+              "actions": {
+                "Execute_Procedure_For_Acct_Num": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "4e8c90f9-7636-4a66-a436-cb21e68b1f6e"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_sql",
+                      "operationId": "ExecuteProcedure_V2",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_sql"
+                    },
+                    "parameters": {
+                      "server": "@parameters('ERCDirect Server (er_envNCSCometERCDirectSQLServerName)')",
+                      "database": "@parameters('ERCDirect Database (er_envNCSCometERCDirectSQLDatabaseName)')",
+                      "procedure": "[Crm].[usp_Set_Add_Acct_Num]",
+                      "parameters/p_case_type": "@if(or(equals(body('Get_Account_By_Id')?['er_accounttypechoice'], 5), equals(body('Get_Account_By_Id')?['er_accounttypechoice'], 6)), 'I', 'F')",
+                      "parameters/p_frm_name": "@if(equals(body('Get_Account_By_Id')?['er_accounttypechoice'],4),body('Get_Account_By_Id')?['er_employergroupname'],null)",
+                      "parameters/p_first_name": "@if(or(equals(body('Get_Account_By_Id')?['er_accounttypechoice'], 5), equals(body('Get_Account_By_Id')?['er_accounttypechoice'], 6)), body('Get_Account_By_Id')?['primarycontactid']?['firstname'], null)",
+                      "parameters/p_last_name": "@if(or(equals(body('Get_Account_By_Id')?['er_accounttypechoice'], 5), equals(body('Get_Account_By_Id')?['er_accounttypechoice'], 6)), body('Get_Account_By_Id')?['primarycontactid']?['lastname'], null)",
+                      "parameters/p_zip_code": "@outputs('Get_Account_By_Id')?['body/address1_postalcode']",
+                      "parameters/p_state": "@outputs('Get_Account_By_Id')?['body/hsl_stateid/hsl_abbreviation']"
+                    },
+                    "authentication": {
+                      "type": "Raw",
+                      "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+                    }
+                  }
+                },
+                "Parse_JSON": {
+                  "runAfter": {
+                    "Execute_Procedure_For_Acct_Num": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "5c98d774-7d3d-429e-80d4-aa1c459932f2"
+                  },
+                  "type": "ParseJson",
+                  "inputs": {
+                    "content": "@outputs('Execute_Procedure_For_Acct_Num')?['body/resultsets']",
+                    "schema": {
+                      "type": "object",
+                      "properties": {
+                        "Table1": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "account_num": {
+                                "type": "integer"
+                              }
+                            },
+                            "required": [
+                              "account_num"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "Update_Account": {
+                  "runAfter": {
+                    "Parse_JSON": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "fae588ba-d217-4429-af71-214a45338190"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps_2",
+                      "operationId": "UpdateOnlyRecord",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "accounts",
+                      "recordId": "@triggerBody()['text']",
+                      "item/er_acct_num": "@first(body('Parse_JSON')?['Table1'])['account_num']"
+                    },
+                    "authentication": {
+                      "type": "Raw",
+                      "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+                    }
+                  }
+                }
+              },
+              "runAfter": {},
+              "else": {
+                "actions": {
+                  "Respond_to_a_Power_App_or_flow": {
+                    "runAfter": {},
+                    "metadata": {
+                      "operationMetadataId": "1c27e6b1-51f3-46d6-bea0-89873d304dee"
+                    },
+                    "type": "Response",
+                    "kind": "PowerApp",
+                    "inputs": {
+                      "statusCode": 200,
+                      "body": {
+                        "acct_num": "@{null}",
+                        "message": "Account Type should be either Employer Group or Individual or Medicare",
+                        "success": "@{false}"
+                      },
+                      "schema": {
+                        "type": "object",
+                        "properties": {
+                          "acct_num": {
+                            "title": "acct_num",
+                            "x-ms-dynamically-added": true,
+                            "type": "string"
+                          },
+                          "message": {
+                            "title": "message",
+                            "x-ms-dynamically-added": true,
+                            "type": "string"
+                          },
+                          "success": {
+                            "title": "success",
+                            "x-ms-dynamically-added": true,
+                            "type": "boolean"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "expression": {
+                "or": [
+                  {
+                    "equals": [
+                      "@outputs('Get_Account_By_Id')?['body/er_accounttypechoice']",
+                      4
+                    ]
+                  },
+                  {
+                    "equals": [
+                      "@outputs('Get_Account_By_Id')?['body/er_accounttypechoice']",
+                      5
+                    ]
+                  },
+                  {
+                    "equals": [
+                      "@outputs('Get_Account_By_Id')?['body/er_accounttypechoice']",
+                      6
+                    ]
+                  }
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "64bcd6a2-2650-491a-9d86-214533a78a21"
+              },
+              "type": "If"
+            },
+            "Success_Response": {
+              "runAfter": {
+                "Check_Account_Type": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "9e2d7758-6648-453a-933b-f4fd3bb069ea"
+              },
+              "type": "Response",
+              "kind": "PowerApp",
+              "inputs": {
+                "statusCode": 200,
+                "body": {
+                  "acct_num": "@{first(body('Parse_JSON')?['Table1'])['account_num']}",
+                  "message": "@{null}",
+                  "success": "@{true}"
+                },
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "acct_num": {
+                      "title": "acct_num",
+                      "x-ms-dynamically-added": true,
+                      "type": "string"
+                    },
+                    "message": {
+                      "title": "message",
+                      "x-ms-dynamically-added": true,
+                      "type": "string"
+                    },
+                    "success": {
+                      "title": "success",
+                      "x-ms-dynamically-added": true,
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "runAfter": {
+            "Get_Account_By_Id": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "9e38c4dd-1973-4aaf-97d1-5f312b7f200f"
+          },
+          "type": "Scope"
+        },
+        "Catch": {
+          "actions": {
+            "Check_Error_Message": {
+              "actions": {
+                "Failure_Response": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "b2bd1e6a-c0f8-45cf-9877-4d074d2d4d90"
+                  },
+                  "type": "Response",
+                  "kind": "PowerApp",
+                  "inputs": {
+                    "statusCode": 200,
+                    "body": {
+                      "acct_num": "@{null}",
+                      "message": "@{body('Execute_Procedure_For_Acct_Num')?['error']?['message']}",
+                      "success": "@{false}"
+                    },
+                    "schema": {
+                      "type": "object",
+                      "properties": {
+                        "acct_num": {
+                          "title": "acct_num",
+                          "x-ms-dynamically-added": true,
+                          "type": "string"
+                        },
+                        "message": {
+                          "title": "message",
+                          "x-ms-dynamically-added": true,
+                          "type": "string"
+                        },
+                        "success": {
+                          "title": "success",
+                          "x-ms-dynamically-added": true,
+                          "type": "boolean"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "runAfter": {},
+              "expression": {
+                "not": {
+                  "equals": [
+                    "@body('Execute_Procedure_For_Acct_Num')?['error']?['message']",
+                    "@null"
+                  ]
+                }
+              },
+              "metadata": {
+                "operationMetadataId": "8b62304a-d5be-42b3-9db1-6e4e95da87eb"
+              },
+              "type": "If"
+            }
+          },
+          "runAfter": {
+            "Try": [
+              "Failed"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "f743dbef-ba3e-4ec4-ba07-69968ff7cb05"
+          },
+          "type": "Scope"
+        }
+      },
+      "outputs": {}
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

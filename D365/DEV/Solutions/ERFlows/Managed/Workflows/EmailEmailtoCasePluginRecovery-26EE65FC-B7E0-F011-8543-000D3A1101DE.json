@@ -1,0 +1,680 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps_1": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "It service (er_Itservice)": {
+          "defaultValue": "it.servicedesk@usi.com",
+          "type": "String",
+          "metadata": {
+            "schemaName": "er_Itservice"
+          }
+        },
+        "Subject of Phishing Email (er_SubjectofPhishingEmail)": {
+          "defaultValue": "Suspected Phishing Email",
+          "type": "String",
+          "metadata": {
+            "schemaName": "er_SubjectofPhishingEmail"
+          }
+        }
+      },
+      "triggers": {
+        "manual": {
+          "splitOn": "@triggerBody()['rows']",
+          "metadata": {
+            "operationMetadataId": "857f838d-f308-4a2a-a865-787d5d69fecb"
+          },
+          "type": "Request",
+          "kind": "ApiConnection",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {},
+              "required": []
+            },
+            "host": {
+              "connection": {
+                "name": "@parameters('$connections')['shared_commondataserviceforapps_1']['connectionId']"
+              }
+            },
+            "operationId": "RecordSelected",
+            "parameters": {
+              "entityName": "emails"
+            }
+          }
+        }
+      },
+      "actions": {
+        "List_Email_Messages": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "aad70aa7-f2ce-4d21-a982-39576d712191"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "emails",
+              "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"false\">\n<entity name=\"email\">\n<attribute name=\"subject\"/>\n<attribute name=\"regardingobjectid\"/>\n<attribute name=\"from\"/>\n<attribute name=\"to\"/>\n<attribute name=\"prioritycode\"/>\n<attribute name=\"statuscode\"/>\n<attribute name=\"modifiedon\"/>\n<attribute name=\"activityid\"/>\n<order attribute=\"subject\" descending=\"false\"/>\n<filter type=\"and\">\n<condition attribute=\"directioncode\" operator=\"eq\" value=\"0\"/>\n<condition attribute=\"regardingobjectid\" operator=\"null\"/>\n<condition attribute=\"statuscode\" operator=\"eq\" value=\"4\"/>\n<condition attribute=\"emailsender\" operator=\"not-null\"/>\n</filter>\n<link-entity name=\"queue\" from=\"queueid\" to=\"acceptingentityid\" link-type=\"inner\" alias=\"aa\">\n<filter type=\"and\">\n<condition attribute=\"name\" operator=\"like\" value=\"%Incoming%\"/>\n</filter>\n</link-entity>\n</entity>\n</fetch>"
+            },
+            "authentication": {
+              "type": "Raw",
+              "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+            }
+          }
+        },
+        "Apply_to_each_10": {
+          "foreach": "@outputs('List_Email_Messages')?['body/value']",
+          "actions": {
+            "List_Subjects": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "94cc6d19-b4a1-4953-a6ed-9859065fbd7b"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps_1",
+                  "operationId": "ListRecords",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "subjects",
+                  "$filter": "title eq 'Default Subject'",
+                  "$top": 1
+                },
+                "authentication": {
+                  "type": "Raw",
+                  "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+                }
+              }
+            },
+            "List_Activity_Parties": {
+              "runAfter": {
+                "List_Subjects": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "c7175e8f-9b7e-409d-ba34-b1091e2e3b12"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps_1",
+                  "operationId": "ListRecords",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "activityparties",
+                  "$filter": "_activityid_value eq @{items('Apply_to_each_10')?['activityid']}"
+                },
+                "authentication": {
+                  "type": "Raw",
+                  "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+                }
+              }
+            },
+            "Filter_array": {
+              "runAfter": {
+                "List_Activity_Parties": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "deb6b714-3d7b-4b45-b44e-7b38d7fc3976"
+              },
+              "type": "Query",
+              "inputs": {
+                "from": "@outputs('List_Activity_Parties')?['body/value']",
+                "where": "@equals(item()?['participationtypemask'], 1)"
+              }
+            },
+            "Apply_to_each_3": {
+              "foreach": "@body('Filter_array')",
+              "actions": {
+                "Get_From_-_Contacts": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "49cf7647-a2a3-4daf-b51f-1d17c07fe167"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps_1",
+                      "operationId": "GetItem",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "contacts",
+                      "recordId": "@items('Apply_to_each_3')?['_partyid_value']"
+                    },
+                    "authentication": {
+                      "type": "Raw",
+                      "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+                    }
+                  }
+                },
+                "Filter_array_2": {
+                  "runAfter": {
+                    "Get_From_-_Contacts": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "deb6b714-3d7b-4b45-b44e-7b38d7fc3976"
+                  },
+                  "type": "Query",
+                  "inputs": {
+                    "from": "@outputs('List_Activity_Parties')?['body/value']",
+                    "where": "@equals(item()?['participationtypemask'], 2)"
+                  }
+                },
+                "Apply_to_each_2": {
+                  "foreach": "@body('Filter_array_2')",
+                  "actions": {
+                    "Get_TO_-_Queues": {
+                      "runAfter": {},
+                      "metadata": {
+                        "operationMetadataId": "914481a2-5c9f-4f57-b77d-860bf2fed7a5"
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "connectionName": "shared_commondataserviceforapps_1",
+                          "operationId": "GetItem",
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                        },
+                        "parameters": {
+                          "entityName": "queues",
+                          "recordId": "@items('Apply_to_each_2')?['_partyid_value']"
+                        },
+                        "authentication": {
+                          "type": "Raw",
+                          "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+                        }
+                      }
+                    },
+                    "Get_Account": {
+                      "runAfter": {
+                        "Get_TO_-_Queues": [
+                          "Succeeded"
+                        ]
+                      },
+                      "metadata": {
+                        "operationMetadataId": "a4774820-8a6c-4680-88ec-e5a3b21e730e"
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "connectionName": "shared_commondataserviceforapps_1",
+                          "operationId": "GetItem",
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                        },
+                        "parameters": {
+                          "entityName": "accounts",
+                          "recordId": "@outputs('Get_From_-_Contacts')?['body/_parentcustomerid_value']"
+                        },
+                        "authentication": {
+                          "type": "Raw",
+                          "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+                        }
+                      }
+                    },
+                    "Condition": {
+                      "actions": {},
+                      "runAfter": {
+                        "Get_Account": [
+                          "Succeeded"
+                        ]
+                      },
+                      "else": {
+                        "actions": {
+                          "Switch": {
+                            "runAfter": {},
+                            "cases": {
+                              "Case": {
+                                "case": 4,
+                                "actions": {
+                                  "Apply_to_each": {
+                                    "foreach": "@outputs('List_Subjects')?['body/value']",
+                                    "actions": {
+                                      "Add_EG_Case": {
+                                        "runAfter": {},
+                                        "metadata": {
+                                          "operationMetadataId": "c0d9a808-f63e-492f-9a62-e8dcaa70baba"
+                                        },
+                                        "type": "OpenApiConnection",
+                                        "inputs": {
+                                          "host": {
+                                            "connectionName": "shared_commondataserviceforapps_1",
+                                            "operationId": "CreateRecord",
+                                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                          },
+                                          "parameters": {
+                                            "entityName": "incidents",
+                                            "item/er_branchcode": 51,
+                                            "item/title": "@items('Apply_to_each_10')?['subject']",
+                                            "item/subjectid@odata.bind": "subjects(@{items('Apply_to_each')?['subjectid']})",
+                                            "item/customerid_account@odata.bind": "accounts(@{outputs('Get_From_-_Contacts')?['body/_parentcustomerid_value']})",
+                                            "item/er_GroupIndividualid@odata.bind": "accounts(@{outputs('Get_From_-_Contacts')?['body/_parentcustomerid_value']})",
+                                            "item/caseorigincode": 2,
+                                            "item/er_OriginatingEmailQueue@odata.bind": "queues(@{outputs('Get_TO_-_Queues')?['body/queueid']})"
+                                          },
+                                          "authentication": {
+                                            "type": "Raw",
+                                            "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+                                          }
+                                        }
+                                      },
+                                      "Update_Regarding_of_EG": {
+                                        "runAfter": {
+                                          "Add_EG_Case": [
+                                            "Succeeded"
+                                          ]
+                                        },
+                                        "metadata": {
+                                          "operationMetadataId": "39706cdd-b4f3-441b-8259-4085f105050f"
+                                        },
+                                        "type": "OpenApiConnection",
+                                        "inputs": {
+                                          "host": {
+                                            "connectionName": "shared_commondataserviceforapps_1",
+                                            "operationId": "UpdateOnlyRecord",
+                                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                          },
+                                          "parameters": {
+                                            "entityName": "emails",
+                                            "recordId": "@items('Apply_to_each_10')?['activityid']",
+                                            "item/regardingobjectid_incident_email@odata.bind": "incidents(@{outputs('Add_EG_Case')?['body/incidentid']})"
+                                          },
+                                          "authentication": {
+                                            "type": "Raw",
+                                            "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "runAfter": {},
+                                    "metadata": {
+                                      "operationMetadataId": "2a75a08d-6503-44a6-b3c5-82f4f4a8f3b7"
+                                    },
+                                    "type": "Foreach"
+                                  }
+                                }
+                              },
+                              "Case_2": {
+                                "case": 5,
+                                "actions": {
+                                  "Apply_to_each_4": {
+                                    "foreach": "@outputs('List_Subjects')?['body/value']",
+                                    "actions": {
+                                      "Create_Ind_Case": {
+                                        "runAfter": {},
+                                        "metadata": {
+                                          "operationMetadataId": "5e60f128-d56f-48b5-a923-fe5b2a235ca3"
+                                        },
+                                        "type": "OpenApiConnection",
+                                        "inputs": {
+                                          "host": {
+                                            "connectionName": "shared_commondataserviceforapps_1",
+                                            "operationId": "CreateRecord",
+                                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                          },
+                                          "parameters": {
+                                            "entityName": "incidents",
+                                            "item/er_branchcode": 51,
+                                            "item/title": "@items('Apply_to_each_10')?['subject']",
+                                            "item/subjectid@odata.bind": "subjects(@{items('Apply_to_each_4')?['subjectid']})",
+                                            "item/customerid_account@odata.bind": "accounts(@{outputs('Get_From_-_Contacts')?['body/_parentcustomerid_value']})",
+                                            "item/er_GroupIndividualid@odata.bind": "accounts(@{outputs('Get_From_-_Contacts')?['body/_parentcustomerid_value']})",
+                                            "item/caseorigincode": 2,
+                                            "item/er_OriginatingEmailQueue@odata.bind": "queues(@{outputs('Get_TO_-_Queues')?['body/queueid']})"
+                                          },
+                                          "authentication": {
+                                            "type": "Raw",
+                                            "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+                                          }
+                                        }
+                                      },
+                                      "Update_Regarding_of_Ind": {
+                                        "runAfter": {
+                                          "Create_Ind_Case": [
+                                            "Succeeded"
+                                          ]
+                                        },
+                                        "metadata": {
+                                          "operationMetadataId": "19936bdb-9a50-49ff-96f8-6dc9b287daf1"
+                                        },
+                                        "type": "OpenApiConnection",
+                                        "inputs": {
+                                          "host": {
+                                            "connectionName": "shared_commondataserviceforapps_1",
+                                            "operationId": "UpdateOnlyRecord",
+                                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                          },
+                                          "parameters": {
+                                            "entityName": "emails",
+                                            "recordId": "@items('Apply_to_each_10')?['activityid']",
+                                            "item/regardingobjectid_incident_email@odata.bind": "incidents(@{outputs('Create_Ind_Case')?['body/incidentid']})"
+                                          },
+                                          "authentication": {
+                                            "type": "Raw",
+                                            "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "runAfter": {},
+                                    "metadata": {
+                                      "operationMetadataId": "6e755fe2-5ae0-40da-82b9-106ce67e85e8"
+                                    },
+                                    "type": "Foreach"
+                                  }
+                                }
+                              },
+                              "Case_3": {
+                                "case": 6,
+                                "actions": {
+                                  "Apply_to_each_5": {
+                                    "foreach": "@outputs('List_Subjects')?['body/value']",
+                                    "actions": {
+                                      "Create_Medicare_Case": {
+                                        "runAfter": {},
+                                        "metadata": {
+                                          "operationMetadataId": "1fa9d053-750c-4591-b244-2bc4a9bafc3d"
+                                        },
+                                        "type": "OpenApiConnection",
+                                        "inputs": {
+                                          "host": {
+                                            "connectionName": "shared_commondataserviceforapps_1",
+                                            "operationId": "CreateRecord",
+                                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                          },
+                                          "parameters": {
+                                            "entityName": "incidents",
+                                            "item/er_branchcode": 51,
+                                            "item/title": "@items('Apply_to_each_10')?['subject']",
+                                            "item/subjectid@odata.bind": "subjects(@{items('Apply_to_each_5')?['subjectid']})",
+                                            "item/customerid_account@odata.bind": "accounts(@{outputs('Get_From_-_Contacts')?['body/_parentcustomerid_value']})",
+                                            "item/er_GroupIndividualid@odata.bind": "accounts(@{outputs('Get_From_-_Contacts')?['body/_parentcustomerid_value']})",
+                                            "item/caseorigincode": 2,
+                                            "item/er_OriginatingEmailQueue@odata.bind": "queues(@{outputs('Get_TO_-_Queues')?['body/queueid']})"
+                                          },
+                                          "authentication": {
+                                            "type": "Raw",
+                                            "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+                                          }
+                                        }
+                                      },
+                                      "Update_Regarding_of_Medicare": {
+                                        "runAfter": {
+                                          "Create_Medicare_Case": [
+                                            "Succeeded"
+                                          ]
+                                        },
+                                        "metadata": {
+                                          "operationMetadataId": "284210bc-b231-47c6-9ca9-85dc4a5c97a8"
+                                        },
+                                        "type": "OpenApiConnection",
+                                        "inputs": {
+                                          "host": {
+                                            "connectionName": "shared_commondataserviceforapps_1",
+                                            "operationId": "UpdateOnlyRecord",
+                                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                          },
+                                          "parameters": {
+                                            "entityName": "emails",
+                                            "recordId": "@items('Apply_to_each_10')?['activityid']",
+                                            "item/regardingobjectid_incident_email@odata.bind": "incidents(@{outputs('Create_Medicare_Case')?['body/incidentid']})"
+                                          },
+                                          "authentication": {
+                                            "type": "Raw",
+                                            "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "runAfter": {},
+                                    "metadata": {
+                                      "operationMetadataId": "5eb35a71-73a1-44c8-bae8-0b8bed05db28"
+                                    },
+                                    "type": "Foreach"
+                                  }
+                                }
+                              },
+                              "Case_4": {
+                                "case": 7,
+                                "actions": {
+                                  "Apply_to_each_6": {
+                                    "foreach": "@outputs('List_Subjects')?['body/value']",
+                                    "actions": {
+                                      "Add_a_Carrier_Case": {
+                                        "runAfter": {},
+                                        "metadata": {
+                                          "operationMetadataId": "58eca546-3f8d-4f61-a4af-be1644e9ef7d"
+                                        },
+                                        "type": "OpenApiConnection",
+                                        "inputs": {
+                                          "host": {
+                                            "connectionName": "shared_commondataserviceforapps_1",
+                                            "operationId": "CreateRecord",
+                                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                          },
+                                          "parameters": {
+                                            "entityName": "incidents",
+                                            "item/er_branchcode": 51,
+                                            "item/title": "@items('Apply_to_each_10')?['subject']",
+                                            "item/subjectid@odata.bind": "subjects(@{items('Apply_to_each_6')?['subjectid']})",
+                                            "item/customerid_account@odata.bind": "accounts(@{outputs('Get_From_-_Contacts')?['body/_parentcustomerid_value']})",
+                                            "item/er_insurancecarrierid@odata.bind": "accounts(@{outputs('Get_From_-_Contacts')?['body/_parentcustomerid_value']})",
+                                            "item/caseorigincode": 2,
+                                            "item/er_OriginatingEmailQueue@odata.bind": "queues(@{outputs('Get_TO_-_Queues')?['body/queueid']})"
+                                          },
+                                          "authentication": {
+                                            "type": "Raw",
+                                            "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+                                          }
+                                        }
+                                      },
+                                      "Update_Carrier_Email": {
+                                        "runAfter": {
+                                          "Add_a_Carrier_Case": [
+                                            "Succeeded"
+                                          ]
+                                        },
+                                        "metadata": {
+                                          "operationMetadataId": "e022e121-9dd7-42b1-aa75-0e4d5a36edf3"
+                                        },
+                                        "type": "OpenApiConnection",
+                                        "inputs": {
+                                          "host": {
+                                            "connectionName": "shared_commondataserviceforapps_1",
+                                            "operationId": "UpdateOnlyRecord",
+                                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                          },
+                                          "parameters": {
+                                            "entityName": "emails",
+                                            "recordId": "@items('Apply_to_each_10')?['activityid']",
+                                            "item/regardingobjectid_incident_email@odata.bind": "incidents(@{outputs('Add_a_Carrier_Case')?['body/incidentid']})"
+                                          },
+                                          "authentication": {
+                                            "type": "Raw",
+                                            "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "runAfter": {},
+                                    "metadata": {
+                                      "operationMetadataId": "b001607a-bb64-4265-becf-047189086764"
+                                    },
+                                    "type": "Foreach"
+                                  }
+                                }
+                              },
+                              "Case_5": {
+                                "case": 10,
+                                "actions": {
+                                  "Apply_to_each_7": {
+                                    "foreach": "@outputs('List_Subjects')?['body/value']",
+                                    "actions": {
+                                      "Add_Association_Case": {
+                                        "runAfter": {},
+                                        "metadata": {
+                                          "operationMetadataId": "2242b177-ec94-4bb4-b6a9-5fc7b3477c7a"
+                                        },
+                                        "type": "OpenApiConnection",
+                                        "inputs": {
+                                          "host": {
+                                            "connectionName": "shared_commondataserviceforapps_1",
+                                            "operationId": "CreateRecord",
+                                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                          },
+                                          "parameters": {
+                                            "entityName": "incidents",
+                                            "item/er_branchcode": 51,
+                                            "item/title": "@items('Apply_to_each_10')?['subject']",
+                                            "item/subjectid@odata.bind": "subjects(@{items('Apply_to_each_7')?['subjectid']})",
+                                            "item/customerid_account@odata.bind": "accounts(@{outputs('Get_From_-_Contacts')?['body/_parentcustomerid_value']})",
+                                            "item/er_Associationid@odata.bind": "accounts(@{outputs('Get_From_-_Contacts')?['body/_parentcustomerid_value']})",
+                                            "item/er_OriginatingEmailQueue@odata.bind": "queues(@{outputs('Get_TO_-_Queues')?['body/queueid']})"
+                                          },
+                                          "authentication": {
+                                            "type": "Raw",
+                                            "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+                                          }
+                                        }
+                                      },
+                                      "Update_Association_Email": {
+                                        "runAfter": {
+                                          "Add_Association_Case": [
+                                            "Succeeded"
+                                          ]
+                                        },
+                                        "metadata": {
+                                          "operationMetadataId": "3ef34f9a-1e07-4760-9333-9a39c336112b"
+                                        },
+                                        "type": "OpenApiConnection",
+                                        "inputs": {
+                                          "host": {
+                                            "connectionName": "shared_commondataserviceforapps_1",
+                                            "operationId": "UpdateOnlyRecord",
+                                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                          },
+                                          "parameters": {
+                                            "entityName": "emails",
+                                            "recordId": "@items('Apply_to_each_10')?['activityid']",
+                                            "item/regardingobjectid_incident_email@odata.bind": "incidents(@{outputs('Add_Association_Case')?['body/incidentid']})"
+                                          },
+                                          "authentication": {
+                                            "type": "Raw",
+                                            "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "runAfter": {},
+                                    "metadata": {
+                                      "operationMetadataId": "87dbdbd6-b21f-4da3-98cf-61058bdcf492"
+                                    },
+                                    "type": "Foreach"
+                                  }
+                                }
+                              }
+                            },
+                            "default": {
+                              "actions": {}
+                            },
+                            "expression": "@outputs('Get_Account')?['body/er_accounttypechoice']",
+                            "metadata": {
+                              "operationMetadataId": "812e48d5-ee5c-46f3-8e4b-dcc7e9ebd752"
+                            },
+                            "type": "Switch"
+                          }
+                        }
+                      },
+                      "expression": {
+                        "and": [
+                          {
+                            "equals": [
+                              "@outputs('Get_From_-_Contacts')?['body/emailaddress1']",
+                              "@parameters('It service (er_Itservice)')"
+                            ]
+                          },
+                          {
+                            "equals": [
+                              "@items('Apply_to_each_10')?['subject']",
+                              "@parameters('Subject of Phishing Email (er_SubjectofPhishingEmail)')"
+                            ]
+                          }
+                        ]
+                      },
+                      "metadata": {
+                        "operationMetadataId": "50a30388-272e-4439-8524-ae518ace9307"
+                      },
+                      "type": "If"
+                    }
+                  },
+                  "runAfter": {
+                    "Filter_array_2": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "8e25f024-b1d4-4307-92c9-901a956f6806"
+                  },
+                  "type": "Foreach"
+                }
+              },
+              "runAfter": {
+                "Filter_array": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "1f946bf5-d90e-472d-8f83-cb49f2202318"
+              },
+              "type": "Foreach"
+            }
+          },
+          "runAfter": {
+            "List_Email_Messages": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "9cf3b0b2-2fac-4ef3-adc9-e3c34ba4bd58"
+          },
+          "type": "Foreach"
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

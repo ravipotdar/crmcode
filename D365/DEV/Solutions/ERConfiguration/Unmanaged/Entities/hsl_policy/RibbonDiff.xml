@@ -1,0 +1,297 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RibbonDiffXml xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <CustomActions>
+    <CustomAction Id="er.hsl_policy.BORRequest.CustomAction" Location="Mscrm.Form.hsl_policy.MainTab.Save.Controls._children" Sequence="49">
+      <CommandUIDefinition>
+        <Button Command="er.hsl_policy.EnableBORRequest" Id="er.hsl_policy.BORRequest" Image16by16="" LabelText="$LocLabels:er.hsl_policy.BORRequest.LabelText" Sequence="49" TemplateAlias="o1" ModernImage="$webresource:hsl_/HealthPlans/Icons/Broker.svg" />
+      </CommandUIDefinition>
+    </CustomAction>
+    <CustomAction Id="er.hsl_policy.Button.MergePolicy.CustomAction" Location="Mscrm.HomepageGrid.hsl_policy.MainTab.Management.Controls._children" Sequence="28">
+      <CommandUIDefinition>
+        <Button Alt="$LocLabels:er.hsl_policy.Button.MergePolicy.Alt" Command="er.hsl_policy.Command.MergePolicy" Id="er.hsl_policy.Button.MergePolicy" LabelText="$LocLabels:er.hsl_policy.Button.MergePolicy.LabelText" Sequence="28" TemplateAlias="o1" ToolTipTitle="$LocLabels:er.hsl_policy.Button.MergePolicy.ToolTipTitle" ToolTipDescription="$LocLabels:er.hsl_policy.Button.MergePolicy.ToolTipDescription" />
+      </CommandUIDefinition>
+    </CustomAction>
+    <CustomAction Id="er.hsl_policy.Button.MergePolicySubGrid.CustomAction" Location="Mscrm.SubGrid.hsl_policy.MainTab.Management.Controls._children" Sequence="55">
+      <CommandUIDefinition>
+        <Button Alt="$LocLabels:er.hsl_policy.Button.MergePolicySubGrid.Alt" Command="er.hsl_policy.Command.MergePolicySubGrid" Id="er.hsl_policy.Button.MergePolicySubGrid" LabelText="$LocLabels:er.hsl_policy.Button.MergePolicySubGrid.LabelText" Sequence="55" TemplateAlias="o1" ToolTipTitle="$LocLabels:er.hsl_policy.Button.MergePolicySubGrid.ToolTipTitle" />
+      </CommandUIDefinition>
+    </CustomAction>
+    <CustomAction Id="er.hsl_policy.Flyout.RewriteButton.CustomAction" Location="Mscrm.Form.hsl_policy.MainTab.Collaborate.Controls._children" Sequence="33">
+      <CommandUIDefinition>
+        <FlyoutAnchor Alt="$LocLabels:er.hsl_policy.Flyout.RewriteButton.Alt" Command="er.hsl_policy.Rewrite.SameAgentSameCarrier" Id="er.hsl_policy.Flyout.RewriteButton" LabelText="$LocLabels:er.hsl_policy.Flyout.RewriteButton.LabelText" Sequence="33" TemplateAlias="o1" ToolTipTitle="$LocLabels:er.hsl_policy.Flyout.RewriteButton.ToolTipTitle" ToolTipDescription="$LocLabels:er.hsl_policy.Flyout.RewriteButton.ToolTipDescription">
+          <Menu Id="er.hsl_policy.Flyout.RewriteButton.Menu">
+            <MenuSection Id="er.hsl_policy.Section3.Section" Sequence="5" DisplayMode="Menu16">
+              <Controls Id="er.hsl_policy.Section3.Section.Controls">
+                <Button Alt="$LocLabels:er.hsl_policy.Rewrite.SameAgentSameCarrier.Alt" Command="er.hsl_policy.Rewrite.SameAgentSameCarrier" Id="er.hsl_policy.Rewrite.SameAgentSameCarrier" LabelText="$LocLabels:er.hsl_policy.Rewrite.SameAgentSameCarrier.LabelText" Sequence="10" ToolTipTitle="$LocLabels:er.hsl_policy.Rewrite.SameAgentSameCarrier.ToolTipTitle" ToolTipDescription="$LocLabels:er.hsl_policy.Rewrite.SameAgentSameCarrier.ToolTipDescription" />
+                <Button Alt="$LocLabels:er.hsl_policy.Rewrite.SameAgentNewCarrier.Alt" Command="er.hsl_policy.Rewrite.SameAgentNewCarrier" Id="er.hsl_policy.Rewrite.SameAgentNewCarrier" LabelText="$LocLabels:er.hsl_policy.Rewrite.SameAgentNewCarrier.LabelText" Sequence="15" ToolTipTitle="$LocLabels:er.hsl_policy.Rewrite.SameAgentNewCarrier.ToolTipTitle" ToolTipDescription="$LocLabels:er.hsl_policy.Rewrite.SameAgentNewCarrier.ToolTipDescription" />
+                <Button Alt="$LocLabels:er.hsl_policy.Rewrite.NewAgentNewCarrier.Alt" Command="er.hsl_policy.Rewrite.NewAgentNewCarrier" Id="er.hsl_policy.Rewrite.NewAgentNewCarrier" LabelText="$LocLabels:er.hsl_policy.Rewrite.NewAgentNewCarrier.LabelText" Sequence="20" ToolTipTitle="$LocLabels:er.hsl_policy.Rewrite.NewAgentNewCarrier.ToolTipTitle" ToolTipDescription="$LocLabels:er.hsl_policy.Rewrite.NewAgentNewCarrier.ToolTipDescription" />
+              </Controls>
+            </MenuSection>
+          </Menu>
+        </FlyoutAnchor>
+      </CommandUIDefinition>
+    </CustomAction>
+    <CustomAction Id="er.hsl_policy.sendToNCS.Button.CustomAction" Location="Mscrm.Form.hsl_policy.MainTab.Save.Controls._children" Sequence="51">
+      <CommandUIDefinition>
+        <Button Alt="$LocLabels:er.hsl_policy.sendToNCS.Button.Alt" Command="er.hsl_policy.sendToNCS.Command" Id="er.hsl_policy.sendToNCS.Button" LabelText="$LocLabels:er.hsl_policy.sendToNCS.Button.LabelText" Sequence="51" TemplateAlias="o1" ToolTipTitle="$LocLabels:er.hsl_policy.sendToNCS.Button.ToolTipTitle" ToolTipDescription="$LocLabels:er.hsl_policy.sendToNCS.Button.ToolTipDescription" />
+      </CommandUIDefinition>
+    </CustomAction>
+  </CustomActions>
+  <Templates>
+    <RibbonTemplates Id="Mscrm.Templates"></RibbonTemplates>
+  </Templates>
+  <CommandDefinitions>
+    <CommandDefinition Id="er.hsl_policy.Command.MergePolicy">
+      <EnableRules>
+        <EnableRule Id="er.hsl_policy.EnableRule.MergePolicySelection" />
+      </EnableRules>
+      <DisplayRules />
+      <Actions>
+        <JavaScriptFunction FunctionName="er.ribbon_policy.processPolicyMerge" Library="$webresource:er_/scripts/ribbon_policy.js">
+          <CrmParameter Value="PrimaryControl" />
+          <CrmParameter Value="SelectedControlSelectedItemIds" />
+        </JavaScriptFunction>
+      </Actions>
+    </CommandDefinition>
+    <CommandDefinition Id="er.hsl_policy.Command.MergePolicySubGrid">
+      <EnableRules>
+        <EnableRule Id="er.hsl_policy.EnableRule.MergePolicySelection" />
+      </EnableRules>
+      <DisplayRules />
+      <Actions>
+        <JavaScriptFunction FunctionName="er.ribbon_policy.processPolicyMerge" Library="$webresource:er_/scripts/ribbon_policy.js">
+          <CrmParameter Value="SelectedControl" />
+          <CrmParameter Value="SelectedControlSelectedItemIds" />
+        </JavaScriptFunction>
+      </Actions>
+    </CommandDefinition>
+    <CommandDefinition Id="er.hsl_policy.EnableBORRequest">
+      <EnableRules>
+        <EnableRule Id="er.hsl_policy.EnableRule0.EnableRule" />
+      </EnableRules>
+      <DisplayRules />
+      <Actions>
+        <JavaScriptFunction FunctionName="er.ribbon_policy.createBORRequestAndAgent" Library="$webresource:er_/scripts/ribbon_policy.js">
+          <CrmParameter Value="PrimaryControl" />
+        </JavaScriptFunction>
+      </Actions>
+    </CommandDefinition>
+    <CommandDefinition Id="er.hsl_policy.Rewrite.NewAgentNewCarrier">
+      <EnableRules>
+        <EnableRule Id="er.hsl_policy.EnableRewriteButtonRule" />
+        <EnableRule Id="er.hsl_policy.EnableRewriteButtonForCaseCoverageRule" />
+      </EnableRules>
+      <DisplayRules />
+      <Actions>
+        <JavaScriptFunction FunctionName="er.ribbon_policy.NewAgentNewCarrier" Library="$webresource:er_/scripts/ribbon_policy.js">
+          <CrmParameter Value="PrimaryControl" />
+        </JavaScriptFunction>
+      </Actions>
+    </CommandDefinition>
+    <CommandDefinition Id="er.hsl_policy.Rewrite.SameAgentNewCarrier">
+      <EnableRules>
+        <EnableRule Id="er.hsl_policy.EnableRewriteButtonRule" />
+        <EnableRule Id="er.hsl_policy.EnableRewriteButtonForCaseCoverageRule" />
+      </EnableRules>
+      <DisplayRules />
+      <Actions>
+        <JavaScriptFunction FunctionName="er.ribbon_policy.SameAgentNewCarrier" Library="$webresource:er_/scripts/ribbon_policy.js">
+          <CrmParameter Value="PrimaryControl" />
+        </JavaScriptFunction>
+      </Actions>
+    </CommandDefinition>
+    <CommandDefinition Id="er.hsl_policy.Rewrite.SameAgentSameCarrier">
+      <EnableRules>
+        <EnableRule Id="er.hsl_policy.EnableRewriteButtonRule" />
+        <EnableRule Id="er.hsl_policy.EnableRewriteButtonForCaseCoverageRule" />
+      </EnableRules>
+      <DisplayRules />
+      <Actions>
+        <JavaScriptFunction FunctionName="er.ribbon_policy.SameAgentSameCarrier" Library="$webresource:er_/scripts/ribbon_policy.js">
+          <CrmParameter Value="PrimaryControl" />
+        </JavaScriptFunction>
+      </Actions>
+    </CommandDefinition>
+    <CommandDefinition Id="er.hsl_policy.sendToNCS.Command">
+      <EnableRules>
+        <EnableRule Id="er.hsl_policy.showSendToNCS.EnableRule" />
+      </EnableRules>
+      <DisplayRules />
+      <Actions>
+        <JavaScriptFunction FunctionName="er.ribbon_policy.onSendToNCSClicked" Library="$webresource:er_/scripts/ribbon_policy.js">
+          <CrmParameter Value="PrimaryControl" />
+        </JavaScriptFunction>
+      </Actions>
+    </CommandDefinition>
+  </CommandDefinitions>
+  <RuleDefinitions>
+    <TabDisplayRules />
+    <DisplayRules />
+    <EnableRules>
+      <EnableRule Id="er.hsl_policy.EnableRewriteButtonForCaseCoverageRule">
+        <CustomRule FunctionName="er.ribbon_policy.EnableRewriteButton" Library="$webresource:er_/scripts/ribbon_policy.js">
+          <CrmParameter Value="PrimaryControl" />
+        </CustomRule>
+      </EnableRule>
+      <EnableRule Id="er.hsl_policy.EnableRewriteButtonRule">
+        <FormStateRule State="Existing" />
+      </EnableRule>
+      <EnableRule Id="er.hsl_policy.EnableRule.MergePolicySelection">
+        <SelectionCountRule AppliesTo="SelectedEntity" Minimum="2" Maximum="2" />
+      </EnableRule>
+      <EnableRule Id="er.hsl_policy.EnableRule0.EnableRule">
+        <CustomRule FunctionName="er.ribbon_policy.EnableBORRequestButton" Library="$webresource:er_/scripts/ribbon_policy.js">
+          <CrmParameter Value="PrimaryControl" />
+        </CustomRule>
+      </EnableRule>
+      <EnableRule Id="er.hsl_policy.showSendToNCS.EnableRule">
+        <CustomRule FunctionName="er.ribbon_policy.EnableSendToNCS" Library="$webresource:er_/scripts/ribbon_policy.js">
+          <CrmParameter Value="PrimaryControl" />
+        </CustomRule>
+        <FormStateRule State="Existing" />
+      </EnableRule>
+    </EnableRules>
+  </RuleDefinitions>
+  <LocLabels>
+    <LocLabel Id="er.hsl_policy.BORRequest.LabelText">
+      <Titles>
+        <Title description="BOR Request" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.hsl_policy.Button.MergePolicy.Alt">
+      <Titles>
+        <Title description="Merge Policy" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.hsl_policy.Button.MergePolicy.LabelText">
+      <Titles>
+        <Title description="Merge Policy" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.hsl_policy.Button.MergePolicy.ToolTipDescription">
+      <Titles>
+        <Title description="Merge Policy" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.hsl_policy.Button.MergePolicy.ToolTipTitle">
+      <Titles>
+        <Title description="Merge Policy" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.hsl_policy.Button.MergePolicySubGrid.Alt">
+      <Titles>
+        <Title description="Merge Policy" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.hsl_policy.Button.MergePolicySubGrid.LabelText">
+      <Titles>
+        <Title description="Merge Policy" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.hsl_policy.Button.MergePolicySubGrid.ToolTipTitle">
+      <Titles>
+        <Title description="Merge Policy" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.hsl_policy.Flyout.RewriteButton.Alt">
+      <Titles>
+        <Title description="Rewrite" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.hsl_policy.Flyout.RewriteButton.LabelText">
+      <Titles>
+        <Title description="Rewrite" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.hsl_policy.Flyout.RewriteButton.ToolTipDescription">
+      <Titles>
+        <Title description="Rewrite" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.hsl_policy.Flyout.RewriteButton.ToolTipTitle">
+      <Titles>
+        <Title description="Rewrite" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.hsl_policy.Rewrite.NewAgentNewCarrier.Alt">
+      <Titles>
+        <Title description="New Agents/New Carrier" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.hsl_policy.Rewrite.NewAgentNewCarrier.LabelText">
+      <Titles>
+        <Title description="New Agents/New Carrier" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.hsl_policy.Rewrite.NewAgentNewCarrier.ToolTipDescription">
+      <Titles>
+        <Title description="New Agents/New Carrier" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.hsl_policy.Rewrite.NewAgentNewCarrier.ToolTipTitle">
+      <Titles>
+        <Title description="New Agents/New Carrier" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.hsl_policy.Rewrite.SameAgentNewCarrier.Alt">
+      <Titles>
+        <Title description="Same Agents/New Carrier" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.hsl_policy.Rewrite.SameAgentNewCarrier.LabelText">
+      <Titles>
+        <Title description="Same Agents/New Carrier" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.hsl_policy.Rewrite.SameAgentNewCarrier.ToolTipDescription">
+      <Titles>
+        <Title description="Same Agents/New Carrier" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.hsl_policy.Rewrite.SameAgentNewCarrier.ToolTipTitle">
+      <Titles>
+        <Title description="Same Agents/New Carrier" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.hsl_policy.Rewrite.SameAgentSameCarrier.Alt">
+      <Titles>
+        <Title description="Same Agents/Same Carrier" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.hsl_policy.Rewrite.SameAgentSameCarrier.LabelText">
+      <Titles>
+        <Title description="Same Agents/Same Carrier" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.hsl_policy.Rewrite.SameAgentSameCarrier.ToolTipDescription">
+      <Titles>
+        <Title description="Same Agents/Same Carrier" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.hsl_policy.Rewrite.SameAgentSameCarrier.ToolTipTitle">
+      <Titles>
+        <Title description="Same Agents/Same Carrier" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.hsl_policy.sendToNCS.Button.Alt">
+      <Titles>
+        <Title description="Send To NCS" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.hsl_policy.sendToNCS.Button.LabelText">
+      <Titles>
+        <Title description="Send To NCS" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.hsl_policy.sendToNCS.Button.ToolTipDescription">
+      <Titles>
+        <Title description="Send To NCS" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.hsl_policy.sendToNCS.Button.ToolTipTitle">
+      <Titles>
+        <Title description="Send To NCS" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+  </LocLabels>
+</RibbonDiffXml>

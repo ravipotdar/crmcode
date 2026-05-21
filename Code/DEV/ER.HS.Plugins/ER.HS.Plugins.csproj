@@ -1,0 +1,46 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net462</TargetFramework>
+    <OutputType>Library</OutputType>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <SignAssembly>True</SignAssembly>
+    <AssemblyOriginatorKeyFile>Build\key.snk</AssemblyOriginatorKeyFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Hsl.Logging">
+      <Version>2.0.7</Version>
+    </PackageReference>
+    <PackageReference Include="Hsl.Xrm.Sdk.Core" Version="2.2.1" />
+    <PackageReference Include="Hsl.Xrm.Sdk.Plugin" Version="3.0.1" />
+    <PackageReference Include="Microsoft.CrmSdk.CoreAssemblies">
+      <Version>9.0.2.59</Version>
+    </PackageReference>
+    <PackageReference Include="Microsoft.CSharp" Version="4.7.0" />
+    <PackageReference Include="PolySharp">
+      <Version>1.15.0</Version>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="System.Data.DataSetExtensions" Version="4.5.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Build\ILRepack.exe" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ER.HS.Dataverse.Model\ER.HS.Dataverse.Model.csproj" />
+    <ProjectReference Include="..\ER.HS.Plugins.BusinessLogic\ER.HS.Plugins.BusinessLogic.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="System.Net.Http" />
+  </ItemGroup>
+  
+  <Target Name="PostBuild" AfterTargets="PostBuildEvent">
+    <Exec Command="cmd /c Ensure powershell is enabled &gt; _POWERSHELLNOTENABLED.txt&#xA;&#xD;&#xA;echo If this command fails, check the output window for details and ensure powershell is enabled.&#xA;&#xD;&#xA;powershell.exe -ExecutionPolicy Bypass -file &quot;$(ProjectDir)\Build\Build.ps1&quot; -targetDir &quot;$(TargetDir)  &quot; -targetFile $(TargetFileName) -targetName $(TargetName)&#xA; " />
+  </Target>
+  
+  <ItemGroup>
+    <Reference Update="System.Runtime.Serialization">
+      <Private>True</Private>
+    </Reference>
+  </ItemGroup>
+</Project>

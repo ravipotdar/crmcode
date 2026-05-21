@@ -1,0 +1,57 @@
+# VERSION: 1.2.0
+
+# Trigger on PR for automatic QA deployment
+trigger:
+  branches:
+    include:
+    - refs/heads/develop
+  paths:
+    include:
+    - D365/SEED/version.txt
+
+# Disable pull request (PR) triggers
+pr: none
+
+parameters:
+  # Whether to perform data import or not
+  # ex: 
+  # ImportData: false
+  - name: ImportData
+    displayName: Import Data?
+    type: boolean
+    default: true
+
+stages:
+  - template: "Templates/deploy-crm-stages-template.yml"
+    parameters:
+      DataFolder: 'D365/SEED/Data'
+      VersionFolder: 'D365/SEED'
+      TargetEnvironments:
+        - name: QA
+          PowerPlatformSPN: >-
+            PowerPlatformServicePrincipal-QA
+          ManualValidation: false
+          DeploymentSettingsFolder: 'D365/QA'
+          DeploymentSettingsFileName: 'deploymentsettings.json'
+        - name: DEV
+          PowerPlatformSPN: >-
+            PowerPlatformServicePrincipal-DEV
+          ManualValidation: false
+          DeploymentSettingsFolder: 'D365/DEV'
+          DeploymentSettingsFileName: 'deploymentsettings.json'
+        - name: DEVDM
+          PowerPlatformSPN: >-
+            PowerPlatformServicePrincipal-DEVDM
+          ManualValidation: false
+          DeploymentSettingsFolder: 'D365/DEVDM'
+          DeploymentSettingsFileName: 'deploymentsettings.json'
+        - name: QADM
+          PowerPlatformSPN: >-
+            PowerPlatformServicePrincipal-QADM
+          ManualValidation: false
+          DeploymentSettingsFolder: 'D365/QADM'
+          DeploymentSettingsFileName: 'deploymentsettings.json'
+      ImportSolutions: false
+      ImportData: ${{ parameters.ImportData }}
+      SolutionVersionOverride: ''
+      DeployInParallel: true

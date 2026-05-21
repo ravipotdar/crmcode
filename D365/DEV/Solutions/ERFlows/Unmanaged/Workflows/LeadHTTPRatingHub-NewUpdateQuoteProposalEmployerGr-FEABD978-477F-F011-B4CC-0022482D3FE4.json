@@ -1,0 +1,530 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps_1": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "new_sharedcommondataserviceforapps_4922d"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "metadata": {
+            "operationMetadataId": "d5fc5faf-f2aa-455c-bacc-d2eae537bae4"
+          },
+          "type": "Request",
+          "kind": "Http",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "RecordTypeId": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "Group_Name__c": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "Quoted_Effective_Date__c": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "date",
+                  "description": "Quoted Effective Date (YYYY-MM-DD format)."
+                },
+                "Broker__c": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "Group_Hub_ID__c": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "Agency__c": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "SIC__c": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "Zip__c": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "City__c": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "County__c": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "State__c": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "Eligible__c": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "Enrolling__c": {
+                  "type": "number"
+                },
+                "Last_Quote_ID__c": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "Selected_Plan_Count__c": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "Proposal_Count__c": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "Quoting_Status__c": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "Carriers_Rated__c": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "Last_Quoting_Activity__c": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "date-time",
+                  "description": "Quoted Effective Date (YYYY-MM-DD format)."
+                },
+                "Group_Account__c": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "Coverages_Quoted__c": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "Last_Quoted_By_User_Type__c": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "Last_Quoted_By_Hub_User__c": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "officeId": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "userId": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "Group_Hub_ID__c",
+                "Quoted_Effective_Date__c"
+              ]
+            },
+            "triggerAuthenticationType": "All"
+          }
+        }
+      },
+      "actions": {
+        "IsValidJson": {
+          "actions": {
+            "IfBrokerEngagementNotExists": {
+              "actions": {
+                "Create_or_Update_Lead": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "e5c855ce-6541-472f-a3e2-ac7c9d3bea7d"
+                  },
+                  "type": "Workflow",
+                  "inputs": {
+                    "host": {
+                      "workflowReferenceName": "15eeed44-c581-f011-b4cc-002248244160"
+                    },
+                    "body": {
+                      "text": "@variables('var_payload')"
+                    },
+                    "retryPolicy": {
+                      "type": "none"
+                    }
+                  }
+                }
+              },
+              "runAfter": {},
+              "else": {
+                "actions": {
+                  "Update_Broker_Engagement_and_Create_Update_Opportunity": {
+                    "runAfter": {},
+                    "metadata": {
+                      "operationMetadataId": "663b6720-fe88-4c08-8b60-3f67b09fdb27"
+                    },
+                    "type": "Workflow",
+                    "inputs": {
+                      "host": {
+                        "workflowReferenceName": "b894071d-9397-f011-b4cc-0022482d373f"
+                      },
+                      "body": {
+                        "text": "@variables('var_payload')"
+                      },
+                      "retryPolicy": {
+                        "type": "none"
+                      }
+                    }
+                  }
+                }
+              },
+              "expression": {
+                "or": [
+                  {
+                    "equals": [
+                      "@empty(triggerBody()?['Group_Account__c'])",
+                      true
+                    ]
+                  },
+                  {
+                    "equals": [
+                      "@empty(body('Get_Accounts_by_External_id')?['value'])",
+                      "@true"
+                    ]
+                  }
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "7934acc3-4c19-4603-8c8c-adba95631dc0"
+              },
+              "type": "If"
+            }
+          },
+          "runAfter": {
+            "Get_Accounts_by_External_id": [
+              "Succeeded"
+            ]
+          },
+          "else": {
+            "actions": {
+              "Terminate": {
+                "runAfter": {},
+                "metadata": {
+                  "operationMetadataId": "3f273edf-7cac-45c5-a98d-8f5c96a7c306"
+                },
+                "type": "Terminate",
+                "inputs": {
+                  "runStatus": "Failed",
+                  "runError": {
+                    "code": "1",
+                    "message": "Invalid Json Payload or does not having required data or fields."
+                  }
+                }
+              }
+            }
+          },
+          "expression": {
+            "and": [
+              {
+                "equals": [
+                  "@empty(triggerBody()?['Last_Quoting_Activity__c'])",
+                  false
+                ]
+              },
+              {
+                "equals": [
+                  "@empty(triggerBody()?['Group_Name__c']) ",
+                  false
+                ]
+              }
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "0421994e-0de2-4119-890c-5f1967987ff8"
+          },
+          "type": "If"
+        },
+        "Set-Payload": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "226153bb-a678-4c2a-af93-79996d369f74"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "var_payload",
+                "type": "string",
+                "value": "@{triggerBody()}"
+              }
+            ]
+          }
+        },
+        "ParsePayload": {
+          "runAfter": {
+            "Set-Payload": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "42f21a39-648a-4d5d-a7e5-45d761f6bb3a"
+          },
+          "type": "ParseJson",
+          "inputs": {
+            "content": "@triggerBody()",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "RecordTypeId": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "Group_Name__c": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "Quoted_Effective_Date__c": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "date",
+                  "description": "Quoted Effective Date (YYYY-MM-DD format)."
+                },
+                "Broker__c": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "Group_Hub_ID__c": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "Agency__c": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "SIC__c": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "Zip__c": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "City__c": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "County__c": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "State__c": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "Eligible__c": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "Enrolling__c": {
+                  "type": "number"
+                },
+                "Last_Quote_ID__c": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "Selected_Plan_Count__c": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "Proposal_Count__c": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "Quoting_Status__c": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "Carriers_Rated__c": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "Last_Quoting_Activity__c": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "date-time",
+                  "description": "Quoted Effective Date (YYYY-MM-DD format)."
+                },
+                "Group_Account__c": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "Coverages_Quoted__c": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "Last_Quoted_By_User_Type__c": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "Last_Quoted_By_Hub_User__c": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "officeId": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "userId": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "Group_Hub_ID__c",
+                "Quoted_Effective_Date__c"
+              ]
+            }
+          }
+        },
+        "Get_Accounts_by_External_id": {
+          "runAfter": {
+            "ParsePayload": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "89627ef1-ad62-4a74-b950-2adf1f2c8dfd"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "accounts",
+              "$filter": "er_accounttypechoice eq 4 and er_externalid eq '@{triggerBody()?['Group_Account__c']}'"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

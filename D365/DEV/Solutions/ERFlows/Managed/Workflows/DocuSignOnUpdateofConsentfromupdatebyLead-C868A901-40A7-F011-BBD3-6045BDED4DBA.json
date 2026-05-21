@@ -1,0 +1,814 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_docusigndemo": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_shareddocusigndemo_57b33"
+        },
+        "api": {
+          "name": "shared_docusigndemo"
+        }
+      },
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_commondataserviceforapps_1": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "new_sharedcommondataserviceforapps_4922d"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_sharepointonline": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedsharepointonline_67b3e"
+        },
+        "api": {
+          "name": "shared_sharepointonline"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "SPListLead (er_SPListLead)": {
+          "defaultValue": "add8da52-546f-45f6-ae33-ec4119e3a11a",
+          "type": "String",
+          "metadata": {
+            "schemaName": "er_SPListLead"
+          }
+        },
+        "SharePointSite (er_SharePointSite)": {
+          "defaultValue": "https://usii.sharepoint.com/teams/ERCRM-DEV",
+          "type": "String",
+          "metadata": {
+            "schemaName": "er_SharePointSite"
+          }
+        }
+      },
+      "triggers": {
+        "When_an_envelope_status_changes_(Connect)_(V3)": {
+          "metadata": {
+            "operationMetadataId": "aabdfbbd-a220-43fc-a2e8-f4342b163d5d"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_docusigndemo",
+              "operationId": "CreateHookEnvelopeV3",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_docusigndemo"
+            },
+            "parameters": {
+              "accountId": "3b2ef79a-5e7a-49a2-bd64-d5bd1e89daee",
+              "body/name": "MBA Individual Consent",
+              "body/envelopeEvents": "envelope-completed"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Condition": {
+          "actions": {
+            "Get_documents_from_an_envelope": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "bb523ada-3000-4b73-9614-3477304a91b1"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_docusigndemo",
+                  "operationId": "GetDocumentsV2",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_docusigndemo"
+                },
+                "parameters": {
+                  "accountId": "3b2ef79a-5e7a-49a2-bd64-d5bd1e89daee",
+                  "envelopeId": "@triggerOutputs()?['body/data/envelopeSummary/envelopeId']",
+                  "documentId": "Combined with COC : Get all documents as single pdf"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "List_DocuSign_Transactions_for_Lead": {
+              "runAfter": {
+                "Get_documents_from_an_envelope": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "3472caff-14d5-46f8-921a-624ecf63b516"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "docusign_statuses",
+                  "$filter": "docusign_envelopeid eq @{triggerOutputs()?['body/data/envelopeSummary/envelopeId']} and docusign_envelopestatus eq 'Sent'"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Leadid": {
+              "runAfter": {
+                "List_DocuSign_Transactions_for_Lead": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "9955992b-8f3b-4df9-bce5-06bd53c96b2c"
+              },
+              "type": "Compose",
+              "inputs": "@first(outputs('List_DocuSign_Transactions_for_Lead')?['body/value'])?['_docusign_parent_leadid_value']"
+            },
+            "Get_Lead": {
+              "runAfter": {
+                "Leadid": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "44c9c047-19c9-4439-a531-395e19a53e67"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "GetItem",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "leads",
+                  "recordId": "@outputs('Leadid')"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Create_DocuSign_Transaction": {
+              "runAfter": {
+                "Get_Lead": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "474d9f72-ee22-448a-9e27-9185ff282aa4"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps_1",
+                  "operationId": "CreateRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "docusign_statuses",
+                  "item/docusign_name": "@{outputs('Get_Lead')?['body/fullname']}_Individual Agent Agency Consent Form",
+                  "item/docusign_transactionaction": 506100001,
+                  "item/docusign_entitytype": "lead",
+                  "item/docusign_entityid": "@outputs('Get_Lead')?['body/leadid']",
+                  "item/docusign_envelopeid": "@triggerOutputs()?['body/data/envelopeSummary/envelopeId']",
+                  "item/docusign_envelopestatus": "Sign",
+                  "item/docusign_parent_leadid@odata.bind": "leads(@{outputs('Get_Lead')?['body/leadid']})",
+                  "item/docusign_returnurlbase": "https://www.docusign.com"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "List_DocumentLocation_of_Lead": {
+              "runAfter": {
+                "Create_DocuSign_Transaction": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "b5cf10bc-3a60-443d-848e-c433b38938fc"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "sharepointdocumentlocations",
+                  "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"false\">\n  <entity name=\"sharepointdocumentlocation\">\n    <attribute name=\"name\" />\n    <attribute name=\"regardingobjectid\" />\n    <attribute name=\"parentsiteorlocation\" />\n    <attribute name=\"relativeurl\" />\n    <attribute name=\"absoluteurl\" />\n    <order attribute=\"name\" descending=\"false\" />\n    <filter type=\"and\">\n      <condition attribute=\"locationtype\" operator=\"eq\" value=\"0\" />\n      <condition attribute=\"servicetype\" operator=\"eq\" value=\"0\" />\n      <condition attribute=\"regardingobjectid\" operator=\"eq\" value=\"@{outputs('Get_Lead')?['body/leadid']}\" />\n    </filter>\n  </entity>\n</fetch>"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Condition_2": {
+              "actions": {
+                "Set_varRelativeURL2": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "6737b14a-a454-4e9c-95c6-390247df4a71"
+                  },
+                  "type": "SetVariable",
+                  "inputs": {
+                    "name": "varRelativeURL",
+                    "value": "@{first(outputs('List_DocumentLocation_of_Lead')?['body/value'])?['relativeurl']}"
+                  }
+                },
+                "Set_varDocLocationGUID": {
+                  "runAfter": {
+                    "Set_varRelativeURL2": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "8d9bc8fc-65c8-4cdc-9d37-a7f398e76869"
+                  },
+                  "type": "SetVariable",
+                  "inputs": {
+                    "name": "varDocLocationGUID",
+                    "value": "@{first(outputs('List_DocumentLocation_of_Lead')?['body/value'])?['_parentsiteorlocation_value']}"
+                  }
+                },
+                "Do_until": {
+                  "actions": {
+                    "Get_ParentDocLocation": {
+                      "runAfter": {},
+                      "metadata": {
+                        "operationMetadataId": "90166dbe-4fe9-4fc0-8a4c-b8c1a7bd4aae"
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "connectionName": "shared_commondataserviceforapps",
+                          "operationId": "GetItem",
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                        },
+                        "parameters": {
+                          "entityName": "sharepointdocumentlocations",
+                          "recordId": "@variables('varDocLocationGUID')"
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      }
+                    },
+                    "Set_varParentrelativeURL": {
+                      "runAfter": {
+                        "Get_ParentDocLocation": [
+                          "Succeeded"
+                        ]
+                      },
+                      "metadata": {
+                        "operationMetadataId": "95f7a46b-8835-42f1-a022-4134df755581"
+                      },
+                      "type": "SetVariable",
+                      "inputs": {
+                        "name": "varParentRelativeURL",
+                        "value": "@outputs('Get_ParentDocLocation')?['body/relativeurl']"
+                      }
+                    },
+                    "Compose-ConcatRelativeURL": {
+                      "runAfter": {
+                        "Set_varParentrelativeURL": [
+                          "Succeeded"
+                        ]
+                      },
+                      "metadata": {
+                        "operationMetadataId": "8bc049d9-4251-4099-a3bf-65d9fb134572"
+                      },
+                      "type": "Compose",
+                      "inputs": "@concat(outputs('Get_ParentDocLocation')?['body/relativeurl'],'/',variables('varRelativeURL'))"
+                    },
+                    "Set_varRelativeURL3": {
+                      "runAfter": {
+                        "Compose-ConcatRelativeURL": [
+                          "Succeeded"
+                        ]
+                      },
+                      "metadata": {
+                        "operationMetadataId": "ddd4e8e6-14ff-4ca8-9ad5-257c50e3405c"
+                      },
+                      "type": "SetVariable",
+                      "inputs": {
+                        "name": "varRelativeURL",
+                        "value": "@{outputs('Compose-ConcatRelativeURL')}"
+                      }
+                    },
+                    "Set_varDocLocationGUID2": {
+                      "runAfter": {
+                        "Set_varRelativeURL3": [
+                          "Succeeded"
+                        ]
+                      },
+                      "metadata": {
+                        "operationMetadataId": "7d5ad649-5440-4739-8af1-b26b05514f43"
+                      },
+                      "type": "SetVariable",
+                      "inputs": {
+                        "name": "varDocLocationGUID",
+                        "value": "@outputs('Get_ParentDocLocation')?['body/_parentsiteorlocation_value']"
+                      }
+                    },
+                    "Set_varParentLocationType": {
+                      "runAfter": {
+                        "Set_varDocLocationGUID2": [
+                          "Succeeded"
+                        ]
+                      },
+                      "metadata": {
+                        "operationMetadataId": "88d9a5a8-a583-4403-b36b-9ebda37ebc13"
+                      },
+                      "type": "SetVariable",
+                      "inputs": {
+                        "name": "varParentLocationType",
+                        "value": "@outputs('Get_ParentDocLocation')?['body/_parentsiteorlocation_value@Microsoft.Dynamics.CRM.lookuplogicalname']"
+                      }
+                    }
+                  },
+                  "runAfter": {
+                    "Set_varDocLocationGUID": [
+                      "Succeeded"
+                    ]
+                  },
+                  "expression": "@equals(variables('varParentLocationType'), 'sharepointsite')",
+                  "limit": {
+                    "count": 60,
+                    "timeout": "PT1H"
+                  },
+                  "metadata": {
+                    "operationMetadataId": "d3301f94-c315-40fe-afec-8985cc3152d5"
+                  },
+                  "type": "Until"
+                }
+              },
+              "runAfter": {
+                "List_DocumentLocation_of_Lead": [
+                  "Succeeded"
+                ]
+              },
+              "else": {
+                "actions": {
+                  "GetRootLocation-lead": {
+                    "runAfter": {},
+                    "metadata": {
+                      "operationMetadataId": "673c5ae4-d4ce-4602-ac9b-8b93c5a279e4"
+                    },
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "host": {
+                        "connectionName": "shared_commondataserviceforapps",
+                        "operationId": "ListRecords",
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                      },
+                      "parameters": {
+                        "entityName": "sharepointdocumentlocations",
+                        "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"false\">\n<entity name=\"sharepointdocumentlocation\">\n<attribute name=\"name\"/>\n<attribute name=\"regardingobjectid\"/>\n<attribute name=\"parentsiteorlocation\"/>\n<attribute name=\"relativeurl\"/>\n<attribute name=\"absoluteurl\"/>\n<attribute name=\"createdon\"/>\n<order attribute=\"name\" descending=\"false\"/>\n<filter type=\"and\">\n<condition attribute=\"locationtype\" operator=\"eq\" value=\"0\"/>\n<condition attribute=\"servicetype\" operator=\"eq\" value=\"0\"/>\n<condition attribute=\"relativeurl\" operator=\"eq\" value=\"lead\"/>\n</filter>\n<link-entity name=\"sharepointsite\" from=\"sharepointsiteid\" to=\"parentsiteorlocation\" link-type=\"inner\" alias=\"ag\">\n<filter type=\"and\">\n<condition attribute=\"absoluteurl\" operator=\"not-null\"/>\n</filter>\n</link-entity>\n</entity>\n</fetch>"
+                      },
+                      "authentication": "@parameters('$authentication')"
+                    }
+                  },
+                  "Run_a_Child_Flow": {
+                    "runAfter": {
+                      "GetRootLocation-lead": [
+                        "Succeeded"
+                      ]
+                    },
+                    "metadata": {
+                      "operationMetadataId": "ee7af093-7c32-45fe-8ce5-aa629538910f"
+                    },
+                    "type": "Workflow",
+                    "inputs": {
+                      "host": {
+                        "workflowReferenceName": "41d9f0e4-a577-f011-b4cb-000d3a1101de"
+                      },
+                      "body": {
+                        "text": "@outputs('Get_Lead')?['body/fullname']"
+                      }
+                    }
+                  },
+                  "CreateDocLocation-lead": {
+                    "runAfter": {
+                      "Run_a_Child_Flow": [
+                        "Succeeded"
+                      ]
+                    },
+                    "metadata": {
+                      "operationMetadataId": "31d4cd71-5a7f-4847-bf24-ab95b8e7ef89"
+                    },
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "host": {
+                        "connectionName": "shared_commondataserviceforapps",
+                        "operationId": "CreateRecord",
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                      },
+                      "parameters": {
+                        "entityName": "sharepointdocumentlocations",
+                        "item/name": "Documents on Default Site 1",
+                        "item/servicetype": 0,
+                        "item/parentsiteorlocation_sharepointdocumentlocation@odata.bind": "/sharepointdocumentlocations(@{first(outputs('GetRootLocation-lead')?['body/value'])?['sharepointdocumentlocationid']})",
+                        "item/regardingobjectid_lead@odata.bind": "/leads(@{outputs('Leadid')})",
+                        "item/relativeurl": "@{body('Run_a_Child_Flow')?['cleanname']}_@{toUpper(replace(outputs('Leadid'),'-',''))}"
+                      },
+                      "authentication": "@parameters('$authentication')"
+                    }
+                  },
+                  "Create_new_folder": {
+                    "runAfter": {
+                      "CreateDocLocation-lead": [
+                        "Succeeded"
+                      ]
+                    },
+                    "metadata": {
+                      "operationMetadataId": "8799767a-37d3-40f8-a6a7-cd45a6811d3a"
+                    },
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "host": {
+                        "connectionName": "shared_sharepointonline",
+                        "operationId": "CreateNewFolder",
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+                      },
+                      "parameters": {
+                        "dataset": "@parameters('SharePointSite (er_SharePointSite)')",
+                        "table": "@parameters('SPListLead (er_SPListLead)')",
+                        "parameters/path": "@{body('Run_a_Child_Flow')?['cleanname']}_@{toUpper(replace(outputs('Leadid'),'-',''))}"
+                      },
+                      "authentication": "@parameters('$authentication')"
+                    }
+                  },
+                  "Set_varRelativeURL": {
+                    "runAfter": {
+                      "Create_new_folder": [
+                        "Succeeded"
+                      ]
+                    },
+                    "metadata": {
+                      "operationMetadataId": "1122a7f5-84ff-485d-be06-a8281966342e"
+                    },
+                    "type": "SetVariable",
+                    "inputs": {
+                      "name": "varRelativeURL",
+                      "value": "@outputs('Create_new_folder')?['body/{FullPath}']"
+                    }
+                  }
+                }
+              },
+              "expression": {
+                "greater": [
+                  "@length(outputs('List_DocumentLocation_of_Lead')?['body/value'])",
+                  0
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "4fd5e543-121f-46e7-909e-e0208d91c91f"
+              },
+              "type": "If"
+            },
+            "Scope": {
+              "actions": {
+                "Get_files_(properties_only)": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "98ee6e9d-52d7-4dc4-9bc2-57a186f9c450"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_sharepointonline",
+                      "operationId": "GetFileItems",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+                    },
+                    "parameters": {
+                      "dataset": "@parameters('SharePointSite (er_SharePointSite)')",
+                      "table": "@parameters('SPListLead (er_SPListLead)')",
+                      "folderPath": "@variables('varRelativeURL')",
+                      "viewScopeOption": "Default"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              },
+              "runAfter": {
+                "Condition_2": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "62b3eab2-1a93-4342-a6a1-4f068e0ca24a"
+              },
+              "type": "Scope"
+            },
+            "Select": {
+              "runAfter": {
+                "Scope": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "bf0ca35b-90c4-4b12-bdac-10a631027b18"
+              },
+              "type": "Select",
+              "inputs": {
+                "from": "@outputs('Get_files_(properties_only)')?['body/value']",
+                "select": {
+                  "FileName": "@item()['{FilenameWithExtension}']",
+                  "isFolder": "@item()['{IsFolder}']"
+                }
+              }
+            },
+            "Filter_array": {
+              "runAfter": {
+                "Select": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "8ca4a71a-4d02-4007-a16f-3c43d7982264"
+              },
+              "type": "Query",
+              "inputs": {
+                "from": "@body('Select')",
+                "where": "@contains(item()['FileName'], outputs('DocumentName'))"
+              }
+            },
+            "NumberOfFiles": {
+              "runAfter": {
+                "Filter_array": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "0783a7fc-e28e-45b6-ab11-fd8b7e65adb9"
+              },
+              "type": "Compose",
+              "inputs": "@length(body('Filter_array'))"
+            },
+            "FileVersion": {
+              "runAfter": {
+                "NumberOfFiles": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "655ed0cb-6b21-4928-8bb9-d5e1b9a8008e"
+              },
+              "type": "Compose",
+              "inputs": "@add(length(body('Filter_array')),1)"
+            },
+            "Condition_3": {
+              "actions": {
+                "Create_file": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "bc4b86cf-f672-483d-836c-35f79ed15051"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_sharepointonline",
+                      "operationId": "CreateFile",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+                    },
+                    "parameters": {
+                      "dataset": "@parameters('SharePointSite (er_SharePointSite)')",
+                      "folderPath": "@variables('varRelativeURL')",
+                      "name": "@{outputs('DocumentName')}_Signed.pdf",
+                      "body": "@body('Get_documents_from_an_envelope')"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  },
+                  "runtimeConfiguration": {
+                    "contentTransfer": {
+                      "transferMode": "Chunked"
+                    }
+                  }
+                }
+              },
+              "runAfter": {
+                "FileVersion": [
+                  "Succeeded"
+                ]
+              },
+              "else": {
+                "actions": {
+                  "Create_file_2": {
+                    "runAfter": {},
+                    "metadata": {
+                      "operationMetadataId": "f3c24b01-7e24-4ae8-a7b3-e868adc019a6"
+                    },
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "host": {
+                        "connectionName": "shared_sharepointonline",
+                        "operationId": "CreateFile",
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+                      },
+                      "parameters": {
+                        "dataset": "@parameters('SharePointSite (er_SharePointSite)')",
+                        "folderPath": "@variables('varRelativeURL')",
+                        "name": "@{outputs('DocumentName')}_Signed_@{outputs('FileVersion')}.pdf",
+                        "body": "@body('Get_documents_from_an_envelope')"
+                      },
+                      "authentication": "@parameters('$authentication')"
+                    },
+                    "runtimeConfiguration": {
+                      "contentTransfer": {
+                        "transferMode": "Chunked"
+                      }
+                    }
+                  }
+                }
+              },
+              "expression": {
+                "equals": [
+                  "@outputs('NumberOfFiles')",
+                  0
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "233d2f91-5bce-434e-b293-4cc8fac7fe86"
+              },
+              "type": "If"
+            },
+            "Create_file_3": {
+              "runAfter": {
+                "Scope": [
+                  "Failed"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "3a186471-8b35-4a99-8987-d3de311c68c6"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_sharepointonline",
+                  "operationId": "CreateFile",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+                },
+                "parameters": {
+                  "dataset": "@parameters('SharePointSite (er_SharePointSite)')",
+                  "folderPath": "@variables('varRelativeURL')",
+                  "name": "@{outputs('DocumentName')}_Signed.pdf",
+                  "body": "@body('Get_documents_from_an_envelope')"
+                },
+                "authentication": "@parameters('$authentication')"
+              },
+              "runtimeConfiguration": {
+                "contentTransfer": {
+                  "transferMode": "Chunked"
+                }
+              }
+            }
+          },
+          "runAfter": {
+            "DocumentName": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "contains": [
+              "@triggerOutputs()?['body/data/envelopeSummary/emailSubject']",
+              "Individual Agent Agency Consent Form"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "0459ef5b-7315-46a0-ac5e-b60d234d02c8"
+          },
+          "type": "If"
+        },
+        "Initialize_varRelativeURL": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "16763ad3-676b-4a7c-9e52-c1be3375d8d8"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "varRelativeURL",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "DocumentName": {
+          "runAfter": {
+            "Initialize_varParentLocationType": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "b266c73b-c8c3-4687-8f74-b937d0f0be40"
+          },
+          "type": "Compose",
+          "inputs": "Individual Agent Agency Consent Form"
+        },
+        "Initialize_varDocLocationGUID": {
+          "runAfter": {
+            "Initialize_varRelativeURL": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "4cda0704-aa97-4b29-9bc4-14e27ece1012"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "varDocLocationGUID",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "Initialize_varParentRelativeURL": {
+          "runAfter": {
+            "Initialize_varDocLocationGUID": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "28a7ef62-205b-4cf1-87f6-5a3a32ed13f4"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "varParentRelativeURL",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "Initialize_varParentLocationType": {
+          "runAfter": {
+            "Initialize_varParentRelativeURL": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "9643523b-0e93-4571-b7c7-ae21cb82755c"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "varParentLocationType",
+                "type": "string",
+                "value": "@{null}"
+              }
+            ]
+          }
+        },
+        "Update_a_row": {
+          "runAfter": {
+            "Condition": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "c3e52aa2-84dc-4685-b0cd-e1b4d5853e1c"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "UpdateOnlyRecord",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "leads",
+              "recordId": "@outputs('Leadid')",
+              "item/er_isconsentcaptured": true,
+              "item/er_consentclientsignedon": "@utcNow()",
+              "item/er_isconsentfinalized": true
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

@@ -1,0 +1,238 @@
+{
+  "entityName": "account",
+  "hasUnpublishedChanges": false,
+  "lastPublished": "2025-01-16T16:12:22.907309Z",
+  "rules": [
+    {
+      "actions": [
+        {
+          "type": "SetHidden",
+          "booleanClearMode": 1,
+          "clear": true,
+          "comment": null,
+          "enabled": true,
+          "fieldSet": {
+            "attributes": [],
+            "errorIfNotFound": false,
+            "formData": {
+              "3dacfee0-0fcd-ef11-b8e8-002248029cb0": {
+                "attributes": [
+                  "er_taxidentificationnumber"
+                ],
+                "controls": [],
+                "sections": [],
+                "tabs": []
+              }
+            }
+          },
+          "id": "54cd2b7f-b725-bd49-63b6-08fc5948fdaf",
+          "invertRule": true,
+          "priority": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": "Account - ER - Account Form - When Account Type is Employer group  show TIN Number else hide.",
+      "condition": {
+        "type": "In",
+        "left": {
+          "type": "AttributeValue",
+          "attributeName": "er_accounttypechoice"
+        },
+        "notIn": false,
+        "rightValues": [
+          {
+            "type": "ConstantOption",
+            "optionSetAttribute": "er_accounttypechoice",
+            "optionSetEntity": "account",
+            "value": 4
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "eaa3b12e-9515-f043-17b1-51190cad18dc",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "3dacfee0-0fcd-ef11-b8e8-002248029cb0"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Account | OnUpdate of Account Type to Employer Group | Show TIN",
+      "tags": [
+        "TIN number",
+        "Account Type"
+      ],
+      "tracking": {
+        "createdBy": {
+          "Id": "80b54485-d7b6-ef11-b8e9-6045bd08d329",
+          "LogicalName": "systemuser",
+          "Name": "Pavani Kandanuru"
+        },
+        "createdOn": "2025-01-07T16:50:39.218Z",
+        "modifiedBy": {
+          "Id": "80b54485-d7b6-ef11-b8e9-6045bd08d329",
+          "LogicalName": "systemuser",
+          "Name": "Pavani Kandanuru"
+        },
+        "modifiedOn": "2025-01-07T16:53:49.4034447Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "AttachEvent",
+          "actions": [
+            {
+              "type": "SetValue",
+              "attribute": "ownerid:team",
+              "value": {
+                "type": "ConstantEntityReference",
+                "value": {
+                  "Id": "41c2d44c-44d3-ef11-8eea-6045bd0511ab",
+                  "LogicalName": "team",
+                  "Name": "Medicare"
+                }
+              }
+            }
+          ],
+          "comment": null,
+          "enabled": true,
+          "id": "93555fd4-3e06-5249-7da8-5ff421aa4eaa",
+          "invertRule": false,
+          "triggers": [
+            {
+              "type": "ValueChanged",
+              "alwaysExecute": false,
+              "attributeName": "er_accounttypechoice",
+              "clientSideChangesOnly": true,
+              "condition": {
+                "type": "In",
+                "left": {
+                  "type": "AttributeValue",
+                  "attributeName": "er_accounttypechoice"
+                },
+                "notIn": false,
+                "rightValues": [
+                  {
+                    "type": "ConstantOption",
+                    "optionSetAttribute": "er_accounttypechoice",
+                    "optionSetEntity": "account",
+                    "value": 6
+                  }
+                ]
+              }
+            },
+            {
+              "type": "OnLoad",
+              "alwaysExecute": false,
+              "condition": {
+                "type": "In",
+                "left": {
+                  "type": "AttributeValue",
+                  "attributeName": "er_accounttypechoice"
+                },
+                "notIn": false,
+                "rightValues": [
+                  {
+                    "type": "ConstantOption",
+                    "optionSetAttribute": "er_accounttypechoice",
+                    "optionSetEntity": "account",
+                    "value": 6
+                  }
+                ]
+              },
+              "loadType": 3
+            }
+          ]
+        },
+        {
+          "type": "AttachEvent",
+          "actions": [
+            {
+              "type": "SetValue",
+              "attribute": "ownerid:systemuser",
+              "value": {
+                "type": "AttributeValue",
+                "attributeName": "modifiedby"
+              }
+            }
+          ],
+          "comment": null,
+          "enabled": true,
+          "id": "9bce99ff-be08-9144-e9b8-c704450e8dc9",
+          "invertRule": false,
+          "triggers": [
+            {
+              "type": "ValueChanged",
+              "alwaysExecute": false,
+              "attributeName": "er_accounttypechoice",
+              "clientSideChangesOnly": true,
+              "condition": {
+                "type": "In",
+                "left": {
+                  "type": "AttributeValue",
+                  "attributeName": "er_accounttypechoice"
+                },
+                "notIn": true,
+                "rightValues": [
+                  {
+                    "type": "ConstantOption",
+                    "optionSetAttribute": "er_accounttypechoice",
+                    "optionSetEntity": "account",
+                    "value": 6
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": "When a new Account is created on on update of Account Type to Medicare - Update the Owner of the record as Medicare Team",
+      "condition": {
+        "type": "FormMode",
+        "formModes": [
+          1,
+          2
+        ]
+      },
+      "enabled": true,
+      "id": "f6a05de2-4115-ba48-eda2-ef887eb34f75",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "3dacfee0-0fcd-ef11-b8e8-002248029cb0"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Account | OnUpdate of Account Type to Medicare | Update Owner of the record to Medicare Team",
+      "tags": [
+        "Account Type",
+        "Owner"
+      ],
+      "tracking": {
+        "createdBy": {
+          "Id": "80b54485-d7b6-ef11-b8e9-6045bd08d329",
+          "LogicalName": "systemuser",
+          "Name": "Pavani Kandanuru"
+        },
+        "createdOn": "2025-01-15T13:42:06.007Z",
+        "modifiedBy": {
+          "Id": "80b54485-d7b6-ef11-b8e9-6045bd08d329",
+          "LogicalName": "systemuser",
+          "Name": "Pavani Kandanuru"
+        },
+        "modifiedOn": "2025-01-16T16:04:38.1797385Z"
+      }
+    }
+  ],
+  "rulesEnabledFormIds": [
+    "3dacfee0-0fcd-ef11-b8e8-002248029cb0"
+  ],
+  "serializationFormat": 0,
+  "showClearBooleansToNull": false,
+  "variables": [],
+  "versionNumber": 6
+}

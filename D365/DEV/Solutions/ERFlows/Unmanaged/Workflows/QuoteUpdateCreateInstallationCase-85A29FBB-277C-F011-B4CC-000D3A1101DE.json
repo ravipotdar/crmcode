@@ -1,0 +1,2031 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps_1": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "envVarSubject_CaseInstallation (er_envVarSubject_CaseInstallation)": {
+          "defaultValue": "4f1d118b-f36d-f011-bec2-6045bded4dba",
+          "type": "String",
+          "metadata": {
+            "schemaName": "er_envVarSubject_CaseInstallation",
+            "description": "To Store Case Installation Subject GUID"
+          }
+        },
+        "envMBAServiceTeam (er_envMBAServiceTeam)": {
+          "defaultValue": "3c9aa632-07ec-f011-8544-0022480c2e81",
+          "type": "String",
+          "metadata": {
+            "schemaName": "er_envMBAServiceTeam"
+          }
+        },
+        "envEmersonRogersServiceTeam (er_envEmersonRogersServiceTeam)": {
+          "defaultValue": "316c7ecb-07ec-f011-8544-000d3a311731",
+          "type": "String",
+          "metadata": {
+            "schemaName": "er_envEmersonRogersServiceTeam"
+          }
+        }
+      },
+      "triggers": {
+        "QuoteUpdated": {
+          "metadata": {
+            "operationMetadataId": "e502e3c4-9bc4-4e96-8bd1-8d9980125da8"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "quote",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "er_isinstallready",
+              "subscriptionRequest/filterexpression": "er_isinstallready eq true and er_isinstallcreated ne true"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "GetOpportunity": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "6e017163-cc5f-49c5-94d0-834487b7ca52"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "GetItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "opportunities",
+              "recordId": "@triggerOutputs()?['body/_opportunityid_value']"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Agency": {
+          "runAfter": {
+            "GetOpportunity": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "d789af06-78f4-48a1-8aef-e88ccf3d34d5"
+          },
+          "type": "Compose",
+          "inputs": "accounts(@{triggerOutputs()?['body/_er_agencyaccountid_value']})"
+        },
+        "Quote-Carrier": {
+          "runAfter": {
+            "Opportunity-cobroker": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "1037acc6-2c56-48ea-bb01-2058e808d838"
+          },
+          "type": "Compose",
+          "inputs": "accounts(@{triggerOutputs()?['body/_er_carrierid_value']})"
+        },
+        "Quote-PotentialCustomer": {
+          "runAfter": {
+            "Quote-Carrier": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "25f8c1c8-bfdc-4822-a1fe-02de7194ab4f"
+          },
+          "type": "Compose",
+          "inputs": "accounts(@{triggerOutputs()?['body/_customerid_value']})"
+        },
+        "Quote-Opportunity": {
+          "runAfter": {
+            "Quote-PotentialCustomer": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "25f8c1c8-bfdc-4822-a1fe-02de7194ab4f"
+          },
+          "type": "Compose",
+          "inputs": "opportunities(@{triggerOutputs()?['body/_opportunityid_value']})"
+        },
+        "Quote-Agent": {
+          "runAfter": {
+            "Quote-Opportunity": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "25f8c1c8-bfdc-4822-a1fe-02de7194ab4f"
+          },
+          "type": "Compose",
+          "inputs": "contacts(@{triggerOutputs()?['body/_er_primaryagentid_value']})"
+        },
+        "Opportunity-AE": {
+          "runAfter": {
+            "Quote-State": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "25f8c1c8-bfdc-4822-a1fe-02de7194ab4f"
+          },
+          "type": "Compose",
+          "inputs": "systemusers(@{outputs('GetOpportunity')?['body/_ownerid_value']})"
+        },
+        "Quote-State": {
+          "runAfter": {
+            "Opportunity_-_Customer_Contact": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "aac60777-7a54-4d61-8b3f-7ed897e49862"
+          },
+          "type": "Compose",
+          "inputs": "hsl_states(@{triggerOutputs()?['body/_er_stateid_value']})"
+        },
+        "Opportunity-Office": {
+          "runAfter": {
+            "Opportunity-AE": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "25f8c1c8-bfdc-4822-a1fe-02de7194ab4f"
+          },
+          "type": "Compose",
+          "inputs": "er_offices(@{outputs('GetOpportunity')?['body/_er_officeid_value']})"
+        },
+        "Opportunity_-_Customer_Contact": {
+          "runAfter": {
+            "Quote-Agent": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "f518902a-2ab6-4256-beb5-d0e74dff72c9"
+          },
+          "type": "Compose",
+          "inputs": "contacts(@{outputs('GetOpportunity')?['body/_parentcontactid_value']})"
+        },
+        "Condition_check_Division_is_MBA": {
+          "actions": {
+            "Get_Account_Executive": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "05a67afe-55df-4c06-8b05-012db855d488"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps_1",
+                  "operationId": "GetItem",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "systemusers",
+                  "recordId": "@outputs('GetOpportunity')?['body/_ownerid_value']"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Condition_2": {
+              "actions": {
+                "Condition_3": {
+                  "actions": {
+                    "Condition_5": {
+                      "actions": {
+                        "Create_Installation_Case": {
+                          "runAfter": {},
+                          "metadata": {
+                            "operationMetadataId": "5c1f478a-fa21-45b6-80f7-a2ef7c242c83"
+                          },
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "host": {
+                              "connectionName": "shared_commondataserviceforapps_1",
+                              "operationId": "CreateRecord",
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                            },
+                            "parameters": {
+                              "entityName": "incidents",
+                              "item/title": "Installation: @{triggerOutputs()?['body/name']}",
+                              "item/subjectid@odata.bind": "/subjects(@{parameters('envVarSubject_CaseInstallation (er_envVarSubject_CaseInstallation)')})",
+                              "item/er_branchcode": "@triggerOutputs()?['body/er_divisioncode']",
+                              "item/er_AgencyId@odata.bind": "@if(empty(triggerOutputs()?['body/_er_agencyaccountid_value']),null,outputs('Agency'))",
+                              "item/er_AgentId@odata.bind": "@if(empty(triggerOutputs()?['body/_er_primaryagentid_value']),null,outputs('Quote-Agent'))",
+                              "item/er_Associationid@odata.bind": "accounts(@{outputs('GetOpportunity')?['body/_er_primaryassociation_value']})",
+                              "item/er_CoBrokerid@odata.bind": "@if(empty(outputs('GetOpportunity')?['body/_er_cobroker_value']),null,outputs('Opportunity-cobroker'))",
+                              "item/customerid_account@odata.bind": "@if(empty(triggerOutputs()?['body/_er_agencyaccountid_value']),null,outputs('Agency'))",
+                              "item/er_CustomerContactid@odata.bind": "@if(empty(outputs('GetOpportunity')?['body/_parentcontactid_value']),null,outputs('Opportunity_-_Customer_Contact'))",
+                              "item/er_OfficeId@odata.bind": "@if(equals(outputs('GetOpportunity')?['body/_er_officeid_value@Microsoft.Dynamics.CRM.lookuplogicalname'],'er_office'),outputs('Opportunity-Office'),null)",
+                              "item/er_GroupIndividualid@odata.bind": "@if(empty(triggerOutputs()?['body/_customerid_value']),null,outputs('Quote-PotentialCustomer'))",
+                              "item/er_insurancecarrierid@odata.bind": "@if(empty(triggerOutputs()?['body/_er_carrierid_value']),null,outputs('Quote-Carrier'))",
+                              "item/ownerid@odata.bind": "systemusers(@{outputs('Get_Account_Executive')?['body/_er_accountmanagerid_value']})",
+                              "item/er_state@odata.bind": "@if(empty(triggerOutputs()?['body/_er_stateid_value']),null,outputs('Quote-State'))",
+                              "item/er_AccountExecutiveId@odata.bind": "@if(equals(outputs('GetOpportunity')?['body/_ownerid_value@Microsoft.Dynamics.CRM.lookuplogicalname'],'systemuser'),outputs('Opportunity-AE'),null)",
+                              "item/er_requestedeffectivedate": "@triggerOutputs()?['body/er_effectivedate']",
+                              "item/er_eligiblelives": "@triggerOutputs()?['body/er_quotedlives']",
+                              "item/er_fundingtypecode": "@triggerOutputs()?['body/er_fundingquotedcode']",
+                              "item/er_groupsizecode": "@outputs('GetOpportunity')?['body/er_marketsegmentsizecode']",
+                              "item/er_quotetypecode": "@triggerOutputs()?['body/er_quotetypecode']",
+                              "item/er_linesofcoveragecode": "@triggerOutputs()?['body/er_linesofcoveragesoldcode']",
+                              "item/er_OriginatingOpportunityId@odata.bind": "@if(empty(triggerOutputs()?['body/_opportunityid_value']),null,outputs('Quote-Opportunity'))",
+                              "item/er_OriginatingQuoteId@odata.bind": "/quotes(@{triggerOutputs()?['body/quoteid']})",
+                              "item/er_policylength": 12,
+                              "item/er_statecode": "@outputs('GetOpportunity')?['body/er_statecode']",
+                              "item/er_teamcode": "@outputs('GetOpportunity')?['body/er_teamcode']"
+                            },
+                            "authentication": "@parameters('$authentication')"
+                          }
+                        },
+                        "List_Case_Installation_BPF_1": {
+                          "runAfter": {
+                            "Create_Installation_Case": [
+                              "Succeeded"
+                            ]
+                          },
+                          "metadata": {
+                            "operationMetadataId": "ad004417-9869-486c-bd90-1984438fd0ed"
+                          },
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "host": {
+                              "connectionName": "shared_commondataserviceforapps_1",
+                              "operationId": "ListRecords",
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                            },
+                            "parameters": {
+                              "entityName": "er_casecaseinstallations",
+                              "$top": 1
+                            },
+                            "authentication": "@parameters('$authentication')"
+                          }
+                        },
+                        "Apply_to_each": {
+                          "foreach": "@outputs('List_Case_Installation_BPF_1')?['body/value']",
+                          "actions": {
+                            "Perform_an_unbound_action": {
+                              "runAfter": {},
+                              "metadata": {
+                                "operationMetadataId": "9db4c9b8-d35f-4471-9b15-91f9f6675b50"
+                              },
+                              "type": "OpenApiConnection",
+                              "inputs": {
+                                "host": {
+                                  "connectionName": "shared_commondataserviceforapps_1",
+                                  "operationId": "PerformUnboundAction",
+                                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                },
+                                "parameters": {
+                                  "actionName": "SetProcess",
+                                  "item/Target": "incidents(@{outputs('Create_Installation_Case')?['body/incidentid']})",
+                                  "item/NewProcess": "workflows(@{items('Apply_to_each')?['_processid_value']})"
+                                },
+                                "authentication": "@parameters('$authentication')"
+                              }
+                            }
+                          },
+                          "runAfter": {
+                            "List_Case_Installation_BPF_1": [
+                              "Succeeded"
+                            ]
+                          },
+                          "metadata": {
+                            "operationMetadataId": "abcf9121-1f40-4c8f-9e44-039a2351194a"
+                          },
+                          "type": "Foreach"
+                        },
+                        "Update_Quote": {
+                          "runAfter": {
+                            "Apply_to_each": [
+                              "Succeeded"
+                            ]
+                          },
+                          "metadata": {
+                            "operationMetadataId": "57bb1e5a-9a3a-46bf-b6c4-f5bb05d2f2a2"
+                          },
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "host": {
+                              "connectionName": "shared_commondataserviceforapps_1",
+                              "operationId": "UpdateOnlyRecord",
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                            },
+                            "parameters": {
+                              "entityName": "quotes",
+                              "recordId": "@triggerOutputs()?['body/quoteid']",
+                              "item/er_isinstallcreated": true,
+                              "item/er_InstallationCaseId@odata.bind": "/incidents(@{outputs('Create_Installation_Case')?['body/incidentid']})"
+                            },
+                            "authentication": "@parameters('$authentication')"
+                          }
+                        }
+                      },
+                      "runAfter": {},
+                      "else": {
+                        "actions": {
+                          "Condition_6": {
+                            "actions": {
+                              "Create_Installation_Case_3": {
+                                "runAfter": {},
+                                "metadata": {
+                                  "operationMetadataId": "5c1f478a-fa21-45b6-80f7-a2ef7c242c83"
+                                },
+                                "type": "OpenApiConnection",
+                                "inputs": {
+                                  "host": {
+                                    "connectionName": "shared_commondataserviceforapps_1",
+                                    "operationId": "CreateRecord",
+                                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                  },
+                                  "parameters": {
+                                    "entityName": "incidents",
+                                    "item/title": "Installation: @{triggerOutputs()?['body/name']}",
+                                    "item/subjectid@odata.bind": "/subjects(@{parameters('envVarSubject_CaseInstallation (er_envVarSubject_CaseInstallation)')})",
+                                    "item/er_branchcode": "@triggerOutputs()?['body/er_divisioncode']",
+                                    "item/er_AgencyId@odata.bind": "@if(empty(triggerOutputs()?['body/_er_agencyaccountid_value']), null, outputs('Agency'))",
+                                    "item/er_AgentId@odata.bind": "@if(empty(triggerOutputs()?['body/_er_primaryagentid_value']), null, outputs('Quote-Agent'))",
+                                    "item/er_Associationid@odata.bind": "accounts(@{outputs('GetOpportunity')?['body/_er_association_value']})",
+                                    "item/er_CoBrokerid@odata.bind": "@if(empty(outputs('GetOpportunity')?['body/_er_cobroker_value']),null,outputs('Opportunity-cobroker'))",
+                                    "item/customerid_account@odata.bind": "@if(empty(triggerOutputs()?['body/_er_agencyaccountid_value']), null, outputs('Agency'))",
+                                    "item/er_CustomerContactid@odata.bind": "@if(empty(outputs('GetOpportunity')?['body/_parentcontactid_value']), null, outputs('Opportunity_-_Customer_Contact'))",
+                                    "item/er_OfficeId@odata.bind": "@if(equals(outputs('GetOpportunity')?['body/_er_officeid_value@Microsoft.Dynamics.CRM.lookuplogicalname'], 'er_office'), outputs('Opportunity-Office'), null)",
+                                    "item/er_GroupIndividualid@odata.bind": "@if(empty(triggerOutputs()?['body/_customerid_value']), null, outputs('Quote-PotentialCustomer'))",
+                                    "item/er_insurancecarrierid@odata.bind": "@if(empty(triggerOutputs()?['body/_er_carrierid_value']), null, outputs('Quote-Carrier'))",
+                                    "item/ownerid@odata.bind": "systemusers(@{outputs('Get_Account_Executive')?['body/_er_accountmanagerid_value']})",
+                                    "item/er_state@odata.bind": "@if(empty(triggerOutputs()?['body/_er_stateid_value']), null, outputs('Quote-State'))",
+                                    "item/er_AccountExecutiveId@odata.bind": "@if(equals(outputs('GetOpportunity')?['body/_ownerid_value@Microsoft.Dynamics.CRM.lookuplogicalname'], 'systemuser'), outputs('Opportunity-AE'), null)",
+                                    "item/er_BenefitServiceTeamManager@odata.bind": "s",
+                                    "item/er_requestedeffectivedate": "@triggerOutputs()?['body/er_effectivedate']",
+                                    "item/er_eligiblelives": "@triggerOutputs()?['body/er_quotedlives']",
+                                    "item/er_fundingtypecode": "@triggerOutputs()?['body/er_fundingquotedcode']",
+                                    "item/er_groupsizecode": "@outputs('GetOpportunity')?['body/er_marketsegmentsizecode']",
+                                    "item/er_quotetypecode": "@triggerOutputs()?['body/er_quotetypecode']",
+                                    "item/er_linesofcoveragecode": "@triggerOutputs()?['body/er_linesofcoveragesoldcode']",
+                                    "item/er_OriginatingOpportunityId@odata.bind": "@if(empty(triggerOutputs()?['body/_opportunityid_value']), null, outputs('Quote-Opportunity'))",
+                                    "item/er_OriginatingQuoteId@odata.bind": "/quotes(@{triggerOutputs()?['body/quoteid']})",
+                                    "item/er_policylength": 12,
+                                    "item/er_statecode": "@outputs('GetOpportunity')?['body/er_statecode']",
+                                    "item/er_teamcode": "@outputs('GetOpportunity')?['body/er_teamcode']"
+                                  },
+                                  "authentication": "@parameters('$authentication')"
+                                }
+                              },
+                              "List_Case_Installation_BPF": {
+                                "runAfter": {
+                                  "Create_Installation_Case_3": [
+                                    "Succeeded"
+                                  ]
+                                },
+                                "metadata": {
+                                  "operationMetadataId": "563efc25-bebf-4f64-a03e-471c1b8f7982"
+                                },
+                                "type": "OpenApiConnection",
+                                "inputs": {
+                                  "host": {
+                                    "connectionName": "shared_commondataserviceforapps_1",
+                                    "operationId": "ListRecords",
+                                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                  },
+                                  "parameters": {
+                                    "entityName": "er_casecaseinstallations",
+                                    "$top": 1
+                                  },
+                                  "authentication": "@parameters('$authentication')"
+                                }
+                              },
+                              "Apply_to_each_10": {
+                                "foreach": "@outputs('List_Case_Installation_BPF')?['body/value']",
+                                "actions": {
+                                  "Perform_an_unbound_action_5": {
+                                    "runAfter": {},
+                                    "metadata": {
+                                      "operationMetadataId": "d5facaca-3f44-47cc-b16e-e3c409aa4453"
+                                    },
+                                    "type": "OpenApiConnection",
+                                    "inputs": {
+                                      "host": {
+                                        "connectionName": "shared_commondataserviceforapps_1",
+                                        "operationId": "PerformUnboundAction",
+                                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                      },
+                                      "parameters": {
+                                        "actionName": "SetProcess",
+                                        "item/Target": "incidents(@{outputs('Create_Installation_Case_3')?['body/incidentid']})",
+                                        "item/NewProcess": "workflows(@{items('Apply_to_each_10')?['_processid_value']})"
+                                      },
+                                      "authentication": "@parameters('$authentication')"
+                                    }
+                                  }
+                                },
+                                "runAfter": {
+                                  "List_Case_Installation_BPF": [
+                                    "Succeeded"
+                                  ]
+                                },
+                                "metadata": {
+                                  "operationMetadataId": "25142d40-c862-4afe-ba20-a881fca96308"
+                                },
+                                "type": "Foreach"
+                              },
+                              "Update_Quote_5": {
+                                "runAfter": {
+                                  "Apply_to_each_10": [
+                                    "Succeeded"
+                                  ]
+                                },
+                                "metadata": {
+                                  "operationMetadataId": "57bb1e5a-9a3a-46bf-b6c4-f5bb05d2f2a2"
+                                },
+                                "type": "OpenApiConnection",
+                                "inputs": {
+                                  "host": {
+                                    "connectionName": "shared_commondataserviceforapps_1",
+                                    "operationId": "UpdateOnlyRecord",
+                                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                  },
+                                  "parameters": {
+                                    "entityName": "quotes",
+                                    "recordId": "@triggerOutputs()?['body/quoteid']",
+                                    "item/er_isinstallcreated": true,
+                                    "item/er_InstallationCaseId@odata.bind": "/incidents(@{outputs('Create_Installation_Case_3')?['body/incidentid']})"
+                                  },
+                                  "authentication": "@parameters('$authentication')"
+                                }
+                              }
+                            },
+                            "runAfter": {},
+                            "else": {
+                              "actions": {
+                                "Create_Installation_Case_4": {
+                                  "runAfter": {},
+                                  "metadata": {
+                                    "operationMetadataId": "5c1f478a-fa21-45b6-80f7-a2ef7c242c83"
+                                  },
+                                  "type": "OpenApiConnection",
+                                  "inputs": {
+                                    "host": {
+                                      "connectionName": "shared_commondataserviceforapps_1",
+                                      "operationId": "CreateRecord",
+                                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                    },
+                                    "parameters": {
+                                      "entityName": "incidents",
+                                      "item/title": "Installation: @{triggerOutputs()?['body/name']}",
+                                      "item/subjectid@odata.bind": "/subjects(@{parameters('envVarSubject_CaseInstallation (er_envVarSubject_CaseInstallation)')})",
+                                      "item/er_branchcode": "@triggerOutputs()?['body/er_divisioncode']",
+                                      "item/er_AgencyId@odata.bind": "@if(empty(triggerOutputs()?['body/_er_agencyaccountid_value']), null, outputs('Agency'))",
+                                      "item/er_AgentId@odata.bind": "@if(empty(triggerOutputs()?['body/_er_primaryagentid_value']), null, outputs('Quote-Agent'))",
+                                      "item/er_CoBrokerid@odata.bind": "@if(empty(outputs('GetOpportunity')?['body/_er_cobroker_value']),null,outputs('Opportunity-cobroker'))",
+                                      "item/customerid_account@odata.bind": "@if(empty(triggerOutputs()?['body/_er_agencyaccountid_value']), null, outputs('Agency'))",
+                                      "item/er_CustomerContactid@odata.bind": "@if(empty(outputs('GetOpportunity')?['body/_parentcontactid_value']), null, outputs('Opportunity_-_Customer_Contact'))",
+                                      "item/er_OfficeId@odata.bind": "@if(equals(outputs('GetOpportunity')?['body/_er_officeid_value@Microsoft.Dynamics.CRM.lookuplogicalname'], 'er_office'), outputs('Opportunity-Office'), null)",
+                                      "item/er_GroupIndividualid@odata.bind": "@if(empty(triggerOutputs()?['body/_customerid_value']), null, outputs('Quote-PotentialCustomer'))",
+                                      "item/er_insurancecarrierid@odata.bind": "@if(empty(triggerOutputs()?['body/_er_carrierid_value']), null, outputs('Quote-Carrier'))",
+                                      "item/ownerid@odata.bind": "systemusers(@{outputs('Get_Account_Executive')?['body/_er_accountmanagerid_value']})",
+                                      "item/er_state@odata.bind": "@if(empty(triggerOutputs()?['body/_er_stateid_value']), null, outputs('Quote-State'))",
+                                      "item/er_AccountExecutiveId@odata.bind": "@if(equals(outputs('GetOpportunity')?['body/_ownerid_value@Microsoft.Dynamics.CRM.lookuplogicalname'], 'systemuser'), outputs('Opportunity-AE'), null)",
+                                      "item/er_requestedeffectivedate": "@triggerOutputs()?['body/er_effectivedate']",
+                                      "item/er_eligiblelives": "@triggerOutputs()?['body/er_quotedlives']",
+                                      "item/er_fundingtypecode": "@triggerOutputs()?['body/er_fundingquotedcode']",
+                                      "item/er_groupsizecode": "@outputs('GetOpportunity')?['body/er_marketsegmentsizecode']",
+                                      "item/er_quotetypecode": "@triggerOutputs()?['body/er_quotetypecode']",
+                                      "item/er_linesofcoveragecode": "@triggerOutputs()?['body/er_linesofcoveragesoldcode']",
+                                      "item/er_OriginatingOpportunityId@odata.bind": "@if(empty(triggerOutputs()?['body/_opportunityid_value']), null, outputs('Quote-Opportunity'))",
+                                      "item/er_OriginatingQuoteId@odata.bind": "/quotes(@{triggerOutputs()?['body/quoteid']})",
+                                      "item/er_policylength": 12,
+                                      "item/er_statecode": "@outputs('GetOpportunity')?['body/er_statecode']",
+                                      "item/er_teamcode": "@outputs('GetOpportunity')?['body/er_teamcode']"
+                                    },
+                                    "authentication": "@parameters('$authentication')"
+                                  }
+                                },
+                                "List_Case_Installation_BPF_2": {
+                                  "runAfter": {
+                                    "Create_Installation_Case_4": [
+                                      "Succeeded"
+                                    ]
+                                  },
+                                  "metadata": {
+                                    "operationMetadataId": "c25d9a14-a848-4a80-af55-ee6b5a068978"
+                                  },
+                                  "type": "OpenApiConnection",
+                                  "inputs": {
+                                    "host": {
+                                      "connectionName": "shared_commondataserviceforapps_1",
+                                      "operationId": "ListRecords",
+                                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                    },
+                                    "parameters": {
+                                      "entityName": "er_casecaseinstallations",
+                                      "$top": 1
+                                    },
+                                    "authentication": "@parameters('$authentication')"
+                                  }
+                                },
+                                "Apply_to_each_9": {
+                                  "foreach": "@outputs('List_Case_Installation_BPF_2')?['body/value']",
+                                  "actions": {
+                                    "Perform_an_unbound_action_6": {
+                                      "runAfter": {},
+                                      "metadata": {
+                                        "operationMetadataId": "f36a9a0d-0ddb-48b5-9072-19b68f05d533"
+                                      },
+                                      "type": "OpenApiConnection",
+                                      "inputs": {
+                                        "host": {
+                                          "connectionName": "shared_commondataserviceforapps_1",
+                                          "operationId": "PerformUnboundAction",
+                                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                        },
+                                        "parameters": {
+                                          "actionName": "SetProcess",
+                                          "item/Target": "incidents(@{outputs('Create_Installation_Case_4')?['body/incidentid']})",
+                                          "item/NewProcess": "workflows(@{items('Apply_to_each_9')?['_processid_value']})"
+                                        },
+                                        "authentication": "@parameters('$authentication')"
+                                      }
+                                    }
+                                  },
+                                  "runAfter": {
+                                    "List_Case_Installation_BPF_2": [
+                                      "Succeeded"
+                                    ]
+                                  },
+                                  "metadata": {
+                                    "operationMetadataId": "710ee4d5-4a4d-425f-93d7-c6940fbdc55a"
+                                  },
+                                  "type": "Foreach"
+                                },
+                                "Update_Quote_6": {
+                                  "runAfter": {
+                                    "Apply_to_each_9": [
+                                      "Succeeded"
+                                    ]
+                                  },
+                                  "metadata": {
+                                    "operationMetadataId": "57bb1e5a-9a3a-46bf-b6c4-f5bb05d2f2a2"
+                                  },
+                                  "type": "OpenApiConnection",
+                                  "inputs": {
+                                    "host": {
+                                      "connectionName": "shared_commondataserviceforapps_1",
+                                      "operationId": "UpdateOnlyRecord",
+                                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                    },
+                                    "parameters": {
+                                      "entityName": "quotes",
+                                      "recordId": "@triggerOutputs()?['body/quoteid']",
+                                      "item/er_isinstallcreated": true,
+                                      "item/er_InstallationCaseId@odata.bind": "/incidents(@{outputs('Create_Installation_Case_4')?['body/incidentid']})"
+                                    },
+                                    "authentication": "@parameters('$authentication')"
+                                  }
+                                }
+                              }
+                            },
+                            "expression": {
+                              "not": {
+                                "equals": [
+                                  "@outputs('GetOpportunity')?['body/_er_association_value']",
+                                  "@null"
+                                ]
+                              }
+                            },
+                            "metadata": {
+                              "operationMetadataId": "b9b49190-afb2-46b3-9bca-79a63f0009d9"
+                            },
+                            "type": "If"
+                          }
+                        }
+                      },
+                      "expression": {
+                        "not": {
+                          "equals": [
+                            "@outputs('GetOpportunity')?['body/_er_primaryassociation_value']",
+                            "@null"
+                          ]
+                        }
+                      },
+                      "metadata": {
+                        "operationMetadataId": "c69b2667-72eb-43a3-a993-a75573648f83"
+                      },
+                      "type": "If"
+                    }
+                  },
+                  "runAfter": {},
+                  "else": {
+                    "actions": {
+                      "Condition_7": {
+                        "actions": {
+                          "Create_Case_Installation": {
+                            "runAfter": {},
+                            "metadata": {
+                              "operationMetadataId": "42e130d3-1840-4b48-8813-c3a3dc0386c5"
+                            },
+                            "type": "OpenApiConnection",
+                            "inputs": {
+                              "host": {
+                                "connectionName": "shared_commondataserviceforapps_1",
+                                "operationId": "CreateRecord",
+                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                              },
+                              "parameters": {
+                                "entityName": "incidents",
+                                "item/title": "Installation: @{triggerOutputs()?['body/name']}",
+                                "item/subjectid@odata.bind": "/subjects(@{parameters('envVarSubject_CaseInstallation (er_envVarSubject_CaseInstallation)')})",
+                                "item/er_branchcode": "@triggerOutputs()?['body/er_divisioncode']",
+                                "item/er_AgencyId@odata.bind": "@if(empty(triggerOutputs()?['body/_er_agencyaccountid_value']),null,outputs('Agency'))",
+                                "item/er_AgentId@odata.bind": "@if(empty(triggerOutputs()?['body/_er_primaryagentid_value']),null,outputs('Quote-Agent'))",
+                                "item/er_Associationid@odata.bind": "accounts(@{outputs('GetOpportunity')?['body/_er_primaryassociation_value']})",
+                                "item/er_CoBrokerid@odata.bind": "@if(empty(outputs('GetOpportunity')?['body/_er_cobroker_value']),null,outputs('Opportunity-cobroker'))",
+                                "item/customerid_account@odata.bind": "@if(empty(triggerOutputs()?['body/_er_agencyaccountid_value']), null, outputs('Agency'))",
+                                "item/er_CustomerContactid@odata.bind": "@if(empty(outputs('GetOpportunity')?['body/_parentcontactid_value']),null,outputs('Opportunity_-_Customer_Contact'))",
+                                "item/er_OfficeId@odata.bind": "@if(equals(outputs('GetOpportunity')?['body/_er_officeid_value@Microsoft.Dynamics.CRM.lookuplogicalname'],'er_office'),outputs('Opportunity-Office'),null)",
+                                "item/er_GroupIndividualid@odata.bind": "@if(empty(triggerOutputs()?['body/_customerid_value']),null,outputs('Quote-PotentialCustomer'))",
+                                "item/er_insurancecarrierid@odata.bind": "@if(empty(triggerOutputs()?['body/_er_carrierid_value']),null,outputs('Quote-Carrier'))",
+                                "item/ownerid@odata.bind": "teams(@{parameters('envMBAServiceTeam (er_envMBAServiceTeam)')})",
+                                "item/er_state@odata.bind": "@if(empty(triggerOutputs()?['body/_er_stateid_value']),null,outputs('Quote-State'))",
+                                "item/er_AccountExecutiveId@odata.bind": "@if(equals(outputs('GetOpportunity')?['body/_ownerid_value@Microsoft.Dynamics.CRM.lookuplogicalname'],'systemuser'),outputs('Opportunity-AE'),null)",
+                                "item/er_requestedeffectivedate": "@triggerOutputs()?['body/er_effectivedate']",
+                                "item/er_eligiblelives": "@triggerOutputs()?['body/er_quotedlives']",
+                                "item/er_fundingtypecode": "@triggerOutputs()?['body/er_fundingquotedcode']",
+                                "item/er_groupsizecode": "@outputs('GetOpportunity')?['body/er_marketsegmentsizecode']",
+                                "item/er_quotetypecode": "@triggerOutputs()?['body/er_quotetypecode']",
+                                "item/er_linesofcoveragecode": "@triggerOutputs()?['body/er_linesofcoveragesoldcode']",
+                                "item/er_OriginatingOpportunityId@odata.bind": "@if(empty(triggerOutputs()?['body/_opportunityid_value']),null,outputs('Quote-Opportunity'))",
+                                "item/er_OriginatingQuoteId@odata.bind": "/quotes(@{triggerOutputs()?['body/quoteid']})",
+                                "item/er_policylength": 12,
+                                "item/er_statecode": "@outputs('GetOpportunity')?['body/er_statecode']",
+                                "item/er_teamcode": "@outputs('GetOpportunity')?['body/er_teamcode']"
+                              },
+                              "authentication": "@parameters('$authentication')"
+                            }
+                          },
+                          "List_Case_Installation_BPF_3": {
+                            "runAfter": {
+                              "Create_Case_Installation": [
+                                "Succeeded"
+                              ]
+                            },
+                            "metadata": {
+                              "operationMetadataId": "16ec85b9-a048-4c69-a894-ed97097af839"
+                            },
+                            "type": "OpenApiConnection",
+                            "inputs": {
+                              "host": {
+                                "connectionName": "shared_commondataserviceforapps_1",
+                                "operationId": "ListRecords",
+                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                              },
+                              "parameters": {
+                                "entityName": "er_casecaseinstallations",
+                                "$top": 1
+                              },
+                              "authentication": "@parameters('$authentication')"
+                            }
+                          },
+                          "Apply_to_each_8": {
+                            "foreach": "@outputs('List_Case_Installation_BPF_3')?['body/value']",
+                            "actions": {
+                              "Perform_an_unbound_action_7": {
+                                "runAfter": {},
+                                "metadata": {
+                                  "operationMetadataId": "ebc28929-7e94-4ee9-8d6d-395d88bc629e"
+                                },
+                                "type": "OpenApiConnection",
+                                "inputs": {
+                                  "host": {
+                                    "connectionName": "shared_commondataserviceforapps_1",
+                                    "operationId": "PerformUnboundAction",
+                                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                  },
+                                  "parameters": {
+                                    "actionName": "SetProcess",
+                                    "item/Target": "incidents(@{outputs('Create_Case_Installation')?['body/incidentid']})",
+                                    "item/NewProcess": "workflows(@{items('Apply_to_each_8')?['_processid_value']})"
+                                  },
+                                  "authentication": "@parameters('$authentication')"
+                                }
+                              }
+                            },
+                            "runAfter": {
+                              "List_Case_Installation_BPF_3": [
+                                "Succeeded"
+                              ]
+                            },
+                            "metadata": {
+                              "operationMetadataId": "213e828c-e730-488c-a36c-f11b8297fddc"
+                            },
+                            "type": "Foreach"
+                          },
+                          "Update_Quote_3": {
+                            "runAfter": {
+                              "Apply_to_each_8": [
+                                "Succeeded"
+                              ]
+                            },
+                            "metadata": {
+                              "operationMetadataId": "51a4e401-404e-49f9-bc27-508306d7d80d"
+                            },
+                            "type": "OpenApiConnection",
+                            "inputs": {
+                              "host": {
+                                "connectionName": "shared_commondataserviceforapps_1",
+                                "operationId": "UpdateOnlyRecord",
+                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                              },
+                              "parameters": {
+                                "entityName": "quotes",
+                                "recordId": "@triggerOutputs()?['body/quoteid']",
+                                "item/er_isinstallcreated": true,
+                                "item/er_InstallationCaseId@odata.bind": "/incidents(@{outputs('Create_Case_Installation')?['body/incidentid']})"
+                              },
+                              "authentication": "@parameters('$authentication')"
+                            }
+                          }
+                        },
+                        "runAfter": {},
+                        "else": {
+                          "actions": {
+                            "Condition_8": {
+                              "actions": {
+                                "Create_Case_Installation_3": {
+                                  "runAfter": {},
+                                  "metadata": {
+                                    "operationMetadataId": "42e130d3-1840-4b48-8813-c3a3dc0386c5"
+                                  },
+                                  "type": "OpenApiConnection",
+                                  "inputs": {
+                                    "host": {
+                                      "connectionName": "shared_commondataserviceforapps_1",
+                                      "operationId": "CreateRecord",
+                                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                    },
+                                    "parameters": {
+                                      "entityName": "incidents",
+                                      "item/title": "Installation: @{triggerOutputs()?['body/name']}",
+                                      "item/subjectid@odata.bind": "/subjects(@{parameters('envVarSubject_CaseInstallation (er_envVarSubject_CaseInstallation)')})",
+                                      "item/er_branchcode": "@triggerOutputs()?['body/er_divisioncode']",
+                                      "item/er_AgencyId@odata.bind": "@if(empty(triggerOutputs()?['body/_er_agencyaccountid_value']), null, outputs('Agency'))",
+                                      "item/er_AgentId@odata.bind": "@if(empty(triggerOutputs()?['body/_er_primaryagentid_value']), null, outputs('Quote-Agent'))",
+                                      "item/er_Associationid@odata.bind": "accounts(@{outputs('GetOpportunity')?['body/_er_association_value']})",
+                                      "item/er_CoBrokerid@odata.bind": "@if(empty(outputs('GetOpportunity')?['body/_er_cobroker_value']),null,outputs('Opportunity-cobroker'))",
+                                      "item/customerid_account@odata.bind": "@if(empty(triggerOutputs()?['body/_er_agencyaccountid_value']), null, outputs('Agency'))",
+                                      "item/er_CustomerContactid@odata.bind": "@if(empty(outputs('GetOpportunity')?['body/_parentcontactid_value']), null, outputs('Opportunity_-_Customer_Contact'))",
+                                      "item/er_OfficeId@odata.bind": "@if(equals(outputs('GetOpportunity')?['body/_er_officeid_value@Microsoft.Dynamics.CRM.lookuplogicalname'], 'er_office'), outputs('Opportunity-Office'), null)",
+                                      "item/er_GroupIndividualid@odata.bind": "@if(empty(triggerOutputs()?['body/_customerid_value']), null, outputs('Quote-PotentialCustomer'))",
+                                      "item/er_insurancecarrierid@odata.bind": "@if(empty(triggerOutputs()?['body/_er_carrierid_value']), null, outputs('Quote-Carrier'))",
+                                      "item/ownerid@odata.bind": "teams(@{parameters('envMBAServiceTeam (er_envMBAServiceTeam)')})",
+                                      "item/er_state@odata.bind": "@if(empty(triggerOutputs()?['body/_er_stateid_value']), null, outputs('Quote-State'))",
+                                      "item/er_AccountExecutiveId@odata.bind": "@if(equals(outputs('GetOpportunity')?['body/_ownerid_value@Microsoft.Dynamics.CRM.lookuplogicalname'], 'systemuser'), outputs('Opportunity-AE'), null)",
+                                      "item/er_requestedeffectivedate": "@triggerOutputs()?['body/er_effectivedate']",
+                                      "item/er_eligiblelives": "@triggerOutputs()?['body/er_quotedlives']",
+                                      "item/er_fundingtypecode": "@triggerOutputs()?['body/er_fundingquotedcode']",
+                                      "item/er_groupsizecode": "@outputs('GetOpportunity')?['body/er_marketsegmentsizecode']",
+                                      "item/er_quotetypecode": "@triggerOutputs()?['body/er_quotetypecode']",
+                                      "item/er_linesofcoveragecode": "@triggerOutputs()?['body/er_linesofcoveragesoldcode']",
+                                      "item/er_OriginatingOpportunityId@odata.bind": "@if(empty(triggerOutputs()?['body/_opportunityid_value']), null, outputs('Quote-Opportunity'))",
+                                      "item/er_OriginatingQuoteId@odata.bind": "/quotes(@{triggerOutputs()?['body/quoteid']})",
+                                      "item/er_policylength": 12,
+                                      "item/er_statecode": "@outputs('GetOpportunity')?['body/er_statecode']",
+                                      "item/er_teamcode": "@outputs('GetOpportunity')?['body/er_teamcode']"
+                                    },
+                                    "authentication": "@parameters('$authentication')"
+                                  }
+                                },
+                                "List_Case_Installation_BPF_4": {
+                                  "runAfter": {
+                                    "Create_Case_Installation_3": [
+                                      "Succeeded"
+                                    ]
+                                  },
+                                  "metadata": {
+                                    "operationMetadataId": "3344c8f6-c540-470a-8573-dff4f3b8224c"
+                                  },
+                                  "type": "OpenApiConnection",
+                                  "inputs": {
+                                    "host": {
+                                      "connectionName": "shared_commondataserviceforapps_1",
+                                      "operationId": "ListRecords",
+                                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                    },
+                                    "parameters": {
+                                      "entityName": "er_casecaseinstallations",
+                                      "$top": 1
+                                    },
+                                    "authentication": "@parameters('$authentication')"
+                                  }
+                                },
+                                "Apply_to_each_7": {
+                                  "foreach": "@outputs('List_Case_Installation_BPF_4')?['body/value']",
+                                  "actions": {
+                                    "Perform_an_unbound_action_8": {
+                                      "runAfter": {},
+                                      "metadata": {
+                                        "operationMetadataId": "97aff6d8-d6ef-4b26-a3ea-e24ddf35c735"
+                                      },
+                                      "type": "OpenApiConnection",
+                                      "inputs": {
+                                        "host": {
+                                          "connectionName": "shared_commondataserviceforapps_1",
+                                          "operationId": "PerformUnboundAction",
+                                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                        },
+                                        "parameters": {
+                                          "actionName": "SetProcess",
+                                          "item/Target": "incidents(@{outputs('Create_Case_Installation_3')?['body/incidentid']})",
+                                          "item/NewProcess": "workflows(@{items('Apply_to_each_7')?['_processid_value']})"
+                                        },
+                                        "authentication": "@parameters('$authentication')"
+                                      }
+                                    }
+                                  },
+                                  "runAfter": {
+                                    "List_Case_Installation_BPF_4": [
+                                      "Succeeded"
+                                    ]
+                                  },
+                                  "metadata": {
+                                    "operationMetadataId": "182fbbc3-1b64-4e33-8ab1-1ca6a9d2c6bb"
+                                  },
+                                  "type": "Foreach"
+                                },
+                                "Update_Quote_7": {
+                                  "runAfter": {
+                                    "Apply_to_each_7": [
+                                      "Succeeded"
+                                    ]
+                                  },
+                                  "metadata": {
+                                    "operationMetadataId": "51a4e401-404e-49f9-bc27-508306d7d80d"
+                                  },
+                                  "type": "OpenApiConnection",
+                                  "inputs": {
+                                    "host": {
+                                      "connectionName": "shared_commondataserviceforapps_1",
+                                      "operationId": "UpdateOnlyRecord",
+                                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                    },
+                                    "parameters": {
+                                      "entityName": "quotes",
+                                      "recordId": "@triggerOutputs()?['body/quoteid']",
+                                      "item/er_isinstallcreated": true,
+                                      "item/er_InstallationCaseId@odata.bind": "/incidents(@{outputs('Create_Case_Installation_3')?['body/incidentid']})"
+                                    },
+                                    "authentication": "@parameters('$authentication')"
+                                  }
+                                }
+                              },
+                              "runAfter": {},
+                              "else": {
+                                "actions": {
+                                  "Create_Case_Installation_4": {
+                                    "runAfter": {},
+                                    "metadata": {
+                                      "operationMetadataId": "42e130d3-1840-4b48-8813-c3a3dc0386c5"
+                                    },
+                                    "type": "OpenApiConnection",
+                                    "inputs": {
+                                      "host": {
+                                        "connectionName": "shared_commondataserviceforapps_1",
+                                        "operationId": "CreateRecord",
+                                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                      },
+                                      "parameters": {
+                                        "entityName": "incidents",
+                                        "item/title": "Installation: @{triggerOutputs()?['body/name']}",
+                                        "item/subjectid@odata.bind": "/subjects(@{parameters('envVarSubject_CaseInstallation (er_envVarSubject_CaseInstallation)')})",
+                                        "item/er_branchcode": "@triggerOutputs()?['body/er_divisioncode']",
+                                        "item/er_AgencyId@odata.bind": "@if(empty(triggerOutputs()?['body/_er_agencyaccountid_value']), null, outputs('Agency'))",
+                                        "item/er_AgentId@odata.bind": "@if(empty(triggerOutputs()?['body/_er_primaryagentid_value']), null, outputs('Quote-Agent'))",
+                                        "item/er_CoBrokerid@odata.bind": "@if(empty(outputs('GetOpportunity')?['body/_er_cobroker_value']),null,outputs('Opportunity-cobroker'))",
+                                        "item/customerid_account@odata.bind": "@if(empty(triggerOutputs()?['body/_er_agencyaccountid_value']), null, outputs('Agency'))",
+                                        "item/er_CustomerContactid@odata.bind": "@if(empty(outputs('GetOpportunity')?['body/_parentcontactid_value']), null, outputs('Opportunity_-_Customer_Contact'))",
+                                        "item/er_OfficeId@odata.bind": "@if(equals(outputs('GetOpportunity')?['body/_er_officeid_value@Microsoft.Dynamics.CRM.lookuplogicalname'], 'er_office'), outputs('Opportunity-Office'), null)",
+                                        "item/er_GroupIndividualid@odata.bind": "@if(empty(triggerOutputs()?['body/_customerid_value']), null, outputs('Quote-PotentialCustomer'))",
+                                        "item/er_insurancecarrierid@odata.bind": "@if(empty(triggerOutputs()?['body/_er_carrierid_value']), null, outputs('Quote-Carrier'))",
+                                        "item/ownerid@odata.bind": "teams(@{parameters('envMBAServiceTeam (er_envMBAServiceTeam)')})",
+                                        "item/er_state@odata.bind": "@if(empty(triggerOutputs()?['body/_er_stateid_value']), null, outputs('Quote-State'))",
+                                        "item/er_AccountExecutiveId@odata.bind": "@if(equals(outputs('GetOpportunity')?['body/_ownerid_value@Microsoft.Dynamics.CRM.lookuplogicalname'], 'systemuser'), outputs('Opportunity-AE'), null)",
+                                        "item/er_requestedeffectivedate": "@triggerOutputs()?['body/er_effectivedate']",
+                                        "item/er_eligiblelives": "@triggerOutputs()?['body/er_quotedlives']",
+                                        "item/er_fundingtypecode": "@triggerOutputs()?['body/er_fundingquotedcode']",
+                                        "item/er_groupsizecode": "@outputs('GetOpportunity')?['body/er_marketsegmentsizecode']",
+                                        "item/er_quotetypecode": "@triggerOutputs()?['body/er_quotetypecode']",
+                                        "item/er_linesofcoveragecode": "@triggerOutputs()?['body/er_linesofcoveragesoldcode']",
+                                        "item/er_OriginatingOpportunityId@odata.bind": "@if(empty(triggerOutputs()?['body/_opportunityid_value']), null, outputs('Quote-Opportunity'))",
+                                        "item/er_OriginatingQuoteId@odata.bind": "/quotes(@{triggerOutputs()?['body/quoteid']})",
+                                        "item/er_policylength": 12,
+                                        "item/er_statecode": "@outputs('GetOpportunity')?['body/er_statecode']",
+                                        "item/er_teamcode": "@outputs('GetOpportunity')?['body/er_teamcode']"
+                                      },
+                                      "authentication": "@parameters('$authentication')"
+                                    }
+                                  },
+                                  "List_Case_Installation_BPF_5": {
+                                    "runAfter": {
+                                      "Create_Case_Installation_4": [
+                                        "Succeeded"
+                                      ]
+                                    },
+                                    "metadata": {
+                                      "operationMetadataId": "27ad3ac0-de51-4c2c-8fa1-7cc16d3f06a8"
+                                    },
+                                    "type": "OpenApiConnection",
+                                    "inputs": {
+                                      "host": {
+                                        "connectionName": "shared_commondataserviceforapps_1",
+                                        "operationId": "ListRecords",
+                                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                      },
+                                      "parameters": {
+                                        "entityName": "er_casecaseinstallations",
+                                        "$top": 1
+                                      },
+                                      "authentication": "@parameters('$authentication')"
+                                    }
+                                  },
+                                  "Apply_to_each_6": {
+                                    "foreach": "@outputs('List_Case_Installation_BPF_5')?['body/value']",
+                                    "actions": {
+                                      "Perform_an_unbound_action_9": {
+                                        "runAfter": {},
+                                        "metadata": {
+                                          "operationMetadataId": "97e6eae0-3e4e-4dc9-941a-78085db9993b"
+                                        },
+                                        "type": "OpenApiConnection",
+                                        "inputs": {
+                                          "host": {
+                                            "connectionName": "shared_commondataserviceforapps_1",
+                                            "operationId": "PerformUnboundAction",
+                                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                          },
+                                          "parameters": {
+                                            "actionName": "SetProcess",
+                                            "item/Target": "incidents(@{outputs('Create_Case_Installation_4')?['body/incidentid']})",
+                                            "item/NewProcess": "workflows(@{items('Apply_to_each_6')?['_processid_value']})"
+                                          },
+                                          "authentication": "@parameters('$authentication')"
+                                        }
+                                      }
+                                    },
+                                    "runAfter": {
+                                      "List_Case_Installation_BPF_5": [
+                                        "Succeeded"
+                                      ]
+                                    },
+                                    "metadata": {
+                                      "operationMetadataId": "503dad9c-028f-4542-adf7-b93e11d1daa2"
+                                    },
+                                    "type": "Foreach"
+                                  },
+                                  "Update_Quote_8": {
+                                    "runAfter": {
+                                      "Apply_to_each_6": [
+                                        "Succeeded"
+                                      ]
+                                    },
+                                    "metadata": {
+                                      "operationMetadataId": "51a4e401-404e-49f9-bc27-508306d7d80d"
+                                    },
+                                    "type": "OpenApiConnection",
+                                    "inputs": {
+                                      "host": {
+                                        "connectionName": "shared_commondataserviceforapps_1",
+                                        "operationId": "UpdateOnlyRecord",
+                                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                      },
+                                      "parameters": {
+                                        "entityName": "quotes",
+                                        "recordId": "@triggerOutputs()?['body/quoteid']",
+                                        "item/er_isinstallcreated": true,
+                                        "item/er_InstallationCaseId@odata.bind": "/incidents(@{outputs('Create_Case_Installation_4')?['body/incidentid']})"
+                                      },
+                                      "authentication": "@parameters('$authentication')"
+                                    }
+                                  }
+                                }
+                              },
+                              "expression": {
+                                "not": {
+                                  "equals": [
+                                    "@outputs('GetOpportunity')?['body/_er_association_value']",
+                                    "@null"
+                                  ]
+                                }
+                              },
+                              "metadata": {
+                                "operationMetadataId": "b797f63d-8a19-4bc6-9fbe-e18012dcdaea"
+                              },
+                              "type": "If"
+                            }
+                          }
+                        },
+                        "expression": {
+                          "not": {
+                            "equals": [
+                              "@outputs('GetOpportunity')?['body/_er_primaryassociation_value']",
+                              "@null"
+                            ]
+                          }
+                        },
+                        "metadata": {
+                          "operationMetadataId": "7ff045b9-2588-4dee-bf9a-e2b06c327d1c"
+                        },
+                        "type": "If"
+                      }
+                    }
+                  },
+                  "expression": {
+                    "not": {
+                      "equals": [
+                        "@outputs('Get_Account_Executive')?['body/_er_accountmanagerid_value']",
+                        "@null"
+                      ]
+                    }
+                  },
+                  "metadata": {
+                    "operationMetadataId": "43ad01da-1e1b-44f6-b1a1-04cad22a9e4e"
+                  },
+                  "type": "If"
+                }
+              },
+              "runAfter": {
+                "Get_Account_Executive": [
+                  "Succeeded"
+                ]
+              },
+              "else": {
+                "actions": {
+                  "Condition_check_Opportunity_Type_is_Employer_Group": {
+                    "actions": {
+                      "Condition_check_Primary_Association_contains_data": {
+                        "actions": {
+                          "Create_Case_Installation_2": {
+                            "runAfter": {},
+                            "metadata": {
+                              "operationMetadataId": "42e130d3-1840-4b48-8813-c3a3dc0386c5"
+                            },
+                            "type": "OpenApiConnection",
+                            "inputs": {
+                              "host": {
+                                "connectionName": "shared_commondataserviceforapps_1",
+                                "operationId": "CreateRecord",
+                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                              },
+                              "parameters": {
+                                "entityName": "incidents",
+                                "item/title": "Installation: @{triggerOutputs()?['body/name']}",
+                                "item/subjectid@odata.bind": "/subjects(@{parameters('envVarSubject_CaseInstallation (er_envVarSubject_CaseInstallation)')})",
+                                "item/er_branchcode": "@triggerOutputs()?['body/er_divisioncode']",
+                                "item/er_AgencyId@odata.bind": "@if(empty(triggerOutputs()?['body/_er_agencyaccountid_value']), null, outputs('Agency'))",
+                                "item/er_AgentId@odata.bind": "@if(empty(triggerOutputs()?['body/_er_primaryagentid_value']), null, outputs('Quote-Agent'))",
+                                "item/er_Associationid@odata.bind": "accounts(@{outputs('GetOpportunity')?['body/_er_primaryassociation_value']})",
+                                "item/er_CoBrokerid@odata.bind": "@if(empty(outputs('GetOpportunity')?['body/_er_cobroker_value']),null,outputs('Opportunity-cobroker'))",
+                                "item/customerid_account@odata.bind": "@if(empty(triggerOutputs()?['body/_er_agencyaccountid_value']), null, outputs('Agency'))",
+                                "item/er_CustomerContactid@odata.bind": "@if(empty(outputs('GetOpportunity')?['body/_parentcontactid_value']), null, outputs('Opportunity_-_Customer_Contact'))",
+                                "item/er_OfficeId@odata.bind": "@if(equals(outputs('GetOpportunity')?['body/_er_officeid_value@Microsoft.Dynamics.CRM.lookuplogicalname'], 'er_office'), outputs('Opportunity-Office'), null)",
+                                "item/er_GroupIndividualid@odata.bind": "@if(empty(triggerOutputs()?['body/_customerid_value']), null, outputs('Quote-PotentialCustomer'))",
+                                "item/er_insurancecarrierid@odata.bind": "@if(empty(triggerOutputs()?['body/_er_carrierid_value']), null, outputs('Quote-Carrier'))",
+                                "item/ownerid@odata.bind": "systemusers(@{outputs('Get_Potential_Customer')?['body/_ownerid_value']})",
+                                "item/er_state@odata.bind": "@if(empty(triggerOutputs()?['body/_er_stateid_value']), null, outputs('Quote-State'))",
+                                "item/er_AccountExecutiveId@odata.bind": "@if(equals(outputs('GetOpportunity')?['body/_ownerid_value@Microsoft.Dynamics.CRM.lookuplogicalname'], 'systemuser'), outputs('Opportunity-AE'), null)",
+                                "item/er_requestedeffectivedate": "@triggerOutputs()?['body/er_effectivedate']",
+                                "item/er_eligiblelives": "@triggerOutputs()?['body/er_quotedlives']",
+                                "item/er_fundingtypecode": "@triggerOutputs()?['body/er_fundingquotedcode']",
+                                "item/er_groupsizecode": "@outputs('GetOpportunity')?['body/er_marketsegmentsizecode']",
+                                "item/er_quotetypecode": "@triggerOutputs()?['body/er_quotetypecode']",
+                                "item/er_linesofcoveragecode": "@triggerOutputs()?['body/er_linesofcoveragesoldcode']",
+                                "item/er_OriginatingOpportunityId@odata.bind": "@if(empty(triggerOutputs()?['body/_opportunityid_value']), null, outputs('Quote-Opportunity'))",
+                                "item/er_OriginatingQuoteId@odata.bind": "/quotes(@{triggerOutputs()?['body/quoteid']})",
+                                "item/er_policylength": 12,
+                                "item/er_statecode": "@outputs('GetOpportunity')?['body/er_statecode']",
+                                "item/er_teamcode": "@outputs('GetOpportunity')?['body/er_teamcode']"
+                              },
+                              "authentication": "@parameters('$authentication')"
+                            }
+                          },
+                          "List_Case_Installation_BPF_6": {
+                            "runAfter": {
+                              "Create_Case_Installation_2": [
+                                "Succeeded"
+                              ]
+                            },
+                            "metadata": {
+                              "operationMetadataId": "d70ad580-3583-4d2b-93dc-58e877268fdf"
+                            },
+                            "type": "OpenApiConnection",
+                            "inputs": {
+                              "host": {
+                                "connectionName": "shared_commondataserviceforapps_1",
+                                "operationId": "ListRecords",
+                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                              },
+                              "parameters": {
+                                "entityName": "er_casecaseinstallations",
+                                "$top": 1
+                              },
+                              "authentication": "@parameters('$authentication')"
+                            }
+                          },
+                          "Apply_to_each_5": {
+                            "foreach": "@outputs('List_Case_Installation_BPF_6')?['body/value']",
+                            "actions": {
+                              "Perform_an_unbound_action_10": {
+                                "runAfter": {},
+                                "metadata": {
+                                  "operationMetadataId": "ce36d63b-a04e-405d-8379-fb0704954b44"
+                                },
+                                "type": "OpenApiConnection",
+                                "inputs": {
+                                  "host": {
+                                    "connectionName": "shared_commondataserviceforapps_1",
+                                    "operationId": "PerformUnboundAction",
+                                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                  },
+                                  "parameters": {
+                                    "actionName": "SetProcess",
+                                    "item/Target": "incidents(@{outputs('Create_Case_Installation_2')?['body/incidentid']})",
+                                    "item/NewProcess": "workflows(@{items('Apply_to_each_5')?['_processid_value']})"
+                                  },
+                                  "authentication": "@parameters('$authentication')"
+                                }
+                              }
+                            },
+                            "runAfter": {
+                              "List_Case_Installation_BPF_6": [
+                                "Succeeded"
+                              ]
+                            },
+                            "metadata": {
+                              "operationMetadataId": "ac16bffe-7abe-435b-b965-b7e8387b312b"
+                            },
+                            "type": "Foreach"
+                          },
+                          "Update_Quote_4": {
+                            "runAfter": {
+                              "Apply_to_each_5": [
+                                "Succeeded"
+                              ]
+                            },
+                            "metadata": {
+                              "operationMetadataId": "51a4e401-404e-49f9-bc27-508306d7d80d"
+                            },
+                            "type": "OpenApiConnection",
+                            "inputs": {
+                              "host": {
+                                "connectionName": "shared_commondataserviceforapps_1",
+                                "operationId": "UpdateOnlyRecord",
+                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                              },
+                              "parameters": {
+                                "entityName": "quotes",
+                                "recordId": "@triggerOutputs()?['body/quoteid']",
+                                "item/er_isinstallcreated": true,
+                                "item/er_InstallationCaseId@odata.bind": "/incidents(@{outputs('Create_Case_Installation_2')?['body/incidentid']})"
+                              },
+                              "authentication": "@parameters('$authentication')"
+                            }
+                          }
+                        },
+                        "runAfter": {},
+                        "else": {
+                          "actions": {
+                            "Condition_10": {
+                              "actions": {
+                                "Create_Case_Installation_5": {
+                                  "runAfter": {},
+                                  "metadata": {
+                                    "operationMetadataId": "42e130d3-1840-4b48-8813-c3a3dc0386c5"
+                                  },
+                                  "type": "OpenApiConnection",
+                                  "inputs": {
+                                    "host": {
+                                      "connectionName": "shared_commondataserviceforapps_1",
+                                      "operationId": "CreateRecord",
+                                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                    },
+                                    "parameters": {
+                                      "entityName": "incidents",
+                                      "item/title": "Installation: @{triggerOutputs()?['body/name']}",
+                                      "item/subjectid@odata.bind": "/subjects(@{parameters('envVarSubject_CaseInstallation (er_envVarSubject_CaseInstallation)')})",
+                                      "item/er_branchcode": "@triggerOutputs()?['body/er_divisioncode']",
+                                      "item/er_AgencyId@odata.bind": "@if(empty(triggerOutputs()?['body/_er_agencyaccountid_value']), null, outputs('Agency'))",
+                                      "item/er_AgentId@odata.bind": "@if(empty(triggerOutputs()?['body/_er_primaryagentid_value']), null, outputs('Quote-Agent'))",
+                                      "item/er_Associationid@odata.bind": "accounts(@{outputs('GetOpportunity')?['body/_er_association_value']})",
+                                      "item/er_CoBrokerid@odata.bind": "@if(empty(outputs('GetOpportunity')?['body/_er_cobroker_value']),null,outputs('Opportunity-cobroker'))",
+                                      "item/customerid_account@odata.bind": "@if(empty(triggerOutputs()?['body/_er_agencyaccountid_value']), null, outputs('Agency'))",
+                                      "item/er_CustomerContactid@odata.bind": "@if(empty(outputs('GetOpportunity')?['body/_parentcontactid_value']), null, outputs('Opportunity_-_Customer_Contact'))",
+                                      "item/er_GroupIndividualid@odata.bind": "@if(empty(triggerOutputs()?['body/_customerid_value']), null, outputs('Quote-PotentialCustomer'))",
+                                      "item/er_insurancecarrierid@odata.bind": "@if(empty(triggerOutputs()?['body/_er_carrierid_value']), null, outputs('Quote-Carrier'))",
+                                      "item/ownerid@odata.bind": "systemusers(@{outputs('Get_Potential_Customer')?['body/_ownerid_value']})",
+                                      "item/er_state@odata.bind": "@if(empty(triggerOutputs()?['body/_er_stateid_value']), null, outputs('Quote-State'))",
+                                      "item/er_AccountExecutiveId@odata.bind": "@if(equals(outputs('GetOpportunity')?['body/_ownerid_value@Microsoft.Dynamics.CRM.lookuplogicalname'], 'systemuser'), outputs('Opportunity-AE'), null)",
+                                      "item/er_BenefitServiceTeam@odata.bind": "er_benefitsserviceteams(@{outputs('GetOpportunity')?['body/_er_benefitsserviceteamid_value']})",
+                                      "item/er_BenefitServiceTeamManager@odata.bind": "systemusers(@{outputs('Get_Potential_Customer')?['body/_er_benefitserviceteammanager_value']})",
+                                      "item/er_requestedeffectivedate": "@triggerOutputs()?['body/er_effectivedate']",
+                                      "item/er_eligiblelives": "@triggerOutputs()?['body/er_quotedlives']",
+                                      "item/er_fundingtypecode": "@triggerOutputs()?['body/er_fundingquotedcode']",
+                                      "item/er_groupsizecode": "@outputs('GetOpportunity')?['body/er_marketsegmentsizecode']",
+                                      "item/er_quotetypecode": "@triggerOutputs()?['body/er_quotetypecode']",
+                                      "item/er_linesofcoveragecode": "@triggerOutputs()?['body/er_linesofcoveragesoldcode']",
+                                      "item/er_OriginatingOpportunityId@odata.bind": "@if(empty(triggerOutputs()?['body/_opportunityid_value']), null, outputs('Quote-Opportunity'))",
+                                      "item/er_OriginatingQuoteId@odata.bind": "/quotes(@{triggerOutputs()?['body/quoteid']})",
+                                      "item/er_policylength": 12,
+                                      "item/er_statecode": "@outputs('GetOpportunity')?['body/er_statecode']",
+                                      "item/er_teamcode": "@outputs('GetOpportunity')?['body/er_teamcode']"
+                                    },
+                                    "authentication": "@parameters('$authentication')"
+                                  }
+                                },
+                                "List_Case_Installation_BPF_7": {
+                                  "runAfter": {
+                                    "Create_Case_Installation_5": [
+                                      "Succeeded"
+                                    ]
+                                  },
+                                  "metadata": {
+                                    "operationMetadataId": "ecb3c4cd-3777-4255-907e-a42f987df2bc"
+                                  },
+                                  "type": "OpenApiConnection",
+                                  "inputs": {
+                                    "host": {
+                                      "connectionName": "shared_commondataserviceforapps_1",
+                                      "operationId": "ListRecords",
+                                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                    },
+                                    "parameters": {
+                                      "entityName": "er_casecaseinstallations",
+                                      "$top": 1
+                                    },
+                                    "authentication": "@parameters('$authentication')"
+                                  }
+                                },
+                                "Apply_to_each_11": {
+                                  "foreach": "@outputs('List_Case_Installation_BPF_7')?['body/value']",
+                                  "actions": {
+                                    "Perform_an_unbound_action_11": {
+                                      "runAfter": {},
+                                      "metadata": {
+                                        "operationMetadataId": "0c9aef54-cae2-45d1-8b89-00ac251c0e7c"
+                                      },
+                                      "type": "OpenApiConnection",
+                                      "inputs": {
+                                        "host": {
+                                          "connectionName": "shared_commondataserviceforapps_1",
+                                          "operationId": "PerformUnboundAction",
+                                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                        },
+                                        "parameters": {
+                                          "actionName": "SetProcess",
+                                          "item/Target": "incidents(@{outputs('Create_Case_Installation_5')?['body/incidentid']})",
+                                          "item/NewProcess": "workflows(@{items('Apply_to_each_11')?['_processid_value']})"
+                                        },
+                                        "authentication": "@parameters('$authentication')"
+                                      }
+                                    }
+                                  },
+                                  "runAfter": {
+                                    "List_Case_Installation_BPF_7": [
+                                      "Succeeded"
+                                    ]
+                                  },
+                                  "metadata": {
+                                    "operationMetadataId": "9c6cd3cb-8222-4c72-be72-22447bfec83f"
+                                  },
+                                  "type": "Foreach"
+                                },
+                                "Update_Quote_9": {
+                                  "runAfter": {
+                                    "Apply_to_each_11": [
+                                      "Succeeded"
+                                    ]
+                                  },
+                                  "metadata": {
+                                    "operationMetadataId": "51a4e401-404e-49f9-bc27-508306d7d80d"
+                                  },
+                                  "type": "OpenApiConnection",
+                                  "inputs": {
+                                    "host": {
+                                      "connectionName": "shared_commondataserviceforapps_1",
+                                      "operationId": "UpdateOnlyRecord",
+                                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                    },
+                                    "parameters": {
+                                      "entityName": "quotes",
+                                      "recordId": "@triggerOutputs()?['body/quoteid']",
+                                      "item/er_isinstallcreated": true,
+                                      "item/er_InstallationCaseId@odata.bind": "/incidents(@{outputs('Create_Case_Installation_5')?['body/incidentid']})"
+                                    },
+                                    "authentication": "@parameters('$authentication')"
+                                  }
+                                }
+                              },
+                              "runAfter": {},
+                              "else": {
+                                "actions": {
+                                  "Create_Case_Installation_6": {
+                                    "runAfter": {},
+                                    "metadata": {
+                                      "operationMetadataId": "42e130d3-1840-4b48-8813-c3a3dc0386c5"
+                                    },
+                                    "type": "OpenApiConnection",
+                                    "inputs": {
+                                      "host": {
+                                        "connectionName": "shared_commondataserviceforapps_1",
+                                        "operationId": "CreateRecord",
+                                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                      },
+                                      "parameters": {
+                                        "entityName": "incidents",
+                                        "item/title": "Installation: @{triggerOutputs()?['body/name']}",
+                                        "item/subjectid@odata.bind": "/subjects(@{parameters('envVarSubject_CaseInstallation (er_envVarSubject_CaseInstallation)')})",
+                                        "item/er_branchcode": "@triggerOutputs()?['body/er_divisioncode']",
+                                        "item/er_AgencyId@odata.bind": "@if(empty(triggerOutputs()?['body/_er_agencyaccountid_value']), null, outputs('Agency'))",
+                                        "item/er_AgentId@odata.bind": "@if(empty(triggerOutputs()?['body/_er_primaryagentid_value']), null, outputs('Quote-Agent'))",
+                                        "item/er_CoBrokerid@odata.bind": "  @{if(empty(outputs('GetOpportunity')?['body/_er_cobroker_value']),null,outputs('Opportunity-cobroker'))}",
+                                        "item/customerid_account@odata.bind": "@if(empty(triggerOutputs()?['body/_er_agencyaccountid_value']), null, outputs('Agency'))",
+                                        "item/er_CustomerContactid@odata.bind": "@if(empty(outputs('GetOpportunity')?['body/_parentcontactid_value']), null, outputs('Opportunity_-_Customer_Contact'))",
+                                        "item/er_OfficeId@odata.bind": "@if(equals(outputs('GetOpportunity')?['body/_er_officeid_value@Microsoft.Dynamics.CRM.lookuplogicalname'], 'er_office'), outputs('Opportunity-Office'), null)",
+                                        "item/er_GroupIndividualid@odata.bind": "@if(empty(triggerOutputs()?['body/_customerid_value']), null, outputs('Quote-PotentialCustomer'))",
+                                        "item/er_insurancecarrierid@odata.bind": "@if(empty(triggerOutputs()?['body/_er_carrierid_value']), null, outputs('Quote-Carrier'))",
+                                        "item/ownerid@odata.bind": "systemusers(@{outputs('Get_Potential_Customer')?['body/_ownerid_value']})",
+                                        "item/er_state@odata.bind": "@if(empty(triggerOutputs()?['body/_er_stateid_value']), null, outputs('Quote-State'))",
+                                        "item/er_AccountExecutiveId@odata.bind": "@if(equals(outputs('GetOpportunity')?['body/_ownerid_value@Microsoft.Dynamics.CRM.lookuplogicalname'], 'systemuser'), outputs('Opportunity-AE'), null)",
+                                        "item/er_BenefitServiceTeam@odata.bind": "er_benefitsserviceteams(@{outputs('Get_Potential_Customer')?['body/_er_benefitsserviceteamid_value']})",
+                                        "item/er_BenefitServiceTeamManager@odata.bind": "systemusers(@{outputs('GetOpportunity')?['body/_er_benefitserviceteammanager_value']})",
+                                        "item/er_requestedeffectivedate": "@triggerOutputs()?['body/er_effectivedate']",
+                                        "item/er_eligiblelives": "@triggerOutputs()?['body/er_quotedlives']",
+                                        "item/er_fundingtypecode": "@triggerOutputs()?['body/er_fundingquotedcode']",
+                                        "item/er_groupsizecode": "@outputs('GetOpportunity')?['body/er_marketsegmentsizecode']",
+                                        "item/er_quotetypecode": "@triggerOutputs()?['body/er_quotetypecode']",
+                                        "item/er_linesofcoveragecode": "@triggerOutputs()?['body/er_linesofcoveragesoldcode']",
+                                        "item/er_OriginatingOpportunityId@odata.bind": "@if(empty(triggerOutputs()?['body/_opportunityid_value']), null, outputs('Quote-Opportunity'))",
+                                        "item/er_OriginatingQuoteId@odata.bind": "/quotes(@{triggerOutputs()?['body/quoteid']})",
+                                        "item/er_policylength": 12,
+                                        "item/er_statecode": "@outputs('GetOpportunity')?['body/er_statecode']",
+                                        "item/er_teamcode": "@outputs('GetOpportunity')?['body/er_teamcode']"
+                                      },
+                                      "authentication": "@parameters('$authentication')"
+                                    }
+                                  },
+                                  "List_Case_Installation_BPF_8": {
+                                    "runAfter": {
+                                      "Create_Case_Installation_6": [
+                                        "Succeeded"
+                                      ]
+                                    },
+                                    "metadata": {
+                                      "operationMetadataId": "580035e9-130f-43f3-b2bc-c834ca301dc9"
+                                    },
+                                    "type": "OpenApiConnection",
+                                    "inputs": {
+                                      "host": {
+                                        "connectionName": "shared_commondataserviceforapps_1",
+                                        "operationId": "ListRecords",
+                                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                      },
+                                      "parameters": {
+                                        "entityName": "er_casecaseinstallations",
+                                        "$top": 1
+                                      },
+                                      "authentication": "@parameters('$authentication')"
+                                    }
+                                  },
+                                  "Apply_to_each_12": {
+                                    "foreach": "@outputs('List_Case_Installation_BPF_8')?['body/value']",
+                                    "actions": {
+                                      "Perform_an_unbound_action_12": {
+                                        "runAfter": {},
+                                        "metadata": {
+                                          "operationMetadataId": "762eeaee-2b20-4158-a8a0-fb8a95915169"
+                                        },
+                                        "type": "OpenApiConnection",
+                                        "inputs": {
+                                          "host": {
+                                            "connectionName": "shared_commondataserviceforapps_1",
+                                            "operationId": "PerformUnboundAction",
+                                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                          },
+                                          "parameters": {
+                                            "actionName": "SetProcess",
+                                            "item/Target": "incidents(@{outputs('Create_Case_Installation_6')?['body/incidentid']})",
+                                            "item/NewProcess": "workflows(@{items('Apply_to_each_12')?['_processid_value']})"
+                                          },
+                                          "authentication": "@parameters('$authentication')"
+                                        }
+                                      }
+                                    },
+                                    "runAfter": {
+                                      "List_Case_Installation_BPF_8": [
+                                        "Succeeded"
+                                      ]
+                                    },
+                                    "metadata": {
+                                      "operationMetadataId": "0eea482c-3b00-48a9-9581-b5c4d3856786"
+                                    },
+                                    "type": "Foreach"
+                                  },
+                                  "Update_Quote_10": {
+                                    "runAfter": {
+                                      "Apply_to_each_12": [
+                                        "Succeeded"
+                                      ]
+                                    },
+                                    "metadata": {
+                                      "operationMetadataId": "51a4e401-404e-49f9-bc27-508306d7d80d"
+                                    },
+                                    "type": "OpenApiConnection",
+                                    "inputs": {
+                                      "host": {
+                                        "connectionName": "shared_commondataserviceforapps_1",
+                                        "operationId": "UpdateOnlyRecord",
+                                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                      },
+                                      "parameters": {
+                                        "entityName": "quotes",
+                                        "recordId": "@triggerOutputs()?['body/quoteid']",
+                                        "item/er_isinstallcreated": true,
+                                        "item/er_InstallationCaseId@odata.bind": "/incidents(@{outputs('Create_Case_Installation_6')?['body/incidentid']})"
+                                      },
+                                      "authentication": "@parameters('$authentication')"
+                                    }
+                                  }
+                                }
+                              },
+                              "expression": {
+                                "not": {
+                                  "equals": [
+                                    "@outputs('GetOpportunity')?['body/_er_association_value']",
+                                    "@null"
+                                  ]
+                                }
+                              },
+                              "metadata": {
+                                "operationMetadataId": "9828b288-dc3c-440f-ac22-74307b2e3c01"
+                              },
+                              "type": "If"
+                            }
+                          }
+                        },
+                        "expression": {
+                          "not": {
+                            "equals": [
+                              "@outputs('GetOpportunity')?['body/_er_primaryassociation_value']",
+                              "@null"
+                            ]
+                          }
+                        },
+                        "metadata": {
+                          "operationMetadataId": "c3b86f9a-30ff-4261-814a-31426b6cf133"
+                        },
+                        "type": "If"
+                      }
+                    },
+                    "runAfter": {},
+                    "expression": {
+                      "equals": [
+                        "@outputs('GetOpportunity')?['body/hsl_opportunitytypecode']",
+                        122210001
+                      ]
+                    },
+                    "metadata": {
+                      "operationMetadataId": "1302f2e9-ea44-4925-9000-e4cc4a5621bf"
+                    },
+                    "type": "If"
+                  }
+                }
+              },
+              "expression": {
+                "or": [
+                  {
+                    "equals": [
+                      "@outputs('GetOpportunity')?['body/hsl_opportunitytypecode']",
+                      122210003
+                    ]
+                  },
+                  {
+                    "equals": [
+                      "@outputs('GetOpportunity')?['body/hsl_opportunitytypecode']",
+                      122210004
+                    ]
+                  }
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "ac74c3d0-f349-4209-b9e2-f111be91d8f1"
+              },
+              "type": "If"
+            }
+          },
+          "runAfter": {
+            "Get_Potential_Customer": [
+              "Succeeded"
+            ]
+          },
+          "else": {
+            "actions": {
+              "Condition_11": {
+                "actions": {
+                  "Create_Installation_Case_2": {
+                    "runAfter": {},
+                    "metadata": {
+                      "operationMetadataId": "5c1f478a-fa21-45b6-80f7-a2ef7c242c83"
+                    },
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "host": {
+                        "connectionName": "shared_commondataserviceforapps_1",
+                        "operationId": "CreateRecord",
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                      },
+                      "parameters": {
+                        "entityName": "incidents",
+                        "item/title": "Installation: @{triggerOutputs()?['body/name']}",
+                        "item/subjectid@odata.bind": "/subjects(@{parameters('envVarSubject_CaseInstallation (er_envVarSubject_CaseInstallation)')})",
+                        "item/er_branchcode": "@triggerOutputs()?['body/er_divisioncode']",
+                        "item/er_AgencyId@odata.bind": "@if(empty(triggerOutputs()?['body/_er_agencyaccountid_value']), null, outputs('Agency'))",
+                        "item/er_AgentId@odata.bind": "@if(empty(triggerOutputs()?['body/_er_primaryagentid_value']), null, outputs('Quote-Agent'))",
+                        "item/er_Associationid@odata.bind": "accounts(@{outputs('GetOpportunity')?['body/_er_primaryassociation_value']})",
+                        "item/er_CoBrokerid@odata.bind": "@if(empty(outputs('GetOpportunity')?['body/_er_cobroker_value']),null,outputs('Opportunity-cobroker'))",
+                        "item/customerid_account@odata.bind": "@if(empty(triggerOutputs()?['body/_er_agencyaccountid_value']), null, outputs('Agency'))",
+                        "item/er_CustomerContactid@odata.bind": "@if(empty(outputs('GetOpportunity')?['body/_parentcontactid_value']), null, outputs('Opportunity_-_Customer_Contact'))",
+                        "item/er_OfficeId@odata.bind": "@if(equals(outputs('GetOpportunity')?['body/_er_officeid_value@Microsoft.Dynamics.CRM.lookuplogicalname'], 'er_office'), outputs('Opportunity-Office'), null)",
+                        "item/er_GroupIndividualid@odata.bind": "@if(empty(triggerOutputs()?['body/_customerid_value']), null, outputs('Quote-PotentialCustomer'))",
+                        "item/er_insurancecarrierid@odata.bind": "@if(empty(triggerOutputs()?['body/_er_carrierid_value']), null, outputs('Quote-Carrier'))",
+                        "item/ownerid@odata.bind": "teams(@{parameters('envEmersonRogersServiceTeam (er_envEmersonRogersServiceTeam)')})",
+                        "item/er_state@odata.bind": "@if(empty(triggerOutputs()?['body/_er_stateid_value']), null, outputs('Quote-State'))",
+                        "item/er_AccountExecutiveId@odata.bind": "@if(equals(outputs('GetOpportunity')?['body/_ownerid_value@Microsoft.Dynamics.CRM.lookuplogicalname'], 'systemuser'), outputs('Opportunity-AE'), null)",
+                        "item/er_requestedeffectivedate": "@triggerOutputs()?['body/er_effectivedate']",
+                        "item/er_eligiblelives": "@triggerOutputs()?['body/er_quotedlives']",
+                        "item/er_fundingtypecode": "@triggerOutputs()?['body/er_fundingquotedcode']",
+                        "item/er_groupsizecode": "@outputs('GetOpportunity')?['body/er_marketsegmentsizecode']",
+                        "item/er_quotetypecode": "@triggerOutputs()?['body/er_quotetypecode']",
+                        "item/er_linesofcoveragecode": "@triggerOutputs()?['body/er_linesofcoveragesoldcode']",
+                        "item/er_OriginatingOpportunityId@odata.bind": "@if(empty(triggerOutputs()?['body/_opportunityid_value']), null, outputs('Quote-Opportunity'))",
+                        "item/er_OriginatingQuoteId@odata.bind": "/quotes(@{triggerOutputs()?['body/quoteid']})",
+                        "item/er_policylength": 12,
+                        "item/er_statecode": "@outputs('GetOpportunity')?['body/er_statecode']",
+                        "item/er_teamcode": "@outputs('GetOpportunity')?['body/er_teamcode']"
+                      },
+                      "authentication": "@parameters('$authentication')"
+                    }
+                  },
+                  "Update_Quote_2": {
+                    "runAfter": {
+                      "Create_Installation_Case_2": [
+                        "Succeeded"
+                      ]
+                    },
+                    "metadata": {
+                      "operationMetadataId": "57bb1e5a-9a3a-46bf-b6c4-f5bb05d2f2a2"
+                    },
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "host": {
+                        "connectionName": "shared_commondataserviceforapps_1",
+                        "operationId": "UpdateOnlyRecord",
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                      },
+                      "parameters": {
+                        "entityName": "quotes",
+                        "recordId": "@triggerOutputs()?['body/quoteid']",
+                        "item/er_isinstallcreated": true,
+                        "item/er_InstallationCaseId@odata.bind": "/incidents(@{outputs('Create_Installation_Case_2')?['body/incidentid']})"
+                      },
+                      "authentication": "@parameters('$authentication')"
+                    }
+                  },
+                  "List_Case_Installation_BPF_9": {
+                    "runAfter": {
+                      "Update_Quote_2": [
+                        "Succeeded"
+                      ]
+                    },
+                    "metadata": {
+                      "operationMetadataId": "d6266220-88cd-43f6-9427-edba5c671f25"
+                    },
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "host": {
+                        "connectionName": "shared_commondataserviceforapps_1",
+                        "operationId": "ListRecords",
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                      },
+                      "parameters": {
+                        "entityName": "er_casecaseinstallations",
+                        "$top": 1
+                      },
+                      "authentication": "@parameters('$authentication')"
+                    }
+                  },
+                  "Apply_to_each_4": {
+                    "foreach": "@outputs('List_Case_Installation_BPF_9')?['body/value']",
+                    "actions": {
+                      "Perform_an_unbound_action_4": {
+                        "runAfter": {},
+                        "metadata": {
+                          "operationMetadataId": "e795c955-49b4-4979-b7e6-172a087a1a03"
+                        },
+                        "type": "OpenApiConnection",
+                        "inputs": {
+                          "host": {
+                            "connectionName": "shared_commondataserviceforapps_1",
+                            "operationId": "PerformUnboundAction",
+                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                          },
+                          "parameters": {
+                            "actionName": "SetProcess",
+                            "item/Target": "incidents(@{outputs('Create_Installation_Case_2')?['body/incidentid']})",
+                            "item/NewProcess": "workflows(@{items('Apply_to_each_4')?['_processid_value']})"
+                          },
+                          "authentication": "@parameters('$authentication')"
+                        }
+                      }
+                    },
+                    "runAfter": {
+                      "List_Case_Installation_BPF_9": [
+                        "Succeeded"
+                      ]
+                    },
+                    "metadata": {
+                      "operationMetadataId": "07c3f134-a30c-44b4-9188-92f4d8af888e"
+                    },
+                    "type": "Foreach"
+                  }
+                },
+                "runAfter": {},
+                "else": {
+                  "actions": {
+                    "Condition_12": {
+                      "actions": {
+                        "Create_Installation_Case_5": {
+                          "runAfter": {},
+                          "metadata": {
+                            "operationMetadataId": "5c1f478a-fa21-45b6-80f7-a2ef7c242c83"
+                          },
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "host": {
+                              "connectionName": "shared_commondataserviceforapps_1",
+                              "operationId": "CreateRecord",
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                            },
+                            "parameters": {
+                              "entityName": "incidents",
+                              "item/title": "Installation: @{triggerOutputs()?['body/name']}",
+                              "item/subjectid@odata.bind": "/subjects(@{parameters('envVarSubject_CaseInstallation (er_envVarSubject_CaseInstallation)')})",
+                              "item/er_branchcode": "@triggerOutputs()?['body/er_divisioncode']",
+                              "item/er_AgencyId@odata.bind": "@if(empty(triggerOutputs()?['body/_er_agencyaccountid_value']), null, outputs('Agency'))",
+                              "item/er_AgentId@odata.bind": "@if(empty(triggerOutputs()?['body/_er_primaryagentid_value']), null, outputs('Quote-Agent'))",
+                              "item/er_Associationid@odata.bind": "accounts(@{outputs('GetOpportunity')?['body/_er_association_value']})",
+                              "item/er_CoBrokerid@odata.bind": "@if(empty(outputs('GetOpportunity')?['body/_er_cobroker_value']),null,outputs('Opportunity-cobroker'))",
+                              "item/customerid_account@odata.bind": "@if(empty(triggerOutputs()?['body/_er_agencyaccountid_value']), null, outputs('Agency'))",
+                              "item/er_CustomerContactid@odata.bind": "@if(empty(outputs('GetOpportunity')?['body/_parentcontactid_value']), null, outputs('Opportunity_-_Customer_Contact'))",
+                              "item/er_OfficeId@odata.bind": "@if(equals(outputs('GetOpportunity')?['body/_er_officeid_value@Microsoft.Dynamics.CRM.lookuplogicalname'], 'er_office'), outputs('Opportunity-Office'), null)",
+                              "item/er_GroupIndividualid@odata.bind": "@if(empty(triggerOutputs()?['body/_customerid_value']), null, outputs('Quote-PotentialCustomer'))",
+                              "item/er_insurancecarrierid@odata.bind": "@if(empty(triggerOutputs()?['body/_er_carrierid_value']), null, outputs('Quote-Carrier'))",
+                              "item/ownerid@odata.bind": "teams(@{parameters('envEmersonRogersServiceTeam (er_envEmersonRogersServiceTeam)')})",
+                              "item/er_state@odata.bind": "@if(empty(triggerOutputs()?['body/_er_stateid_value']), null, outputs('Quote-State'))",
+                              "item/er_AccountExecutiveId@odata.bind": "@if(equals(outputs('GetOpportunity')?['body/_ownerid_value@Microsoft.Dynamics.CRM.lookuplogicalname'], 'systemuser'), outputs('Opportunity-AE'), null)",
+                              "item/er_requestedeffectivedate": "@triggerOutputs()?['body/er_effectivedate']",
+                              "item/er_eligiblelives": "@triggerOutputs()?['body/er_quotedlives']",
+                              "item/er_fundingtypecode": "@triggerOutputs()?['body/er_fundingquotedcode']",
+                              "item/er_groupsizecode": "@outputs('GetOpportunity')?['body/er_marketsegmentsizecode']",
+                              "item/er_quotetypecode": "@triggerOutputs()?['body/er_quotetypecode']",
+                              "item/er_linesofcoveragecode": "@triggerOutputs()?['body/er_linesofcoveragesoldcode']",
+                              "item/er_OriginatingOpportunityId@odata.bind": "@if(empty(triggerOutputs()?['body/_opportunityid_value']), null, outputs('Quote-Opportunity'))",
+                              "item/er_OriginatingQuoteId@odata.bind": "/quotes(@{triggerOutputs()?['body/quoteid']})",
+                              "item/er_policylength": 12,
+                              "item/er_statecode": "@outputs('GetOpportunity')?['body/er_statecode']",
+                              "item/er_teamcode": "@outputs('GetOpportunity')?['body/er_teamcode']"
+                            },
+                            "authentication": "@parameters('$authentication')"
+                          }
+                        },
+                        "Update_Quote_11": {
+                          "runAfter": {
+                            "Create_Installation_Case_5": [
+                              "Succeeded"
+                            ]
+                          },
+                          "metadata": {
+                            "operationMetadataId": "57bb1e5a-9a3a-46bf-b6c4-f5bb05d2f2a2"
+                          },
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "host": {
+                              "connectionName": "shared_commondataserviceforapps_1",
+                              "operationId": "UpdateOnlyRecord",
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                            },
+                            "parameters": {
+                              "entityName": "quotes",
+                              "recordId": "@triggerOutputs()?['body/quoteid']",
+                              "item/er_isinstallcreated": true,
+                              "item/er_InstallationCaseId@odata.bind": "/incidents(@{outputs('Create_Installation_Case_5')?['body/incidentid']})"
+                            },
+                            "authentication": "@parameters('$authentication')"
+                          }
+                        },
+                        "List_Case_Installation_BPF_10": {
+                          "runAfter": {
+                            "Update_Quote_11": [
+                              "Succeeded"
+                            ]
+                          },
+                          "metadata": {
+                            "operationMetadataId": "68240841-ef61-4dd8-8f2b-913261625959"
+                          },
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "host": {
+                              "connectionName": "shared_commondataserviceforapps_1",
+                              "operationId": "ListRecords",
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                            },
+                            "parameters": {
+                              "entityName": "er_casecaseinstallations",
+                              "$top": 1
+                            },
+                            "authentication": "@parameters('$authentication')"
+                          }
+                        },
+                        "Apply_to_each_3": {
+                          "foreach": "@outputs('List_Case_Installation_BPF_10')?['body/value']",
+                          "actions": {
+                            "Perform_an_unbound_action_3": {
+                              "runAfter": {},
+                              "metadata": {
+                                "operationMetadataId": "a413c0bd-69a5-4ccc-91a3-ee39f1473e29"
+                              },
+                              "type": "OpenApiConnection",
+                              "inputs": {
+                                "host": {
+                                  "connectionName": "shared_commondataserviceforapps_1",
+                                  "operationId": "PerformUnboundAction",
+                                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                },
+                                "parameters": {
+                                  "actionName": "SetProcess",
+                                  "item/Target": "incidents(@{outputs('Create_Installation_Case_5')?['body/incidentid']})",
+                                  "item/NewProcess": "workflows(@{items('Apply_to_each_3')?['_processid_value']})"
+                                },
+                                "authentication": "@parameters('$authentication')"
+                              }
+                            }
+                          },
+                          "runAfter": {
+                            "List_Case_Installation_BPF_10": [
+                              "Succeeded"
+                            ]
+                          },
+                          "metadata": {
+                            "operationMetadataId": "498095ef-c88f-407a-8fe6-e3fb152f2104"
+                          },
+                          "type": "Foreach"
+                        }
+                      },
+                      "runAfter": {},
+                      "else": {
+                        "actions": {
+                          "Create_Installation_Case_6": {
+                            "runAfter": {},
+                            "metadata": {
+                              "operationMetadataId": "5c1f478a-fa21-45b6-80f7-a2ef7c242c83"
+                            },
+                            "type": "OpenApiConnection",
+                            "inputs": {
+                              "host": {
+                                "connectionName": "shared_commondataserviceforapps_1",
+                                "operationId": "CreateRecord",
+                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                              },
+                              "parameters": {
+                                "entityName": "incidents",
+                                "item/title": "Installation: @{triggerOutputs()?['body/name']}",
+                                "item/subjectid@odata.bind": "/subjects(@{parameters('envVarSubject_CaseInstallation (er_envVarSubject_CaseInstallation)')})",
+                                "item/er_branchcode": "@triggerOutputs()?['body/er_divisioncode']",
+                                "item/er_AgencyId@odata.bind": "@if(empty(triggerOutputs()?['body/_er_agencyaccountid_value']), null, outputs('Agency'))",
+                                "item/er_AgentId@odata.bind": "@if(empty(triggerOutputs()?['body/_er_primaryagentid_value']), null, outputs('Quote-Agent'))",
+                                "item/er_CoBrokerid@odata.bind": "@if(empty(outputs('GetOpportunity')?['body/_er_cobroker_value']),null,outputs('Opportunity-cobroker'))",
+                                "item/customerid_account@odata.bind": "@if(empty(triggerOutputs()?['body/_er_agencyaccountid_value']), null, outputs('Agency'))",
+                                "item/er_CustomerContactid@odata.bind": "@if(empty(outputs('GetOpportunity')?['body/_parentcontactid_value']), null, outputs('Opportunity_-_Customer_Contact'))",
+                                "item/er_OfficeId@odata.bind": "@if(equals(outputs('GetOpportunity')?['body/_er_officeid_value@Microsoft.Dynamics.CRM.lookuplogicalname'], 'er_office'), outputs('Opportunity-Office'), null)",
+                                "item/er_GroupIndividualid@odata.bind": "@if(empty(triggerOutputs()?['body/_customerid_value']), null, outputs('Quote-PotentialCustomer'))",
+                                "item/er_insurancecarrierid@odata.bind": "@if(empty(triggerOutputs()?['body/_er_carrierid_value']), null, outputs('Quote-Carrier'))",
+                                "item/ownerid@odata.bind": "teams(@{parameters('envEmersonRogersServiceTeam (er_envEmersonRogersServiceTeam)')})",
+                                "item/er_state@odata.bind": "@if(empty(triggerOutputs()?['body/_er_stateid_value']), null, outputs('Quote-State'))",
+                                "item/er_AccountExecutiveId@odata.bind": "@if(equals(outputs('GetOpportunity')?['body/_ownerid_value@Microsoft.Dynamics.CRM.lookuplogicalname'], 'systemuser'), outputs('Opportunity-AE'), null)",
+                                "item/er_requestedeffectivedate": "@triggerOutputs()?['body/er_effectivedate']",
+                                "item/er_eligiblelives": "@triggerOutputs()?['body/er_quotedlives']",
+                                "item/er_fundingtypecode": "@triggerOutputs()?['body/er_fundingquotedcode']",
+                                "item/er_groupsizecode": "@outputs('GetOpportunity')?['body/er_marketsegmentsizecode']",
+                                "item/er_quotetypecode": "@triggerOutputs()?['body/er_quotetypecode']",
+                                "item/er_linesofcoveragecode": "@triggerOutputs()?['body/er_linesofcoveragesoldcode']",
+                                "item/er_OriginatingOpportunityId@odata.bind": "@if(empty(triggerOutputs()?['body/_opportunityid_value']), null, outputs('Quote-Opportunity'))",
+                                "item/er_OriginatingQuoteId@odata.bind": "/quotes(@{triggerOutputs()?['body/quoteid']})",
+                                "item/er_policylength": 12,
+                                "item/er_statecode": "@outputs('GetOpportunity')?['body/er_statecode']",
+                                "item/er_teamcode": "@outputs('GetOpportunity')?['body/er_teamcode']"
+                              },
+                              "authentication": "@parameters('$authentication')"
+                            }
+                          },
+                          "Update_Quote_12": {
+                            "runAfter": {
+                              "Create_Installation_Case_6": [
+                                "Succeeded"
+                              ]
+                            },
+                            "metadata": {
+                              "operationMetadataId": "57bb1e5a-9a3a-46bf-b6c4-f5bb05d2f2a2"
+                            },
+                            "type": "OpenApiConnection",
+                            "inputs": {
+                              "host": {
+                                "connectionName": "shared_commondataserviceforapps_1",
+                                "operationId": "UpdateOnlyRecord",
+                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                              },
+                              "parameters": {
+                                "entityName": "quotes",
+                                "recordId": "@triggerOutputs()?['body/quoteid']",
+                                "item/er_isinstallcreated": true,
+                                "item/er_InstallationCaseId@odata.bind": "/incidents(@{outputs('Create_Installation_Case_6')?['body/incidentid']})"
+                              },
+                              "authentication": "@parameters('$authentication')"
+                            }
+                          },
+                          "List_Case_Installation_BPF_11": {
+                            "runAfter": {
+                              "Update_Quote_12": [
+                                "Succeeded"
+                              ]
+                            },
+                            "metadata": {
+                              "operationMetadataId": "0eaf5bf4-c5b3-4d84-98b4-f02e339b0425"
+                            },
+                            "type": "OpenApiConnection",
+                            "inputs": {
+                              "host": {
+                                "connectionName": "shared_commondataserviceforapps_1",
+                                "operationId": "ListRecords",
+                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                              },
+                              "parameters": {
+                                "entityName": "er_casecaseinstallations",
+                                "$top": 1
+                              },
+                              "authentication": "@parameters('$authentication')"
+                            }
+                          },
+                          "Apply_to_each_2": {
+                            "foreach": "@outputs('List_Case_Installation_BPF_11')?['body/value']",
+                            "actions": {
+                              "Perform_an_unbound_action_2": {
+                                "runAfter": {},
+                                "metadata": {
+                                  "operationMetadataId": "7e387563-8cd9-40f8-bbee-49dde47bf0f7"
+                                },
+                                "type": "OpenApiConnection",
+                                "inputs": {
+                                  "host": {
+                                    "connectionName": "shared_commondataserviceforapps_1",
+                                    "operationId": "PerformUnboundAction",
+                                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                  },
+                                  "parameters": {
+                                    "actionName": "SetProcess",
+                                    "item/Target": "incidents(@{outputs('Create_Installation_Case_6')?['body/incidentid']})",
+                                    "item/NewProcess": "workflows(@{items('Apply_to_each_2')?['_processid_value']})"
+                                  },
+                                  "authentication": "@parameters('$authentication')"
+                                }
+                              }
+                            },
+                            "runAfter": {
+                              "List_Case_Installation_BPF_11": [
+                                "Succeeded"
+                              ]
+                            },
+                            "metadata": {
+                              "operationMetadataId": "938d07d2-2227-4058-841d-cd52d3145509"
+                            },
+                            "type": "Foreach"
+                          }
+                        }
+                      },
+                      "expression": {
+                        "not": {
+                          "equals": [
+                            "@outputs('GetOpportunity')?['body/_er_association_value']",
+                            "@null"
+                          ]
+                        }
+                      },
+                      "metadata": {
+                        "operationMetadataId": "661644b4-9248-49f0-a628-00a9d5295b83"
+                      },
+                      "type": "If"
+                    }
+                  }
+                },
+                "expression": {
+                  "not": {
+                    "equals": [
+                      "@outputs('GetOpportunity')?['body/_er_primaryassociation_value']",
+                      "@null"
+                    ]
+                  }
+                },
+                "metadata": {
+                  "operationMetadataId": "106b7c44-5815-4561-b549-e70c14ea483e"
+                },
+                "type": "If"
+              }
+            }
+          },
+          "expression": {
+            "equals": [
+              "@triggerOutputs()?['body/er_divisioncode']",
+              52
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "878ffb10-7d99-4f24-a182-37d830a0920a"
+          },
+          "type": "If"
+        },
+        "Get_Potential_Customer": {
+          "runAfter": {
+            "Opportunity-Office": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "8d76ce5f-ad10-4993-9f7f-c7078a23ebec"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "GetItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "accounts",
+              "recordId": "@triggerOutputs()?['body/_customerid_value']"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Opportunity-cobroker": {
+          "runAfter": {
+            "Agency": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "0673c657-bde9-4c14-87a3-300e3f3f7a48"
+          },
+          "type": "Compose",
+          "inputs": "accounts(@{outputs('GetOpportunity')?['body/_er_cobroker_value']})"
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

@@ -1,0 +1,214 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps_1": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_commondataserviceforapps_2": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "new_sharedcommondataserviceforapps_4922d"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "On_Update_of_Policy": {
+          "metadata": {
+            "operationMetadataId": "c7258d83-4622-4c18-9d39-691961d95f1d"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "hsl_policy",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "er_addpolicyinncs",
+              "subscriptionRequest/filterexpression": "(er_addpolicyinncs eq true and er_ncsrequestid eq null and er_case_cov_id eq null)"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Check_if_Status_Reason_is_Active": {
+          "actions": {
+            "Get_User_By_Modified_By": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "5f2e5faa-900c-43f8-ac8f-bef959533515"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps_1",
+                  "operationId": "GetItem",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "systemusers",
+                  "recordId": "@triggerOutputs()?['body/_modifiedby_value']",
+                  "$select": "domainname"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Check_if_New_Policy_or_Rewrite": {
+              "actions": {
+                "Run_flow_To_Send_New_Policy_to_NCS": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "301411b3-b57b-4018-a690-3ff7c0107025"
+                  },
+                  "type": "Workflow",
+                  "inputs": {
+                    "host": {
+                      "workflowReferenceName": "b82f7b0a-e85c-f011-bec1-6045bded4dba"
+                    },
+                    "body": {
+                      "text": "@triggerOutputs()?['body/hsl_policyid']",
+                      "text_1": "@outputs('Get_User_By_Modified_By')?['body/domainname']"
+                    },
+                    "retryPolicy": {
+                      "type": "none"
+                    }
+                  }
+                }
+              },
+              "runAfter": {
+                "Get_User_By_Modified_By": [
+                  "Succeeded"
+                ]
+              },
+              "else": {
+                "actions": {
+                  "Run_flow_To_Send_Rewrite_Policy_To_NCS": {
+                    "runAfter": {},
+                    "metadata": {
+                      "operationMetadataId": "9713c114-7066-49d3-8d7f-476d33ac4185"
+                    },
+                    "type": "Workflow",
+                    "inputs": {
+                      "host": {
+                        "workflowReferenceName": "a17b6c62-157d-f011-b4cc-0022482d3fe4"
+                      },
+                      "body": {
+                        "text": "@triggerOutputs()?['body/hsl_policyid']",
+                        "text_1": "@outputs('Get_User_By_Modified_By')?['body/domainname']"
+                      },
+                      "retryPolicy": {
+                        "type": "none"
+                      }
+                    }
+                  }
+                }
+              },
+              "expression": {
+                "equals": [
+                  "@triggerOutputs()?['body/_er_previouspolicyid_value']",
+                  "@null"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "4dc2b05c-ab7e-4a43-accd-5fee5ee23080"
+              },
+              "type": "If"
+            }
+          },
+          "runAfter": {},
+          "else": {
+            "actions": {
+              "Update_Policy": {
+                "runAfter": {},
+                "metadata": {
+                  "operationMetadataId": "4a2e099e-33d4-48e4-b3df-f9387281e74a"
+                },
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "host": {
+                    "connectionName": "shared_commondataserviceforapps_2",
+                    "operationId": "UpdateOnlyRecord",
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                  },
+                  "parameters": {
+                    "entityName": "hsl_policies",
+                    "recordId": "@triggerOutputs()?['body/hsl_policyid']",
+                    "item/er_policyaddedbyid@odata.bind": "@null",
+                    "item/er_policyaddedon": "@null",
+                    "item/er_addpolicyinncs": false
+                  },
+                  "authentication": "@parameters('$authentication')"
+                }
+              },
+              "Show_notification_to_user": {
+                "runAfter": {
+                  "Update_Policy": [
+                    "Succeeded"
+                  ]
+                },
+                "metadata": {
+                  "operationMetadataId": "82bee465-4507-4a64-af25-bf99a119e2c3"
+                },
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "host": {
+                    "connectionName": "shared_commondataserviceforapps_2",
+                    "operationId": "CreateRecord",
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                  },
+                  "parameters": {
+                    "entityName": "appnotifications",
+                    "item/title": "Send Policy to NCS",
+                    "item/body": "Policy @{triggerOutputs()?['body/hsl_policynumber']} cannot be sent to NCS because the Status Reason is not Active",
+                    "item/icontype": 100000002,
+                    "item/ownerid@odata.bind": "systemusers(@{triggerOutputs()?['body/_modifiedby_value']})"
+                  },
+                  "authentication": "@parameters('$authentication')"
+                }
+              }
+            }
+          },
+          "expression": {
+            "equals": [
+              "@triggerOutputs()?['body/statuscode']",
+              1
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "a5f26523-ef40-4d6c-bd8b-9bb5c63109ff"
+          },
+          "type": "If"
+        }
+      },
+      "outputs": {}
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

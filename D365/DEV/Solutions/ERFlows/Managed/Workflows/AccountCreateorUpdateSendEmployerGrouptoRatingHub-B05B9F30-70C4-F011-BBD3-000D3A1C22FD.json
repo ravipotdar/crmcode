@@ -1,0 +1,181 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps_1": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "OnCreateUpdateEmployerGroupAccount": {
+          "metadata": {
+            "operationMetadataId": "6ffecbfb-4102-42f8-bbd3-2e95704487a5"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 4,
+              "subscriptionRequest/entityname": "account",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "address1_city,er_tinnumber,statecode,address1_postalcode,er_employergroupname,er_officeid,er_agentid,er_marketsegmentsizecode,er_externalid,address1_line1,address1_line2,address1_line3,hsl_stateid,masterid,er_doingbusinessas,telephone1,er_currentbroker,sic,er_activepolicies,er_expiredpolicies",
+              "subscriptionRequest/filterexpression": "(er_accounttypechoice eq 4 and _er_currentbroker_value ne null and _er_officeid_value ne null and (er_ratinghubmodifiedon eq null or er_ratinghubmodifiedon lt modifiedon))"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "SetBU": {
+          "runAfter": {
+            "GetAgencyBU": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "bd5cba64-cbc6-4764-b960-93f450d95f14"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "BUArray",
+                "type": "array",
+                "value": "@if(empty(outputs('GetAgencyBU')?['body/er_divisioncode']), null, split(outputs('GetAgencyBU')?['body/er_divisioncode'], ','))"
+              }
+            ]
+          }
+        },
+        "CheckIfBUIsEmersonRogers": {
+          "actions": {
+            "IsInActive": {
+              "actions": {
+                "HasRatingHubId": {
+                  "actions": {
+                    "DeactivateSendEmployerGroupToRatingHub": {
+                      "runAfter": {},
+                      "metadata": {
+                        "operationMetadataId": "e3f9a499-87ec-4490-9017-4738d4631a17"
+                      },
+                      "type": "Workflow",
+                      "inputs": {
+                        "host": {
+                          "workflowReferenceName": "12033ed4-39c5-f011-bbd3-0022482d373f"
+                        },
+                        "body": {
+                          "text": "@triggerOutputs()?['body/accountid']"
+                        }
+                      }
+                    }
+                  },
+                  "runAfter": {},
+                  "expression": {
+                    "equals": [
+                      "@empty(triggerOutputs()?['body/er_ratinghubagencyid'])",
+                      true
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "79dcce70-7f55-4900-a871-def81fce5292"
+                  },
+                  "type": "If"
+                }
+              },
+              "runAfter": {},
+              "else": {
+                "actions": {
+                  "SendEmployerGroupToRatingHub": {
+                    "runAfter": {},
+                    "metadata": {
+                      "operationMetadataId": "d37897bd-e8c1-4725-b5f2-25c2f332d27f"
+                    },
+                    "type": "Workflow",
+                    "inputs": {
+                      "host": {
+                        "workflowReferenceName": "c1a93a3a-72c4-f011-bbd3-7c1e520d719c"
+                      },
+                      "body": {
+                        "text": "@triggerOutputs()?['body/accountid']"
+                      }
+                    }
+                  }
+                }
+              },
+              "expression": {
+                "equals": [
+                  "@triggerOutputs()?['body/statecode']",
+                  1
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "44f6568c-d44b-48c3-b5ff-4f2a2c19eb12"
+              },
+              "type": "If"
+            }
+          },
+          "runAfter": {
+            "SetBU": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "equals": [
+              "@contains(variables('BUArray'), '51')",
+              true
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "add8e826-01b5-4b01-a2cc-bc72bfd0d296"
+          },
+          "type": "If"
+        },
+        "GetAgencyBU": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "bc81ed39-df9c-4492-a90f-a7408d884176"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "GetItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "accounts",
+              "recordId": "@triggerOutputs()?['body/_er_currentbroker_value']",
+              "$select": "accountid,er_divisioncode",
+              "$expand": "owningbusinessunit($select=name)"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "outputs": {}
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

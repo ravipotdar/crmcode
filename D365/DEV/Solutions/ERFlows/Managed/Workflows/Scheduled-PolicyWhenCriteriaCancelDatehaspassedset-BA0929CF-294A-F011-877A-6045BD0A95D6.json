@@ -1,0 +1,132 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "Recurrence": {
+          "recurrence": {
+            "frequency": "Day",
+            "interval": 1,
+            "timeZone": "Eastern Standard Time",
+            "startTime": "2025-06-16T04:30:00Z",
+            "schedule": {
+              "hours": [
+                "4"
+              ]
+            }
+          },
+          "evaluatedRecurrence": {
+            "frequency": "Day",
+            "interval": 1,
+            "timeZone": "Eastern Standard Time",
+            "startTime": "2025-06-16T04:30:00Z",
+            "schedule": {
+              "hours": [
+                "4"
+              ]
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "e46d3b62-8725-4634-9657-9f5456b062d7"
+          },
+          "type": "Recurrence"
+        }
+      },
+      "actions": {
+        "List_Policies": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "bc729def-aa86-496c-8f22-c4596984c0b4"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "hsl_policies",
+              "$select": "er_paymentstatuscode,er_criteriacanceldate,hsl_lineofbusinessid",
+              "$filter": "er_paymentstatuscode ne 122210003 and er_criteriacanceldate le @{utcNow()} and _hsl_lineofbusinessid_value ne null"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "List_Policies_Returns_Records": {
+          "actions": {
+            "Apply_to_each_Policy": {
+              "foreach": "@outputs('List_Policies')?['body/value']",
+              "actions": {
+                "Update_Policy_Payment_Status_=_Criteria_Cancelled": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "7960f85c-fb3f-4cf2-a109-197e990d6e87"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "UpdateOnlyRecord",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "hsl_policies",
+                      "recordId": "@items('Apply_to_each_Policy')?['hsl_policyid']",
+                      "item/er_paymentstatuscode": 122210003
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              },
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "396c8c87-7478-4fe3-b123-f48a6b0d515a"
+              },
+              "type": "Foreach"
+            }
+          },
+          "runAfter": {
+            "List_Policies": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "greater": [
+              "@length(outputs('List_Policies')?['body/value'])",
+              0
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "0170a12f-d11f-4107-a632-f290f5e47b9b"
+          },
+          "type": "If"
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

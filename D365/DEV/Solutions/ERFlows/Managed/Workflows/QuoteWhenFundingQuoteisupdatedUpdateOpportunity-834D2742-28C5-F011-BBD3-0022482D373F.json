@@ -1,0 +1,285 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps_1": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_Quote's_Fund_Quote_is_updated": {
+          "metadata": {
+            "operationMetadataId": "2f888d43-3c29-4280-ad6e-a1f19236c2e1"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 4,
+              "subscriptionRequest/entityname": "quote",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "er_fundingquotedcode"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Get_Opportunity": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "b940e200-f201-49d9-8e5b-fdf3cba31564"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "GetItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "opportunities",
+              "recordId": "@triggerOutputs()?['body/_opportunityid_value']"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Condition_2": {
+          "actions": {
+            "Update_Opportunity": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "fa18fc05-7cd7-4a18-a435-d6c7eec841fb"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps_1",
+                  "operationId": "UpdateOnlyRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "opportunities",
+                  "recordId": "@outputs('Get_Opportunity')?['body/opportunityid']",
+                  "item/er_fundingquotedcode": "@triggerOutputs()?['body/er_fundingquotedcode']"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            }
+          },
+          "runAfter": {
+            "Terminate": [
+              "Succeeded"
+            ]
+          },
+          "else": {
+            "actions": {
+              "Compose": {
+                "runAfter": {},
+                "metadata": {
+                  "operationMetadataId": "7a4ef648-f4a1-4565-8057-a4be636500b5"
+                },
+                "type": "Compose",
+                "inputs": "@split(outputs('Get_Opportunity')?['body/er_fundingquotedcode@OData.Community.Display.V1.FormattedValue'], ',')"
+              },
+              "Condition": {
+                "actions": {},
+                "runAfter": {
+                  "Compose": [
+                    "Succeeded"
+                  ]
+                },
+                "else": {
+                  "actions": {
+                    "Update_Opportunity_by_adding_new_optionset_value": {
+                      "runAfter": {},
+                      "metadata": {
+                        "operationMetadataId": "b2f78af6-add3-4ec4-802c-b5be72516d65"
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "connectionName": "shared_commondataserviceforapps_1",
+                          "operationId": "UpdateOnlyRecord",
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                        },
+                        "parameters": {
+                          "entityName": "opportunities",
+                          "recordId": "@outputs('Get_Opportunity')?['body/opportunityid']",
+                          "item/er_fundingquotedcode": "@concat(outputs('Get_opportunity')?['body/er_fundingquotedcode'], ',',triggerOutputs()?['body/er_fundingquotedcode'])\r\n\r\n"
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      }
+                    }
+                  }
+                },
+                "expression": {
+                  "contains": [
+                    "@outputs('Compose')",
+                    "@triggerOutputs()?['body/er_fundingquotedcode']"
+                  ]
+                },
+                "metadata": {
+                  "operationMetadataId": "d9519b1c-455e-41ea-a45a-ccba49e0102d"
+                },
+                "type": "If"
+              }
+            }
+          },
+          "expression": {
+            "equals": [
+              "@outputs('Get_Opportunity')?['body/er_fundingquotedcode']",
+              "@null"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "0d82f59b-f8bc-4b8e-9b5f-589ad70761f9"
+          },
+          "type": "If"
+        },
+        "Terminate": {
+          "runAfter": {
+            "UpdateOpportunity": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "3377da4c-14b5-49d2-8930-e2371c2693c1"
+          },
+          "type": "Terminate",
+          "inputs": {
+            "runStatus": "Succeeded"
+          }
+        },
+        "List_-_Quotes": {
+          "runAfter": {
+            "Get_Opportunity": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "5224d019-14f7-41e3-b629-3efe50d4a0e9"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "quotes",
+              "$filter": "er_fundingquotedcode ne null and _opportunityid_value eq @{outputs('Get_Opportunity')?['body/opportunityid']}"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Initialize_varOppFundReq": {
+          "runAfter": {
+            "List_-_Quotes": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "e0dabd2f-f0af-43b6-995b-1c0db944e950"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "varOppFundReq",
+                "type": "array"
+              }
+            ]
+          }
+        },
+        "Apply_to_each_Quote": {
+          "foreach": "@outputs('List_-_Quotes')?['body/value']",
+          "actions": {
+            "Append_to_varOppFundReq": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "5e5ed993-9347-496a-befb-adf5d9403f5d"
+              },
+              "type": "AppendToArrayVariable",
+              "inputs": {
+                "name": "varOppFundReq",
+                "value": "@items('Apply_to_each_Quote')?['er_fundingquotedcode']"
+              }
+            }
+          },
+          "runAfter": {
+            "Initialize_varOppFundReq": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "a1e55451-df16-463a-8790-2727d938c01d"
+          },
+          "type": "Foreach"
+        },
+        "RemoveDuplicates_and_convert_to_String": {
+          "runAfter": {
+            "Apply_to_each_Quote": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "b60507c1-7ebd-41f7-90bc-b12021651719"
+          },
+          "type": "Compose",
+          "inputs": "@join(union(variables('varOppFundReq'), variables('varOppFundReq')), ',')",
+          "description": "join(union(variables('varOppQuoSource'),variables('varOppQuoSource')),',')"
+        },
+        "UpdateOpportunity": {
+          "runAfter": {
+            "RemoveDuplicates_and_convert_to_String": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "b806d349-6ca7-4af8-a824-124668c7c954"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "UpdateOnlyRecord",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "opportunities",
+              "recordId": "@outputs('Get_Opportunity')?['body/opportunityid']",
+              "item/er_quotedsourcescode": "@outputs('RemoveDuplicates_and_convert_to_String')"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

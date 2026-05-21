@@ -1,0 +1,201 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{9774341b-aa04-44b8-b7fa-2ad3aadefa62}</formid>
+    <IntroducedVersion>8.2.0.0</IntroducedVersion>
+    <FormPresentation>0</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <hiddencontrols solutionaction="Removed" />
+      <tabs>
+        <tab name="general" id="{9575be08-8ebb-7761-ccdc-7e9d414c5874}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" ordinalvalue="0" solutionaction="Removed" />
+        <tab verticallayout="true" id="{f99b4d48-7aad-456e-864a-8e7d543f7495}" name="StageStep3" locklevel="0" expanded="true" visible="false" labelid="{6ae81e29-8e60-4c8b-afe9-a848566aab97}" ordinalvalue="0" solutionaction="Added">
+          <labels>
+            <label description="Suspect" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%" id="0">
+              <sections>
+                <section showbar="false" columns="1" id="{1c7586b1-7e38-7c90-6de5-ecacbd4b5a72}" name="StageStep3_section1" labelid="{bc986adb-8f26-4e26-8bd6-9487dbd10f9c}" ordinalvalue="0">
+                  <labels>
+                    <label description="Suspect" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{abe5a57d-b5e4-4394-b81d-40b37afe5c75}" showlabel="true" visible="true" labelid="{e1836756-c114-416a-a1af-01db3c5276f6}" ordinalvalue="10000">
+                        <labels>
+                          <label description="State" languagecode="1033" />
+                        </labels>
+                        <control id="lk_leadtoopportunitysalesprocess_leadid:er_state" classid="{270bd3db-d9af-4782-9025-509e298dec0a}" datafieldname="er_state" disabled="false" relationship="lk_leadtoopportunitysalesprocess_leadid" isrequired="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{f6ff45a3-45b4-45bd-be09-77eb26fc09e1}" showlabel="true" visible="true" labelid="{b7368f63-b7ad-4454-bbf5-a9ce3d474410}" ordinalvalue="10001">
+                        <labels>
+                          <label description="ER Office" languagecode="1033" />
+                        </labels>
+                        <control id="lk_leadtoopportunitysalesprocess_leadid:er_office" classid="{270bd3db-d9af-4782-9025-509e298dec0a}" datafieldname="er_office" disabled="false" relationship="lk_leadtoopportunitysalesprocess_leadid" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{25c95401-3b27-4569-900e-72bfcb990c04}" showlabel="true" visible="true" labelid="{222823a5-1b1e-4397-b1df-4095c0a0b321}" ordinalvalue="10002">
+                        <labels>
+                          <label description="Group Size" languagecode="1033" />
+                        </labels>
+                        <control id="lk_leadtoopportunitysalesprocess_leadid:numberofemployees" classid="{270bd3db-d9af-4782-9025-509e298dec0a}" datafieldname="numberofemployees" disabled="false" relationship="lk_leadtoopportunitysalesprocess_leadid" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{96051138-4391-4f70-b23a-4333e49715bf}" showlabel="true" visible="true" labelid="{228fb940-658c-4f70-8afc-f825ff3e3cec}" ordinalvalue="10003">
+                        <labels>
+                          <label description="Permission to Contact" languagecode="1033" />
+                        </labels>
+                        <control id="lk_leadtoopportunitysalesprocess_leadid:er_permissiontocontactyn" classid="{67fac785-cd58-4f9f-abb3-4b7ddc6ed5ed}" datafieldname="er_permissiontocontactyn" disabled="false" relationship="lk_leadtoopportunitysalesprocess_leadid" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{6e4338c8-272e-4790-9b26-19b658093449}" showlabel="true" visible="true" labelid="{875c6b3e-253c-4dbe-9d61-d5993500c2b1}" ordinalvalue="10004">
+                        <labels>
+                          <label description="Communication Allowed?" languagecode="1033" />
+                        </labels>
+                        <control id="lk_leadtoopportunitysalesprocess_leadid:er_communicationallowedyn" classid="{3ef39988-22bb-4f0b-bbbe-64b5a3748aee}" datafieldname="er_communicationallowedyn" disabled="false" relationship="lk_leadtoopportunitysalesprocess_leadid" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{399b53f3-eaf6-4cd7-b5ca-6e5ffd4d29b7}" showlabel="true" visible="true" labelid="{5701a643-f24b-4e61-b2e1-bbdd790b2424}" ordinalvalue="10005">
+                        <labels>
+                          <label description="Interested LOB" languagecode="1033" />
+                        </labels>
+                        <control id="lk_leadtoopportunitysalesprocess_leadid:er_interestedlobcode" classid="{533b9e00-756b-4312-95a0-dc888637ac78}" datafieldname="er_interestedlobcode" disabled="false" relationship="lk_leadtoopportunitysalesprocess_leadid" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{739abb53-7ce5-4408-865f-ad8b7efc4e80}" showlabel="true" visible="true" labelid="{3c52024c-3738-4a3b-ac70-5328bba9137f}" ordinalvalue="10006">
+                        <labels>
+                          <label description="Interested LOB Sub-Set" languagecode="1033" />
+                        </labels>
+                        <control id="lk_leadtoopportunitysalesprocess_leadid:er_interestedlobsubsetcode" classid="{3ef39988-22bb-4f0b-bbbe-64b5a3748aee}" datafieldname="er_interestedlobsubsetcode" disabled="false" relationship="lk_leadtoopportunitysalesprocess_leadid" isrequired="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab verticallayout="true" id="{80c0e320-3b88-4db6-8264-9ddc0215dfcd}" name="StageStep19" locklevel="0" expanded="true" visible="false" labelid="{ec7f4cec-d9c8-4d68-9a7c-d750d756dec2}" ordinalvalue="1" solutionaction="Added">
+          <labels>
+            <label description="Lead" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%" id="0">
+              <sections>
+                <section showbar="false" columns="1" id="{e7e47da0-676d-8daa-e693-8f85b1d85e14}" name="StageStep19_section1" labelid="{13e2f409-12db-4c4d-a852-cd0fe12b1007}" ordinalvalue="0">
+                  <labels>
+                    <label description="Lead" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{f4e798b9-e794-40c7-bbe8-2757e0c86285}" showlabel="true" visible="true" labelid="{047e8825-772a-4cb8-9490-defba4cc01ea}" ordinalvalue="10000">
+                        <labels>
+                          <label description="State" languagecode="1033" />
+                        </labels>
+                        <control id="lk_leadtoopportunitysalesprocess_leadid:er_state" classid="{270bd3db-d9af-4782-9025-509e298dec0a}" datafieldname="er_state" disabled="false" relationship="lk_leadtoopportunitysalesprocess_leadid" isrequired="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{89e4927d-c2d0-4692-bee4-0ab327eec80a}" showlabel="true" visible="true" labelid="{79d3d70a-4622-49c4-b841-08661059ae26}" ordinalvalue="10001">
+                        <labels>
+                          <label description="ER Office" languagecode="1033" />
+                        </labels>
+                        <control id="lk_leadtoopportunitysalesprocess_leadid:er_office" classid="{270bd3db-d9af-4782-9025-509e298dec0a}" datafieldname="er_office" disabled="false" relationship="lk_leadtoopportunitysalesprocess_leadid" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{d0246f31-50af-4cfc-93d1-0f1fc0c17041}" showlabel="true" visible="true" labelid="{8d8e7d12-8484-458c-b5cb-dcda2399f7bf}" ordinalvalue="10002">
+                        <labels>
+                          <label description="Group Size" languagecode="1033" />
+                        </labels>
+                        <control id="lk_leadtoopportunitysalesprocess_leadid:numberofemployees" classid="{c6d124ca-7eda-4a60-aea9-7fb8d318b68f}" datafieldname="numberofemployees" disabled="false" relationship="lk_leadtoopportunitysalesprocess_leadid" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{65debc56-7677-4f02-af23-b69837bc8122}" showlabel="true" visible="true" labelid="{913fc227-1d09-434f-9601-9b25ecb56da0}" ordinalvalue="10003">
+                        <labels>
+                          <label description="Permission to Contact" languagecode="1033" />
+                        </labels>
+                        <control id="lk_leadtoopportunitysalesprocess_leadid:er_permissiontocontactyn" classid="{67fac785-cd58-4f9f-abb3-4b7ddc6ed5ed}" datafieldname="er_permissiontocontactyn" disabled="false" relationship="lk_leadtoopportunitysalesprocess_leadid" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{25237916-30be-47aa-b8b7-765c315d755f}" showlabel="true" visible="true" labelid="{ff04a03f-700f-452a-9983-0bb6b64252b7}" ordinalvalue="10004">
+                        <labels>
+                          <label description="Communication Allowed?" languagecode="1033" />
+                        </labels>
+                        <control id="lk_leadtoopportunitysalesprocess_leadid:er_communicationallowedyn" classid="{67fac785-cd58-4f9f-abb3-4b7ddc6ed5ed}" datafieldname="er_communicationallowedyn" disabled="false" relationship="lk_leadtoopportunitysalesprocess_leadid" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{cf44bed9-4d51-4dc9-aa92-ddc76d61eae5}" showlabel="true" visible="true" labelid="{36bd04a4-5c44-4aeb-92f4-34c78ebbbe99}" ordinalvalue="10005">
+                        <labels>
+                          <label description="Interested LOB" languagecode="1033" />
+                        </labels>
+                        <control id="lk_leadtoopportunitysalesprocess_leadid:er_interestedlobcode" classid="{3ef39988-22bb-4f0b-bbbe-64b5a3748aee}" datafieldname="er_interestedlobcode" disabled="false" relationship="lk_leadtoopportunitysalesprocess_leadid" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{58034466-204b-4299-b965-7e6b1374cbe3}" showlabel="true" visible="true" labelid="{26b28b70-2a00-48ce-8b56-7fa0b31b9479}" ordinalvalue="10006">
+                        <labels>
+                          <label description="Interested LOB Sub-Set" languagecode="1033" />
+                        </labels>
+                        <control id="lk_leadtoopportunitysalesprocess_leadid:er_interestedlobsubsetcode" classid="{3ef39988-22bb-4f0b-bbbe-64b5a3748aee}" datafieldname="er_interestedlobsubsetcode" disabled="false" relationship="lk_leadtoopportunitysalesprocess_leadid" isrequired="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab verticallayout="true" id="{43dbd5d6-decd-4c64-a13a-5caac4e0de54}" name="StageStep35" locklevel="0" expanded="true" visible="false" labelid="{3f71cf23-370c-42d6-bab5-cedf8ea799fc}" ordinalvalue="2" solutionaction="Added">
+          <labels>
+            <label description="In Progress" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%" id="0">
+              <sections>
+                <section showbar="false" columns="1" id="{5daceecf-a224-26e4-3644-591d66bd4cd4}" name="StageStep35_section1" labelid="{f58f7dcf-6e17-4d6b-af82-4abcab5bcb24}" ordinalvalue="0">
+                  <labels>
+                    <label description="In Progress" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{f2428ddd-fb6e-4663-b241-cc3889c57a31}" showlabel="true" visible="true" labelid="{5d4adf4f-52fa-454a-8539-82eff0dea402}" ordinalvalue="10000">
+                        <labels>
+                          <label description="SOA Required?" languagecode="1033" />
+                        </labels>
+                        <control id="lk_leadtoopportunitysalesprocess_leadid:er_soarequiredyn" classid="{67fac785-cd58-4f9f-abb3-4b7ddc6ed5ed}" datafieldname="er_soarequiredyn" disabled="false" relationship="lk_leadtoopportunitysalesprocess_leadid" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{5a3cdf54-6849-46c5-8f3f-972d1099d3f7}" showlabel="true" visible="true" labelid="{ecd67469-caed-4d70-a1a2-18e389c7d0c9}" ordinalvalue="10001">
+                        <labels>
+                          <label description="SOA Captured?" languagecode="1033" />
+                        </labels>
+                        <control id="lk_leadtoopportunitysalesprocess_leadid:er_soacapturedyn" classid="{67fac785-cd58-4f9f-abb3-4b7ddc6ed5ed}" datafieldname="er_soacapturedyn" disabled="false" relationship="lk_leadtoopportunitysalesprocess_leadid" isrequired="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <footer id="{734bf81d-1a48-4ba9-a4c3-5f9685717765}" columns="1" celllabelposition="Left" celllabelalignment="Left" labelwidth="115" solutionaction="Removed" />
+    </form>
+    <LocalizedNames>
+      <LocalizedName description="LeadToOpportunitySalesProcesses" languagecode="1033" />
+    </LocalizedNames>
+  </systemform>
+</forms>

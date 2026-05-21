@@ -1,0 +1,72 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{1812a5bc-1c4d-f111-bec7-7ced8d1e51eb}</formid>
+    <IntroducedVersion>1.0.20260509.150923</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab id="ACBA75B7-97B6-4116-AA55-51312992B721" name="tab_1" showlabel="false" labelid="{892c43ac-d8eb-4729-b595-1642bb15e644}">
+          <labels>
+            <label description="New Tab" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section id="AD49B5BF-256F-46A8-9C75-947146172EB9" name="tab_1_column_1_section_1" columns="1" showlabel="true" showbar="false" IsUserDefined="0" labelwidth="130" labelid="{16001c30-8814-45fe-bd3f-194c187fb6f4}">
+                  <labels>
+                    <label description="New Section" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{e5257c1b-be04-4c63-a3b9-8ec6424eda7c}" locklevel="0" colspan="1" rowspan="1" labelid="{20d9521c-c0ec-4352-9ec1-d3b99bc83a93}">
+                        <labels>
+                          <label description="Applicable Medicare Part" languagecode="1033" />
+                        </labels>
+                        <control id="er_medicarepartcode" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="er_medicarepartcode" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{251edb51-3c01-4391-bd02-ce5ecdd3dfef}" locklevel="0" colspan="1" rowspan="1" labelid="{fa550008-7dd2-4c73-958d-066d54e73dfe}">
+                        <labels>
+                          <label description="Rate Amount" languagecode="1033" />
+                        </labels>
+                        <control id="er_rateamount" classid="{533B9E00-756B-4312-95A0-DC888637AC78}" datafieldname="er_rateamount" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{d18dd38e-bd5c-4ec7-8387-c1330b9b8190}" locklevel="0" colspan="1" rowspan="1" labelid="{ffeaf47f-727a-49d8-ae83-b3c483045782}">
+                        <labels>
+                          <label description="Effective Date" languagecode="1033" />
+                        </labels>
+                        <control id="er_effectivedate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="er_effectivedate" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{ae1004ad-075e-413d-b59b-084b0cf23d1a}" locklevel="0" colspan="1" rowspan="1" labelid="{c17b032d-a297-400f-8602-ea71dff58a63}">
+                        <labels>
+                          <label description="Expiration Date" languagecode="1033" />
+                        </labels>
+                        <control id="er_expirationdate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="er_expirationdate" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <DisplayConditions Order="1" FallbackForm="true">
+        <Role Id="{627090ff-40a3-4053-8790-584edc5be201}" />
+        <Role Id="{119f245c-3cc8-4b62-b31c-d1a046ced15d}" />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Medicare Rate Quick View Form" languagecode="1033" />
+    </LocalizedNames>
+  </systemform>
+</forms>

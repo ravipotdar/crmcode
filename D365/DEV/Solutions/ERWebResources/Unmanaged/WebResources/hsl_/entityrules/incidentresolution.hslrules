@@ -1,0 +1,740 @@
+{
+  "entityName": "incidentresolution",
+  "hasUnpublishedChanges": false,
+  "lastPublished": "2026-05-14T18:48:44.7517352Z",
+  "rules": [
+    {
+      "actions": [
+        {
+          "type": "ShowFormNotification",
+          "comment": null,
+          "enabled": true,
+          "id": "92e57f6d-1dcc-2941-9f86-2c2042321744",
+          "invertRule": false,
+          "level": 2,
+          "message": {
+            "type": "ConstantString",
+            "value": "The Final Decision has not been set on the Case.  Set the Final Decision then Resolve the Case."
+          }
+        },
+        {
+          "type": "ShowValidationError",
+          "attributeName": null,
+          "comment": null,
+          "deployment": 1,
+          "enabled": true,
+          "id": "61a9dbe9-879b-e840-f8af-83cacb213a7f",
+          "invertRule": false,
+          "message": {
+            "type": "ConstantString",
+            "value": "The Final Decision has not been set on the Case.  Set the Final Decision then Resolve the Case."
+          },
+          "notificationType": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "And",
+        "conditions": [
+          {
+            "type": "NullCheck",
+            "left": {
+              "type": "RelatedValue",
+              "attributeName": "er_originatingopportunityid",
+              "lookupFields": [
+                "incidentid"
+              ]
+            },
+            "notNull": true
+          },
+          {
+            "type": "NullCheck",
+            "left": {
+              "type": "RelatedValue",
+              "attributeName": "er_finaldecision",
+              "lookupFields": [
+                "incidentid"
+              ]
+            },
+            "notNull": false
+          },
+          {
+            "type": "Or",
+            "conditions": [
+              {
+                "type": "TextMatches",
+                "comparisonType": 0,
+                "invert": false,
+                "left": {
+                  "type": "RelatedValue",
+                  "attributeName": "title",
+                  "lookupFields": [
+                    "er_subjectid"
+                  ]
+                },
+                "right": {
+                  "type": "ConstantString",
+                  "value": "BOR -"
+                }
+              },
+              {
+                "type": "TextMatches",
+                "comparisonType": 0,
+                "invert": false,
+                "left": {
+                  "type": "RelatedValue",
+                  "attributeName": "title",
+                  "lookupFields": [
+                    "er_subjectid"
+                  ]
+                },
+                "right": {
+                  "type": "ConstantString",
+                  "value": "Case Installation"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "550416f3-5ac4-5549-309d-9023b7a3fe4c",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "9f50f1f6-8131-46e7-8ba1-e42403a51119"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Case Resolution | If the related Case is a Case Installation, has Originating Opportunity and Final Decision is not set then throw error",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "createdOn": "2026-05-04T19:06:49.626Z",
+        "modifiedBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "modifiedOn": "2026-05-08T00:44:12.4054367Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "AttachEvent",
+          "actions": [
+            {
+              "type": "SetValue",
+              "attribute": "er_subjectid",
+              "value": {
+                "type": "RelatedValue",
+                "attributeName": "subjectid",
+                "lookupFields": [
+                  "incidentid"
+                ]
+              }
+            }
+          ],
+          "comment": null,
+          "enabled": true,
+          "id": "0be8b629-111e-a14d-7caf-9f1859a26dbb",
+          "invertRule": false,
+          "triggers": [
+            {
+              "type": "OnLoad",
+              "alwaysExecute": false,
+              "condition": {
+                "type": "NullCheck",
+                "left": {
+                  "type": "AttributeValue",
+                  "attributeName": "er_subjectid"
+                },
+                "notNull": false
+              },
+              "loadType": 3
+            }
+          ]
+        }
+      ],
+      "alwaysExecute": true,
+      "childRules": [],
+      "comment": null,
+      "condition": null,
+      "enabled": true,
+      "id": "b9032f4b-6fb8-3c42-74bb-1f4325db34e9",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "9f50f1f6-8131-46e7-8ba1-e42403a51119"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Case Resolution | OnLoad set the Subject on the form to use for validation",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "createdOn": "2026-05-07T22:40:35.5822638Z",
+        "modifiedBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "modifiedOn": "2026-05-07T22:40:35.5822638Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "HidePicklistOptions",
+          "attribute": "resolutiontypecode",
+          "comment": null,
+          "enabled": true,
+          "id": "4fae3b20-7c22-0742-a7bc-c974de6ab94f",
+          "invertRule": false,
+          "isWhitelist": false,
+          "items": [
+            122210003,
+            122210001,
+            122210002,
+            122210004,
+            5,
+            1000
+          ],
+          "selectedOptionBehavior": 0
+        },
+        {
+          "type": "SetFieldValue",
+          "attribute": "resolutiontypecode",
+          "autoTruncate": true,
+          "comment": null,
+          "deployment": 1,
+          "enabled": true,
+          "evaluateOnExistingRecordLoad": true,
+          "evaluateOnServerWhenAlreadySet": false,
+          "filterConditions": [],
+          "hideField": false,
+          "id": "7c228522-ff11-7c4f-2db7-885f207ab406",
+          "invertRule": false,
+          "priority": 1,
+          "value": {
+            "type": "ConstantOption",
+            "optionSetAttribute": "resolutiontypecode",
+            "optionSetEntity": "incidentresolution",
+            "value": 122210009
+          },
+          "valueType": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "Or",
+        "conditions": [
+          {
+            "type": "TextMatches",
+            "comparisonType": 0,
+            "invert": false,
+            "left": {
+              "type": "RelatedValue",
+              "attributeName": "title",
+              "lookupFields": [
+                "er_subjectid"
+              ]
+            },
+            "right": {
+              "type": "ConstantString",
+              "value": "Case Installation"
+            }
+          },
+          {
+            "type": "TextMatches",
+            "comparisonType": 0,
+            "invert": false,
+            "left": {
+              "type": "RelatedValue",
+              "attributeName": "title",
+              "lookupFields": [
+                "er_subjectid"
+              ]
+            },
+            "right": {
+              "type": "ConstantString",
+              "value": "BOR -"
+            }
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "b788ce8d-3631-e548-c692-7cada25caa8d",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "9f50f1f6-8131-46e7-8ba1-e42403a51119"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Case Resolution | When Subject is Case Installation or BOR | Set Resolution Type",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "createdOn": "2026-05-07T23:40:58.197Z",
+        "modifiedBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "modifiedOn": "2026-05-14T18:47:10.0023052Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "HidePicklistOptions",
+          "attribute": "resolutiontypecode",
+          "comment": null,
+          "enabled": true,
+          "id": "0fba9ee6-a48a-0f43-1e9e-490f78e24270",
+          "invertRule": false,
+          "isWhitelist": false,
+          "items": [
+            122210001,
+            122210002
+          ],
+          "selectedOptionBehavior": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "TextMatches",
+        "comparisonType": 0,
+        "invert": true,
+        "left": {
+          "type": "RelatedValue",
+          "attributeName": "title",
+          "lookupFields": [
+            "er_subjectid"
+          ]
+        },
+        "right": {
+          "type": "ConstantString",
+          "value": "License Verification"
+        }
+      },
+      "enabled": true,
+      "id": "05e4f759-4106-a74d-89b0-48f04f00b64c",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "9f50f1f6-8131-46e7-8ba1-e42403a51119"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Case Resolution | When Subject is not License Verification | Hide Resolution Types",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "createdOn": "2026-05-08T00:12:16.539Z",
+        "modifiedBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "modifiedOn": "2026-05-08T00:19:04.7168519Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "HidePicklistOptions",
+          "attribute": "resolutiontypecode",
+          "comment": null,
+          "enabled": true,
+          "id": "b0802919-90d9-ef4e-6786-e939b0fa6f4e",
+          "invertRule": false,
+          "isWhitelist": false,
+          "items": [
+            122210004,
+            5,
+            1000,
+            122210005,
+            122210001,
+            122210002
+          ],
+          "selectedOptionBehavior": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "TextMatches",
+        "comparisonType": 0,
+        "invert": false,
+        "left": {
+          "type": "RelatedValue",
+          "attributeName": "title",
+          "lookupFields": [
+            "er_subjectid"
+          ]
+        },
+        "right": {
+          "type": "ConstantString",
+          "value": "Carrier Appointment Request"
+        }
+      },
+      "enabled": true,
+      "id": "d161886c-ae2e-b349-14a2-58dbb2194c58",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "9f50f1f6-8131-46e7-8ba1-e42403a51119"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Case Resolution | When Subject is Carrier Appointment Request | Set Resolution Type",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "createdOn": "2026-05-08T00:14:30.456Z",
+        "modifiedBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "modifiedOn": "2026-05-08T00:17:40.0460246Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "HidePicklistOptions",
+          "attribute": "resolutiontypecode",
+          "comment": null,
+          "enabled": true,
+          "id": "1bc34645-f525-f24d-b3b2-dd042cb5d472",
+          "invertRule": false,
+          "isWhitelist": false,
+          "items": [
+            122210003,
+            122210004,
+            5,
+            1000,
+            122210005,
+            122210009
+          ],
+          "selectedOptionBehavior": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "TextMatches",
+        "comparisonType": 0,
+        "invert": false,
+        "left": {
+          "type": "RelatedValue",
+          "attributeName": "title",
+          "lookupFields": [
+            "er_subjectid"
+          ]
+        },
+        "right": {
+          "type": "ConstantString",
+          "value": "License Verification"
+        }
+      },
+      "enabled": true,
+      "id": "8f9e0c13-af6a-8f40-f0a5-b26b8903fbf1",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "9f50f1f6-8131-46e7-8ba1-e42403a51119"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Case Resolution | When Subject is License Verification | Hide Resolution Types",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "createdOn": "2026-05-08T00:19:52.102Z",
+        "modifiedBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "modifiedOn": "2026-05-14T18:47:30.2573111Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "HidePicklistOptions",
+          "attribute": "resolutiontypecode",
+          "comment": null,
+          "enabled": true,
+          "id": "1194c6d6-83a0-fd40-94b2-dade66664f07",
+          "invertRule": false,
+          "isWhitelist": false,
+          "items": [
+            122210009
+          ],
+          "selectedOptionBehavior": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "And",
+        "conditions": [
+          {
+            "type": "TextMatches",
+            "comparisonType": 0,
+            "invert": true,
+            "left": {
+              "type": "RelatedValue",
+              "attributeName": "title",
+              "lookupFields": [
+                "er_subjectid"
+              ]
+            },
+            "right": {
+              "type": "ConstantString",
+              "value": "Case Installation"
+            }
+          },
+          {
+            "type": "TextMatches",
+            "comparisonType": 0,
+            "invert": true,
+            "left": {
+              "type": "RelatedValue",
+              "attributeName": "title",
+              "lookupFields": [
+                "er_subjectid"
+              ]
+            },
+            "right": {
+              "type": "ConstantString",
+              "value": "BOR -"
+            }
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "c1864830-51dc-ab43-54b7-1343da20949c",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "9f50f1f6-8131-46e7-8ba1-e42403a51119"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Case Resolution | When Subject is not Case Installation or BOR | Hide Resolution Type",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "createdOn": "2026-05-08T00:23:03.948Z",
+        "modifiedBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "modifiedOn": "2026-05-14T18:48:22.0111779Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "HidePicklistOptions",
+          "attribute": "resolutiontypecode",
+          "comment": null,
+          "enabled": true,
+          "id": "5879b8b8-371c-f94d-2191-6e164996fbb8",
+          "invertRule": false,
+          "isWhitelist": false,
+          "items": [
+            122210003
+          ],
+          "selectedOptionBehavior": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "TextMatches",
+        "comparisonType": 0,
+        "invert": true,
+        "left": {
+          "type": "RelatedValue",
+          "attributeName": "title",
+          "lookupFields": [
+            "er_subjectid"
+          ]
+        },
+        "right": {
+          "type": "ConstantString",
+          "value": "Carrier Appointment Request"
+        }
+      },
+      "enabled": true,
+      "id": "3d8629a2-0ef5-c54d-259e-52e9333fe68b",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "9f50f1f6-8131-46e7-8ba1-e42403a51119"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Case Resolution | When Subject is not Carrier Appointment Request | Hide Resolution Type",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "createdOn": "2026-05-08T00:25:23.278Z",
+        "modifiedBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "modifiedOn": "2026-05-08T00:26:41.4070009Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "ShowFormNotification",
+          "comment": null,
+          "enabled": true,
+          "id": "8d231e17-33d9-894f-099a-bb3b2853f6ce",
+          "invertRule": false,
+          "level": 2,
+          "message": {
+            "type": "ConstantString",
+            "value": "The Add Vendor Code to Comet Case Type cannot be Resolved until the Master Comet ID has been applied to the Agency account record."
+          }
+        },
+        {
+          "type": "ShowValidationError",
+          "attributeName": null,
+          "comment": null,
+          "deployment": 1,
+          "enabled": true,
+          "id": "f798aab5-1d83-b244-d3af-ce9f5c035f86",
+          "invertRule": false,
+          "message": {
+            "type": "ConstantString",
+            "value": "The Add Vendor Code to Comet Case Type cannot be Resolved until the Master Comet ID has been applied to the Agency account record."
+          },
+          "notificationType": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "And",
+        "conditions": [
+          {
+            "type": "NullCheck",
+            "left": {
+              "type": "RelatedValue",
+              "attributeName": "er_mcodeforcaseresolution",
+              "lookupFields": [
+                "incidentid"
+              ]
+            },
+            "notNull": false
+          },
+          {
+            "type": "TextMatches",
+            "comparisonType": 0,
+            "invert": false,
+            "left": {
+              "type": "RelatedValue",
+              "attributeName": "title",
+              "lookupFields": [
+                "er_subjectid"
+              ]
+            },
+            "right": {
+              "type": "ConstantString",
+              "value": "Add Vendor Code to Comet"
+            }
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "345d2021-168e-944c-de9e-1820023af8fc",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "9f50f1f6-8131-46e7-8ba1-e42403a51119"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Case Resolution | If Subject is Add Vendor Code to Comet | Verify Case has MCode for Case Resolution",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "createdOn": "2026-05-08T00:39:41.236Z",
+        "modifiedBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "modifiedOn": "2026-05-13T17:13:20.8508417Z"
+      }
+    }
+  ],
+  "rulesEnabledFormIds": [
+    "9f50f1f6-8131-46e7-8ba1-e42403a51119"
+  ],
+  "serializationFormat": 0,
+  "showClearBooleansToNull": false,
+  "variables": [],
+  "versionNumber": 6
+}

@@ -1,0 +1,263 @@
+{
+  "entityName": "er_brokerofficerelationship",
+  "hasUnpublishedChanges": false,
+  "lastPublished": "2025-08-01T09:58:01.507947Z",
+  "rules": [
+    {
+      "actions": [
+        {
+          "type": "SetRequired",
+          "comment": null,
+          "enabled": true,
+          "fieldSet": {
+            "attributes": [],
+            "errorIfNotFound": false,
+            "formData": {
+              "bfb05875-9216-44ef-97a8-ad2b141c90a1": {
+                "attributes": [
+                  "er_account",
+                  "er_contact"
+                ],
+                "controls": [],
+                "sections": [],
+                "tabs": []
+              }
+            }
+          },
+          "id": "a6fa425b-27cd-0c4a-6eae-930a4a3a3232",
+          "invertRule": false
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "Or",
+        "conditions": [
+          {
+            "type": "And",
+            "conditions": [
+              {
+                "type": "NullCheck",
+                "left": {
+                  "type": "AttributeValue",
+                  "attributeName": "er_contact"
+                },
+                "notNull": true
+              },
+              {
+                "type": "NullCheck",
+                "left": {
+                  "type": "AttributeValue",
+                  "attributeName": "er_account"
+                },
+                "notNull": true
+              }
+            ]
+          },
+          {
+            "type": "And",
+            "conditions": [
+              {
+                "type": "NullCheck",
+                "left": {
+                  "type": "AttributeValue",
+                  "attributeName": "er_contact"
+                },
+                "notNull": false
+              },
+              {
+                "type": "NullCheck",
+                "left": {
+                  "type": "AttributeValue",
+                  "attributeName": "er_account"
+                },
+                "notNull": false
+              }
+            ]
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "e806b19b-8236-7248-80a7-bcb0081b2821",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "bfb05875-9216-44ef-97a8-ad2b141c90a1"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "BOR | Set Account and Contact Mandatory",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "createdOn": "2025-08-01T09:53:09.3214307Z",
+        "modifiedBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "modifiedOn": "2025-08-01T09:53:09.3214307Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "SetRequired",
+          "comment": null,
+          "enabled": true,
+          "fieldSet": {
+            "attributes": [],
+            "errorIfNotFound": false,
+            "formData": {
+              "bfb05875-9216-44ef-97a8-ad2b141c90a1": {
+                "attributes": [
+                  "er_account"
+                ],
+                "controls": [],
+                "sections": [],
+                "tabs": []
+              }
+            }
+          },
+          "id": "4aba61c5-84e2-8c48-26ac-52fe0648a9f1",
+          "invertRule": false
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "And",
+        "conditions": [
+          {
+            "type": "NullCheck",
+            "left": {
+              "type": "AttributeValue",
+              "attributeName": "er_account"
+            },
+            "notNull": true
+          },
+          {
+            "type": "NullCheck",
+            "left": {
+              "type": "AttributeValue",
+              "attributeName": "er_contact"
+            },
+            "notNull": false
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "fcd2d08a-4be9-bc48-d785-097d29b27223",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "bfb05875-9216-44ef-97a8-ad2b141c90a1"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "BOR | Set Account Mandatory and Contact Non-Mandatory",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "createdOn": "2025-08-01T09:55:16.2670256Z",
+        "modifiedBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "modifiedOn": "2025-08-01T09:55:16.2670256Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "SetRequired",
+          "comment": null,
+          "enabled": true,
+          "fieldSet": {
+            "attributes": [],
+            "errorIfNotFound": false,
+            "formData": {
+              "bfb05875-9216-44ef-97a8-ad2b141c90a1": {
+                "attributes": [
+                  "er_contact"
+                ],
+                "controls": [],
+                "sections": [],
+                "tabs": []
+              }
+            }
+          },
+          "id": "4f0f72bb-60e8-a249-88ad-4da8663de827",
+          "invertRule": false
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "And",
+        "conditions": [
+          {
+            "type": "NullCheck",
+            "left": {
+              "type": "AttributeValue",
+              "attributeName": "er_account"
+            },
+            "notNull": false
+          },
+          {
+            "type": "NullCheck",
+            "left": {
+              "type": "AttributeValue",
+              "attributeName": "er_contact"
+            },
+            "notNull": true
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "abb706ae-66db-3045-a783-372d1f076c3e",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "bfb05875-9216-44ef-97a8-ad2b141c90a1"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "BOR | Set Account Non Mandatory and Contact Mandatory",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "createdOn": "2025-08-01T09:55:28.856Z",
+        "modifiedBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "modifiedOn": "2025-08-01T09:57:38.8802738Z"
+      }
+    }
+  ],
+  "rulesEnabledFormIds": [
+    "bfb05875-9216-44ef-97a8-ad2b141c90a1"
+  ],
+  "serializationFormat": 0,
+  "showClearBooleansToNull": false,
+  "variables": [],
+  "versionNumber": 6
+}

@@ -1,0 +1,226 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps_1": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "Contact_Relationship_is_added,_modified": {
+          "metadata": {
+            "operationMetadataId": "79d8f460-4d07-432f-9ed6-d04af85789f6"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 4,
+              "subscriptionRequest/entityname": "er_contactrelationship",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "er_parentcontactid,er_relatedcontactoruserid,er_contactrelationshiptypecode"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Initialize_varRelatedContactUser": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "7ee85304-4146-4bdf-93de-2437154881f2"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "varRelatedContactUser",
+                "type": "string",
+                "value": "@{null}"
+              }
+            ]
+          }
+        },
+        "Condition": {
+          "actions": {
+            "Related_ContactOrUser_type": {
+              "actions": {
+                "GetRelatedContact": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "67ee0a38-636d-44fd-8e3c-9678b532e629"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps_1",
+                      "operationId": "GetItem",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "contacts",
+                      "recordId": "@triggerOutputs()?['body/_er_relatedcontactoruserid_value']"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                },
+                "Set_varRelatedContactUser": {
+                  "runAfter": {
+                    "GetRelatedContact": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "dbf3c720-9f06-4276-8959-bb73b6fcf6e8"
+                  },
+                  "type": "SetVariable",
+                  "inputs": {
+                    "name": "varRelatedContactUser",
+                    "value": "@outputs('GetRelatedContact')?['body/fullname']"
+                  }
+                }
+              },
+              "runAfter": {},
+              "else": {
+                "actions": {
+                  "GetRelatedUser": {
+                    "runAfter": {},
+                    "metadata": {
+                      "operationMetadataId": "00b83df4-902e-48d0-bb15-cbc25d49eb07"
+                    },
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "host": {
+                        "connectionName": "shared_commondataserviceforapps_1",
+                        "operationId": "GetItem",
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                      },
+                      "parameters": {
+                        "entityName": "systemusers",
+                        "recordId": "@triggerOutputs()?['body/_er_relatedcontactoruserid_value']"
+                      },
+                      "authentication": "@parameters('$authentication')"
+                    }
+                  },
+                  "Set_varRelatedContactUser2": {
+                    "runAfter": {
+                      "GetRelatedUser": [
+                        "Succeeded"
+                      ]
+                    },
+                    "metadata": {
+                      "operationMetadataId": "96389634-a838-4108-804b-b0b709163b3b"
+                    },
+                    "type": "SetVariable",
+                    "inputs": {
+                      "name": "varRelatedContactUser",
+                      "value": "@outputs('GetRelatedUser')?['body/fullname']"
+                    }
+                  }
+                }
+              },
+              "expression": {
+                "equals": [
+                  "@triggerOutputs()?['body/_er_relatedcontactoruserid_type']",
+                  "contacts"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "fad08e02-51f6-4d46-b33d-dccbdff89ed7"
+              },
+              "type": "If"
+            }
+          },
+          "runAfter": {
+            "Initialize_varRelatedContactUser": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "not": {
+              "equals": [
+                "@triggerOutputs()?['body/_er_relatedcontactoruserid_value']",
+                "@null"
+              ]
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "59bae6ad-6aba-401d-a760-3b43683a79e8"
+          },
+          "type": "If"
+        },
+        "UpdateRecordName": {
+          "runAfter": {
+            "GetPrimaryContact": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "83daa1c1-4cab-4083-909b-8d9f49253e9c"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "UpdateOnlyRecord",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "er_contactrelationships",
+              "recordId": "@triggerOutputs()?['body/er_contactrelationshipid']",
+              "item/er_name": "@{outputs('GetPrimaryContact')?['body/fullname']} | @{variables('varRelatedContactUser')} | @{triggerOutputs()?['body/_er_contactrelationshiptypecode_label']}"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "GetPrimaryContact": {
+          "runAfter": {
+            "Condition": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "dc96706d-ab71-4315-886f-14874fc9eba0"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "GetItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "contacts",
+              "recordId": "@triggerOutputs()?['body/_er_parentcontactid_value']"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

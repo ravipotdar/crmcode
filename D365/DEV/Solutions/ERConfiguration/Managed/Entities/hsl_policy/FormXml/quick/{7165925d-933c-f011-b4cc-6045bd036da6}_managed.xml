@@ -1,0 +1,95 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{7165925d-933c-f011-b4cc-6045bd036da6}</formid>
+    <IntroducedVersion>1.0.20250529.79384</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab id="ACBA75B7-97B6-4116-AA55-51312992B721" name="tab_1" showlabel="false" labelid="{9aaf49ee-f52c-4fea-ab04-19e0d51e5213}">
+          <labels>
+            <label description="New Tab" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section id="AD49B5BF-256F-46A8-9C75-947146172EB9" name="tab_1_column_1_section_1" columns="1" showlabel="false" showbar="false" IsUserDefined="0" labelwidth="130" labelid="{bdcc7676-5688-454b-92e6-cde258047367}">
+                  <labels>
+                    <label description="Policy - Case" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="C0550AC7-0F44-45A4-8EF5-D2911C0689D9" labelid="{6175e3c5-b106-41c4-b86b-e1189c292999}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{b0be43e9-fae2-45b1-8de7-a590f55b9b16}" locklevel="0" colspan="1" rowspan="1" labelid="{f640779d-68f7-434c-8ff3-0add58f146bf}">
+                        <labels>
+                          <label description="Policy Number" languagecode="1033" />
+                        </labels>
+                        <control id="hsl_policynumber" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="hsl_policynumber" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{0c53300f-6b74-427f-a715-5c811c27623e}" locklevel="0" colspan="1" rowspan="1" labelid="{5434bc62-b90d-48a8-8700-f31b44c91376}">
+                        <labels>
+                          <label description="Line of Business" languagecode="1033" />
+                        </labels>
+                        <control id="hsl_lineofbusinessid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hsl_lineofbusinessid" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{accdba5c-0ae1-4cdb-a99d-e2e8a7ab5500}" locklevel="0" colspan="1" rowspan="1" labelid="{d4f562ba-3471-4025-ae14-0b96287a8cdb}">
+                        <labels>
+                          <label description="Commission Carrier" languagecode="1033" />
+                        </labels>
+                        <control id="er_commissioncarrierid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="er_commissioncarrierid" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{825f646f-06de-4cf4-a5a6-eaea6624ae2e}" locklevel="0" colspan="1" rowspan="1" labelid="{5f007927-c8aa-4204-9218-eff55e7a7b28}">
+                        <labels>
+                          <label description="Insurance Carrier" languagecode="1033" />
+                        </labels>
+                        <control id="er_insurancecarrierid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="er_insurancecarrierid" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{6754e8f8-a442-4961-8218-07cd9501f286}" locklevel="0" colspan="1" rowspan="1" labelid="{ce45d7b2-92f6-42ce-9510-dc13d17be0e3}">
+                        <labels>
+                          <label description="Agency" languagecode="1033" />
+                        </labels>
+                        <control id="hsl_agentoragencyid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hsl_agentoragencyid" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{562a6b29-5119-436b-b6a9-834c97aaa7e9}" locklevel="0" colspan="1" rowspan="1" labelid="{e3f4b266-5df2-49df-b82f-4290f278db1f}">
+                        <labels>
+                          <label description="Agent" languagecode="1033" />
+                        </labels>
+                        <control id="er_brokerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="er_brokerid" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <DisplayConditions Order="1" FallbackForm="true">
+        <Role Id="{627090ff-40a3-4053-8790-584edc5be201}" />
+        <Role Id="{119f245c-3cc8-4b62-b31c-d1a046ced15d}" />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Policy - Case quick view" languagecode="1033" />
+    </LocalizedNames>
+  </systemform>
+</forms>

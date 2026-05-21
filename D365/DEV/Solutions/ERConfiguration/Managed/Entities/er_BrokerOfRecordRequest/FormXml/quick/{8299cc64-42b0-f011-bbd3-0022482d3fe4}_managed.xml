@@ -1,0 +1,79 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{8299cc64-42b0-f011-bbd3-0022482d3fe4}</formid>
+    <IntroducedVersion>1.0.20251023.107972</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab id="ACBA75B7-97B6-4116-AA55-51312992B721" name="tab_1" showlabel="false" labelid="{a9f54faa-9618-4a38-806c-5520be0b8d45}">
+          <labels>
+            <label description="New Tab" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section id="AD49B5BF-256F-46A8-9C75-947146172EB9" name="tab_1_column_1_section_1" columns="1" showlabel="false" showbar="false" IsUserDefined="0" labelwidth="130" labelid="{537e50ca-dfd1-48b2-91ba-1f988f7374a8}">
+                  <labels>
+                    <label description="New Section" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="C0550AC7-0F44-45A4-8EF5-D2911C0689D9" labelid="{d8175155-6d83-40d2-9848-305da5712c79}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{34feaddb-3408-461c-be9f-255fe42f0ee3}" locklevel="0" colspan="1" rowspan="1" labelid="{b9e89d9e-b889-4862-b4fb-1946f46ab37e}">
+                        <labels>
+                          <label description="Policy" languagecode="1033" />
+                        </labels>
+                        <control id="er_policyid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="er_policyid" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{56452ffc-0e1e-4d5f-a794-e8e61d490279}" locklevel="0" colspan="1" rowspan="1" labelid="{728cdab3-3709-4af1-8ccb-e61a97867341}">
+                        <labels>
+                          <label description="Agency" languagecode="1033" />
+                        </labels>
+                        <control id="er_agencyid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="er_agencyid" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{ada81bb8-3e53-4000-bd0a-d012932911e6}" locklevel="0" colspan="1" rowspan="1" labelid="{b6eb4199-cbaa-436b-b6b2-f58bcdf274bc}">
+                        <labels>
+                          <label description="Account Executive" languagecode="1033" />
+                        </labels>
+                        <control id="er_accountexecutiveid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="er_accountexecutiveid" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{184d0e23-eea6-4b7d-ad93-8558ea94c129}" locklevel="0" colspan="1" rowspan="1" visible="false" labelid="{20b741c3-235e-492e-8057-ef9f60ceca0f}">
+                        <labels>
+                          <label description="Status" languagecode="1033" />
+                        </labels>
+                        <control id="statecode" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="statecode" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <DisplayConditions Order="1" FallbackForm="true">
+        <Role Id="{627090ff-40a3-4053-8790-584edc5be201}" />
+        <Role Id="{119f245c-3cc8-4b62-b31c-d1a046ced15d}" />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Broker of Record Header Quick View" languagecode="1033" />
+    </LocalizedNames>
+  </systemform>
+</forms>

@@ -1,0 +1,1164 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ImportExportXml version="9.2.24113.218" SolutionPackageVersion="9.2" languagecode="1033" generatedBy="CrmLive" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" OrganizationVersion="9.2.24113.218" OrganizationSchemaType="Full" CRMServerServiceabilityVersion="9.2.24113.00218">
+  <SolutionManifest>
+    <UniqueName>HslEntityRules</UniqueName>
+    <LocalizedNames>
+      <LocalizedName description="Entity Rules" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions />
+    <Version>1.0.20250117.56736</Version>
+    <Managed>1</Managed>
+    <Publisher>
+      <UniqueName>DefaultPublisheremersonrogersbase</UniqueName>
+      <LocalizedNames>
+        <LocalizedName description="Default Publisher for emersonrogers-base" languagecode="1033" />
+      </LocalizedNames>
+      <Descriptions>
+        <Description description="Default publisher for this organization" languagecode="1033" />
+      </Descriptions>
+      <EMailAddress xsi:nil="true"></EMailAddress>
+      <SupportingWebsiteUrl xsi:nil="true"></SupportingWebsiteUrl>
+      <CustomizationPrefix>new</CustomizationPrefix>
+      <CustomizationOptionValuePrefix>10000</CustomizationOptionValuePrefix>
+      <Addresses>
+        <Address>
+          <AddressNumber>1</AddressNumber>
+          <AddressTypeCode xsi:nil="true"></AddressTypeCode>
+          <City xsi:nil="true"></City>
+          <County xsi:nil="true"></County>
+          <Country xsi:nil="true"></Country>
+          <Fax xsi:nil="true"></Fax>
+          <FreightTermsCode xsi:nil="true"></FreightTermsCode>
+          <ImportSequenceNumber xsi:nil="true"></ImportSequenceNumber>
+          <Latitude xsi:nil="true"></Latitude>
+          <Line1 xsi:nil="true"></Line1>
+          <Line2 xsi:nil="true"></Line2>
+          <Line3 xsi:nil="true"></Line3>
+          <Longitude xsi:nil="true"></Longitude>
+          <Name xsi:nil="true"></Name>
+          <PostalCode xsi:nil="true"></PostalCode>
+          <PostOfficeBox xsi:nil="true"></PostOfficeBox>
+          <PrimaryContactName xsi:nil="true"></PrimaryContactName>
+          <ShippingMethodCode xsi:nil="true"></ShippingMethodCode>
+          <StateOrProvince xsi:nil="true"></StateOrProvince>
+          <Telephone1 xsi:nil="true"></Telephone1>
+          <Telephone2 xsi:nil="true"></Telephone2>
+          <Telephone3 xsi:nil="true"></Telephone3>
+          <TimeZoneRuleVersionNumber xsi:nil="true"></TimeZoneRuleVersionNumber>
+          <UPSZone xsi:nil="true"></UPSZone>
+          <UTCOffset xsi:nil="true"></UTCOffset>
+          <UTCConversionTimeZoneCode xsi:nil="true"></UTCConversionTimeZoneCode>
+        </Address>
+        <Address>
+          <AddressNumber>2</AddressNumber>
+          <AddressTypeCode xsi:nil="true"></AddressTypeCode>
+          <City xsi:nil="true"></City>
+          <County xsi:nil="true"></County>
+          <Country xsi:nil="true"></Country>
+          <Fax xsi:nil="true"></Fax>
+          <FreightTermsCode xsi:nil="true"></FreightTermsCode>
+          <ImportSequenceNumber xsi:nil="true"></ImportSequenceNumber>
+          <Latitude xsi:nil="true"></Latitude>
+          <Line1 xsi:nil="true"></Line1>
+          <Line2 xsi:nil="true"></Line2>
+          <Line3 xsi:nil="true"></Line3>
+          <Longitude xsi:nil="true"></Longitude>
+          <Name xsi:nil="true"></Name>
+          <PostalCode xsi:nil="true"></PostalCode>
+          <PostOfficeBox xsi:nil="true"></PostOfficeBox>
+          <PrimaryContactName xsi:nil="true"></PrimaryContactName>
+          <ShippingMethodCode xsi:nil="true"></ShippingMethodCode>
+          <StateOrProvince xsi:nil="true"></StateOrProvince>
+          <Telephone1 xsi:nil="true"></Telephone1>
+          <Telephone2 xsi:nil="true"></Telephone2>
+          <Telephone3 xsi:nil="true"></Telephone3>
+          <TimeZoneRuleVersionNumber xsi:nil="true"></TimeZoneRuleVersionNumber>
+          <UPSZone xsi:nil="true"></UPSZone>
+          <UTCOffset xsi:nil="true"></UTCOffset>
+          <UTCConversionTimeZoneCode xsi:nil="true"></UTCConversionTimeZoneCode>
+        </Address>
+      </Addresses>
+    </Publisher>
+    <RootComponents>
+      <RootComponent type="1" schemaName="account" behavior="1" />
+      <RootComponent type="1" schemaName="lead" behavior="1" />
+      <RootComponent type="61" schemaName="hsl_/entityrules/account.hslrules" behavior="0" />
+      <RootComponent type="61" schemaName="hsl_/entityrules/account_3dacfee00fcdef11b8e8002248029cb0.js" behavior="0" />
+      <RootComponent type="61" schemaName="hsl_/entityrules/lead.hslrules" behavior="0" />
+      <RootComponent type="61" schemaName="hsl_/entityrules/lead_e3b6ddb78df04410ac7bfd32e5053d38.js" behavior="0" />
+    </RootComponents>
+    <MissingDependencies>
+      <MissingDependency>
+        <Required type="1" schemaName="competitor" displayName="Competitor" solution="msdynce_Sales (9.0.4.0076)">
+          <package appName="msdynce_Sales" version="9.0.24095.10002">msdynce_SalesAnchor (9.0.24095.10002)</package>
+          <package appName="Dynamics 365 Core Sales" version="9.0.24112.10006">msdynce_SalesAnchor (9.0.24112.10006)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="1" schemaName="lead" displayName="Lead" solution="msdynce_LeadManagement (9.0.4.0066)">
+          <package appName="msdynce_LeadManagement" version="9.0.24095.10001">msdynce_LeadManagementAnchor (9.0.24095.10001)</package>
+          <package appName="Dynamics 365 Lead Management" version="9.0.24112.10001">msdynce_LeadManagementAnchor (9.0.24112.10001)</package>
+        </Required>
+        <Dependent type="1" schemaName="lead" displayName="Lead" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="1" schemaName="msdyncrm_leadscore_v2" displayName="Lead score" solution="MicrosoftDynamics_MktLeadManagement (1.110.2004.0)">
+          <package appName="Dynamics 365 Customer Insights" version="1.110.2004.0">MicrosoftDynamics_MktCompleteCIJAnchorSolution (1.110.2004.0)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="1" schemaName="msdyncrm_linkedinformsubmission" displayName="LinkedIn Lead Gen Form Submission" solution="LinkedInLeadGenIntegration (1.45.1110.0)">
+          <package appName="Dynamics 365 Customer Insights" version="1.110.2004.0">MicrosoftDynamics_MktCompleteCIJAnchorSolution (1.110.2004.0)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="1" schemaName="opportunity" displayName="Opportunity" solution="msdynce_Sales (9.0.4.0076)">
+          <package appName="msdynce_Sales" version="9.0.24095.10002">msdynce_SalesAnchor (9.0.24095.10002)</package>
+          <package appName="Dynamics 365 Core Sales" version="9.0.24112.10006">msdynce_SalesAnchor (9.0.24112.10006)</package>
+        </Required>
+        <Dependent type="60" displayName="ER - Account" parentDisplayName="Account" id="{3dacfee0-0fcd-ef11-b8e8-002248029cb0}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="10" schemaName="er_account_ancillaryaeid_systemuser" displayName="er_account_ancillaryaeid_systemuser" parentSchemaName="systemuser" parentDisplayName="User" solution="CoreSchema (1.0.20250116.56701)" />
+        <Dependent type="60" displayName="ER - Account" parentDisplayName="Account" id="{3dacfee0-0fcd-ef11-b8e8-002248029cb0}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="10" schemaName="er_account_disabilityaeid_systemuser" displayName="er_account_disabilityaeid_systemuser" parentSchemaName="systemuser" parentDisplayName="User" solution="CoreSchema (1.0.20250116.56701)" />
+        <Dependent type="60" displayName="ER - Account" parentDisplayName="Account" id="{3dacfee0-0fcd-ef11-b8e8-002248029cb0}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="10" schemaName="er_account_individualaeid_systemuser" displayName="er_account_individualaeid_systemuser" parentSchemaName="systemuser" parentDisplayName="User" solution="CoreSchema (1.0.20250116.56701)" />
+        <Dependent type="60" displayName="ER - Account" parentDisplayName="Account" id="{3dacfee0-0fcd-ef11-b8e8-002248029cb0}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="10" schemaName="er_account_medicalaeid_systemuser" displayName="er_account_medicalaeid_systemuser" parentSchemaName="systemuser" parentDisplayName="User" solution="CoreSchema (1.0.20250116.56701)" />
+        <Dependent type="60" displayName="ER - Account" parentDisplayName="Account" id="{3dacfee0-0fcd-ef11-b8e8-002248029cb0}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="10" schemaName="er_account_medicareaeid_systemuser" displayName="er_account_medicareaeid_systemuser" parentSchemaName="systemuser" parentDisplayName="User" solution="CoreSchema (1.0.20250116.56701)" />
+        <Dependent type="60" displayName="ER - Account" parentDisplayName="Account" id="{3dacfee0-0fcd-ef11-b8e8-002248029cb0}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="10" schemaName="er_account_specialtyaeid_systemuser" displayName="er_account_specialtyaeid_systemuser" parentSchemaName="systemuser" parentDisplayName="User" solution="CoreSchema (1.0.20250116.56701)" />
+        <Dependent type="60" displayName="ER - Account" parentDisplayName="Account" id="{3dacfee0-0fcd-ef11-b8e8-002248029cb0}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="10" schemaName="er_account_specialtypeoaeid_systemuser" displayName="er_account_specialtypeoaeid_systemuser" parentSchemaName="systemuser" parentDisplayName="User" solution="CoreSchema (1.0.20250116.56701)" />
+        <Dependent type="60" displayName="ER - Account" parentDisplayName="Account" id="{3dacfee0-0fcd-ef11-b8e8-002248029cb0}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="10" schemaName="hsl_account_hsl_brokerplan_agencyid" displayName="hsl_account_hsl_brokerplan_agencyid" parentSchemaName="account" parentDisplayName="Account" solution="EngageHealthPlansSales (10.1.0.0)" />
+        <Dependent type="60" displayName="ER - Account" parentDisplayName="Account" id="{3dacfee0-0fcd-ef11-b8e8-002248029cb0}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="10" schemaName="hsl_account_hsl_brokerrelationship_brokerageid" displayName="hsl_account_hsl_brokerrelationship_brokerageid" parentSchemaName="account" parentDisplayName="Account" solution="EngageHealthPlansSales (10.1.0.0)" />
+        <Dependent type="60" displayName="ER - Account" parentDisplayName="Account" id="{3dacfee0-0fcd-ef11-b8e8-002248029cb0}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="10" schemaName="hsl_account_hsl_groupconfigurationplan_groupid" displayName="hsl_account_hsl_groupconfigurationplan_groupid" parentSchemaName="account" parentDisplayName="Account" solution="EngageHealthPlansCommon (10.1.0.0)" />
+        <Dependent type="60" displayName="ER - Account" parentDisplayName="Account" id="{3dacfee0-0fcd-ef11-b8e8-002248029cb0}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="10" schemaName="hsl_account_hsl_groupimplementation_groupid" displayName="hsl_account_hsl_groupimplementation_groupid" parentSchemaName="account" parentDisplayName="Account" solution="EngageHealthPlansSales (10.1.0.0)" />
+        <Dependent type="60" displayName="ER - Account" parentDisplayName="Account" id="{3dacfee0-0fcd-ef11-b8e8-002248029cb0}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="10" schemaName="hsl_account_hsl_policy_billtoid" displayName="hsl_account_hsl_policy_billtoid" parentSchemaName="account" parentDisplayName="Account" solution="EngageHealthPlansCommon (10.1.0.0)" />
+        <Dependent type="60" displayName="ER - Account" parentDisplayName="Account" id="{3dacfee0-0fcd-ef11-b8e8-002248029cb0}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="10" schemaName="hsl_account_hsl_policy_groupid" displayName="hsl_account_hsl_policy_groupid" parentSchemaName="account" parentDisplayName="Account" solution="EngageHealthPlansCommon (10.1.0.0)" />
+        <Dependent type="60" displayName="ER - Account" parentDisplayName="Account" id="{3dacfee0-0fcd-ef11-b8e8-002248029cb0}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="10" schemaName="hsl_competitor_account_currentcarrierid" displayName="hsl_competitor_account_currentcarrierid" parentSchemaName="competitor" parentDisplayName="Competitor" solution="EngageHealthPlansSales (10.1.0.0)" />
+        <Dependent type="60" displayName="ER - Account" parentDisplayName="Account" id="{3dacfee0-0fcd-ef11-b8e8-002248029cb0}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="10" schemaName="hsl_hsl_brokerrelationship_account_hsl_insuredid" displayName="hsl_hsl_brokerrelationship_account_hsl_insuredid" parentSchemaName="account" parentDisplayName="Account" solution="EngageHealthPlansSales (10.1.0.0)" />
+        <Dependent type="60" displayName="ER - Account" parentDisplayName="Account" id="{3dacfee0-0fcd-ef11-b8e8-002248029cb0}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="10" schemaName="hsl_hsl_naics_account_naicscodeid" displayName="hsl_hsl_naics_account_naicscodeid" parentSchemaName="hsl_naics" parentDisplayName="NAICS" solution="EngageHealthPlansSales (10.1.0.0)" />
+        <Dependent type="60" displayName="ER - Account" parentDisplayName="Account" id="{3dacfee0-0fcd-ef11-b8e8-002248029cb0}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="10" schemaName="hsl_hsl_policy_account_hsl_agentoragencyid" displayName="hsl_hsl_policy_account_hsl_agentoragencyid" parentSchemaName="account" parentDisplayName="Account" solution="EngageHealthPlansCommon (10.1.0.0)" />
+        <Dependent type="60" displayName="ER - Account" parentDisplayName="Account" id="{3dacfee0-0fcd-ef11-b8e8-002248029cb0}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="10" schemaName="hsl_hsl_state_account_stateid" displayName="hsl_hsl_state_account_stateid" parentSchemaName="hsl_state" parentDisplayName="State" solution="EngageHealthPlansCommon (10.1.0.0)" />
+        <Dependent type="60" displayName="ER - Account" parentDisplayName="Account" id="{3dacfee0-0fcd-ef11-b8e8-002248029cb0}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="10" schemaName="msdyn_account_msdyn_ocliveworkitem_Customer" displayName="msdyn_account_msdyn_ocliveworkitem_Customer" parentSchemaName="account" parentDisplayName="Account" solution="OmnichannelBase (1.10.0.84)">
+          <package appName="UnifiedRoutingPrime" version="1.5.26.146">UnifiedRoutingPrimeAnchor (1.5.26.146)</package>
+          <package appName="Unified Routing - Base" version="1.5.26.154">UnifiedRoutingPrimeAnchor (1.5.26.154)</package>
+        </Required>
+        <Dependent type="60" displayName="ER - Account" parentDisplayName="Account" id="{3dacfee0-0fcd-ef11-b8e8-002248029cb0}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="10" schemaName="msdyn_msdyn_conversationparticipantinsights_account_msdyn_User" displayName="msdyn_msdyn_conversationparticipantinsights_account_msdyn_User" parentSchemaName="account" parentDisplayName="Account" solution="msdyn_Conversation_Intelligence (9.0.1.1294)">
+          <package appName="msdyn_SalesConversationIntelligence" version="9.0.1.1294">msdyn_SalesConversationIntelligenceAnchor (9.0.1.1294)</package>
+        </Required>
+        <Dependent type="60" displayName="ER - Account" parentDisplayName="Account" id="{3dacfee0-0fcd-ef11-b8e8-002248029cb0}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="10" schemaName="msdyn_msdyn_functionallocation_account" displayName="msdyn_msdyn_functionallocation_account" parentSchemaName="msdyn_functionallocation" parentDisplayName="Functional Location" solution="msdyn_AssetCommon (1.0.50.1)">
+          <package appName="msdynce_Service" version="9.0.24102.1002">msdynce_ServiceAnchor (9.0.24102.1002)</package>
+          <package appName="Dynamics 365 Core Service" version="9.0.24112.1002">msdynce_ServiceAnchor (9.0.24112.1002)</package>
+        </Required>
+        <Dependent type="60" displayName="ER - Account" parentDisplayName="Account" id="{3dacfee0-0fcd-ef11-b8e8-002248029cb0}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="10" schemaName="msdyncrm_lead_msdyncrm_leadscore_v2" displayName="msdyncrm_lead_msdyncrm_leadscore_v2" parentSchemaName="lead" parentDisplayName="Lead" solution="MicrosoftDynamics_MktLeadManagement (1.110.2004.0)">
+          <package appName="Dynamics 365 Customer Insights" version="1.110.2004.0">MicrosoftDynamics_MktCompleteCIJAnchorSolution (1.110.2004.0)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="10" schemaName="msdyncrm_lead_msdyncrm_linkedinformsubmission_Lead" displayName="msdyncrm_lead_msdyncrm_linkedinformsubmission_Lead" parentSchemaName="lead" parentDisplayName="Lead" solution="LinkedInLeadGenIntegration (1.45.1110.0)">
+          <package appName="Dynamics 365 Customer Insights" version="1.110.2004.0">MicrosoftDynamics_MktCompleteCIJAnchorSolution (1.110.2004.0)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="10" schemaName="msdyncrm_msdyncrm_customerjourney_lead_customerjourneyid" displayName="msdyncrm_msdyncrm_customerjourney_lead_customerjourneyid" parentSchemaName="msdyncrm_customerjourney" parentDisplayName="Customer journey" solution="MicrosoftDynamics_Marketing (1.110.2004.0)">
+          <package appName="Dynamics 365 Customer Insights" version="1.110.2004.0">MicrosoftDynamics_MktCompleteCIJAnchorSolution (1.110.2004.0)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="10" schemaName="msdyncrm_msdyncrm_linkedincampaign_lead_LinkedInCampaign" displayName="msdyncrm_msdyncrm_linkedincampaign_lead_LinkedInCampaign" parentSchemaName="msdyncrm_linkedincampaign" parentDisplayName="LinkedIn Campaign" solution="LinkedInLeadGenIntegration (1.45.1110.0)">
+          <package appName="Dynamics 365 Customer Insights" version="1.110.2004.0">MicrosoftDynamics_MktCompleteCIJAnchorSolution (1.110.2004.0)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="10" schemaName="msdyncrm_msdyncrm_linkedinform_lead_sourceform" displayName="msdyncrm_msdyncrm_linkedinform_lead_sourceform" parentSchemaName="msdyncrm_linkedinform" parentDisplayName="LinkedIn Lead Gen Form" solution="LinkedInLeadGenIntegration (1.45.1110.0)">
+          <package appName="Dynamics 365 Customer Insights" version="1.110.2004.0">MicrosoftDynamics_MktCompleteCIJAnchorSolution (1.110.2004.0)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="10" schemaName="msdyncrm_msdyncrm_marketingemail_lead_emailid" displayName="msdyncrm_msdyncrm_marketingemail_lead_emailid" parentSchemaName="msdyncrm_marketingemail" parentDisplayName="Marketing email" solution="MicrosoftDynamics_Marketing (1.110.2004.0)">
+          <package appName="Dynamics 365 Customer Insights" version="1.110.2004.0">MicrosoftDynamics_MktCompleteCIJAnchorSolution (1.110.2004.0)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="10" schemaName="msdyncrm_msdyncrm_marketingform_lead_marketingformid" displayName="msdyncrm_msdyncrm_marketingform_lead_marketingformid" parentSchemaName="msdyncrm_marketingform" parentDisplayName="Marketing form" solution="MicrosoftDynamics_Marketing (1.110.2004.0)">
+          <package appName="Dynamics 365 Customer Insights" version="1.110.2004.0">MicrosoftDynamics_MktCompleteCIJAnchorSolution (1.110.2004.0)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="10" schemaName="msdyncrm_msdyncrm_marketingpage_lead_marketingpageid" displayName="msdyncrm_msdyncrm_marketingpage_lead_marketingpageid" parentSchemaName="msdyncrm_marketingpage" parentDisplayName="Marketing page" solution="MicrosoftDynamics_Marketing (1.110.2004.0)">
+          <package appName="Dynamics 365 Customer Insights" version="1.110.2004.0">MicrosoftDynamics_MktCompleteCIJAnchorSolution (1.110.2004.0)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="10" schemaName="msdynmkt_msdynmkt_email_lead_emailid" displayName="msdynmkt_msdynmkt_email_lead_emailid" parentSchemaName="msdynmkt_email" parentDisplayName="Email" solution="DynamicsMKT_Forms (1.1.51539.134)">
+          <package appName="Dynamics 365 Customer Insights" version="1.1.51539.138">DynamicsCij_AnchorSolution (1.1.51539.138)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="10" schemaName="msdynmkt_msdynmkt_journey_lead_customerjourneyid" displayName="msdynmkt_msdynmkt_journey_lead_customerjourneyid" parentSchemaName="msdynmkt_journey" parentDisplayName="Journey" solution="DynamicsMKT_Forms (1.1.51539.134)">
+          <package appName="Dynamics 365 Customer Insights" version="1.1.51539.138">DynamicsCij_AnchorSolution (1.1.51539.138)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="10" schemaName="msdynmkt_msdynmkt_marketingform_lead_marketingformid" displayName="msdynmkt_msdynmkt_marketingform_lead_marketingformid" parentSchemaName="msdynmkt_marketingform" parentDisplayName="Form" solution="DynamicsMKT_Forms (1.1.51539.134)">
+          <package appName="Dynamics 365 Customer Insights" version="1.1.51539.138">DynamicsCij_AnchorSolution (1.1.51539.138)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="10" schemaName="msevtmgt_event_lead_originatingeventid" displayName="msevtmgt_event_lead_originatingeventid" parentSchemaName="msevtmgt_event" parentDisplayName="Event" solution="MicrosoftDynamics_EventManagement (1.51.51539.59)">
+          <package appName="Dynamics 365 Customer Insights" version="1.110.2004.0">MicrosoftDynamics_MktCompleteCIJAnchorSolution (1.110.2004.0)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="address1_city" displayName="City" parentSchemaName="lead" parentDisplayName="Lead" solution="msdynce_LeadManagement (9.0.4.0066)">
+          <package appName="msdynce_LeadManagement" version="9.0.24095.10001">msdynce_LeadManagementAnchor (9.0.24095.10001)</package>
+          <package appName="Dynamics 365 Lead Management" version="9.0.24112.10001">msdynce_LeadManagementAnchor (9.0.24112.10001)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="address1_composite" displayName="Address 1" parentSchemaName="lead" parentDisplayName="Lead" solution="msdynce_LeadManagement (9.0.4.0066)">
+          <package appName="msdynce_LeadManagement" version="9.0.24095.10001">msdynce_LeadManagementAnchor (9.0.24095.10001)</package>
+          <package appName="Dynamics 365 Lead Management" version="9.0.24112.10001">msdynce_LeadManagementAnchor (9.0.24112.10001)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="address1_country" displayName="Country/Region" parentSchemaName="lead" parentDisplayName="Lead" solution="msdynce_LeadManagement (9.0.4.0066)">
+          <package appName="msdynce_LeadManagement" version="9.0.24095.10001">msdynce_LeadManagementAnchor (9.0.24095.10001)</package>
+          <package appName="Dynamics 365 Lead Management" version="9.0.24112.10001">msdynce_LeadManagementAnchor (9.0.24112.10001)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="address1_line1" displayName="Street 1" parentSchemaName="lead" parentDisplayName="Lead" solution="msdynce_LeadManagement (9.0.4.0066)">
+          <package appName="msdynce_LeadManagement" version="9.0.24095.10001">msdynce_LeadManagementAnchor (9.0.24095.10001)</package>
+          <package appName="Dynamics 365 Lead Management" version="9.0.24112.10001">msdynce_LeadManagementAnchor (9.0.24112.10001)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="address1_line2" displayName="Street 2" parentSchemaName="lead" parentDisplayName="Lead" solution="msdynce_LeadManagement (9.0.4.0066)">
+          <package appName="msdynce_LeadManagement" version="9.0.24095.10001">msdynce_LeadManagementAnchor (9.0.24095.10001)</package>
+          <package appName="Dynamics 365 Lead Management" version="9.0.24112.10001">msdynce_LeadManagementAnchor (9.0.24112.10001)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="address1_line3" displayName="Street 3" parentSchemaName="lead" parentDisplayName="Lead" solution="msdynce_LeadManagement (9.0.4.0066)">
+          <package appName="msdynce_LeadManagement" version="9.0.24095.10001">msdynce_LeadManagementAnchor (9.0.24095.10001)</package>
+          <package appName="Dynamics 365 Lead Management" version="9.0.24112.10001">msdynce_LeadManagementAnchor (9.0.24112.10001)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="address1_postalcode" displayName="ZIP/Postal Code" parentSchemaName="lead" parentDisplayName="Lead" solution="msdynce_LeadManagement (9.0.4.0066)">
+          <package appName="msdynce_LeadManagement" version="9.0.24095.10001">msdynce_LeadManagementAnchor (9.0.24095.10001)</package>
+          <package appName="Dynamics 365 Lead Management" version="9.0.24112.10001">msdynce_LeadManagementAnchor (9.0.24112.10001)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="address1_stateorprovince" displayName="State/Province" parentSchemaName="lead" parentDisplayName="Lead" solution="msdynce_LeadManagement (9.0.4.0066)">
+          <package appName="msdynce_LeadManagement" version="9.0.24095.10001">msdynce_LeadManagementAnchor (9.0.24095.10001)</package>
+          <package appName="Dynamics 365 Lead Management" version="9.0.24112.10001">msdynce_LeadManagementAnchor (9.0.24112.10001)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="campaignid" displayName="Source Campaign" parentSchemaName="lead" parentDisplayName="Lead" solution="msdynce_Marketing (9.0.4.37)">
+          <package appName="msdynce_Marketing" version="9.0.24095.10001">msdynce_MarketingAnchor (9.0.24095.10001)</package>
+          <package appName="Dynamics 365 Core Marketing" version="9.0.24112.10001">msdynce_MarketingAnchor (9.0.24112.10001)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="companyname" displayName="Company Name" parentSchemaName="lead" parentDisplayName="Lead" solution="msdynce_LeadManagement (9.0.4.0066)">
+          <package appName="msdynce_LeadManagement" version="9.0.24095.10001">msdynce_LeadManagementAnchor (9.0.24095.10001)</package>
+          <package appName="Dynamics 365 Lead Management" version="9.0.24112.10001">msdynce_LeadManagementAnchor (9.0.24112.10001)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="description" displayName="Description" parentSchemaName="lead" parentDisplayName="Lead" solution="msdynce_LeadManagement (9.0.4.0066)">
+          <package appName="msdynce_LeadManagement" version="9.0.24095.10001">msdynce_LeadManagementAnchor (9.0.24095.10001)</package>
+          <package appName="Dynamics 365 Lead Management" version="9.0.24112.10001">msdynce_LeadManagementAnchor (9.0.24112.10001)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="donotbulkemail" displayName="Do not allow Bulk Emails" parentSchemaName="lead" parentDisplayName="Lead" solution="msdynce_LeadManagement (9.0.4.0066)">
+          <package appName="msdynce_LeadManagement" version="9.0.24095.10001">msdynce_LeadManagementAnchor (9.0.24095.10001)</package>
+          <package appName="Dynamics 365 Lead Management" version="9.0.24112.10001">msdynce_LeadManagementAnchor (9.0.24112.10001)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="donotemail" displayName="Do not allow Emails" parentSchemaName="lead" parentDisplayName="Lead" solution="msdynce_LeadManagement (9.0.4.0066)">
+          <package appName="msdynce_LeadManagement" version="9.0.24095.10001">msdynce_LeadManagementAnchor (9.0.24095.10001)</package>
+          <package appName="Dynamics 365 Lead Management" version="9.0.24112.10001">msdynce_LeadManagementAnchor (9.0.24112.10001)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="donotphone" displayName="Do not allow Phone Calls" parentSchemaName="lead" parentDisplayName="Lead" solution="msdynce_LeadManagement (9.0.4.0066)">
+          <package appName="msdynce_LeadManagement" version="9.0.24095.10001">msdynce_LeadManagementAnchor (9.0.24095.10001)</package>
+          <package appName="Dynamics 365 Lead Management" version="9.0.24112.10001">msdynce_LeadManagementAnchor (9.0.24112.10001)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="donotpostalmail" displayName="Do not allow Mails" parentSchemaName="lead" parentDisplayName="Lead" solution="msdynce_LeadManagement (9.0.4.0066)">
+          <package appName="msdynce_LeadManagement" version="9.0.24095.10001">msdynce_LeadManagementAnchor (9.0.24095.10001)</package>
+          <package appName="Dynamics 365 Lead Management" version="9.0.24112.10001">msdynce_LeadManagementAnchor (9.0.24112.10001)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="donotsendmm" displayName="Marketing Material" parentSchemaName="lead" parentDisplayName="Lead" solution="msdynce_LeadManagement (9.0.4.0066)">
+          <package appName="msdynce_LeadManagement" version="9.0.24095.10001">msdynce_LeadManagementAnchor (9.0.24095.10001)</package>
+          <package appName="Dynamics 365 Lead Management" version="9.0.24112.10001">msdynce_LeadManagementAnchor (9.0.24112.10001)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="emailaddress1" displayName="Email" parentSchemaName="lead" parentDisplayName="Lead" solution="msdynce_LeadManagement (9.0.4.0066)">
+          <package appName="msdynce_LeadManagement" version="9.0.24095.10001">msdynce_LeadManagementAnchor (9.0.24095.10001)</package>
+          <package appName="Dynamics 365 Lead Management" version="9.0.24112.10001">msdynce_LeadManagementAnchor (9.0.24112.10001)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="er_accounttypechoice" displayName="Account Type" parentSchemaName="account" parentDisplayName="Account" solution="CoreSchema (1.0.20250116.56701)" />
+        <Dependent type="60" displayName="ER - Account" parentDisplayName="Account" id="{3dacfee0-0fcd-ef11-b8e8-002248029cb0}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="er_ancillaryaeid" displayName="Ancillary AE" parentSchemaName="account" parentDisplayName="Account" solution="CoreSchema (1.0.20250116.56701)" />
+        <Dependent type="60" displayName="ER - Account" parentDisplayName="Account" id="{3dacfee0-0fcd-ef11-b8e8-002248029cb0}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="er_brokerleadtypecode" displayName="Broker Lead Type" parentSchemaName="lead" parentDisplayName="Lead" solution="CoreSchema (1.0.20250116.56701)" />
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="er_communicationallowedyn" displayName="Communication Allowed" parentSchemaName="lead" parentDisplayName="Lead" solution="CoreSchema (1.0.20250116.56701)" />
+        <Dependent type="61" schemaName="hsl_/entityrules/lead_e3b6ddb78df04410ac7bfd32e5053d38.js" displayName="hsl_/entityrules/lead_e3b6ddb78df04410ac7bfd32e5053d38.js" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="er_disabilityaeid" displayName="Disability AE" parentSchemaName="account" parentDisplayName="Account" solution="CoreSchema (1.0.20250116.56701)" />
+        <Dependent type="60" displayName="ER - Account" parentDisplayName="Account" id="{3dacfee0-0fcd-ef11-b8e8-002248029cb0}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="er_individualaeid" displayName="Individual AE" parentSchemaName="account" parentDisplayName="Account" solution="CoreSchema (1.0.20250116.56701)" />
+        <Dependent type="60" displayName="ER - Account" parentDisplayName="Account" id="{3dacfee0-0fcd-ef11-b8e8-002248029cb0}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="er_interestedlobcode" displayName="Interested LOB" parentSchemaName="lead" parentDisplayName="Lead" solution="CoreSchema (1.0.20250116.56701)" />
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="er_interestedlobsubsetcode" displayName="Interested LOB Sub-Set" parentSchemaName="lead" parentDisplayName="Lead" solution="CoreSchema (1.0.20250116.56701)" />
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="er_leadtypecode" displayName="Lead Type" parentSchemaName="lead" parentDisplayName="Lead" solution="CoreSchema (1.0.20250116.56701)" />
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="er_medicalaeid" displayName="Medical AE" parentSchemaName="account" parentDisplayName="Account" solution="CoreSchema (1.0.20250116.56701)" />
+        <Dependent type="60" displayName="ER - Account" parentDisplayName="Account" id="{3dacfee0-0fcd-ef11-b8e8-002248029cb0}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="er_medicareaeid" displayName="Medicare AE" parentSchemaName="account" parentDisplayName="Account" solution="CoreSchema (1.0.20250116.56701)" />
+        <Dependent type="60" displayName="ER - Account" parentDisplayName="Account" id="{3dacfee0-0fcd-ef11-b8e8-002248029cb0}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="er_npn" displayName="NPN" parentSchemaName="lead" parentDisplayName="Lead" solution="CoreSchema (1.0.20250116.56701)" />
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="er_permissiontocontactyn" displayName="Permission to Contact" parentSchemaName="lead" parentDisplayName="Lead" solution="CoreSchema (1.0.20250116.56701)" />
+        <Dependent type="61" schemaName="hsl_/entityrules/lead_e3b6ddb78df04410ac7bfd32e5053d38.js" displayName="hsl_/entityrules/lead_e3b6ddb78df04410ac7bfd32e5053d38.js" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="er_relationshiptypecode" displayName="Relationship Type" parentSchemaName="lead" parentDisplayName="Lead" solution="CoreSchema (1.0.20250116.56701)" />
+        <Dependent type="61" schemaName="hsl_/entityrules/lead_e3b6ddb78df04410ac7bfd32e5053d38.js" displayName="hsl_/entityrules/lead_e3b6ddb78df04410ac7bfd32e5053d38.js" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="er_soacapturedyn" displayName="SOA Captured" parentSchemaName="lead" parentDisplayName="Lead" solution="CoreSchema (1.0.20250116.56701)" />
+        <Dependent type="61" schemaName="hsl_/entityrules/lead_e3b6ddb78df04410ac7bfd32e5053d38.js" displayName="hsl_/entityrules/lead_e3b6ddb78df04410ac7bfd32e5053d38.js" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="er_soarequiredyn" displayName="SOA Required" parentSchemaName="lead" parentDisplayName="Lead" solution="CoreSchema (1.0.20250116.56701)" />
+        <Dependent type="61" schemaName="hsl_/entityrules/lead_e3b6ddb78df04410ac7bfd32e5053d38.js" displayName="hsl_/entityrules/lead_e3b6ddb78df04410ac7bfd32e5053d38.js" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="er_specialtyaeid" displayName="Specialty AE" parentSchemaName="account" parentDisplayName="Account" solution="CoreSchema (1.0.20250116.56701)" />
+        <Dependent type="60" displayName="ER - Account" parentDisplayName="Account" id="{3dacfee0-0fcd-ef11-b8e8-002248029cb0}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="er_specialtypeoaeid" displayName="Specialty PEO AE" parentSchemaName="account" parentDisplayName="Account" solution="CoreSchema (1.0.20250116.56701)" />
+        <Dependent type="60" displayName="ER - Account" parentDisplayName="Account" id="{3dacfee0-0fcd-ef11-b8e8-002248029cb0}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="er_taxidentificationnumber" displayName="Tax Identification Number" parentSchemaName="account" parentDisplayName="Account" solution="CoreSchema (1.0.20250116.56701)" />
+        <Dependent type="60" displayName="ER - Account" parentDisplayName="Account" id="{3dacfee0-0fcd-ef11-b8e8-002248029cb0}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="firstname" displayName="First Name" parentSchemaName="lead" parentDisplayName="Lead" solution="msdynce_LeadManagement (9.0.4.0066)">
+          <package appName="msdynce_LeadManagement" version="9.0.24095.10001">msdynce_LeadManagementAnchor (9.0.24095.10001)</package>
+          <package appName="Dynamics 365 Lead Management" version="9.0.24112.10001">msdynce_LeadManagementAnchor (9.0.24112.10001)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="fullname" displayName="Name" parentSchemaName="lead" parentDisplayName="Lead" solution="msdynce_LeadManagement (9.0.4.0066)">
+          <package appName="msdynce_LeadManagement" version="9.0.24095.10001">msdynce_LeadManagementAnchor (9.0.24095.10001)</package>
+          <package appName="Dynamics 365 Lead Management" version="9.0.24112.10001">msdynce_LeadManagementAnchor (9.0.24112.10001)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="hsl_agencycode" displayName="Agency Code" parentSchemaName="account" parentDisplayName="Account" solution="EngageHealthPlansCommon (10.1.0.0)" />
+        <Dependent type="60" displayName="ER - Account" parentDisplayName="Account" id="{3dacfee0-0fcd-ef11-b8e8-002248029cb0}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="hsl_agencynumber" displayName="Agency Number" parentSchemaName="account" parentDisplayName="Account" solution="EngageHealthPlansCommon (10.1.0.0)" />
+        <Dependent type="60" displayName="ER - Account" parentDisplayName="Account" id="{3dacfee0-0fcd-ef11-b8e8-002248029cb0}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="hsl_anniversarydate" displayName="Anniversary Date" parentSchemaName="account" parentDisplayName="Account" solution="EngageHealthPlansCommon (10.1.0.0)" />
+        <Dependent type="60" displayName="ER - Account" parentDisplayName="Account" id="{3dacfee0-0fcd-ef11-b8e8-002248029cb0}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="hsl_clientnumber" displayName="Group #" parentSchemaName="account" parentDisplayName="Account" solution="EngageHealthPlansCommon (10.1.0.0)" />
+        <Dependent type="60" displayName="ER - Account" parentDisplayName="Account" id="{3dacfee0-0fcd-ef11-b8e8-002248029cb0}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="hsl_contractdate" displayName="Contract Date" parentSchemaName="account" parentDisplayName="Account" solution="EngageHealthPlansCommon (10.1.0.0)" />
+        <Dependent type="60" displayName="ER - Account" parentDisplayName="Account" id="{3dacfee0-0fcd-ef11-b8e8-002248029cb0}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="hsl_currentcarrierid" displayName="Current Carrier" parentSchemaName="account" parentDisplayName="Account" solution="EngageHealthPlansSales (10.1.0.0)" />
+        <Dependent type="60" displayName="ER - Account" parentDisplayName="Account" id="{3dacfee0-0fcd-ef11-b8e8-002248029cb0}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="hsl_eligibleemployees" displayName="Eligible Employees" parentSchemaName="account" parentDisplayName="Account" solution="EngageHealthPlansCommon (10.1.0.0)" />
+        <Dependent type="60" displayName="ER - Account" parentDisplayName="Account" id="{3dacfee0-0fcd-ef11-b8e8-002248029cb0}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="hsl_federaltaxid" displayName="Federal Tax ID" parentSchemaName="account" parentDisplayName="Account" solution="EngageHealthPlansCommon (10.1.0.0)" />
+        <Dependent type="60" displayName="ER - Account" parentDisplayName="Account" id="{3dacfee0-0fcd-ef11-b8e8-002248029cb0}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="hsl_grouptypecode" displayName="Group Type" parentSchemaName="account" parentDisplayName="Account" solution="EngageHealthPlansCommon (10.1.0.0)" />
+        <Dependent type="60" displayName="ER - Account" parentDisplayName="Account" id="{3dacfee0-0fcd-ef11-b8e8-002248029cb0}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="hsl_islicensed" displayName="Licensed?" parentSchemaName="account" parentDisplayName="Account" solution="EngageHealthPlansSales (10.1.0.0)" />
+        <Dependent type="60" displayName="ER - Account" parentDisplayName="Account" id="{3dacfee0-0fcd-ef11-b8e8-002248029cb0}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="hsl_legalbusinessname" displayName="Legal Business Name" parentSchemaName="account" parentDisplayName="Account" solution="EngageHealthPlansCommon (10.1.0.0)" />
+        <Dependent type="60" displayName="ER - Account" parentDisplayName="Account" id="{3dacfee0-0fcd-ef11-b8e8-002248029cb0}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="hsl_mlr" displayName="MLR %" parentSchemaName="account" parentDisplayName="Account" solution="EngageHealthPlansSales (10.1.0.0)" />
+        <Dependent type="60" displayName="ER - Account" parentDisplayName="Account" id="{3dacfee0-0fcd-ef11-b8e8-002248029cb0}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="hsl_naicscodeid" displayName="NAICS Code" parentSchemaName="account" parentDisplayName="Account" solution="EngageHealthPlansSales (10.1.0.0)" />
+        <Dependent type="60" displayName="ER - Account" parentDisplayName="Account" id="{3dacfee0-0fcd-ef11-b8e8-002248029cb0}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="hsl_noofemployees" displayName="No. of Employees" parentSchemaName="account" parentDisplayName="Account" solution="EngageHealthPlansSales (10.1.0.0)" />
+        <Dependent type="60" displayName="ER - Account" parentDisplayName="Account" id="{3dacfee0-0fcd-ef11-b8e8-002248029cb0}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="hsl_numberofparticipants" displayName="Eligible Participants" parentSchemaName="account" parentDisplayName="Account" solution="EngageHealthPlansSales (10.1.0.0)" />
+        <Dependent type="60" displayName="ER - Account" parentDisplayName="Account" id="{3dacfee0-0fcd-ef11-b8e8-002248029cb0}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="hsl_numberofsubscribers" displayName="Number of Subscribers" parentSchemaName="account" parentDisplayName="Account" solution="EngageHealthPlansCommon (10.1.0.0)" />
+        <Dependent type="60" displayName="ER - Account" parentDisplayName="Account" id="{3dacfee0-0fcd-ef11-b8e8-002248029cb0}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="hsl_originaleffectivedate" displayName="Original Effective Date" parentSchemaName="account" parentDisplayName="Account" solution="EngageHealthPlansCommon (10.1.0.0)" />
+        <Dependent type="60" displayName="ER - Account" parentDisplayName="Account" id="{3dacfee0-0fcd-ef11-b8e8-002248029cb0}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="hsl_relationshipprioritycode" displayName="Priority" parentSchemaName="account" parentDisplayName="Account" solution="EngageHealthPlansCommon (10.1.0.0)" />
+        <Dependent type="60" displayName="ER - Account" parentDisplayName="Account" id="{3dacfee0-0fcd-ef11-b8e8-002248029cb0}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="hsl_relationshiptypecode" displayName="Relationship Type" parentSchemaName="account" parentDisplayName="Account" solution="EngageHealthPlansSales (10.1.0.0)" />
+        <Dependent type="60" displayName="ER - Account" parentDisplayName="Account" id="{3dacfee0-0fcd-ef11-b8e8-002248029cb0}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="hsl_renewaldate" displayName="Renewal Date" parentSchemaName="account" parentDisplayName="Account" solution="EngageHealthPlansCommon (10.1.0.0)" />
+        <Dependent type="60" displayName="ER - Account" parentDisplayName="Account" id="{3dacfee0-0fcd-ef11-b8e8-002248029cb0}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="hsl_stateid" displayName="State" parentSchemaName="account" parentDisplayName="Account" solution="EngageHealthPlansCommon (10.1.0.0)" />
+        <Dependent type="60" displayName="ER - Account" parentDisplayName="Account" id="{3dacfee0-0fcd-ef11-b8e8-002248029cb0}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="hsl_terminationdate" displayName="Termination Date" parentSchemaName="account" parentDisplayName="Account" solution="EngageHealthPlansCommon (10.1.0.0)" />
+        <Dependent type="60" displayName="ER - Account" parentDisplayName="Account" id="{3dacfee0-0fcd-ef11-b8e8-002248029cb0}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="hsl_totalcoveredlives" displayName="Total Covered Lives" parentSchemaName="account" parentDisplayName="Account" solution="EngageHealthPlansCommon (10.1.0.0)" />
+        <Dependent type="60" displayName="ER - Account" parentDisplayName="Account" id="{3dacfee0-0fcd-ef11-b8e8-002248029cb0}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="hsl_totalemployees" displayName="Total Employees" parentSchemaName="account" parentDisplayName="Account" solution="EngageHealthPlansSales (10.1.0.0)" />
+        <Dependent type="60" displayName="ER - Account" parentDisplayName="Account" id="{3dacfee0-0fcd-ef11-b8e8-002248029cb0}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="industrycode" displayName="Industry" parentSchemaName="lead" parentDisplayName="Lead" solution="msdynce_LeadManagement (9.0.4.0066)">
+          <package appName="msdynce_LeadManagement" version="9.0.24095.10001">msdynce_LeadManagementAnchor (9.0.24095.10001)</package>
+          <package appName="Dynamics 365 Lead Management" version="9.0.24112.10001">msdynce_LeadManagementAnchor (9.0.24112.10001)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="jobtitle" displayName="Job Title" parentSchemaName="lead" parentDisplayName="Lead" solution="msdynce_LeadManagement (9.0.4.0066)">
+          <package appName="msdynce_LeadManagement" version="9.0.24095.10001">msdynce_LeadManagementAnchor (9.0.24095.10001)</package>
+          <package appName="Dynamics 365 Lead Management" version="9.0.24112.10001">msdynce_LeadManagementAnchor (9.0.24112.10001)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="lastname" displayName="Last Name" parentSchemaName="lead" parentDisplayName="Lead" solution="msdynce_LeadManagement (9.0.4.0066)">
+          <package appName="msdynce_LeadManagement" version="9.0.24095.10001">msdynce_LeadManagementAnchor (9.0.24095.10001)</package>
+          <package appName="Dynamics 365 Lead Management" version="9.0.24112.10001">msdynce_LeadManagementAnchor (9.0.24112.10001)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="lastusedincampaign" displayName="Last Campaign Date" parentSchemaName="lead" parentDisplayName="Lead" solution="msdynce_LeadManagement (9.0.4.0066)">
+          <package appName="msdynce_LeadManagement" version="9.0.24095.10001">msdynce_LeadManagementAnchor (9.0.24095.10001)</package>
+          <package appName="Dynamics 365 Lead Management" version="9.0.24112.10001">msdynce_LeadManagementAnchor (9.0.24112.10001)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="leadsourcecode" displayName="Lead Source" parentSchemaName="lead" parentDisplayName="Lead" solution="msdynce_LeadManagement (9.0.4.0066)">
+          <package appName="msdynce_LeadManagement" version="9.0.24095.10001">msdynce_LeadManagementAnchor (9.0.24095.10001)</package>
+          <package appName="Dynamics 365 Lead Management" version="9.0.24112.10001">msdynce_LeadManagementAnchor (9.0.24112.10001)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="mobilephone" displayName="Mobile Phone" parentSchemaName="lead" parentDisplayName="Lead" solution="msdynce_LeadManagement (9.0.4.0066)">
+          <package appName="msdynce_LeadManagement" version="9.0.24095.10001">msdynce_LeadManagementAnchor (9.0.24095.10001)</package>
+          <package appName="Dynamics 365 Lead Management" version="9.0.24112.10001">msdynce_LeadManagementAnchor (9.0.24112.10001)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="modifiedby" displayName="Modified By" parentSchemaName="lead" parentDisplayName="Lead" solution="msdynce_LeadManagement (9.0.4.0066)">
+          <package appName="msdynce_LeadManagement" version="9.0.24095.10001">msdynce_LeadManagementAnchor (9.0.24095.10001)</package>
+          <package appName="Dynamics 365 Lead Management" version="9.0.24112.10001">msdynce_LeadManagementAnchor (9.0.24112.10001)</package>
+        </Required>
+        <Dependent type="61" schemaName="hsl_/entityrules/lead_e3b6ddb78df04410ac7bfd32e5053d38.js" displayName="hsl_/entityrules/lead_e3b6ddb78df04410ac7bfd32e5053d38.js" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="msdyncrm_companysize" displayName="Company size" parentSchemaName="lead" parentDisplayName="Lead" solution="LinkedInLeadGenIntegration (1.45.1110.0)">
+          <package appName="Dynamics 365 Customer Insights" version="1.110.2004.0">MicrosoftDynamics_MktCompleteCIJAnchorSolution (1.110.2004.0)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="msdyncrm_customerjourneyid" displayName="Source customer journey (outbound marketing)" parentSchemaName="lead" parentDisplayName="Lead" solution="MicrosoftDynamics_Marketing (1.110.2004.0)">
+          <package appName="Dynamics 365 Customer Insights" version="1.110.2004.0">MicrosoftDynamics_MktCompleteCIJAnchorSolution (1.110.2004.0)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="msdyncrm_degree" displayName="Degree" parentSchemaName="lead" parentDisplayName="Lead" solution="LinkedInLeadGenIntegration (1.45.1110.0)">
+          <package appName="Dynamics 365 Customer Insights" version="1.110.2004.0">MicrosoftDynamics_MktCompleteCIJAnchorSolution (1.110.2004.0)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="msdyncrm_emailid" displayName="Source email (outbound marketing)" parentSchemaName="lead" parentDisplayName="Lead" solution="MicrosoftDynamics_Marketing (1.110.2004.0)">
+          <package appName="Dynamics 365 Customer Insights" version="1.110.2004.0">MicrosoftDynamics_MktCompleteCIJAnchorSolution (1.110.2004.0)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="msdyncrm_fieldofstudy" displayName="Field of study" parentSchemaName="lead" parentDisplayName="Lead" solution="LinkedInLeadGenIntegration (1.45.1110.0)">
+          <package appName="Dynamics 365 Customer Insights" version="1.110.2004.0">MicrosoftDynamics_MktCompleteCIJAnchorSolution (1.110.2004.0)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="msdyncrm_graduationdate" displayName="Graduation date" parentSchemaName="lead" parentDisplayName="Lead" solution="LinkedInLeadGenIntegration (1.45.1110.0)">
+          <package appName="Dynamics 365 Customer Insights" version="1.110.2004.0">MicrosoftDynamics_MktCompleteCIJAnchorSolution (1.110.2004.0)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="msdyncrm_insights_placeholder" displayName="Insights" parentSchemaName="lead" parentDisplayName="Lead" solution="MicrosoftDynamics_MktLeadManagement (1.110.2004.0)">
+          <package appName="Dynamics 365 Customer Insights" version="1.110.2004.0">MicrosoftDynamics_MktCompleteCIJAnchorSolution (1.110.2004.0)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="msdyncrm_jobfunction" displayName="Job function" parentSchemaName="lead" parentDisplayName="Lead" solution="LinkedInLeadGenIntegration (1.45.1110.0)">
+          <package appName="Dynamics 365 Customer Insights" version="1.110.2004.0">MicrosoftDynamics_MktCompleteCIJAnchorSolution (1.110.2004.0)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="msdyncrm_linkedincampaign" displayName="LinkedIn Campaign" parentSchemaName="lead" parentDisplayName="Lead" solution="LinkedInLeadGenIntegration (1.45.1110.0)">
+          <package appName="Dynamics 365 Customer Insights" version="1.110.2004.0">MicrosoftDynamics_MktCompleteCIJAnchorSolution (1.110.2004.0)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="msdyncrm_linkedinsubmissioncount" displayName="LinkedIn Form Submissions" parentSchemaName="lead" parentDisplayName="Lead" solution="LinkedInLeadGenIntegration (1.45.1110.0)">
+          <package appName="Dynamics 365 Customer Insights" version="1.110.2004.0">MicrosoftDynamics_MktCompleteCIJAnchorSolution (1.110.2004.0)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="msdyncrm_marketingformid" displayName="Source form (outbound marketing)" parentSchemaName="lead" parentDisplayName="Lead" solution="MicrosoftDynamics_Marketing (1.110.2004.0)">
+          <package appName="Dynamics 365 Customer Insights" version="1.110.2004.0">MicrosoftDynamics_MktCompleteCIJAnchorSolution (1.110.2004.0)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="msdyncrm_marketingpageid" displayName="Source landing page (outbound marketing)" parentSchemaName="lead" parentDisplayName="Lead" solution="MicrosoftDynamics_Marketing (1.110.2004.0)">
+          <package appName="Dynamics 365 Customer Insights" version="1.110.2004.0">MicrosoftDynamics_MktCompleteCIJAnchorSolution (1.110.2004.0)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="msdyncrm_purchaseneed" displayName="Purchase need" parentSchemaName="lead" parentDisplayName="Lead" solution="MicrosoftDynamics_MktLeadManagement (1.110.2004.0)">
+          <package appName="Dynamics 365 Customer Insights" version="1.110.2004.0">MicrosoftDynamics_MktCompleteCIJAnchorSolution (1.110.2004.0)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="msdyncrm_recycled" displayName="Recycled" parentSchemaName="lead" parentDisplayName="Lead" solution="MicrosoftDynamics_MktLeadManagement (1.110.2004.0)">
+          <package appName="Dynamics 365 Customer Insights" version="1.110.2004.0">MicrosoftDynamics_MktCompleteCIJAnchorSolution (1.110.2004.0)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="msdyncrm_salesaccepted" displayName="Sales accepted" parentSchemaName="lead" parentDisplayName="Lead" solution="MicrosoftDynamics_MktLeadManagement (1.110.2004.0)">
+          <package appName="Dynamics 365 Customer Insights" version="1.110.2004.0">MicrosoftDynamics_MktCompleteCIJAnchorSolution (1.110.2004.0)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="msdyncrm_salesready" displayName="Sales ready" parentSchemaName="lead" parentDisplayName="Lead" solution="MicrosoftDynamics_MktLeadManagement (1.110.2004.0)">
+          <package appName="Dynamics 365 Customer Insights" version="1.110.2004.0">MicrosoftDynamics_MktCompleteCIJAnchorSolution (1.110.2004.0)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="msdyncrm_school" displayName="School" parentSchemaName="lead" parentDisplayName="Lead" solution="LinkedInLeadGenIntegration (1.45.1110.0)">
+          <package appName="Dynamics 365 Customer Insights" version="1.110.2004.0">MicrosoftDynamics_MktCompleteCIJAnchorSolution (1.110.2004.0)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="msdyncrm_seniority" displayName="Seniority" parentSchemaName="lead" parentDisplayName="Lead" solution="LinkedInLeadGenIntegration (1.45.1110.0)">
+          <package appName="Dynamics 365 Customer Insights" version="1.110.2004.0">MicrosoftDynamics_MktCompleteCIJAnchorSolution (1.110.2004.0)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="msdyncrm_sourceform" displayName="Source LinkedIn Form" parentSchemaName="lead" parentDisplayName="Lead" solution="LinkedInLeadGenIntegration (1.45.1110.0)">
+          <package appName="Dynamics 365 Customer Insights" version="1.110.2004.0">MicrosoftDynamics_MktCompleteCIJAnchorSolution (1.110.2004.0)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="msdyncrm_startdate" displayName="Start date" parentSchemaName="lead" parentDisplayName="Lead" solution="LinkedInLeadGenIntegration (1.45.1110.0)">
+          <package appName="Dynamics 365 Customer Insights" version="1.110.2004.0">MicrosoftDynamics_MktCompleteCIJAnchorSolution (1.110.2004.0)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="msdyncrm_teleprospectaccepted" displayName="Teleprospecting accepted" parentSchemaName="lead" parentDisplayName="Lead" solution="MicrosoftDynamics_MktLeadManagement (1.110.2004.0)">
+          <package appName="Dynamics 365 Customer Insights" version="1.110.2004.0">MicrosoftDynamics_MktCompleteCIJAnchorSolution (1.110.2004.0)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="msdyncrm_teleprospectready" displayName="Teleprospecting ready" parentSchemaName="lead" parentDisplayName="Lead" solution="MicrosoftDynamics_MktLeadManagement (1.110.2004.0)">
+          <package appName="Dynamics 365 Customer Insights" version="1.110.2004.0">MicrosoftDynamics_MktCompleteCIJAnchorSolution (1.110.2004.0)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="msdyncrm_triggerrecycle" displayName="Recycle" parentSchemaName="lead" parentDisplayName="Lead" solution="MicrosoftDynamics_MktLeadManagement (1.110.2004.0)">
+          <package appName="Dynamics 365 Customer Insights" version="1.110.2004.0">MicrosoftDynamics_MktCompleteCIJAnchorSolution (1.110.2004.0)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="msdynmkt_customerjourneyid" displayName="Source customer journey" parentSchemaName="lead" parentDisplayName="Lead" solution="DynamicsMKT_Forms (1.1.51539.134)">
+          <package appName="Dynamics 365 Customer Insights" version="1.1.51539.138">DynamicsCij_AnchorSolution (1.1.51539.138)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="msdynmkt_emailid" displayName="Source email" parentSchemaName="lead" parentDisplayName="Lead" solution="DynamicsMKT_Forms (1.1.51539.134)">
+          <package appName="Dynamics 365 Customer Insights" version="1.1.51539.138">DynamicsCij_AnchorSolution (1.1.51539.138)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="msdynmkt_marketingformid" displayName="Source form" parentSchemaName="lead" parentDisplayName="Lead" solution="DynamicsMKT_Forms (1.1.51539.134)">
+          <package appName="Dynamics 365 Customer Insights" version="1.1.51539.138">DynamicsCij_AnchorSolution (1.1.51539.138)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="msevtmgt_originatingeventid" displayName="Originating event" parentSchemaName="lead" parentDisplayName="Lead" solution="MicrosoftDynamics_EventManagement (1.51.51539.59)">
+          <package appName="Dynamics 365 Customer Insights" version="1.110.2004.0">MicrosoftDynamics_MktCompleteCIJAnchorSolution (1.110.2004.0)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="numberofemployees" displayName="Number of Employees" parentSchemaName="lead" parentDisplayName="Lead" solution="msdynce_LeadManagement (9.0.4.0066)">
+          <package appName="msdynce_LeadManagement" version="9.0.24095.10001">msdynce_LeadManagementAnchor (9.0.24095.10001)</package>
+          <package appName="Dynamics 365 Lead Management" version="9.0.24112.10001">msdynce_LeadManagementAnchor (9.0.24112.10001)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="originatingleadid" displayName="Originating Lead" parentSchemaName="account" parentDisplayName="Account" solution="msdynce_LeadManagement (9.0.4.0066)">
+          <package appName="msdynce_LeadManagement" version="9.0.24095.10001">msdynce_LeadManagementAnchor (9.0.24095.10001)</package>
+          <package appName="Dynamics 365 Lead Management" version="9.0.24112.10001">msdynce_LeadManagementAnchor (9.0.24112.10001)</package>
+        </Required>
+        <Dependent type="60" displayName="ER - Account" parentDisplayName="Account" id="{3dacfee0-0fcd-ef11-b8e8-002248029cb0}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="ownerid" displayName="Owner" parentSchemaName="lead" parentDisplayName="Lead" solution="msdynce_LeadManagement (9.0.4.0066)">
+          <package appName="msdynce_LeadManagement" version="9.0.24095.10001">msdynce_LeadManagementAnchor (9.0.24095.10001)</package>
+          <package appName="Dynamics 365 Lead Management" version="9.0.24112.10001">msdynce_LeadManagementAnchor (9.0.24112.10001)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="owningbusinessunit" displayName="Owning Business Unit" parentSchemaName="lead" parentDisplayName="Lead" solution="msdynce_LeadManagement (9.0.4.0066)">
+          <package appName="msdynce_LeadManagement" version="9.0.24095.10001">msdynce_LeadManagementAnchor (9.0.24095.10001)</package>
+          <package appName="Dynamics 365 Lead Management" version="9.0.24112.10001">msdynce_LeadManagementAnchor (9.0.24112.10001)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="parentaccountid" displayName="Parent Account for lead" parentSchemaName="lead" parentDisplayName="Lead" solution="msdynce_LeadManagement (9.0.4.0066)">
+          <package appName="msdynce_LeadManagement" version="9.0.24095.10001">msdynce_LeadManagementAnchor (9.0.24095.10001)</package>
+          <package appName="Dynamics 365 Lead Management" version="9.0.24112.10001">msdynce_LeadManagementAnchor (9.0.24112.10001)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="parentcontactid" displayName="Parent Contact for lead" parentSchemaName="lead" parentDisplayName="Lead" solution="msdynce_LeadManagement (9.0.4.0066)">
+          <package appName="msdynce_LeadManagement" version="9.0.24095.10001">msdynce_LeadManagementAnchor (9.0.24095.10001)</package>
+          <package appName="Dynamics 365 Lead Management" version="9.0.24112.10001">msdynce_LeadManagementAnchor (9.0.24112.10001)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="parentcontactid" displayName="Parent Contact for lead" parentSchemaName="lead" parentDisplayName="Lead" solution="msdynce_LeadManagement (9.0.4.0066)">
+          <package appName="msdynce_LeadManagement" version="9.0.24095.10001">msdynce_LeadManagementAnchor (9.0.24095.10001)</package>
+          <package appName="Dynamics 365 Lead Management" version="9.0.24112.10001">msdynce_LeadManagementAnchor (9.0.24112.10001)</package>
+        </Required>
+        <Dependent type="61" schemaName="hsl_/entityrules/lead_e3b6ddb78df04410ac7bfd32e5053d38.js" displayName="hsl_/entityrules/lead_e3b6ddb78df04410ac7bfd32e5053d38.js" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="preferredcontactmethodcode" displayName="Preferred Method of Contact" parentSchemaName="lead" parentDisplayName="Lead" solution="msdynce_LeadManagement (9.0.4.0066)">
+          <package appName="msdynce_LeadManagement" version="9.0.24095.10001">msdynce_LeadManagementAnchor (9.0.24095.10001)</package>
+          <package appName="Dynamics 365 Lead Management" version="9.0.24112.10001">msdynce_LeadManagementAnchor (9.0.24112.10001)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="revenue" displayName="Annual Revenue" parentSchemaName="lead" parentDisplayName="Lead" solution="msdynce_LeadManagement (9.0.4.0066)">
+          <package appName="msdynce_LeadManagement" version="9.0.24095.10001">msdynce_LeadManagementAnchor (9.0.24095.10001)</package>
+          <package appName="Dynamics 365 Lead Management" version="9.0.24112.10001">msdynce_LeadManagementAnchor (9.0.24112.10001)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="sic" displayName="SIC Code" parentSchemaName="lead" parentDisplayName="Lead" solution="msdynce_LeadManagement (9.0.4.0066)">
+          <package appName="msdynce_LeadManagement" version="9.0.24095.10001">msdynce_LeadManagementAnchor (9.0.24095.10001)</package>
+          <package appName="Dynamics 365 Lead Management" version="9.0.24112.10001">msdynce_LeadManagementAnchor (9.0.24112.10001)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="statuscode" displayName="Status Reason" parentSchemaName="lead" parentDisplayName="Lead" solution="msdynce_LeadManagement (9.0.4.0066)">
+          <package appName="msdynce_LeadManagement" version="9.0.24095.10001">msdynce_LeadManagementAnchor (9.0.24095.10001)</package>
+          <package appName="Dynamics 365 Lead Management" version="9.0.24112.10001">msdynce_LeadManagementAnchor (9.0.24112.10001)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="subject" displayName="Topic" parentSchemaName="lead" parentDisplayName="Lead" solution="msdynce_LeadManagement (9.0.4.0066)">
+          <package appName="msdynce_LeadManagement" version="9.0.24095.10001">msdynce_LeadManagementAnchor (9.0.24095.10001)</package>
+          <package appName="Dynamics 365 Lead Management" version="9.0.24112.10001">msdynce_LeadManagementAnchor (9.0.24112.10001)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="telephone1" displayName="Business Phone" parentSchemaName="lead" parentDisplayName="Lead" solution="msdynce_LeadManagement (9.0.4.0066)">
+          <package appName="msdynce_LeadManagement" version="9.0.24095.10001">msdynce_LeadManagementAnchor (9.0.24095.10001)</package>
+          <package appName="Dynamics 365 Lead Management" version="9.0.24112.10001">msdynce_LeadManagementAnchor (9.0.24112.10001)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="territoryid" displayName="Territory" parentSchemaName="account" parentDisplayName="Account" solution="msdynce_Sales (9.0.4.0076)">
+          <package appName="msdynce_Sales" version="9.0.24095.10002">msdynce_SalesAnchor (9.0.24095.10002)</package>
+          <package appName="Dynamics 365 Core Sales" version="9.0.24112.10006">msdynce_SalesAnchor (9.0.24112.10006)</package>
+        </Required>
+        <Dependent type="60" displayName="ER - Account" parentDisplayName="Account" id="{3dacfee0-0fcd-ef11-b8e8-002248029cb0}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="transactioncurrencyid" displayName="Currency" parentSchemaName="lead" parentDisplayName="Lead" solution="msdynce_LeadManagement (9.0.4.0066)">
+          <package appName="msdynce_LeadManagement" version="9.0.24095.10001">msdynce_LeadManagementAnchor (9.0.24095.10001)</package>
+          <package appName="Dynamics 365 Lead Management" version="9.0.24112.10001">msdynce_LeadManagementAnchor (9.0.24112.10001)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="websiteurl" displayName="Website" parentSchemaName="lead" parentDisplayName="Lead" solution="msdynce_LeadManagement (9.0.4.0066)">
+          <package appName="msdynce_LeadManagement" version="9.0.24095.10001">msdynce_LeadManagementAnchor (9.0.24095.10001)</package>
+          <package appName="Dynamics 365 Lead Management" version="9.0.24112.10001">msdynce_LeadManagementAnchor (9.0.24112.10001)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="26" schemaName="Active lead score" displayName="Active lead score" parentSchemaName="msdyncrm_leadscore_v2" parentDisplayName="Lead score" solution="MicrosoftDynamics_MktLeadManagement (1.110.2004.0)" id="{16496e36-f795-4117-96f4-2e1614154a97}">
+          <package appName="Dynamics 365 Customer Insights" version="1.110.2004.0">MicrosoftDynamics_MktCompleteCIJAnchorSolution (1.110.2004.0)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="26" schemaName="Active LinkedIn Lead Gen Form Submissions" displayName="Active LinkedIn Lead Gen Form Submissions" parentSchemaName="msdyncrm_linkedinformsubmission" parentDisplayName="LinkedIn Lead Gen Form Submission" solution="LinkedInLeadGenIntegration (1.45.1110.0)" id="{e697048e-236b-4cae-bfde-ea53f2c312f4}">
+          <package appName="Dynamics 365 Customer Insights" version="1.110.2004.0">MicrosoftDynamics_MktCompleteCIJAnchorSolution (1.110.2004.0)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="26" schemaName="All Competitors (summary)" displayName="All Competitors (summary)" parentSchemaName="competitor" parentDisplayName="Competitor" solution="msdynce_Sales (9.0.4.0076)" id="{57bca9ac-87a0-4c28-adc8-2d0a4645f29e}">
+          <package appName="msdynce_Sales" version="9.0.24095.10002">msdynce_SalesAnchor (9.0.24095.10002)</package>
+          <package appName="Dynamics 365 Core Sales" version="9.0.24112.10006">msdynce_SalesAnchor (9.0.24112.10006)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="26" schemaName="Campaign Lookup View" displayName="Campaign Lookup View" parentSchemaName="campaign" parentDisplayName="Campaign" solution="msdynce_Marketing (9.0.4.37)" id="{0e76dc73-2052-484e-8c00-a760f8d522ec}">
+          <package appName="msdynce_Marketing" version="9.0.24095.10001">msdynce_MarketingAnchor (9.0.24095.10001)</package>
+          <package appName="Dynamics 365 Core Marketing" version="9.0.24112.10001">msdynce_MarketingAnchor (9.0.24112.10001)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="26" schemaName="Email Lookup View" displayName="Email Lookup View" parentSchemaName="msdynmkt_email" parentDisplayName="Email" solution="DynamicsMKT_EmailChannel (1.1.51539.117)" id="{36d55147-a5a3-4dfa-9e46-b2f4d930ecd3}">
+          <package appName="Dynamics 365 Customer Insights" version="1.1.51539.138">DynamicsCij_AnchorSolution (1.1.51539.138)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="26" schemaName="Event lookup view" displayName="Event lookup view" parentSchemaName="msevtmgt_event" parentDisplayName="Event" solution="MicrosoftDynamics_EventManagement (1.51.51539.59)" id="{43d8004f-2a4b-4282-9a39-4a04c8c31e92}">
+          <package appName="Dynamics 365 Customer Insights" version="1.110.2004.0">MicrosoftDynamics_MktCompleteCIJAnchorSolution (1.110.2004.0)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="26" schemaName="Journey Lookup View" displayName="Journey Lookup View" parentSchemaName="msdynmkt_journey" parentDisplayName="Journey" solution="DynamicsMKT_CxpOrchestrationUI (1.1.51539.46)" id="{2899ca72-2cde-4890-a230-a8a0ab86fcbc}">
+          <package appName="Dynamics 365 Customer Insights" version="1.1.51539.138">DynamicsCij_AnchorSolution (1.1.51539.138)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="26" schemaName="LinkedIn Lead Gen Form Submissions" displayName="LinkedIn Lead Gen Form Submissions" parentSchemaName="msdyncrm_linkedinformsubmission" parentDisplayName="LinkedIn Lead Gen Form Submission" solution="LinkedInLeadGenIntegration (1.45.1110.0)" id="{51450fb3-8ac0-e611-80d8-00155db43e25}">
+          <package appName="Dynamics 365 Customer Insights" version="1.110.2004.0">MicrosoftDynamics_MktCompleteCIJAnchorSolution (1.110.2004.0)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="26" schemaName="Marketing Form Lookup View" displayName="Marketing Form Lookup View" parentSchemaName="msdynmkt_marketingform" parentDisplayName="Form" solution="DynamicsMKT_Forms (1.1.51539.134)" id="{16af754d-8d9e-4ea1-a4a1-37320e5cb94f}">
+          <package appName="Dynamics 365 Customer Insights" version="1.1.51539.138">DynamicsCij_AnchorSolution (1.1.51539.138)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="26" schemaName="My Open Opportunities" displayName="My Open Opportunities" parentSchemaName="opportunity" parentDisplayName="Opportunity" solution="msdynce_Sales (9.0.4.0076)" id="{00000000-0000-0000-00aa-000010003000}">
+          <package appName="msdynce_Sales" version="9.0.24095.10002">msdynce_SalesAnchor (9.0.24095.10002)</package>
+          <package appName="Dynamics 365 Core Sales" version="9.0.24112.10006">msdynce_SalesAnchor (9.0.24112.10006)</package>
+        </Required>
+        <Dependent type="60" displayName="ER - Account" parentDisplayName="Account" id="{3dacfee0-0fcd-ef11-b8e8-002248029cb0}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="26" schemaName="Recent Opportunities" displayName="Recent Opportunities" parentSchemaName="opportunity" parentDisplayName="Opportunity" solution="msdynce_Sales (9.0.4.0076)" id="{9c3f7ee8-eca7-e211-9fb6-00155dd0ea05}">
+          <package appName="msdynce_Sales" version="9.0.24095.10002">msdynce_SalesAnchor (9.0.24095.10002)</package>
+          <package appName="Dynamics 365 Core Sales" version="9.0.24112.10006">msdynce_SalesAnchor (9.0.24112.10006)</package>
+        </Required>
+        <Dependent type="60" displayName="ER - Account" parentDisplayName="Account" id="{3dacfee0-0fcd-ef11-b8e8-002248029cb0}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="59" schemaName="LinkedIn Form Submission by LinkedIn Form ID" displayName="LinkedIn Form Submission by LinkedIn Form ID" parentSchemaName="msdyncrm_linkedinformsubmission" parentDisplayName="LinkedIn Lead Gen Form Submission" solution="LinkedInLeadGenIntegration (1.45.1110.0)" id="{30084f18-30be-e611-80d8-00155d983808}">
+          <package appName="Dynamics 365 Customer Insights" version="1.110.2004.0">MicrosoftDynamics_MktCompleteCIJAnchorSolution (1.110.2004.0)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="59" schemaName="Top Customers" displayName="Top Customers" parentSchemaName="opportunity" parentDisplayName="Opportunity" solution="msdynce_Sales (9.0.4.0076)" id="{8bc5fb18-48f2-4782-9e16-3d452fa4ddce}">
+          <package appName="msdynce_Sales" version="9.0.24095.10002">msdynce_SalesAnchor (9.0.24095.10002)</package>
+          <package appName="Dynamics 365 Core Sales" version="9.0.24112.10006">msdynce_SalesAnchor (9.0.24112.10006)</package>
+        </Required>
+        <Dependent type="60" displayName="ER - Account" parentDisplayName="Account" id="{3dacfee0-0fcd-ef11-b8e8-002248029cb0}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="60" displayName="account contact card" parentDisplayName="Contact" solution="msdynce_AppCommon (9.0.4.0066)" id="{29de27bc-a257-4f29-99cf-bab4a84e688f}">
+          <package appName="msdynce_AppCommon" version="9.0.24095.10001">msdynce_AppCommonAnchor (9.0.24095.10001)</package>
+          <package appName="Dynamics 365 Application Common" version="9.0.24112.10001">msdynce_AppCommonAnchor (9.0.24112.10001)</package>
+        </Required>
+        <Dependent type="60" displayName="ER - Account" parentDisplayName="Account" id="{3dacfee0-0fcd-ef11-b8e8-002248029cb0}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="60" displayName="ER - Account Details" parentDisplayName="Account" solution="Active" id="{c278a8b8-6ed3-ef11-8ee9-002248029cb0}" />
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="60" displayName="Lead" parentDisplayName="Lead" solution="msdynce_LeadManagement (9.0.4.0066)" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}">
+          <package appName="msdynce_LeadManagement" version="9.0.24095.10001">msdynce_LeadManagementAnchor (9.0.24095.10001)</package>
+          <package appName="Dynamics 365 Lead Management" version="9.0.24112.10001">msdynce_LeadManagementAnchor (9.0.24112.10001)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="61" schemaName="hsl_/rulesengine/enginelib.js" displayName="hsl_/rulesengine/enginelib.js" solution="HslRulesEngine (5.4.1.0)" />
+        <Dependent type="61" schemaName="hsl_/entityrules/account_3dacfee00fcdef11b8e8002248029cb0.js" displayName="hsl_/entityrules/account_3dacfee00fcdef11b8e8002248029cb0.js" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="61" schemaName="hsl_/rulesengine/enginelib.js" displayName="hsl_/rulesengine/enginelib.js" solution="HslRulesEngine (5.4.1.0)" />
+        <Dependent type="61" schemaName="hsl_/entityrules/lead_e3b6ddb78df04410ac7bfd32e5053d38.js" displayName="hsl_/entityrules/lead_e3b6ddb78df04410ac7bfd32e5053d38.js" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="61" schemaName="msdyn_/Account/AssetCommon.Account.Library.js" displayName="msdyn_/Account/AssetCommon.Account.Library.js" solution="msdyn_AssetCommon (1.0.50.1)">
+          <package appName="msdynce_Service" version="9.0.24102.1002">msdynce_ServiceAnchor (9.0.24102.1002)</package>
+          <package appName="Dynamics 365 Core Service" version="9.0.24112.1002">msdynce_ServiceAnchor (9.0.24112.1002)</package>
+        </Required>
+        <Dependent type="60" displayName="ER - Account" parentDisplayName="Account" id="{3dacfee0-0fcd-ef11-b8e8-002248029cb0}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="61" schemaName="msdyn_/Scripts/WhoKnowsWhomLoader.js" displayName="msdyn_/Scripts/WhoKnowsWhomLoader.js" solution="msdyn_connectiongraph (9.3.24112.10002)">
+          <package appName="msdynce_SalesInsights" version="9.0.24095.10007">msdynce_SalesInsightsAnchor (9.0.24095.10007)</package>
+          <package appName="Dynamics Sales Embedded Package" version="9.0.24112.10010">msdynce_SalesInsightsAnchor (9.0.24112.10010)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="61" schemaName="msdyn_SalesOmniChannel/SalesPhoneNumber.Library.js" displayName="msdyn_SalesOmniChannel/SalesPhoneNumber.Library.js" solution="msdyn_SalesOmniChannel (9.1.24112.10002)">
+          <package appName="msdyn_AcceleratedSales" version="9.1.24095.10003">msdyn_AcceleratedSalesAnchor (9.1.24095.10003)</package>
+          <package appName="Dynamics 365 Accelerated Sales" version="9.1.24112.10002">msdyn_AcceleratedSalesAnchor (9.1.24112.10002)</package>
+        </Required>
+        <Dependent type="60" displayName="ER - Account" parentDisplayName="Account" id="{3dacfee0-0fcd-ef11-b8e8-002248029cb0}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="61" schemaName="msdyn_SalesOmniChannel/SalesPhoneNumber.Library.js" displayName="msdyn_SalesOmniChannel/SalesPhoneNumber.Library.js" solution="msdyn_SalesOmniChannel (9.1.24112.10002)">
+          <package appName="msdyn_AcceleratedSales" version="9.1.24095.10003">msdyn_AcceleratedSalesAnchor (9.1.24095.10003)</package>
+          <package appName="Dynamics 365 Accelerated Sales" version="9.1.24112.10002">msdyn_AcceleratedSalesAnchor (9.1.24112.10002)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="61" schemaName="msdyncrm_LeadManagement.CrmWebResource" displayName="msdyncrm_LeadManagement.CrmWebResource" solution="MicrosoftDynamics_MktLeadManagement (1.110.2004.0)">
+          <package appName="Dynamics 365 Customer Insights" version="1.110.2004.0">MicrosoftDynamics_MktCompleteCIJAnchorSolution (1.110.2004.0)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="61" schemaName="msdyncrm_MarketingCjoFirst.CrmWebResource" displayName="msdyncrm_MarketingCjoFirst.CrmWebResource" solution="MicrosoftDynamics_Marketing (1.110.2004.0)">
+          <package appName="Dynamics 365 Customer Insights" version="1.110.2004.0">MicrosoftDynamics_MktCompleteCIJAnchorSolution (1.110.2004.0)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="61" schemaName="msdynmkt_Consent.CrmWebResources" displayName="msdynmkt_Consent.CrmWebResources" solution="DynamicsMKT_Consent (1.1.51539.46)">
+          <package appName="Dynamics 365 Customer Insights" version="1.1.51539.138">DynamicsCij_AnchorSolution (1.1.51539.138)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="61" schemaName="msdynmkt_CxpFormEditorModule.WebResource" displayName="msdynmkt_CxpFormEditorModule.WebResource" solution="DynamicsMKT_Forms (1.1.51539.134)">
+          <package appName="Dynamics 365 Customer Insights" version="1.1.51539.138">DynamicsCij_AnchorSolution (1.1.51539.138)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="61" schemaName="msdynmkt_DynamicsMktOrchestrationAnalyaticsUIHandlers" displayName="msdynmkt_DynamicsMktOrchestrationAnalyaticsUIHandlers" solution="DynamicsMKT_OrchestrationAnalytics (1.1.51539.46)">
+          <package appName="Dynamics 365 Customer Insights" version="1.1.51539.138">DynamicsCij_AnchorSolution (1.1.51539.138)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="61" schemaName="Sales/ClientCommon/Sales_ClientCommon.js" displayName="Sales/ClientCommon/Sales_ClientCommon.js" solution="msdynce_Sales (9.0.4.0076)">
+          <package appName="msdynce_Sales" version="9.0.24095.10002">msdynce_SalesAnchor (9.0.24095.10002)</package>
+          <package appName="Dynamics 365 Core Sales" version="9.0.24112.10006">msdynce_SalesAnchor (9.0.24112.10006)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="66" schemaName="Consent.ContactabilityGridControl.ContactabilityGridControl" displayName="Consent.ContactabilityGridControl.ContactabilityGridControl" solution="DynamicsMKT_Consent (1.1.51539.46)">
+          <package appName="Dynamics 365 Customer Insights" version="1.1.51539.138">DynamicsCij_AnchorSolution (1.1.51539.138)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="66" schemaName="Microsoft.AddressInputUCI" displayName="Microsoft.AddressInputUCI" solution="BaseCustomControlsCore (9.0.2411.3024)">
+          <package appName="Base Custom Controls" version="9.0.2411.3024">BaseCustomControlsCore (9.0.2411.3024)</package>
+        </Required>
+        <Dependent type="60" displayName="ER - Account" parentDisplayName="Account" id="{3dacfee0-0fcd-ef11-b8e8-002248029cb0}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="66" schemaName="Microsoft.AddressInputUCI" displayName="Microsoft.AddressInputUCI" solution="BaseCustomControlsCore (9.0.2411.3024)">
+          <package appName="Base Custom Controls" version="9.0.2411.3024">BaseCustomControlsCore (9.0.2411.3024)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="66" schemaName="MscrmControls.AcceleratedSales.CadenceWidgetControl" displayName="MscrmControls.AcceleratedSales.CadenceWidgetControl" solution="msdyn_acceleratedsales (9.1.24112.10002)">
+          <package appName="msdyn_AcceleratedSales" version="9.1.24095.10003">msdyn_AcceleratedSalesAnchor (9.1.24095.10003)</package>
+          <package appName="Dynamics 365 Accelerated Sales" version="9.1.24112.10002">msdyn_AcceleratedSalesAnchor (9.1.24112.10002)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="66" schemaName="MscrmControls.CardFeedContainer.CardFeedContainer" displayName="MscrmControls.CardFeedContainer.CardFeedContainer" solution="BaseCustomControlsCore (9.0.2411.3024)">
+          <package appName="Base Custom Controls" version="9.0.2411.3024">BaseCustomControlsCore (9.0.2411.3024)</package>
+        </Required>
+        <Dependent type="60" displayName="ER - Account" parentDisplayName="Account" id="{3dacfee0-0fcd-ef11-b8e8-002248029cb0}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="66" schemaName="MscrmControls.InsightsControl.InsightsControl" displayName="MscrmControls.InsightsControl.InsightsControl" solution="MicrosoftDynamics_Marketing (1.110.2004.0)">
+          <package appName="Dynamics 365 Customer Insights" version="1.110.2004.0">MicrosoftDynamics_MktCompleteCIJAnchorSolution (1.110.2004.0)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="66" schemaName="MscrmControls.LeadHygiene.ValidatedFieldControl" displayName="MscrmControls.LeadHygiene.ValidatedFieldControl" solution="msdyn_leadhygiene (9.1.2411.2002)">
+          <package appName="msdyn_AcceleratedSales" version="9.1.24095.10003">msdyn_AcceleratedSalesAnchor (9.1.24095.10003)</package>
+          <package appName="Dynamics 365 Accelerated Sales" version="9.1.24112.10002">msdyn_AcceleratedSalesAnchor (9.1.24112.10002)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="66" schemaName="msdyn_MscrmControls.TreeView.TreeViewControl" displayName="msdyn_MscrmControls.TreeView.TreeViewControl" solution="msdyn_AssetCommon (1.0.50.1)">
+          <package appName="msdynce_Service" version="9.0.24102.1002">msdynce_ServiceAnchor (9.0.24102.1002)</package>
+          <package appName="Dynamics 365 Core Service" version="9.0.24112.1002">msdynce_ServiceAnchor (9.0.24112.1002)</package>
+        </Required>
+        <Dependent type="60" displayName="ER - Account" parentDisplayName="Account" id="{3dacfee0-0fcd-ef11-b8e8-002248029cb0}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="66" schemaName="msdyn_SalesOmniChannel.SalesPhoneNumberControl" displayName="msdyn_SalesOmniChannel.SalesPhoneNumberControl" solution="msdyn_SalesOmniChannel (9.1.24112.10002)">
+          <package appName="msdyn_AcceleratedSales" version="9.1.24095.10003">msdyn_AcceleratedSalesAnchor (9.1.24095.10003)</package>
+          <package appName="Dynamics 365 Accelerated Sales" version="9.1.24112.10002">msdyn_AcceleratedSalesAnchor (9.1.24112.10002)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="66" schemaName="MsdynControls.WKWControls.ConnectionsWidget" displayName="MsdynControls.WKWControls.ConnectionsWidget" solution="msdyn_connectiongraph (9.3.24112.10002)">
+          <package appName="msdynce_SalesInsights" version="9.0.24095.10007">msdynce_SalesInsightsAnchor (9.0.24095.10007)</package>
+          <package appName="Dynamics Sales Embedded Package" version="9.0.24112.10010">msdynce_SalesInsightsAnchor (9.0.24112.10010)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="66" schemaName="MsdynmktControls.TabbableInsightsControl.TabbableInsightsControl" displayName="MsdynmktControls.TabbableInsightsControl.TabbableInsightsControl" solution="DynamicsMKT_AnalyticsUx (1.1.51539.46)">
+          <package appName="CxpSales" version="1.1.40197.75">DynamicsMKT_CxpSalesAnchorSolution (1.1.40197.75)</package>
+          <package appName="Dynamics 365 Customer Insights" version="1.1.51539.138">DynamicsCij_AnchorSolution (1.1.51539.138)</package>
+        </Required>
+        <Dependent type="60" displayName="Lead" parentDisplayName="Lead" id="{e3b6ddb7-8df0-4410-ac7b-fd32e5053d38}" />
+      </MissingDependency>
+    </MissingDependencies>
+  </SolutionManifest>
+</ImportExportXml>

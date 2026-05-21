@@ -1,0 +1,57 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{31dae384-a86f-df11-986c-00155d2e3002}</savedqueryid>
+    <queryapi></queryapi>
+    <layoutxml>
+      <grid name="resultset" jump="name" select="1" icon="1" preview="1">
+        <row name="result" id="opportunityid">
+          <cell name="name" width="300" />
+          <cell name="customerid" width="299" />
+          <cell name="hsl_plannedeffectivedate" width="201" />
+          <cell name="hsl_annualincome" width="170" />
+          <cell name="actualclosedate" width="165" />
+          <cell name="statecode" width="184" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical" distinct="false">
+        <entity name="opportunity">
+          <attribute name="name" />
+          <attribute name="statecode" />
+          <attribute name="actualclosedate" />
+          <attribute name="customerid" />
+          <attribute name="opportunityid" />
+          <filter type="and">
+            <condition attribute="actualclosedate" operator="this-fiscal-year" />
+            <filter type="or">
+              <condition attribute="statecode" operator="eq" value="1" />
+              <condition attribute="statecode" operator="eq" value="2" />
+            </filter>
+            <filter type="or">
+              <condition attribute="ownerid" operator="eq-userid" />
+              <condition attribute="er_brokerconsultant" operator="eq-userid" />
+              <condition attribute="er_benefitsadmin" operator="eq-userid" />
+              <condition attribute="er_brokerassociate" operator="eq-userid" />
+            </filter>
+          </filter>
+          <attribute name="hsl_plannedeffectivedate" />
+          <attribute name="hsl_annualincome" />
+          <order attribute="hsl_annualincome" descending="true" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>5.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="My Closed Opportunities in Current Fiscal Year" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Shows opportunities for the current user that are closed for the current fiscal year." languagecode="1033" />
+    </Descriptions>
+  </savedquery>
+</savedqueries>

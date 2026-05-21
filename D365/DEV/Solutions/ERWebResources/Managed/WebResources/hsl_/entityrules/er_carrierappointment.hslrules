@@ -1,0 +1,76 @@
+{
+  "entityName": "er_carrierappointment",
+  "hasUnpublishedChanges": false,
+  "lastPublished": "2026-03-12T13:21:14.2144322Z",
+  "rules": [
+    {
+      "actions": [
+        {
+          "type": "SetDisabled",
+          "comment": null,
+          "enabled": true,
+          "fieldSet": {
+            "attributes": [],
+            "errorIfNotFound": false,
+            "formData": {
+              "5f96e87e-4101-4aee-b3e1-c57e95efb196": {
+                "attributes": [],
+                "controls": [],
+                "sections": [],
+                "tabs": [
+                  "tab_General",
+                  "tab_record_information"
+                ]
+              }
+            }
+          },
+          "id": "6dbd2f65-9ece-314d-1eb2-007bf9dad0d8",
+          "invertRule": false
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "NullCheck",
+        "left": {
+          "type": "AttributeValue",
+          "attributeName": "er_regedappointmentid"
+        },
+        "notNull": true
+      },
+      "enabled": true,
+      "id": "5db06d50-27e6-2746-49b2-6507a1dc35e7",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "5f96e87e-4101-4aee-b3e1-c57e95efb196"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Lock fields when Carrier Appointment is from RegEd",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "625f537b-f1b6-ef11-b8e9-0022480c6fc8",
+          "LogicalName": "systemuser",
+          "Name": "Eric Labashosky"
+        },
+        "createdOn": "2026-03-12T12:57:43.319Z",
+        "modifiedBy": {
+          "Id": "625f537b-f1b6-ef11-b8e9-0022480c6fc8",
+          "LogicalName": "systemuser",
+          "Name": "Eric Labashosky"
+        },
+        "modifiedOn": "2026-03-12T13:20:58.0733838Z"
+      }
+    }
+  ],
+  "rulesEnabledFormIds": [
+    "5f96e87e-4101-4aee-b3e1-c57e95efb196"
+  ],
+  "serializationFormat": 0,
+  "showClearBooleansToNull": false,
+  "variables": [],
+  "versionNumber": 6
+}

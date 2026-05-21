@@ -1,0 +1,76 @@
+# VERSION: 1.2.0
+
+# Trigger on Tag for automatic all envrionment deployment
+trigger:
+  tags:
+    include:
+    - 'crm-core-*'
+  branches:
+    exclude:
+    - '*'
+
+# Disable pull request (PR) triggers
+pr: none
+
+parameters:
+  # Whether to perform solution imports or not
+  # ex: 
+  # ImportSolutions: true
+  - name: ImportSolutions
+    displayName: Import Solutions?
+    type: boolean
+    default: true
+
+  # Whether to perform data import or not
+  # ex: 
+  # ImportData: false
+  - name: ImportData
+    displayName: Import Data?
+    type: boolean
+    default: false
+
+  # The solution version to use intead of the version in the repo
+  # Must be in the major.minor.revision.build format or will be skipped
+  # ex: 
+  # SolutionVersionOverride: '1.0.0.0'
+  - name: SolutionVersionOverride
+    displayName: Solution Version Override
+    type: string
+    default: 'skip'
+
+  # The solution import type https://learn.microsoft.com/en-us/power-platform/alm/solution-concepts-alm#solution-lifecycle
+  - name: Mode
+    displayName: Import Mode
+    type: string
+    default: 'update'
+    values:
+    - update
+    - upgrade
+    - Stage for upgrade
+
+stages:
+  - template: "Templates/deploy-crm-stages-template.yml"
+    parameters:
+      Solutions:
+        - CoreSchema
+      SolutionFolder: 'D365/CORE/Solutions'
+      DataFolder: 'D365/CORE/Data'
+      VersionFolder: 'D365/CORE'
+      TargetEnvironments:
+        - name: UAT
+          PowerPlatformSPN: >-
+            PowerPlatformServicePrincipal-UAT
+          ManualValidation: false
+        - name: STAGE
+          PowerPlatformSPN: >-
+            PowerPlatformServicePrincipal-STAGE
+          ManualValidation: false
+        - name: PROD
+          PowerPlatformSPN: >-
+            PowerPlatformServicePrincipal-PROD
+          ManualValidation: false
+      Mode: '${{ parameters.Mode }}'
+      ImportSolutions: ${{ parameters.ImportSolutions }}
+      ImportData: ${{ parameters.ImportData }}
+      SolutionVersionOverride: '${{ parameters.SolutionVersionOverride }}'
+      DeployInParallel: true

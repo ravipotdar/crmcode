@@ -1,0 +1,141 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "Policy_Last_Paid_To_Date_is_Updated": {
+          "metadata": {
+            "operationMetadataId": "dfa15599-dfab-464b-a198-ef10e050d723"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "hsl_policy",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "er_lastpaidto",
+              "subscriptionRequest/filterexpression": "er_lastpaidto ne null"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "List_Unapplied_Business": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "e67db90d-56d6-4da9-84f4-9afec5218339"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "er_unassignedbusinesses",
+              "$filter": "_er_policyid_value eq @{triggerOutputs()?['body/hsl_policyid']} and er_iscomplete ne true and statecode eq 0"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Condition": {
+          "actions": {
+            "Apply_to_each": {
+              "foreach": "@outputs('List_Unapplied_Business')?['body/value']",
+              "actions": {
+                "Mark_As_Complete_and_Deactivate": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "742026a3-cf4e-4e76-9d5f-7b1f3b2997a6"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "UpdateOnlyRecord",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "er_unassignedbusinesses",
+                      "recordId": "@items('Apply_to_each')?['er_unassignedbusinessid']",
+                      "item/er_completedon": "@utcNow()",
+                      "item/er_iscomplete": true,
+                      "item/statecode": 1,
+                      "item/statuscode": 2
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              },
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "fc854678-3444-4a54-9b53-98152e15304a"
+              },
+              "type": "Foreach"
+            }
+          },
+          "runAfter": {
+            "List_Unapplied_Business": [
+              "Succeeded"
+            ]
+          },
+          "else": {
+            "actions": {
+              "Terminate": {
+                "runAfter": {},
+                "metadata": {
+                  "operationMetadataId": "d703f68d-cf8e-4494-a398-9b54c1830162"
+                },
+                "type": "Terminate",
+                "inputs": {
+                  "runStatus": "Cancelled"
+                }
+              }
+            }
+          },
+          "expression": {
+            "greater": [
+              "@length(outputs('List_Unapplied_Business')?['body/value'])",
+              0
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "38ea4cda-cd8f-4311-b90f-ca04eea566a4"
+          },
+          "type": "If"
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

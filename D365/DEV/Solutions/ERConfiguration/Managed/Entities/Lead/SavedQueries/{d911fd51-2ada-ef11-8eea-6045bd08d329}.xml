@@ -1,0 +1,70 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{d911fd51-2ada-ef11-8eea-6045bd08d329}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="fullname" select="1" icon="1" preview="1">
+        <row name="result" id="leadid">
+          <cell name="statuscode" width="203" />
+          <cell name="createdon" width="125" />
+          <cell name="fullname" width="300" />
+          <cell name="er_branch" width="100" />
+          <cell name="er_leadtypecode" width="100" />
+          <cell name="leadsourcecode" width="111" />
+          <cell name="er_leadclassification" width="149" />
+          <cell name="er_relationshiptypecode" width="143" />
+          <cell name="ownerid" width="100" />
+          <cell name="er_office" width="100" />
+          <cell name="companyname" width="132" />
+          <cell name="firstname" width="103" />
+          <cell name="lastname" width="102" />
+          <cell name="a_f8a3a966aaa9ef11b8e900224803cf63.msdyn_score" width="208" disableSorting="1" />
+          <cell name="a_f8a3a966aaa9ef11b8e900224803cf63.msdyn_scoretrend" width="247" disableSorting="1" />
+          <cell name="a_f8a3a966aaa9ef11b8e900224803cf63.msdyn_grade" width="219" disableSorting="1" />
+          <cell name="companyname" ishidden="1" width="100" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical" distinct="true">
+        <entity name="lead">
+          <attribute name="fullname" />
+          <order attribute="createdon" descending="true" />
+          <attribute name="createdon" />
+          <attribute name="companyname" />
+          <attribute name="er_leadtypecode" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+            <condition attribute="statuscode" operator="eq" value="122210004" />
+          </filter>
+          <link-entity alias="a_f8a3a966aaa9ef11b8e900224803cf63" name="msdyn_predictivescore" from="msdyn_predictivescoreid" to="msdyn_predictivescoreid" link-type="outer" visible="false">
+            <attribute name="msdyn_scoretrend" />
+            <attribute name="msdyn_score" />
+            <attribute name="msdyn_grade" />
+          </link-entity>
+          <attribute name="leadid" />
+          <attribute name="statuscode" />
+          <attribute name="er_branch" />
+          <attribute name="leadsourcecode" />
+          <attribute name="er_leadclassification" />
+          <attribute name="er_relationshiptypecode" />
+          <attribute name="ownerid" />
+          <attribute name="er_office" />
+          <attribute name="companyname" />
+          <attribute name="firstname" />
+          <attribute name="lastname" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.20250124.57357</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Leads - Pending CRM Champion" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

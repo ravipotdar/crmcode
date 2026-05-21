@@ -1,0 +1,95 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "impersonation": {},
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_67800"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "envVarSubject_BORNewCustomer (er_envVarSubject_BORNewCustomer)": {
+          "defaultValue": "af79ccee-7a3a-f111-88b4-00224802f389",
+          "type": "String",
+          "metadata": {
+            "schemaName": "er_envVarSubject_BORNewCustomer",
+            "description": "Case Type BOR New Customer GUID"
+          }
+        },
+        "envVarSubject_CaseInstallation (er_envVarSubject_CaseInstallation)": {
+          "defaultValue": "4f1d118b-f36d-f011-bec2-6045bded4dba",
+          "type": "String",
+          "metadata": {
+            "schemaName": "er_envVarSubject_CaseInstallation",
+            "description": "To Store Case Installation Subject GUID"
+          }
+        }
+      },
+      "triggers": {
+        "When_a_row_is_added,_modified_or_deleted": {
+          "metadata": {
+            "operationMetadataId": "38bfad6a-3cdc-4408-901d-86321fd6d57f"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "incident",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "subjectid",
+              "subscriptionRequest/filterexpression": "er_policylength eq null and (_subjectid_value eq @{parameters('envVarSubject_CaseInstallation (er_envVarSubject_CaseInstallation)')} or _subjectid_value eq @{parameters('envVarSubject_BORNewCustomer (er_envVarSubject_BORNewCustomer)')})",
+              "subscriptionRequest/runas": 3,
+              "subscriptionRequest/name": "98862f45-b42e-f111-88b4-0022482dc935"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Update_a_row": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "000b3004-2498-4f84-a0f6-40fb68728c0f"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "UpdateOnlyRecord"
+            },
+            "parameters": {
+              "entityName": "incidents",
+              "recordId": "@triggerOutputs()?['body/incidentid']",
+              "item/er_policylength": 12
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

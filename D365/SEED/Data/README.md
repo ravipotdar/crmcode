@@ -1,0 +1,1 @@
+Seed & Configuration Data will be pulled out of the SEED environment and placed into this folder by the ALM Pipelines.

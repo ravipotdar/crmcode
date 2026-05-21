@@ -1,0 +1,104 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{9774341b-bb15-44b8-b7fa-2ad3aadefa62}</formid>
+    <IntroducedVersion>8.2.0.0</IntroducedVersion>
+    <FormPresentation>0</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <hiddencontrols solutionaction="Removed" />
+      <tabs>
+        <tab name="general" id="{9575be08-9fcc-7761-ccdc-7e9d414c5874}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" ordinalvalue="0" solutionaction="Removed" />
+        <tab verticallayout="true" id="{15322a8f-67b8-47fb-8763-13a28686c29d}" name="StageStep2" locklevel="0" expanded="true" visible="false" labelid="{c8f051cf-1307-43de-a73b-fb59e8121318}" ordinalvalue="0" solutionaction="Added">
+          <labels>
+            <label description="Identify" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%" id="0">
+              <sections>
+                <section showbar="false" columns="1" id="{9e9873f9-7dad-cec7-4cf3-2deb4269fb4c}" name="StageStep2_section1" labelid="{929f5f6f-945f-4bbd-a389-55b9a4e2dbc8}" ordinalvalue="0">
+                  <labels>
+                    <label description="Identify" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{da61c8c0-157b-447c-a05e-c1b2f0ec3109}" showlabel="true" visible="true" labelid="{10734a1e-2ad9-4bf2-959a-4c34d4f44961}" ordinalvalue="10000">
+                        <labels>
+                          <label description="Find Customer" languagecode="1033" />
+                        </labels>
+                        <control id="lk_phonetocaseprocess_incidentid:customer" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="customerid" relationship="lk_phonetocaseprocess_incidentid" isrequired="false" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{ae92c570-f904-45ed-950a-f09b1f37acfd}" showlabel="true" visible="true" labelid="{225bde7c-7b72-44de-a4d7-7a616121fd58}" ordinalvalue="10001">
+                        <labels>
+                          <label description="Find Contact" languagecode="1033" />
+                        </labels>
+                        <control id="lk_phonetocaseprocess_incidentid:contact" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="primarycontactid" relationship="lk_phonetocaseprocess_incidentid" isrequired="false" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{ac4e8b3e-f0ae-489a-903f-db9631885ff8}" showlabel="true" visible="true" labelid="{7db2ed6a-9c93-4943-8210-01bd77618195}" ordinalvalue="10002">
+                        <labels>
+                          <label description="Find Case" languagecode="1033" />
+                        </labels>
+                        <control id="lk_phonetocaseprocess_incidentid:relatedcases" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="existingcase" relationship="lk_phonetocaseprocess_incidentid" isrequired="false" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab verticallayout="true" id="{92a6721b-d465-4d36-aef7-e8822d7a5a6a}" name="StageStep7" locklevel="0" expanded="true" visible="false" labelid="{a9541957-9f76-4174-a82e-8049094e7543}" ordinalvalue="1" solutionaction="Added">
+          <labels>
+            <label description="Research" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%" id="0">
+              <sections>
+                <section showbar="false" columns="1" id="{02997a39-87df-b30d-49ba-c56269d70037}" name="StageStep7_section1" labelid="{2037ac73-6474-4007-bd2b-359458f3e2de}" ordinalvalue="0">
+                  <labels>
+                    <label description="Research" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{aea69bed-0f7e-4e27-87a8-5e16f8a8bce3}" showlabel="true" visible="true" labelid="{b33512e9-ad6b-4251-86c2-bfa519bf821d}" ordinalvalue="10000">
+                        <labels>
+                          <label description="Assign to Others" languagecode="1033" />
+                        </labels>
+                        <control id="lk_phonetocaseprocess_incidentid:assign" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" relationship="lk_phonetocaseprocess_incidentid" isrequired="false" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab verticallayout="true" id="{356ecd08-43c3-4585-ae94-6053984bc0a9}" name="StageStep12" locklevel="0" expanded="true" visible="false" labelid="{67b9312a-636e-4e9b-a389-5ec370ce8bcc}" ordinalvalue="2" solutionaction="Added">
+          <labels>
+            <label description="Resolve" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%" id="0">
+              <sections>
+                <section showbar="false" columns="1" id="{92ae77a1-a416-d33c-6c67-c9a8369d63c2}" name="StageStep12_section1" labelid="{697b470c-276d-45fc-9bec-faf77626f598}" ordinalvalue="0">
+                  <labels>
+                    <label description="Resolve" languagecode="1033" />
+                  </labels>
+                  <rows />
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <footer id="{734bf81d-2b59-4ba9-a4c3-5f9685717765}" columns="1" celllabelposition="Left" celllabelalignment="Left" labelwidth="115" solutionaction="Removed" />
+    </form>
+    <LocalizedNames>
+      <LocalizedName description="PhoneToCaseProcess" languagecode="1033" />
+    </LocalizedNames>
+  </systemform>
+</forms>

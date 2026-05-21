@@ -1,0 +1,75 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{2914bcc9-4b54-f111-bec7-7c1e527ee24f}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="er_name" select="1" icon="1" preview="1">
+        <row name="result" id="er_commissionsid">
+          <cell name="statecode" width="100" />
+          <cell name="er_name" width="200" />
+          <cell name="er_agent_cov_comm_id" width="158" />
+          <cell name="er_policyid" width="100" />
+          <cell name="er_agentrole" width="170" />
+          <cell name="er_agentid" width="134" />
+          <cell name="er_nonpay" width="107" />
+          <cell name="a_f53e3bea14164b518f5772b8d97dff41.er_cometid" width="202" />
+          <cell name="er_effectivedate" width="150" />
+          <cell name="er_expirationdate" width="150" />
+          <cell name="er_commissiontype" width="170" />
+          <cell name="er_payablepct_yr1" width="180" />
+          <cell name="er_payablepepm_yr1" width="180" />
+          <cell name="er_payablepct_yr2" width="180" />
+          <cell name="er_payablepepm_yr2" width="180" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical" distinct="true">
+        <entity name="er_commissions">
+          <attribute name="er_commissionsid" />
+          <attribute name="er_name" />
+          <order attribute="er_name" descending="false" />
+          <attribute name="er_agentrole" />
+          <attribute name="er_effectivedate" />
+          <attribute name="er_expirationdate" />
+          <attribute name="er_commissiontype" />
+          <attribute name="er_payablepct_yr1" />
+          <attribute name="er_payablepepm_yr1" />
+          <attribute name="er_payablepct_yr2" />
+          <attribute name="er_payablepepm_yr2" />
+          <attribute name="er_nonpay" />
+          <filter type="and">
+            <condition attribute="statecode" operator="in">
+              <value>0</value>
+              <value>1</value>
+            </condition>
+            <filter type="or">
+              <condition attribute="er_expirationdate" operator="next-x-years" value="100" />
+              <condition attribute="er_expirationdate" operator="null" />
+            </filter>
+            <filter type="and">
+              <condition attribute="er_agentid" operator="not-null" />
+            </filter>
+          </filter>
+          <link-entity alias="a_f53e3bea14164b518f5772b8d97dff41" name="er_agent" to="er_agentid" from="er_agentid" link-type="outer" visible="false">
+            <attribute name="er_cometid" />
+          </link-entity>
+          <attribute name="er_agent_cov_comm_id" />
+          <attribute name="er_policyid" />
+          <attribute name="er_agentid" />
+          <attribute name="statecode" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.20260520.153408</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Commissions - All Commissions Records" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

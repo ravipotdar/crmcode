@@ -1,0 +1,1 @@
+This is a placeholder directory for the CI/CD Pipeline.  There currently aren't any Azure Resources that need to be built nor deployed.

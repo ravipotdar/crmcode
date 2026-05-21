@@ -1,0 +1,113 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<AppModuleSiteMap xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <SiteMapUniqueName>msdyncrm_MarketingSMBApp</SiteMapUniqueName>
+  <EnableCollapsibleGroups>False</EnableCollapsibleGroups>
+  <ShowHome>False</ShowHome>
+  <ShowPinned>True</ShowPinned>
+  <ShowRecents>True</ShowRecents>
+  <SiteMap IntroducedVersion="7.0.0.0">
+    <Area Id="RealTimeJourneys" ResourceId="SitemapDesigner.RealTimeJourneysArea" ShowGroups="false" ordinalvalue="0" solutionaction="Modified">
+      <Titles>
+        <Title LCID="1029" Title="Cesty v reálném čase" solutionaction="Modified" />
+      </Titles>
+      <Group Id="CustomerEngagementGroup" ResourceId="SitemapDesigner.CustomerEngagementGroup" IsProfile="false" ToolTipResourseId="SitemapDesigner.Unknown" ordinalvalue="1">
+        <SubArea Id="JourneySubArea" Entity="msdynmkt_journey" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" ordinalvalue="1" solutionaction="Modified" />
+        <SubArea Id="CXPReportsSubArea" Icon="$webresource:msdyn_/Analytics/imgs/MarketingReportIcon.svg" VectorIcon="$webresource:msdyn_/Analytics/imgs/MarketingReportIcon.svg" Entity="msdyn_dataanalyticsreport_mkt" Client="Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" ordinalvalue="4" solutionaction="Modified" />
+        <SubArea Id="CXPReportsSubArea2" VectorIcon="$webresource:msdyn_/Analytics/imgs/MarketingReportIcon.svg" Icon="/WebResources/msdyn_/Analytics/imgs/MarketingReportIcon.svg" Url="/main.aspx?pagetype=control&amp;controlName=CxpOrchestrationAnalytics.RealTimeAnalyticsControl.RealTimeAnalyticsControl" Client="Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" ordinalvalue="2" solutionaction="Modified" />
+        <SubArea Id="EventsSubArea" Entity="msdynmkt_eventmetadata" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" ordinalvalue="3" solutionaction="Modified" />
+        <SubArea Id="MarketingResearchAgentSubArea" VectorIcon="/WebResources/icon/msdynmkt_ProjectSophiaOutline.svg" Url="/main.aspx?pagetype=control&amp;controlName=msdyn_ProjectSophiaControl.ProjectSophiaControl&amp;data={&quot;hostname&quot;:&quot;Dynamics365CIJ&quot;}" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="false" PassParams="false" ordinalvalue="7" solutionaction="Modified" />
+        <SubArea Id="NewSubArea_602c8de" ResourceId="SitemapDesigner.NewSubArea" Icon="/_imgs/imagestrips/transparent_spacer.gif" Url="/workplace/home_dashboards.aspx" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" ordinalvalue="6" solutionaction="Added">
+          <Titles>
+            <Title LCID="1033" Title="Dashboard" ordinalvalue="0" />
+          </Titles>
+        </SubArea>
+      </Group>
+      <Group Id="AudienceGroup" ResourceId="SitemapDesigner.AudienceGroup" IsProfile="false" ToolTipResourseId="SitemapDesigner.Unknown" ordinalvalue="2">
+        <SubArea Id="SegmentSubArea" Entity="msdynmkt_virtualsegment" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" ordinalvalue="0" solutionaction="Modified" />
+        <SubArea Id="ContactPointConsentCenterSubArea4" Entity="msdynmkt_contactpointconsent4" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" ordinalvalue="5" solutionaction="Modified" />
+      </Group>
+      <Group Id="LeadManagementGroup" ResourceId="SitemapDesigner.LeadManagementGroup" IsProfile="false" ToolTipResourseId="SitemapDesigner.Unknown" ordinalvalue="3">
+        <SubArea Id="ScoringModelsSubArea" Entity="msdyncrm_leadscoremodel" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" ordinalvalue="0" solutionaction="Modified" />
+        <SubArea Id="LeadQualificationModelsSubArea" Entity="msdynmkt_leadqualificationmodel" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" ordinalvalue="1" solutionaction="Modified" />
+      </Group>
+      <Group Id="ChannelsGroup" ResourceId="SitemapDesigner.ChannelsGroup" IsProfile="false" ToolTipResourseId="SitemapDesigner.Unknown" ordinalvalue="4">
+        <SubArea Id="EmailMessagesSubArea" Entity="msdynmkt_email" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" ordinalvalue="0" solutionaction="Modified" />
+        <SubArea Id="FormsSubArea" Entity="msdynmkt_marketingform" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" ordinalvalue="1" solutionaction="Modified" />
+        <SubArea Id="MobilePushSubArea" Entity="msdynmkt_pushnotification" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" ordinalvalue="2" solutionaction="Modified" />
+        <SubArea Id="TextMessagesSubArea" Entity="msdynmkt_sms" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" ordinalvalue="3" solutionaction="Modified" />
+        <SubArea Id="MoreChannelsSubArea" Entity="msdynmkt_customchannelmessage" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" ordinalvalue="4" solutionaction="Modified" />
+      </Group>
+      <Group Id="Assets" ResourceId="SitemapDesigner.Assets" DescriptionResourceId="SitemapDesigner.Assets" IntroducedVersion="7.0.0.0" IsProfile="false" ToolTipResourseId="SitemapDesigner.Unknown" ordinalvalue="5">
+        <SubArea Id="AssetLibrary" VectorIcon="/WebResources/icon/msdynmkt_cxpasset.svg" Entity="msdyncrm_file" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="false" PassParams="false" Sku="All,OnPremise,Live,SPLA" ordinalvalue="0" solutionaction="Modified" />
+        <SubArea Id="TemplateHubSubArea" VectorIcon="/WebResources/icon/msdynmkt_TemplateHubSubArea.svg" Url="/main.aspx?pagetype=control&amp;controlName=MsdynmktControls.TemplateHubControl.TemplateHubControl&amp;appshellmode=advanced" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" ordinalvalue="6" solutionaction="Modified" />
+        <SubArea Id="EmailTemplatesSubArea" Entity="msdynmkt_emailtemplate" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" ordinalvalue="1" solutionaction="Modified" />
+        <SubArea Id="FormTemplatesSubArea" Entity="msdynmkt_marketingformtemplate" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" ordinalvalue="3" solutionaction="Modified" />
+        <SubArea Id="TaskTemplatesSubArea" Entity="msdyncrm_taskactivitymarketingtemplate" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" ordinalvalue="4" solutionaction="Modified" />
+        <SubArea Id="FragmentsSubArea" Entity="msdynmkt_fragment" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" ordinalvalue="5" solutionaction="Modified" />
+      </Group>
+    </Area>
+    <Area Id="EM" VectorIcon="$webresource:msevtmgt_/Images/Events" Icon="/WebResources/msevtmgt_/Images/EventManagement" ShowGroups="true" ordinalvalue="2" solutionaction="Modified">
+      <Group Id="nav_Events" IsProfile="false" ToolTipResourseId="SitemapDesigner.Unknown" ordinalvalue="0">
+        <SubArea Id="msevtmgt_event_1" Entity="msevtmgt_event" AvailableOffline="true" PassParams="false" ordinalvalue="0" solutionaction="Modified" />
+        <SubArea Id="msevtmgt_eventregistration_1" Entity="msevtmgt_eventregistration" AvailableOffline="true" PassParams="false" ordinalvalue="1" solutionaction="Modified" />
+        <SubArea Id="msevtmgt_eventteammember" Entity="msevtmgt_eventteammember" AvailableOffline="true" PassParams="false" ordinalvalue="2" solutionaction="Modified" />
+      </Group>
+      <Group Id="nav_Participants" IsProfile="false" ToolTipResourseId="SitemapDesigner.Unknown" ordinalvalue="1">
+        <SubArea Id="msevtmgt_speaker" Entity="msevtmgt_speaker" AvailableOffline="true" PassParams="false" ordinalvalue="0" solutionaction="Modified" />
+        <SubArea Id="msevtmgt_checkin" Entity="msevtmgt_checkin" AvailableOffline="true" PassParams="false" ordinalvalue="1" solutionaction="Modified" />
+      </Group>
+      <Group Id="nav_VenueManagement" IsProfile="false" ToolTipResourseId="SitemapDesigner.Unknown" ordinalvalue="2">
+        <SubArea Id="msevtmgt_building" Entity="msevtmgt_building" AvailableOffline="true" PassParams="false" ordinalvalue="0" solutionaction="Modified" />
+        <SubArea Id="msevtmgt_room" Entity="msevtmgt_room" AvailableOffline="true" PassParams="false" ordinalvalue="1" solutionaction="Modified" />
+        <SubArea Id="msevtmgt_layout" Entity="msevtmgt_layout" AvailableOffline="true" PassParams="false" ordinalvalue="2" solutionaction="Modified" />
+      </Group>
+      <Group Id="nav_Logistics" IsProfile="false" ToolTipResourseId="SitemapDesigner.Unknown" ordinalvalue="3">
+        <SubArea Id="msevtmgt_eventvendor" Entity="msevtmgt_eventvendor" AvailableOffline="true" PassParams="false" ordinalvalue="0" solutionaction="Modified" />
+        <SubArea Id="msevtmgt_hotel" Entity="msevtmgt_hotel" AvailableOffline="true" PassParams="false" ordinalvalue="1" solutionaction="Modified" />
+        <SubArea Id="msevtmgt_hotelroomallocation" Entity="msevtmgt_hotelroomallocation" AvailableOffline="true" PassParams="false" ordinalvalue="2" solutionaction="Modified" />
+        <SubArea Id="msevtmgt_hotelroomreservation" Entity="msevtmgt_hotelroomreservation" AvailableOffline="true" PassParams="false" ordinalvalue="3" solutionaction="Modified" />
+      </Group>
+      <Group Id="nav_SponsorshipManagement" IsProfile="false" ToolTipResourseId="SitemapDesigner.Unknown" ordinalvalue="4">
+        <SubArea Id="msevtmgt_sponsorship" Entity="msevtmgt_sponsorship" AvailableOffline="true" PassParams="false" ordinalvalue="0" solutionaction="Modified" />
+        <SubArea Id="msevtmgt_sponsorablearticle" Entity="msevtmgt_sponsorablearticle" AvailableOffline="true" PassParams="false" ordinalvalue="1" solutionaction="Modified" />
+      </Group>
+    </Area>
+    <Area Id="Settings" ResourceId="Area_Settings" DescriptionResourceId="Settings_Area_Description" Icon="/_imgs/settings_24x24.gif" ShowGroups="true" IntroducedVersion="7.0.0.0" ordinalvalue="3" solutionaction="Modified">
+      <Group Id="Overview_Group" IsProfile="false" ToolTipResourseId="SitemapDesigner.Unknown" Icon="" ordinalvalue="0">
+        <SubArea Id="Overview_Area" VectorIcon="/WebResources/icon/msdynmkt_DefaultMarketingSettingsIcon.svg" Url="/main.aspx?pagetype=control&amp;controlName=MscrmControls.ApplicationSettingControl.ApplicationSettingControl" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="false" PassParams="false" Sku="All,OnPremise,Live,SPLA" ordinalvalue="1" solutionaction="Modified" />
+        <SubArea Id="QuotaLimits_Area" VectorIcon="/WebResources/icon/msdynmkt_QuotaLimitsIcon.svg" Url="/main.aspx?pagetype=control&amp;controlName=MscrmControls.QuotaManagementControl.QuotaManagementControl" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="false" PassParams="false" Sku="All,OnPremise,Live,SPLA" ordinalvalue="0" solutionaction="Modified" />
+        <SubArea Id="LimitUsage_Area" VectorIcon="/WebResources/AppCommon/ControlWS/SummaryPageImages/msdyncrm_LimitUsageIcon.svg" Url="/main.aspx?pagetype=control&amp;controlName=MscrmControls.LimitUsageControl.LimitUsageControl" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="false" PassParams="false" Sku="All,OnPremise,Live,SPLA" ordinalvalue="6" solutionaction="Modified" />
+        <SubArea Id="FeatureSwitch_Area" VectorIcon="/WebResources/icon/msdynmkt_FeatureSwitchIcon.svg" Url="/main.aspx?pagetype=control&amp;controlName=MscrmControls.FeatureConfigurationControl.FeatureConfigurationControl" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="false" PassParams="false" Sku="All,OnPremise,Live,SPLA" ordinalvalue="4" solutionaction="Modified" />
+        <SubArea Id="Versions_SubArea" VectorIcon="/WebResources/icon/msdynmkt_VersionsSubArea.svg" Url="/main.aspx?pagetype=control&amp;controlName=RealTimeJourneyVersionsControl.RealTimeJourneyVersionsControl" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="false" PassParams="false" Sku="All,OnPremise,Live,SPLA" ordinalvalue="3" solutionaction="Modified" />
+        <SubArea Id="ApplicationManagement_Area" VectorIcon="/WebResources/AppCommon/ControlWS/SummaryPageImages/msdyncrm_ApplicationManagementIcon.svg" Url="/main.aspx?pagetype=control&amp;controlName=MscrmControls.VersionControl.VersionControl" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="false" PassParams="false" Sku="All,OnPremise,Live,SPLA" ordinalvalue="7" solutionaction="Modified" />
+        <SubArea Id="AddOns_SubArea" VectorIcon="/WebResources/icon/AddOns_SubArea.svg" Url="/main.aspx?pagetype=control&amp;controlName=CxpControls.AddOnsPageControl.AddOnsPageControl" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="false" PassParams="false" Sku="All,OnPremise,Live,SPLA" ordinalvalue="2" solutionaction="Modified" />
+      </Group>
+      <Group Id="EmailMarketing_Group" IsProfile="false" ToolTipResourseId="SitemapDesigner.Unknown" Icon="" ordinalvalue="1">
+        <SubArea Id="msdynmkt_virtualdomain_Area" Entity="msdynmkt_virtualdomain" AvailableOffline="true" PassParams="false" ordinalvalue="0" solutionaction="Modified" />
+        <SubArea Id="msdyncrm_designerfeatureavailability_Area" Entity="msdyncrm_designerfeatureavailability" AvailableOffline="true" PassParams="false" ordinalvalue="2" solutionaction="Modified" />
+      </Group>
+      <Group Id="Eventadministration_Group" IsProfile="false" ToolTipResourseId="SitemapDesigner.Unknown" Icon="" ordinalvalue="5">
+        <SubArea Id="msevtmgt_websiteentityconfiguration_Area" Entity="msevtmgt_websiteentityconfiguration" ordinalvalue="4" solutionaction="Modified" />
+        <SubArea Id="msevtmgt_powerpageswebsite_Area" Entity="msevtmgt_powerpageswebsite" AvailableOffline="true" PassParams="false" ordinalvalue="0" solutionaction="Modified" />
+        <SubArea Id="msevtmgt_websiteentityconfiguration_Area_CJO" Entity="msevtmgt_websiteentityconfiguration" ordinalvalue="6" solutionaction="Modified" />
+        <SubArea Id="msevtmgt_webapplication_Area" Entity="msevtmgt_webapplication" AvailableOffline="true" PassParams="false" ordinalvalue="1" solutionaction="Modified" />
+      </Group>
+    </Area>
+    <Area Id="HLP" ResourceId="Area_Help" ShowGroups="true" Icon="/_imgs/icn_help16.png" DescriptionResourceId="Help_Area_Description" IntroducedVersion="7.0.0.0" ordinalvalue="4">
+      <Group Id="HLP_GRP" ResourceId="Group_Help" DescriptionResourceId="Help_Description" IntroducedVersion="7.0.0.0" IsProfile="false" ToolTipResourseId="Help_ToolTip" ordinalvalue="0" solutionaction="Modified">
+        <SubArea Id="Help_Resource_Center" Url="https://go.microsoft.com/fwlink/p/?linkid=848642" IntroducedVersion="7.0.0.0" AvailableOffline="false" PassParams="false" ordinalvalue="0" solutionaction="Modified" />
+        <SubArea Id="How_To_Resource" Url="https://go.microsoft.com/fwlink/p/?linkid=2006132" IntroducedVersion="7.0.0.0" AvailableOffline="false" PassParams="false" ordinalvalue="1" solutionaction="Modified" />
+        <SubArea Id="Find_your_way_around" Url="https://go.microsoft.com/fwlink/p/?linkid=863076" IntroducedVersion="7.0.0.0" AvailableOffline="false" PassParams="false" ordinalvalue="2" solutionaction="Modified" />
+        <SubArea Id="Basic_tutorials" Url="https://go.microsoft.com/fwlink/p/?linkid=863068" IntroducedVersion="7.0.0.0" AvailableOffline="false" PassParams="false" ordinalvalue="3" solutionaction="Modified" />
+        <SubArea Id="Advanced_tutorials" Url="https://go.microsoft.com/fwlink/p/?linkid=863064" IntroducedVersion="7.0.0.0" AvailableOffline="false" PassParams="false" ordinalvalue="4" solutionaction="Modified" />
+        <SubArea Id="Manage_customer_information" Url="https://go.microsoft.com/fwlink/p/?linkid=2009035" IntroducedVersion="7.0.0.0" AvailableOffline="false" PassParams="false" ordinalvalue="5" solutionaction="Modified" />
+        <SubArea Id="Event_management" Url="https://go.microsoft.com/fwlink/p/?linkid=863114" IntroducedVersion="7.0.0.0" AvailableOffline="false" PassParams="false" ordinalvalue="6" solutionaction="Modified" />
+        <SubArea Id="Analyze_results_to_gain_insights" Url="https://go.microsoft.com/fwlink/p/?linkid=2009118" IntroducedVersion="7.0.0.0" AvailableOffline="false" PassParams="false" ordinalvalue="7" solutionaction="Modified" />
+        <SubArea Id="Admin_setup_FAQ" Url="https://go.microsoft.com/fwlink/p/?linkid=2008977" IntroducedVersion="7.0.0.0" AvailableOffline="false" PassParams="false" ordinalvalue="8" solutionaction="Modified" />
+      </Group>
+    </Area>
+  </SiteMap>
+  <LocalizedNames>
+    <LocalizedName description="MarketingSMBApp" languagecode="1033" />
+  </LocalizedNames>
+</AppModuleSiteMap>

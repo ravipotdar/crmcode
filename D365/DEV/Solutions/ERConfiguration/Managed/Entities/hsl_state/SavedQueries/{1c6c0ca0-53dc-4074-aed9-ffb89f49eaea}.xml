@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <isquickfindquery>1</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{1c6c0ca0-53dc-4074-aed9-ffb89f49eaea}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="hsl_name" select="1" icon="1" preview="1">
+        <row name="result" id="hsl_stateid">
+          <cell name="hsl_primaryname" width="200" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
+          <cell name="hsl_abbreviation" width="125" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>4</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="hsl_state">
+          <order attribute="hsl_primaryname" descending="false" />
+          <order attribute="hsl_abbreviation" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <filter type="or" isquickfindfields="1">
+            <condition attribute="hsl_name" operator="like" value="{0}" />
+            <condition attribute="hsl_abbreviation" operator="like" value="{0}" />
+          </filter>
+          <attribute name="hsl_abbreviation" />
+          <attribute name="hsl_primaryname" />
+          <attribute name="hsl_stateid" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.11</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Quick Find Active States" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

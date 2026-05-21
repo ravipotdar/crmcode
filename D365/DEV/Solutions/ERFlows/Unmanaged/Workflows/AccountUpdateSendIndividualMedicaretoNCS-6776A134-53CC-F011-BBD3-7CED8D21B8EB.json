@@ -1,0 +1,136 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps_1": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "On_Update_of_Account": {
+          "metadata": {
+            "operationMetadataId": "281d709f-e703-4271-af8b-1d66d4d809f0"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "account",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "name,hsl_stateid,address1_postalcode"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Condition": {
+          "actions": {
+            "Terminate": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "8686adb2-8850-4293-9ce8-2ef612d7a515"
+              },
+              "type": "Terminate",
+              "inputs": {
+                "runStatus": "Failed",
+                "runError": {
+                  "message": "@{if(\r\n    and(\r\n        equals(triggerOutputs()?['body/er_accounttypechoice'], 5),\r\n        equals(triggerOutputs()?['body/er_accounttypechoice'], 6)\r\n    ),\r\n    'Account Type is not Individual or Medicare.',\r\n    if(\r\n        equals(triggerOutputs()?['body/er_acct_num'], null),\r\n        'Comet Account number does not contain value.',\r\n        if(\r\n            equals(triggerOutputs()?['body/er_activepolicies'], 0),\r\n            'There is no active policy for this account',\r\n            null\r\n        )\r\n    )\r\n)}"
+                }
+              }
+            }
+          },
+          "runAfter": {},
+          "else": {
+            "actions": {
+              "Call_Account_|_Child_|_Send_Individual_or_Medicare_to_NCS": {
+                "runAfter": {},
+                "metadata": {
+                  "operationMetadataId": "65ee183d-b326-48f5-9e92-82f1b49a59e8"
+                },
+                "type": "Workflow",
+                "inputs": {
+                  "host": {
+                    "workflowReferenceName": "3c42a307-41cc-f011-bbd3-6045bded4dba"
+                  },
+                  "body": {
+                    "text": "@triggerOutputs()?['body/accountid']"
+                  },
+                  "retryPolicy": {
+                    "type": "none"
+                  }
+                }
+              }
+            }
+          },
+          "expression": {
+            "and": [
+              {
+                "equals": [
+                  "@triggerOutputs()?['body/er_acct_num']",
+                  "@null"
+                ]
+              },
+              {
+                "or": [
+                  {
+                    "not": {
+                      "equals": [
+                        "@triggerOutputs()?['body/er_accounttypechoice']",
+                        5
+                      ]
+                    }
+                  },
+                  {
+                    "not": {
+                      "equals": [
+                        "@triggerOutputs()?['body/er_accounttypechoice']",
+                        6
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "equals": [
+                  "@coalesce(triggerOutputs()?['body/er_activepolicies'],0)",
+                  0
+                ]
+              }
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "7e161f65-47cc-4fb5-bc93-37cb3d9b1f1e"
+          },
+          "type": "If"
+        }
+      },
+      "outputs": {}
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

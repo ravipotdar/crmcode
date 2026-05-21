@@ -1,0 +1,233 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps_1": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_docusigndemo-1": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_DocuSign_MBA_NONPRODUCTION_Demo"
+        },
+        "api": {
+          "name": "shared_docusigndemo"
+        }
+      },
+      "shared_commondataserviceforapps_2": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "new_sharedcommondataserviceforapps_4922d"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "erMBAPartnershipSignerName (er_erMBAPartnershipSignerName)": {
+          "defaultValue": "Avon Scherff",
+          "type": "String",
+          "metadata": {
+            "schemaName": "er_erMBAPartnershipSignerName"
+          }
+        },
+        "erMBAPartnershipSignerEmail (er_erMBAPartnershipSigner)": {
+          "defaultValue": "prashant.ravada@usi.com",
+          "type": "String",
+          "metadata": {
+            "schemaName": "er_erMBAPartnershipSigner"
+          }
+        }
+      },
+      "triggers": {
+        "When_a_row_is_added,_modified_or_deleted": {
+          "metadata": {
+            "operationMetadataId": "09f1a639-b9d3-4da0-8dfe-8fb0eb5a1581"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "account",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "er_mba_resendpartnershipagreement",
+              "subscriptionRequest/filterexpression": "er_mba_resendpartnershipagreement eq true"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger",
+              "connectionName": "shared_commondataserviceforapps_1"
+            }
+          }
+        }
+      },
+      "actions": {
+        "Get_the_Initiator": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "ce9e5d67-0ba0-4963-9936-55bcd3064695"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "entityName": "systemusers",
+              "recordId": "@triggerOutputs()?['body/_modifiedby_value']"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "operationId": "GetItem",
+              "connectionName": "shared_commondataserviceforapps_1"
+            }
+          }
+        },
+        "Get_Primary_Contact": {
+          "runAfter": {
+            "Get_the_Initiator": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "bca833c8-6001-4757-8c5d-62bdbe1982fa"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "entityName": "contacts",
+              "recordId": "@triggerOutputs()?['body/_primarycontactid_value']"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "operationId": "GetItem",
+              "connectionName": "shared_commondataserviceforapps_1"
+            }
+          }
+        },
+        "Create_envelope_using_template_with_recipients_and_tabs": {
+          "runAfter": {
+            "Get_Primary_Contact": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "dfbbfff9-2d79-46de-b182-d8a02d8587b4"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "accountId": "3b2ef79a-5e7a-49a2-bd64-d5bd1e89daee",
+              "templateId": "a878bed4-cead-4b25-923c-5289ea7ebd49",
+              "emailSubject": "MBA Partnership Agreement",
+              "recipients/emailBlurb": "\nDear @{outputs('Get_Primary_Contact')?['body/fullname']},\n\nOn behalf of your My Benefit Advisor team, we would like to extend a warm welcome to you! We are pleased that you have chosen MBA as your partner in providing the tools, knowledge, and support necessary to grow your business.\n\nTo complete the partner onboarding process, please follow these steps to provide the requested information.\n\nRegards,\n@{outputs('Get_the_Initiator')?['body/fullname']},\n@{outputs('Get_the_Initiator')?['body/jobtitle']}\nMyBenefitAdvisor,\n@{outputs('Get_the_Initiator')?['body/mobilephone']}",
+              "recipients/MBASender:::Name": "@outputs('Get_the_Initiator')?['body/fullname']",
+              "recipients/MBASender:::Email": "@outputs('Get_the_Initiator')?['body/internalemailaddress']",
+              "recipients/PartnerContact:::Name": "@outputs('Get_Primary_Contact')?['body/fullname']",
+              "recipients/PartnerContact:::Email": "@outputs('Get_Primary_Contact')?['body/emailaddress1']",
+              "recipients/MBASigner:::Name": "@parameters('erMBAPartnershipSignerName (er_erMBAPartnershipSignerName)')",
+              "recipients/MBASigner:::Email": "@parameters('erMBAPartnershipSignerEmail (er_erMBAPartnershipSigner)')"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_docusigndemo",
+              "operationId": "SendEnvelopeWithRecipientFields",
+              "connectionName": "shared_docusigndemo-1"
+            }
+          }
+        },
+        "Send_envelope": {
+          "runAfter": {
+            "Create_envelope_using_template_with_recipients_and_tabs": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "5f4bc867-1911-4599-ba43-59be6d97631a"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "accountId": "3b2ef79a-5e7a-49a2-bd64-d5bd1e89daee",
+              "envelopeId": "@outputs('Create_envelope_using_template_with_recipients_and_tabs')?['body/envelopeId']"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_docusigndemo",
+              "operationId": "SendDraftEnvelope",
+              "connectionName": "shared_docusigndemo-1"
+            }
+          }
+        },
+        "DocuSign_Transaction_|_Create_on_Account": {
+          "runAfter": {
+            "Send_envelope": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "5905911d-d4b4-4acc-814b-fdefc83ef0c6"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "entityName": "docusign_statuses",
+              "item/docusign_name": "@{triggerOutputs()?['body/name']}_MBA Partnership Document",
+              "item/docusign_transactionaction": 506100002,
+              "item/docusign_parent_accountid@odata.bind": "/accounts/@{triggerOutputs()?['body/accountid']}",
+              "item/docusign_parent_contactid@odata.bind": "/contacts/@{outputs('Get_Primary_Contact')?['body/contactid']}",
+              "item/docusign_entitytype": "account",
+              "item/docusign_entityid": "@triggerOutputs()?['body/accountid']",
+              "item/docusign_envelopeid": "@outputs('Create_envelope_using_template_with_recipients_and_tabs')?['body/envelopeId']",
+              "item/docusign_envelopestatus": "Sent",
+              "item/ownerid@odata.bind": "/systemusers/@{outputs('Get_the_Initiator')?['body/systemuserid']}",
+              "item/docusign_returnurlbase": "https://www.docusign.com"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "operationId": "CreateRecord",
+              "connectionName": "shared_commondataserviceforapps_2"
+            }
+          }
+        },
+        "Update_a_row": {
+          "runAfter": {
+            "DocuSign_Transaction_|_Create_on_Account": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "c6c9188b-d6ab-41b3-8853-5ffd70b565d1"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "entityName": "accounts",
+              "recordId": "@triggerOutputs()?['body/accountid']",
+              "item/er_mba_resendpartnershipagreement": false
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "operationId": "UpdateOnlyRecord",
+              "connectionName": "shared_commondataserviceforapps_1"
+            }
+          }
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

@@ -1,0 +1,62 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Workflow WorkflowId="{48f859a6-d9b1-4e5c-92d5-0321d5077523}" Name="CMA Sales Process" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <XamlFileName>/Workflows/CMASalesProcess-48F859A6-D9B1-4E5C-92D5-0321D5077523.xaml</XamlFileName>
+  <Type>1</Type>
+  <Subprocess>0</Subprocess>
+  <Category>4</Category>
+  <Mode>0</Mode>
+  <Scope>4</Scope>
+  <OnDemand>0</OnDemand>
+  <TriggerOnCreate>1</TriggerOnCreate>
+  <TriggerOnDelete>0</TriggerOnDelete>
+  <AsyncAutodelete>0</AsyncAutodelete>
+  <SyncWorkflowLogOnFailure>0</SyncWorkflowLogOnFailure>
+  <StateCode>1</StateCode>
+  <StatusCode>2</StatusCode>
+  <processorder>1</processorder>
+  <RunAs>1</RunAs>
+  <UniqueName>er_cmasalesprocess</UniqueName>
+  <IsTransacted>1</IsTransacted>
+  <IntroducedVersion>1.0.20250322.66461</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <BusinessProcessType>0</BusinessProcessType>
+  <IsCustomProcessingStepAllowedForOtherPublishers>1</IsCustomProcessingStepAllowedForOtherPublishers>
+  <ProcessTriggerScope>1</ProcessTriggerScope>
+  <ModernFlowType>0</ModernFlowType>
+  <PrimaryEntity>Opportunity</PrimaryEntity>
+  <LocalizedNames>
+    <LocalizedName languagecode="1033" description="CMA Sales Process" />
+  </LocalizedNames>
+  <labels>
+    <steplabels id="{c7b00cac-a7b6-417e-8f3f-1df2b99d3b6a}">
+      <label languagecode="1033" description="First Appointment Scheduled" />
+    </steplabels>
+    <steplabels id="{aa432a5f-f25e-44a6-bcc4-68b94dc415bd}">
+      <label languagecode="1033" description="Status" />
+    </steplabels>
+    <steplabels id="{e029391c-531b-48d8-a86b-df6ac42ba1c5}">
+      <label languagecode="1033" description="First Appointment Completed" />
+    </steplabels>
+    <steplabels id="{0836497e-b836-4403-ae19-25cec978fd0c}">
+      <label languagecode="1033" description="Status" />
+    </steplabels>
+    <steplabels id="{3b4e86d3-ef37-45b4-89f9-f77e90a367ce}">
+      <label languagecode="1033" description="Finalist Meeting Scheduled" />
+    </steplabels>
+    <steplabels id="{0d56c38d-5a39-484c-a6eb-fd82d82e2414}">
+      <label languagecode="1033" description="Status" />
+    </steplabels>
+    <steplabels id="{539482ba-fd94-4bc7-80ed-17605f4eb7cd}">
+      <label languagecode="1033" description="Decision" />
+    </steplabels>
+    <steplabels id="{b6293a8d-fdea-49be-ba16-342418b5371b}">
+      <label languagecode="1033" description="Status" />
+    </steplabels>
+    <steplabels id="{d1f1e580-94bf-4bc5-933e-73228a4bfb94}">
+      <label languagecode="1033" description="Won" />
+    </steplabels>
+    <steplabels id="{cd98d37e-397d-4de2-8c1b-59ebda944f97}">
+      <label languagecode="1033" description="Status" />
+    </steplabels>
+  </labels>
+</Workflow>

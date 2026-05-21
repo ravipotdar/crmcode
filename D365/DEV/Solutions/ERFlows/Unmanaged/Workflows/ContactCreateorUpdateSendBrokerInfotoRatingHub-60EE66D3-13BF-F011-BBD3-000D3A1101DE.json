@@ -1,0 +1,188 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "When_Contact_Created_or_Modified": {
+          "metadata": {
+            "operationMetadataId": "3bacd25b-c753-4749-915c-bd3f7f496f94"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "parameters": {
+              "subscriptionRequest/message": 4,
+              "subscriptionRequest/entityname": "contact",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "address1_city,address1_line1,address1_line2,address1_line3,address1_postalcode,emailaddress1,er_externalid,er_npn,er_ratinghuballowquoting,er_ratinghubbrokertype,fax,firstname,hsl_ssn,hsl_stateid,lastname,masterid,mobilephone,statecode,telephone1,parentcustomerid",
+              "subscriptionRequest/name": "60ee66d3-13bf-f011-bbd3-000d3a1101de"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger",
+              "connectionName": "shared_commondataserviceforapps"
+            }
+          }
+        }
+      },
+      "actions": {
+        "Check_if_Contact_is_Active_and_Has_Rating_Hub": {
+          "actions": {
+            "Delete_Contact": {
+              "metadata": {
+                "operationMetadataId": "09386b92-2590-4785-821d-d6e96f3af58f"
+              },
+              "type": "Workflow",
+              "inputs": {
+                "host": {
+                  "workflowReferenceName": "6d7d62c8-14bf-f011-bbd3-6045bded4dba"
+                },
+                "body": {
+                  "text": "@triggerOutputs()?['body/contactid']"
+                }
+              }
+            }
+          },
+          "runAfter": {
+            "Get_Contact_by_ID": [
+              "Succeeded"
+            ]
+          },
+          "else": {
+            "actions": {
+              "Get_Account_By_Id": {
+                "metadata": {
+                  "operationMetadataId": "cce0e8d4-1389-41d9-9583-ce11509e518f"
+                },
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "parameters": {
+                    "entityName": "accounts",
+                    "recordId": "@triggerOutputs()?['body/_parentcustomerid_value']",
+                    "$select": "er_accounttypechoice"
+                  },
+                  "host": {
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                    "operationId": "GetItem",
+                    "connectionName": "shared_commondataserviceforapps"
+                  }
+                }
+              },
+              "Check_for_Account_Type": {
+                "actions": {
+                  "Send_Contact_to_Rating_Hub": {
+                    "metadata": {
+                      "operationMetadataId": "4daae47e-3604-46bf-b1a5-413bf3957c08"
+                    },
+                    "type": "Workflow",
+                    "inputs": {
+                      "host": {
+                        "workflowReferenceName": "458ee58b-e4bb-f011-bbd3-7c1e520b432e"
+                      },
+                      "body": {
+                        "text": "@triggerOutputs()?['body/contactid']"
+                      }
+                    }
+                  }
+                },
+                "runAfter": {
+                  "Get_Account_By_Id": [
+                    "Succeeded"
+                  ]
+                },
+                "else": {
+                  "actions": {}
+                },
+                "expression": {
+                  "or": [
+                    {
+                      "equals": [
+                        "@outputs('Get_Account_By_Id')?['body/er_accounttypechoice']",
+                        1
+                      ]
+                    },
+                    {
+                      "equals": [
+                        "@outputs('Get_Account_By_Id')?['body/er_accounttypechoice']",
+                        2
+                      ]
+                    }
+                  ]
+                },
+                "metadata": {
+                  "operationMetadataId": "cde15de5-7265-4824-bc78-f7dea5389b41"
+                },
+                "type": "If"
+              }
+            }
+          },
+          "expression": {
+            "and": [
+              {
+                "equals": [
+                  "@triggerOutputs()?['body/statecode']",
+                  1
+                ]
+              },
+              {
+                "not": {
+                  "equals": [
+                    "@outputs('Get_Contact_by_ID')?['body/er_ratinghubid']",
+                    "@null"
+                  ]
+                }
+              }
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "48d97f99-6cea-4032-b978-556530e2a782"
+          },
+          "type": "If"
+        },
+        "Get_Contact_by_ID": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "18c3dc04-83f3-44f4-95ae-e33202a9f2a3"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "entityName": "contacts",
+              "recordId": "@triggerOutputs()?['body/contactid']",
+              "$select": "er_ratinghubid"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "operationId": "GetItem",
+              "connectionName": "shared_commondataserviceforapps"
+            }
+          }
+        }
+      },
+      "outputs": {}
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

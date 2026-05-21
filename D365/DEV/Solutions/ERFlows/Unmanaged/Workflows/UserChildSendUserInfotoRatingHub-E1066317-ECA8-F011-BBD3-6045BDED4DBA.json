@@ -1,0 +1,305 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_er-5frating-20hub-5f28b286a4a29c72d8": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_RatingHub"
+        },
+        "api": {
+          "name": "shared_er-5frating-20hub-5f28b286a4a29c72d8",
+          "logicalName": "er_5Frating-20hub"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "metadata": {
+            "operationMetadataId": "7f575060-298a-4d7a-b1de-ee90ce6a774a"
+          },
+          "type": "Request",
+          "kind": "Button",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "title": "UserId",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "Please enter your input",
+                  "x-ms-content-hint": "TEXT"
+                }
+              },
+              "required": [
+                "text"
+              ]
+            }
+          }
+        }
+      },
+      "actions": {
+        "Get_a_System_User_by_ID": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "c2e82108-6b44-4e79-a482-b336cbfe3354"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "GetItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "systemusers",
+              "recordId": "@triggerBody()['text']",
+              "$select": "createdon,er_externalid,firstname,internalemailaddress,isdisabled,lastname,mobilephone,modifiedon,title,systemuserid"
+            },
+            "authentication": {
+              "type": "Raw",
+              "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+            }
+          }
+        },
+        "Add_or_Update_User_in_Rating_Hub": {
+          "runAfter": {
+            "Make_Office_Array": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "e92008a9-35a6-4f08-815c-00ff46ad9a77"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_er-5frating-20hub-5f28b286a4a29c72d8",
+              "operationId": "update-user",
+              "apiId": ""
+            },
+            "parameters": {
+              "body/sfId": "@outputs('Get_a_System_User_by_ID')?['body/er_externalid']",
+              "body/firstName": "@outputs('Get_a_System_User_by_ID')?['body/firstname']",
+              "body/lastName": "@outputs('Get_a_System_User_by_ID')?['body/lastname']",
+              "body/emailAddress": "@outputs('Get_a_System_User_by_ID')?['body/internalemailaddress']",
+              "body/phone": "@outputs('Get_a_System_User_by_ID')?['body/mobilephone']",
+              "body/jobTitle": "@outputs('Get_a_System_User_by_ID')?['body/title']",
+              "body/regionalOfficeId": "@variables('DefaultUserOffice')",
+              "body/officeIds": "@outputs('Make_Office_Array')?['body']",
+              "body/createdDate": "@outputs('Get_a_System_User_by_ID')?['body/createdon']",
+              "body/modifiedDate": "@outputs('Get_a_System_User_by_ID')?['body/modifiedon']",
+              "body/deleted": false
+            },
+            "authentication": {
+              "type": "Raw",
+              "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+            }
+          }
+        },
+        "Parse_JSON": {
+          "runAfter": {
+            "Add_or_Update_User_in_Rating_Hub": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "45c6a5d0-2949-4879-85d1-793d0b2f4727"
+          },
+          "type": "ParseJson",
+          "inputs": {
+            "content": "@body('Add_or_Update_User_in_Rating_Hub')",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "type": "boolean"
+                },
+                "message": {
+                  "type": "string"
+                },
+                "hubId": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "Update_a_User": {
+          "runAfter": {
+            "Parse_JSON": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "d4b17326-6b0a-4950-b852-e70dc9de3e23"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "UpdateOnlyRecord",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "systemusers",
+              "recordId": "@triggerBody()['text']",
+              "item/er_ratinghublastresponse": "@body('Parse_JSON')?['message']",
+              "item/er_ratinghublastresponsedate": "@utcNow()",
+              "item/er_ratinghubuserid": "@body('Parse_JSON')?['hubId']"
+            },
+            "authentication": {
+              "type": "Raw",
+              "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+            }
+          }
+        },
+        "Respond_to_Parent_Flow": {
+          "runAfter": {
+            "Update_a_User": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "c74c7c2d-816d-43ac-8dcf-d4e71ada9e87"
+          },
+          "type": "Response",
+          "kind": "PowerApp",
+          "inputs": {
+            "statusCode": 200,
+            "body": {
+              "message": "User updated successfully."
+            },
+            "schema": {
+              "type": "object",
+              "properties": {
+                "message": {
+                  "title": "Message",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "Get_Office_Users_by_User": {
+          "runAfter": {
+            "Get_a_System_User_by_ID": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "cf93bd2b-c70b-498d-8752-ddc00396ba62"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "er_officeusers",
+              "$select": "er_officeuserid",
+              "$filter": "(_er_systemuserid_value eq '@{outputs('Get_a_System_User_by_ID')?['body/systemuserid']}' and statecode eq 0) ",
+              "$expand": "er_OfficeId($select=er_externalid)"
+            },
+            "authentication": {
+              "type": "Raw",
+              "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+            }
+          }
+        },
+        "Make_Office_Array": {
+          "runAfter": {
+            "SetDefaultUserOffice": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "3530be32-735e-47e6-bb06-8a7c5cdecf59"
+          },
+          "type": "Select",
+          "inputs": {
+            "from": "@body('Get_Office_Users_by_User')?['value']",
+            "select": "@item()?['er_OfficeId']?['er_externalid']"
+          }
+        },
+        "SetDefaultUserOffice": {
+          "runAfter": {
+            "Get_Default_Office": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "892afcc9-7742-4a93-9c56-9fc62afd81c7"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "DefaultUserOffice",
+                "type": "string",
+                "value": "@{first(body('Get_Default_Office')?['value'])?['er_OfficeId/er_externalid']}"
+              }
+            ]
+          }
+        },
+        "Get_Default_Office": {
+          "runAfter": {
+            "Get_Office_Users_by_User": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "cf93bd2b-c70b-498d-8752-ddc00396ba62"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "er_officeusers",
+              "$select": "er_officeuserid",
+              "$filter": "(_er_systemuserid_value eq '@{outputs('Get_a_System_User_by_ID')?['body/systemuserid']}' and statecode eq 0 and er_isdefaultoffice eq true) ",
+              "$top": 1,
+              "$expand": "er_OfficeId($select=er_externalid)"
+            },
+            "authentication": {
+              "type": "Raw",
+              "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+            }
+          }
+        }
+      },
+      "outputs": {}
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

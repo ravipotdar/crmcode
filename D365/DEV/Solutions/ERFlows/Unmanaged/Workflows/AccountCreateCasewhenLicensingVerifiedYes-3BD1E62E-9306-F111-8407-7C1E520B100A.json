@@ -1,0 +1,250 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps_1": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "envEmersonRogersServiceTeam (er_envEmersonRogersServiceTeam)": {
+          "defaultValue": "316c7ecb-07ec-f011-8544-000d3a311731",
+          "type": "String",
+          "metadata": {
+            "schemaName": "er_envEmersonRogersServiceTeam"
+          }
+        },
+        "envMBAServiceTeam (er_envMBAServiceTeam)": {
+          "defaultValue": "3c9aa632-07ec-f011-8544-0022480c2e81",
+          "type": "String",
+          "metadata": {
+            "schemaName": "er_envMBAServiceTeam"
+          }
+        },
+        "envCaseSubject_SettheAgencyupinSAP (er_envCaseSubject_SettheAgencyupinSAP)": {
+          "defaultValue": "2fb1651a-7a6c-f011-bec2-7ced8d21b8eb",
+          "type": "String",
+          "metadata": {
+            "schemaName": "er_envCaseSubject_SettheAgencyupinSAP"
+          }
+        }
+      },
+      "triggers": {
+        "When_an_Account_is_added_or_modified": {
+          "metadata": {
+            "operationMetadataId": "aa5c45fb-3a30-462c-85b7-75224f829b1c"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "account",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "er_iscompliancevalidated",
+              "subscriptionRequest/filterexpression": "er_iscompliancevalidated eq true and er_accounttypechoice eq 1"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Condition_check_if_Division_is_ER_or_is_null": {
+          "actions": {
+            "Add_a_new_Case_Emerson_Rogers": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "767aed42-7a97-441c-89a9-0fb0b487a1d5"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps_1",
+                  "operationId": "CreateRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "incidents",
+                  "item/title": "Set Agency Up In SAP | @{triggerOutputs()?['body/name']}",
+                  "item/subjectid@odata.bind": "subjects(@{parameters('envCaseSubject_SettheAgencyupinSAP (er_envCaseSubject_SettheAgencyupinSAP)')})",
+                  "item/er_branchcode": 51,
+                  "item/er_AgencyId@odata.bind": "accounts(@{triggerOutputs()?['body/accountid']})",
+                  "item/er_AgentId@odata.bind": "@if(empty(outputs('Get_Account')?['body/_primarycontactid_value']),null,outputs('Account-Agent'))",
+                  "item/customerid_account@odata.bind": "accounts(@{triggerOutputs()?['body/accountid']})",
+                  "item/er_OfficeId@odata.bind": "@if(empty(outputs('Get_Account')?['body/_er_officeid_value']),null,outputs('Account-EROffice'))",
+                  "item/ownerid@odata.bind": "/teams(@{parameters('envEmersonRogersServiceTeam (er_envEmersonRogersServiceTeam)')})",
+                  "item/er_TerritoryId@odata.bind": "@if(empty(outputs('Get_Account')?['body/_territoryid_value']),null,outputs('Account-Region'))",
+                  "item/er_state@odata.bind": "@if(empty(outputs('Get_Account')?['body/_hsl_stateid_value']),null,outputs('Account-State'))"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            }
+          },
+          "runAfter": {
+            "Account-Agent": [
+              "Succeeded"
+            ]
+          },
+          "else": {
+            "actions": {
+              "Condition_check_if_Division_=_MBA": {
+                "actions": {
+                  "Add_a_new_Case_MBA": {
+                    "runAfter": {},
+                    "metadata": {
+                      "operationMetadataId": "fad86261-c4c9-4c1d-8f11-fbc8bdee7fcd"
+                    },
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "host": {
+                        "connectionName": "shared_commondataserviceforapps_1",
+                        "operationId": "CreateRecord",
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                      },
+                      "parameters": {
+                        "entityName": "incidents",
+                        "item/title": "Set Agency Up In SAP | @{triggerOutputs()?['body/name']}",
+                        "item/subjectid@odata.bind": "subjects(@{parameters('envCaseSubject_SettheAgencyupinSAP (er_envCaseSubject_SettheAgencyupinSAP)')})",
+                        "item/er_branchcode": 52,
+                        "item/er_AgencyId@odata.bind": "accounts(@{triggerOutputs()?['body/accountid']})",
+                        "item/er_AgentId@odata.bind": "@if(empty(outputs('Get_Account')?['body/_primarycontactid_value']),null,outputs('Account-Agent'))",
+                        "item/customerid_account@odata.bind": "accounts(@{triggerOutputs()?['body/accountid']})",
+                        "item/er_OfficeId@odata.bind": "@if(empty(outputs('Get_Account')?['body/_er_officeid_value']),null,outputs('Account-EROffice'))",
+                        "item/ownerid@odata.bind": "/teams(@{parameters('envMBAServiceTeam (er_envMBAServiceTeam)')})",
+                        "item/er_TerritoryId@odata.bind": "@if(empty(outputs('Get_Account')?['body/_territoryid_value']),null,outputs('Account-Region'))",
+                        "item/er_state@odata.bind": "@if(empty(outputs('Get_Account')?['body/_hsl_stateid_value']),null,outputs('Account-State'))"
+                      },
+                      "authentication": "@parameters('$authentication')"
+                    }
+                  }
+                },
+                "runAfter": {},
+                "expression": {
+                  "equals": [
+                    "@outputs('Get_Account')?['body/er_divisioncode']",
+                    "52"
+                  ]
+                },
+                "metadata": {
+                  "operationMetadataId": "4d1e86df-574f-4fcf-bf16-f5c8ab941b44"
+                },
+                "type": "If"
+              }
+            }
+          },
+          "expression": {
+            "or": [
+              {
+                "contains": [
+                  "@outputs('Get_Account')?['body/er_divisioncode']",
+                  "51"
+                ]
+              },
+              {
+                "equals": [
+                  "@outputs('Get_Account')?['body/er_divisioncode']",
+                  "@null"
+                ]
+              }
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "377ef424-2bda-4fae-b259-ba970b7fcd8c"
+          },
+          "type": "If",
+          "description": "Checking Owning Business Unit"
+        },
+        "Get_Account": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "a98dbc50-eec5-4f94-8a70-f4f5ec1bb648"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "GetItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "accounts",
+              "recordId": "@triggerOutputs()?['body/accountid']"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Account-State": {
+          "runAfter": {
+            "Get_Account": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "c9aa3b90-ee0e-4c67-bc9d-9b8069961c45"
+          },
+          "type": "Compose",
+          "inputs": "hsl_states(@{outputs('Get_Account')?['body/_hsl_stateid_value']})"
+        },
+        "Account-Region": {
+          "runAfter": {
+            "Account-State": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "3b6b88ac-f027-4da1-b81e-f2af5039654a"
+          },
+          "type": "Compose",
+          "inputs": "territories(@{outputs('Get_Account')?['body/_territoryid_value']})"
+        },
+        "Account-EROffice": {
+          "runAfter": {
+            "Account-Region": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "aae0678c-782b-469a-976c-7e2c712a713c"
+          },
+          "type": "Compose",
+          "inputs": "er_offices(@{outputs('Get_Account')?['body/_er_officeid_value']})"
+        },
+        "Account-Agent": {
+          "runAfter": {
+            "Account-EROffice": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "1619b48a-52f7-4bdb-8fb3-05ae0c7bfe97"
+          },
+          "type": "Compose",
+          "inputs": "contacts(@{outputs('Get_Account')?['body/_primarycontactid_value']})"
+        }
+      },
+      "outputs": {}
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

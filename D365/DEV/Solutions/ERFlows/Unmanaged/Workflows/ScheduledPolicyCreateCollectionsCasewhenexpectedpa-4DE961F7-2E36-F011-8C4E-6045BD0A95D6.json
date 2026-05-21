@@ -1,0 +1,252 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "envVarSubject_CollectionsCase (er_envVarSubject_CollectionsCase)": {
+          "defaultValue": "394e9f42-c89d-f011-b41c-6045bded4dba",
+          "type": "String",
+          "metadata": {
+            "schemaName": "er_envVarSubject_CollectionsCase"
+          }
+        },
+        "envCaseSubject_ Collections (er_envCaseSubject_Collections)": {
+          "defaultValue": "394e9f42-c89d-f011-b41c-6045bded4dba",
+          "type": "String",
+          "metadata": {
+            "schemaName": "er_envCaseSubject_Collections"
+          }
+        }
+      },
+      "triggers": {
+        "Recurrence": {
+          "recurrence": {
+            "frequency": "Day",
+            "interval": 1,
+            "timeZone": "Eastern Standard Time",
+            "startTime": "2025-05-20T21:30:00Z"
+          },
+          "evaluatedRecurrence": {
+            "frequency": "Day",
+            "interval": 1,
+            "timeZone": "Eastern Standard Time",
+            "startTime": "2025-05-20T21:30:00Z"
+          },
+          "metadata": {
+            "operationMetadataId": "64dfb4d3-9335-4a51-b150-c27745364e71"
+          },
+          "type": "Recurrence"
+        }
+      },
+      "actions": {
+        "List_Policies": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "6af57f67-b17f-406d-bee6-9c81417cb3e5"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "hsl_policies",
+              "$filter": "er_expectedpaymentdate lt @{utcNow()} and er_iscollectionscasecreated ne true"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Apply_to_each": {
+          "foreach": "@outputs('List_Policies')?['body/value']",
+          "actions": {
+            "Update_Policy": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "579b8200-80b5-4577-9d98-42d3dc4625db"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "UpdateOnlyRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "hsl_policies",
+                  "recordId": "@items('Apply_to_each')?['hsl_policyid']",
+                  "item/er_iscollectionscasecreated": true,
+                  "item/er_paymentstatuscode": 122210004
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "List_Cases": {
+              "runAfter": {
+                "Update_Policy": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "49af8cca-794d-4386-81cb-3f69ab165bf1"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "incidents",
+                  "$filter": "_er_policyid_value eq @{items('Apply_to_each')?['hsl_policyid']} and _subjectid_value eq @{parameters('envCaseSubject_ Collections (er_envCaseSubject_Collections)')}"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Condition": {
+              "actions": {},
+              "runAfter": {
+                "List_Cases": [
+                  "Succeeded"
+                ]
+              },
+              "else": {
+                "actions": {
+                  "Create_Collections_Case": {
+                    "runAfter": {},
+                    "metadata": {
+                      "operationMetadataId": "45bd9dee-3d01-41d2-b77e-d6ff29af2dc6"
+                    },
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "host": {
+                        "connectionName": "shared_commondataserviceforapps",
+                        "operationId": "CreateRecord",
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                      },
+                      "parameters": {
+                        "entityName": "incidents",
+                        "item/title": "Collection case - @{outputs('Update_Policy')?['body/hsl_policynumber']}",
+                        "item/subjectid@odata.bind": "subjects(@{parameters('envVarSubject_CollectionsCase (er_envVarSubject_CollectionsCase)')})",
+                        "item/er_branchcode": "@items('Apply_to_each')?['er_branch']",
+                        "item/er_AgencyId@odata.bind": "@\r\n\r\nif(\r\n\r\n    empty(items('Apply_to_each')?['_er_agencyid_value']),\r\n\r\n    null,\r\n\r\n    concat('/accounts(', items('Apply_to_each')?['_er_agencyid_value'], ')')\r\n\r\n)",
+                        "item/er_AgentId@odata.bind": "@if(\r\n\r\n    empty(items('Apply_to_each')?['_er_brokerid_value']),\r\n\r\n    null,\r\n\r\n    concat('/contacts(', items('Apply_to_each')?['_er_brokerid_value'], ')')\r\n\r\n)",
+                        "item/customerid_account@odata.bind": "@\r\n\r\nif(\r\n\r\n    empty(items('Apply_to_each')?['_er_agencyid_value']),\r\n\r\n    null,\r\n\r\n    concat('/accounts(', items('Apply_to_each')?['_er_agencyid_value'], ')')\r\n\r\n)",
+                        "item/er_OfficeId@odata.bind": "@if(\r\n\r\n    empty(items('Apply_to_each')?['_er_officeid_value']),\r\n\r\n    null,\r\n\r\n    concat('er_offices(', items('Apply_to_each')?['_er_officeid_value'], ')')\r\n\r\n)",
+                        "item/er_GroupIndividualid@odata.bind": "@if(\r\n\r\n    empty(items('Apply_to_each')?['_hsl_groupid_value']),\r\n\r\n    null,\r\n\r\n    concat('accounts(', items('Apply_to_each')?['_hsl_groupid_value'], ')')\r\n\r\n)",
+                        "item/er_insurancecarrierid@odata.bind": "@if(\r\n\r\n    empty(items('Apply_to_each')?['_er_insurancecarrierid_value']),\r\n\r\n    null,\r\n\r\n    concat('accounts(', items('Apply_to_each')?['_er_insurancecarrierid_value'], ')')\r\n\r\n)",
+                        "item/er_policyid@odata.bind": "/hsl_policies(@{outputs('Update_Policy')?['body/hsl_policyid']})",
+                        "item/er_commissionscarrier_policy": "@if(\r\n\r\n    empty(items('Apply_to_each')?['_er_commissioncarrierid_value']),\r\n\r\n    null,\r\n\r\n    concat('accounts(', items('Apply_to_each')?['_er_commissioncarrierid_value'], ')')\r\n\r\n)"
+                      },
+                      "authentication": "@parameters('$authentication')"
+                    }
+                  },
+                  "List_ER_-_Case_Process_1": {
+                    "runAfter": {
+                      "Create_Collections_Case": [
+                        "Succeeded"
+                      ]
+                    },
+                    "metadata": {
+                      "operationMetadataId": "a6600996-09af-4765-af0f-4ba6167a0f95"
+                    },
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "host": {
+                        "connectionName": "shared_commondataserviceforapps",
+                        "operationId": "ListRecords",
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                      },
+                      "parameters": {
+                        "entityName": "er_ercaseprocesses",
+                        "$top": 1
+                      },
+                      "authentication": "@parameters('$authentication')"
+                    }
+                  },
+                  "Apply_to_each_2": {
+                    "foreach": "@outputs('List_ER_-_Case_Process_1')?['body/value']",
+                    "actions": {
+                      "Perform_an_unbound_action": {
+                        "runAfter": {},
+                        "metadata": {
+                          "operationMetadataId": "76f002fb-35d7-434c-846c-539dd798e8b9"
+                        },
+                        "type": "OpenApiConnection",
+                        "inputs": {
+                          "host": {
+                            "connectionName": "shared_commondataserviceforapps",
+                            "operationId": "PerformUnboundAction",
+                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                          },
+                          "parameters": {
+                            "actionName": "SetProcess",
+                            "item/Target": "incidents(@{outputs('Create_Collections_Case')?['body/incidentid']})",
+                            "item/NewProcess": "workflows(@{items('Apply_to_each_2')?['_processid_value']})"
+                          },
+                          "authentication": "@parameters('$authentication')"
+                        }
+                      }
+                    },
+                    "runAfter": {
+                      "List_ER_-_Case_Process_1": [
+                        "Succeeded"
+                      ]
+                    },
+                    "metadata": {
+                      "operationMetadataId": "9a404f30-bbfd-4aad-942b-8914dcf9e259"
+                    },
+                    "type": "Foreach"
+                  }
+                }
+              },
+              "expression": {
+                "greater": [
+                  "@length(outputs('List_Cases')?['body/value'])",
+                  0
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "403da9f3-2f3c-4aee-ad37-2492c506f2d4"
+              },
+              "type": "If"
+            }
+          },
+          "runAfter": {
+            "List_Policies": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "5731901a-d983-4b96-97c5-b1d5e4006e75"
+          },
+          "type": "Foreach"
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

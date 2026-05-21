@@ -1,0 +1,1736 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps_1": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_2f6a3"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "envVarSubject_PolicyRenewal (er_envVarSubject_PolicyRenewal)": {
+          "defaultValue": "750636e5-ae76-f011-b4cc-6045bded4dba",
+          "type": "String",
+          "metadata": {
+            "schemaName": "er_envVarSubject_PolicyRenewal"
+          }
+        },
+        "envEmersonRogersServiceTeam (er_envEmersonRogersServiceTeam)": {
+          "defaultValue": "316c7ecb-07ec-f011-8544-000d3a311731",
+          "type": "String",
+          "metadata": {
+            "schemaName": "er_envEmersonRogersServiceTeam"
+          }
+        },
+        "envMBAServiceTeam (er_envMBAServiceTeam)": {
+          "defaultValue": "3c9aa632-07ec-f011-8544-0022480c2e81",
+          "type": "String",
+          "metadata": {
+            "schemaName": "er_envMBAServiceTeam"
+          }
+        },
+        "envLOBGroupMedical (er_envLOBGroupMedical)": {
+          "defaultValue": "d4cab9f1-3ad7-ef11-8eea-6045bd08d329",
+          "type": "String",
+          "metadata": {
+            "schemaName": "er_envLOBGroupMedical",
+            "description": "Line of Business Group Medical GUID"
+          }
+        }
+      },
+      "triggers": {
+        "When_a_Policy_is_modified": {
+          "metadata": {
+            "operationMetadataId": "ee6fd300-6bef-43f6-9c7a-13ab925f73cc"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "hsl_policy",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "er_iscreaterenewalcase",
+              "subscriptionRequest/filterexpression": "er_iscreaterenewalcase eq true and er_renewaldate ne null and _hsl_groupid_value ne null and _er_insurancecarrierid_value ne null and _hsl_lineofbusinessid_value ne null"
+            },
+            "authentication": "@parameters('$authentication')"
+          },
+          "runtimeConfiguration": {
+            "concurrency": {
+              "runs": 75
+            }
+          }
+        }
+      },
+      "actions": {
+        "Get_Policy": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "abddde2f-36b8-4c51-ac55-bf22153c996b"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "GetItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "hsl_policies",
+              "recordId": "@triggerOutputs()?['body/hsl_policyid']",
+              "$expand": "er_RenewalCaseId($select=incidentid,statecode)"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Initialize_ActiveRenewalCase": {
+          "runAfter": {
+            "GroupIndividual-Region": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "137ff488-837d-4b38-8fc0-2bc9d9dcf843"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "ActiveRenewalCase",
+                "type": "string",
+                "value": "NoActiveRenewalCase"
+              }
+            ]
+          }
+        },
+        "Initialize_ActiveRenewalPolicy": {
+          "runAfter": {
+            "Compose-Initial-Active-Renewal-Case-Value": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "f4f30f17-acb6-4cba-b4b1-e1c431bd46e2"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "ActiveRenewalPolicy",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "Policy-Agency": {
+          "runAfter": {
+            "Initialize_ActiveRenewalPolicy": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "e36b8b59-5e4a-4951-a3a7-31d3d7acd609"
+          },
+          "type": "Compose",
+          "inputs": "accounts(@{outputs('Get_Policy')?['body/_er_agencyid_value']})"
+        },
+        "Policy-Group": {
+          "runAfter": {
+            "Policy-Agency": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "ec68da24-3ac9-470c-a14c-53d2f220bd96"
+          },
+          "type": "Compose",
+          "inputs": "accounts(@{outputs('Get_Policy')?['body/_hsl_groupid_value']})"
+        },
+        "Policy-Customer-Contact": {
+          "runAfter": {
+            "Policy-Group": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "5320ebd5-685c-4985-9604-1eb4cd65269c"
+          },
+          "type": "Compose",
+          "inputs": "contacts(@{outputs('Get_Policy')?['body/_er_customercontactid_value']})"
+        },
+        "Policy-Agent": {
+          "runAfter": {
+            "Policy-Customer-Contact": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "a7c4bbc8-60b3-4c53-9f7b-fa4470b937aa"
+          },
+          "type": "Compose",
+          "inputs": "contacts(@{outputs('Get_Policy')?['body/_er_brokerid_value']})"
+        },
+        "Policy-State": {
+          "runAfter": {
+            "Policy-Agent": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "027ca5d0-c8ad-419e-941a-7b08e966ef8f"
+          },
+          "type": "Compose",
+          "inputs": "hsl_states(@{outputs('Get_Policy')?['body/_er_stateid_value']})"
+        },
+        "Policy-Co-Broker": {
+          "runAfter": {
+            "Policy-State": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "b4c9e5f1-72f1-4f13-a6e5-b9c116f20271"
+          },
+          "type": "Compose",
+          "inputs": "accounts(@{outputs('Get_Policy')?['body/_er_cobrokerid_value']})"
+        },
+        "Policy-ER-Office": {
+          "runAfter": {
+            "Policy-Co-Broker": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "afa10651-0dc6-40c4-94a5-17b8363b15da"
+          },
+          "type": "Compose",
+          "inputs": "er_offices(@{outputs('Get_Policy')?['body/_er_officeid_value']})"
+        },
+        "Policy-Association": {
+          "runAfter": {
+            "Policy-ER-Office": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "e5f88ef5-a9c4-46c8-81f0-3ffeba5fbb3d"
+          },
+          "type": "Compose",
+          "inputs": "accounts(@{outputs('Get_Policy')?['body/_er_associationid_value']})"
+        },
+        "Condition_Exclude_MBA_LOB_Group_Medical": {
+          "actions": {
+            "Update_a_row": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "46b443db-1150-4515-8756-baf777cdc13a"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps_1",
+                  "operationId": "UpdateOnlyRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "hsl_policies",
+                  "recordId": "@outputs('Get_Policy')?['body/hsl_policyid']",
+                  "item/er_crclastupdatedon": "@utcNow()",
+                  "item/er_iscreaterenewalcase": false
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Terminate_Is_MBA_Group_Medical": {
+              "runAfter": {
+                "Update_a_row": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "b48c7a94-b2ae-4371-b6da-90555e23141d"
+              },
+              "type": "Terminate",
+              "inputs": {
+                "runStatus": "Cancelled"
+              }
+            }
+          },
+          "runAfter": {
+            "Policy-Association": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "and": [
+              {
+                "equals": [
+                  "@outputs('Get_Policy')?['body/er_branch']",
+                  52
+                ]
+              },
+              {
+                "equals": [
+                  "@outputs('Get_Policy')?['body/_hsl_lineofbusinessid_value']",
+                  "@parameters('envLOBGroupMedical (er_envLOBGroupMedical)')"
+                ]
+              },
+              {
+                "not": {
+                  "equals": [
+                    "@outputs('Get_Group_Individual')?['body/_er_benefitsserviceteamid_value']",
+                    "@null"
+                  ]
+                }
+              }
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "ffdacee9-3d92-42d3-98fb-2a073cf860d1"
+          },
+          "type": "If"
+        },
+        "Condition_check_Renewal_Case_is_null_or_Inactive": {
+          "actions": {
+            "List_Policy": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "850dba8c-7c1f-4c1c-b0c5-96876a891ca2"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps_1",
+                  "operationId": "ListRecords",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "hsl_policies",
+                  "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"false\">\n<entity name=\"hsl_policy\">\n<attribute name=\"ownerid\"/>\n<attribute name=\"hsl_groupid\"/>\n<attribute name=\"hsl_policyid\"/>\n<attribute name=\"er_branch\"/>\n<attribute name=\"er_renewaldate\"/>\n<attribute name=\"er_insurancecarrierid\"/>\n<attribute name=\"er_renewalcaseid\"/>\n<attribute name=\"hsl_lineofbusinessid\"/>\n<order attribute=\"hsl_groupid\" descending=\"false\"/>\n<filter type=\"and\">\n<condition attribute=\"statecode\" operator=\"eq\" value=\"0\"/>\n<condition attribute=\"hsl_groupid\" operator=\"eq\" value=\"@{outputs('Get_Policy')?['body/_hsl_groupid_value']}\" uitype=\"account\" />\n<condition attribute=\"er_insurancecarrierid\" operator=\"eq\" value=\"@{outputs('Get_Policy')?['body/_er_insurancecarrierid_value']}\" uitype=\"account\" />\n<condition attribute=\"er_renewaldate\" operator=\"on\" value=\"@{outputs('Get_Policy')?['body/er_renewaldate']}\"/>\n</filter>\n<link-entity name=\"incident\" alias=\"aa\" link-type=\"inner\" from=\"incidentid\" to=\"er_renewalcaseid\">\n<filter type=\"and\">\n<condition attribute=\"statecode\" operator=\"eq\" value=\"0\"/>\n</filter>\n</link-entity>\n</entity>\n</fetch>",
+                  "$top": 1
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Condition_List_Returns_A_Matching_Policy_with_Active_Renewal_Case": {
+              "actions": {
+                "Apply_to_each_2": {
+                  "foreach": "@outputs('List_Policy')?['body/value']",
+                  "actions": {
+                    "Get_Group_Individual_1": {
+                      "runAfter": {},
+                      "metadata": {
+                        "operationMetadataId": "046b52d4-327d-4f74-a0c3-745f1569c508"
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "connectionName": "shared_commondataserviceforapps_1",
+                          "operationId": "GetItem",
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                        },
+                        "parameters": {
+                          "entityName": "accounts",
+                          "recordId": "@items('Apply_to_each_2')?['_hsl_groupid_value']"
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      }
+                    },
+                    "Condition_Exclude_MBA_LOB_Group_Medical_2": {
+                      "actions": {
+                        "List_Returns_Matching_Policies_Without_Active_Renewal_Cases": {
+                          "actions": {
+                            "Condition_Division_Emerson_Rogers_6": {
+                              "actions": {
+                                "Add_Case_9": {
+                                  "runAfter": {},
+                                  "metadata": {
+                                    "operationMetadataId": "27f33908-e189-4972-9e0f-83dda082d445"
+                                  },
+                                  "type": "OpenApiConnection",
+                                  "inputs": {
+                                    "host": {
+                                      "connectionName": "shared_commondataserviceforapps_1",
+                                      "operationId": "CreateRecord",
+                                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                    },
+                                    "parameters": {
+                                      "entityName": "incidents",
+                                      "item/title": "Policy Renewal | @{outputs('GroupIndividual-AccountName')} | @{outputs('Get_Policy')?['body/er_renewaldate']}",
+                                      "item/subjectid@odata.bind": "subjects(@{parameters('envVarSubject_PolicyRenewal (er_envVarSubject_PolicyRenewal)')})",
+                                      "item/er_branchcode": 51,
+                                      "item/er_AgencyId@odata.bind": "@if(empty(outputs('Get_Policy')?['body/_er_agencyid_value']), null, outputs('Policy-Agency'))",
+                                      "item/er_AgentId@odata.bind": "@if(empty(outputs('Get_Policy')?['body/_er_brokerid_value']), null, outputs('Policy-Agent'))",
+                                      "item/er_Associationid@odata.bind": "@if(empty(outputs('Get_Policy')?['body/_er_associationid_value']), null, outputs('Policy-Association'))",
+                                      "item/er_CoBrokerid@odata.bind": "@if(empty(outputs('Get_Policy')?['body/_er_cobrokerid_value']), null, outputs('Policy-Co-Broker'))",
+                                      "item/customerid_account@odata.bind": "@if(empty(outputs('Get_Policy')?['body/_er_agencyid_value']), null, outputs('Policy-Agency'))",
+                                      "item/er_CustomerContactid@odata.bind": "@if(empty(outputs('Get_Policy')?['body/_er_customercontactid_value']), null, outputs('Policy-Customer-Contact'))",
+                                      "item/er_OfficeId@odata.bind": "@if(empty(outputs('Get_Policy')?['body/_er_officeid_value']), null, outputs('Policy-ER-Office'))",
+                                      "item/er_GroupIndividualid@odata.bind": "@if(empty(outputs('Get_Policy')?['body/_hsl_groupid_value']), null, outputs('Policy-Group'))",
+                                      "item/ownerid@odata.bind": "teams(@{parameters('envEmersonRogersServiceTeam (er_envEmersonRogersServiceTeam)')})",
+                                      "item/er_policyid@odata.bind": "hsl_policies(@{outputs('Get_Policy')?['body/hsl_policyid']})",
+                                      "item/er_TerritoryId@odata.bind": "@if(empty(outputs('Get_Office_for_Region')?['body/_er_territory_value']), null, outputs('GroupIndividual-Region'))",
+                                      "item/er_state@odata.bind": "@if(empty(outputs('Get_Policy')?['body/_er_stateid_value']), null, outputs('Policy-State'))",
+                                      "item/er_statecode": "@outputs('Get_Policy')?['body/er_statecode']"
+                                    },
+                                    "authentication": "@parameters('$authentication')"
+                                  }
+                                },
+                                "Update_Policy_9": {
+                                  "runAfter": {
+                                    "Set_variable_3": [
+                                      "Succeeded"
+                                    ]
+                                  },
+                                  "metadata": {
+                                    "operationMetadataId": "4c52bb4f-9a58-4a06-87ef-cd62fde68ee7"
+                                  },
+                                  "type": "OpenApiConnection",
+                                  "inputs": {
+                                    "host": {
+                                      "connectionName": "shared_commondataserviceforapps_1",
+                                      "operationId": "UpdateOnlyRecord",
+                                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                    },
+                                    "parameters": {
+                                      "entityName": "hsl_policies",
+                                      "recordId": "@outputs('Get_Policy')?['body/hsl_policyid']",
+                                      "item/er_crclastupdatedon": "@utcNow()",
+                                      "item/er_iscreaterenewalcase": false,
+                                      "item/er_RenewalCaseId@odata.bind": "incidents(@{outputs('Add_Case_9')?['body/incidentid']})"
+                                    },
+                                    "authentication": "@parameters('$authentication')"
+                                  }
+                                },
+                                "Set_variable_3": {
+                                  "runAfter": {
+                                    "Add_Case_9": [
+                                      "Succeeded"
+                                    ]
+                                  },
+                                  "metadata": {
+                                    "operationMetadataId": "3653c718-8a4a-4aff-9090-0fff6886ee32"
+                                  },
+                                  "type": "SetVariable",
+                                  "inputs": {
+                                    "name": "ActiveRenewalCase",
+                                    "value": "@outputs('Add_Case_9')?['body/incidentid']"
+                                  }
+                                }
+                              },
+                              "runAfter": {},
+                              "else": {
+                                "actions": {
+                                  "Add_Case_4": {
+                                    "runAfter": {},
+                                    "metadata": {
+                                      "operationMetadataId": "27f33908-e189-4972-9e0f-83dda082d445"
+                                    },
+                                    "type": "OpenApiConnection",
+                                    "inputs": {
+                                      "host": {
+                                        "connectionName": "shared_commondataserviceforapps_1",
+                                        "operationId": "CreateRecord",
+                                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                      },
+                                      "parameters": {
+                                        "entityName": "incidents",
+                                        "item/title": "Policy Renewal | @{outputs('GroupIndividual-AccountName')} | @{outputs('Get_Policy')?['body/er_renewaldate']}",
+                                        "item/subjectid@odata.bind": "subjects(@{parameters('envVarSubject_PolicyRenewal (er_envVarSubject_PolicyRenewal)')})",
+                                        "item/er_branchcode": 52,
+                                        "item/er_AgencyId@odata.bind": "@if(empty(outputs('Get_Policy')?['body/_er_agencyid_value']), null, outputs('Policy-Agency'))",
+                                        "item/er_AgentId@odata.bind": "@if(empty(outputs('Get_Policy')?['body/_er_brokerid_value']), null, outputs('Policy-Agent'))",
+                                        "item/er_Associationid@odata.bind": "@if(empty(outputs('Get_Policy')?['body/_er_associationid_value']), null, outputs('Policy-Association'))",
+                                        "item/er_CoBrokerid@odata.bind": "@if(empty(outputs('Get_Policy')?['body/_er_cobrokerid_value']), null, outputs('Policy-Co-Broker'))",
+                                        "item/customerid_account@odata.bind": "@if(empty(outputs('Get_Policy')?['body/_hsl_groupid_value']), null, outputs('Policy-Group'))",
+                                        "item/er_CustomerContactid@odata.bind": "@if(empty(outputs('Get_Policy')?['body/_er_customercontactid_value']), null, outputs('Policy-Customer-Contact'))",
+                                        "item/er_OfficeId@odata.bind": "@if(empty(outputs('Get_Policy')?['body/_er_officeid_value']), null, outputs('Policy-ER-Office'))",
+                                        "item/er_GroupIndividualid@odata.bind": "@if(empty(outputs('Get_Policy')?['body/_hsl_groupid_value']), null, outputs('Policy-Group'))",
+                                        "item/ownerid@odata.bind": "teams(@{parameters('envMBAServiceTeam (er_envMBAServiceTeam)')})",
+                                        "item/er_policyid@odata.bind": "hsl_policies(@{outputs('Get_Policy')?['body/hsl_policyid']})",
+                                        "item/er_TerritoryId@odata.bind": "@if(empty(outputs('Get_Office_for_Region')?['body/_er_territory_value']), null, outputs('GroupIndividual-Region'))",
+                                        "item/er_state@odata.bind": "@if(empty(outputs('Get_Policy')?['body/_er_stateid_value']), null, outputs('Policy-State'))",
+                                        "item/er_statecode": "@outputs('Get_Policy')?['body/er_statecode']"
+                                      },
+                                      "authentication": "@parameters('$authentication')"
+                                    }
+                                  },
+                                  "Update_Policy_4": {
+                                    "runAfter": {
+                                      "Set_variable_4": [
+                                        "Succeeded"
+                                      ]
+                                    },
+                                    "metadata": {
+                                      "operationMetadataId": "4c52bb4f-9a58-4a06-87ef-cd62fde68ee7"
+                                    },
+                                    "type": "OpenApiConnection",
+                                    "inputs": {
+                                      "host": {
+                                        "connectionName": "shared_commondataserviceforapps_1",
+                                        "operationId": "UpdateOnlyRecord",
+                                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                      },
+                                      "parameters": {
+                                        "entityName": "hsl_policies",
+                                        "recordId": "@outputs('Get_Policy')?['body/hsl_policyid']",
+                                        "item/er_crclastupdatedon": "@utcNow()",
+                                        "item/er_iscreaterenewalcase": false,
+                                        "item/er_RenewalCaseId@odata.bind": "incidents(@{outputs('Add_Case_4')?['body/incidentid']})"
+                                      },
+                                      "authentication": "@parameters('$authentication')"
+                                    }
+                                  },
+                                  "Set_variable_4": {
+                                    "runAfter": {
+                                      "Add_Case_4": [
+                                        "Succeeded"
+                                      ]
+                                    },
+                                    "metadata": {
+                                      "operationMetadataId": "7719959e-44f8-4eae-b6ec-c01d13637cfa"
+                                    },
+                                    "type": "SetVariable",
+                                    "inputs": {
+                                      "name": "ActiveRenewalCase",
+                                      "value": "@outputs('Add_Case_4')?['body/incidentid']"
+                                    }
+                                  }
+                                }
+                              },
+                              "expression": {
+                                "equals": [
+                                  "@outputs('Get_Policy')?['body/er_branch']",
+                                  51
+                                ]
+                              },
+                              "metadata": {
+                                "operationMetadataId": "8755e0b3-1978-4716-b1de-d93c41a9939b"
+                              },
+                              "type": "If"
+                            },
+                            "Apply_to_each": {
+                              "foreach": "@outputs('List_Matching_Policies_1')?['body/value']",
+                              "actions": {
+                                "Get_Group_Individual_2": {
+                                  "runAfter": {},
+                                  "metadata": {
+                                    "operationMetadataId": "033d17fe-76fe-4eb6-85e2-70512654631a"
+                                  },
+                                  "type": "OpenApiConnection",
+                                  "inputs": {
+                                    "host": {
+                                      "connectionName": "shared_commondataserviceforapps",
+                                      "operationId": "GetItem",
+                                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                    },
+                                    "parameters": {
+                                      "entityName": "accounts",
+                                      "recordId": "@items('Apply_to_each')?['_hsl_groupid_value']"
+                                    },
+                                    "authentication": "@parameters('$authentication')"
+                                  }
+                                },
+                                "Condition_Exclude_MBA_LOB_Group_Medical_3": {
+                                  "actions": {},
+                                  "runAfter": {
+                                    "Get_Group_Individual_2": [
+                                      "Succeeded"
+                                    ]
+                                  },
+                                  "else": {
+                                    "actions": {
+                                      "Update_Policies": {
+                                        "runAfter": {},
+                                        "metadata": {
+                                          "operationMetadataId": "b99b06a2-b372-43a6-a7d5-9dbc5f9b449b"
+                                        },
+                                        "type": "OpenApiConnection",
+                                        "inputs": {
+                                          "host": {
+                                            "connectionName": "shared_commondataserviceforapps_1",
+                                            "operationId": "UpdateOnlyRecord",
+                                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                          },
+                                          "parameters": {
+                                            "entityName": "hsl_policies",
+                                            "recordId": "@items('Apply_to_each')?['hsl_policyid']",
+                                            "item/er_crclastupdatedon": "@utcNow()",
+                                            "item/er_iscreaterenewalcase": false,
+                                            "item/er_RenewalCaseId@odata.bind": "incidents(@{variables('ActiveRenewalCase')})"
+                                          },
+                                          "authentication": "@parameters('$authentication')"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "expression": {
+                                    "and": [
+                                      {
+                                        "equals": [
+                                          "@items('Apply_to_each')?['er_branch']",
+                                          52
+                                        ]
+                                      },
+                                      {
+                                        "equals": [
+                                          "@items('Apply_to_each')?['_hsl_lineofbusinessid_value']",
+                                          "@parameters('envLOBGroupMedical (er_envLOBGroupMedical)')"
+                                        ]
+                                      },
+                                      {
+                                        "not": {
+                                          "equals": [
+                                            "@outputs('Get_Group_Individual_2')?['body/_er_benefitsserviceteamid_value']",
+                                            "@null"
+                                          ]
+                                        }
+                                      }
+                                    ]
+                                  },
+                                  "metadata": {
+                                    "operationMetadataId": "124e4fb5-dc19-4ef4-9a81-278ba0eb6ef8"
+                                  },
+                                  "type": "If"
+                                }
+                              },
+                              "runAfter": {
+                                "Condition_Division_Emerson_Rogers_6": [
+                                  "Succeeded"
+                                ]
+                              },
+                              "metadata": {
+                                "operationMetadataId": "fe18643b-d41b-433e-8ccf-4405301dcd19"
+                              },
+                              "type": "Foreach"
+                            }
+                          },
+                          "runAfter": {
+                            "List_Matching_Policies_1": [
+                              "Succeeded"
+                            ]
+                          },
+                          "else": {
+                            "actions": {
+                              "Division_is_Emerson_Rogers": {
+                                "actions": {
+                                  "Add_Case_7": {
+                                    "runAfter": {},
+                                    "metadata": {
+                                      "operationMetadataId": "27f33908-e189-4972-9e0f-83dda082d445"
+                                    },
+                                    "type": "OpenApiConnection",
+                                    "inputs": {
+                                      "host": {
+                                        "connectionName": "shared_commondataserviceforapps_1",
+                                        "operationId": "CreateRecord",
+                                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                      },
+                                      "parameters": {
+                                        "entityName": "incidents",
+                                        "item/title": "Policy Renewal | @{outputs('GroupIndividual-AccountName')} | @{outputs('Get_Policy')?['body/er_renewaldate']}",
+                                        "item/subjectid@odata.bind": "subjects(@{parameters('envVarSubject_PolicyRenewal (er_envVarSubject_PolicyRenewal)')})",
+                                        "item/er_branchcode": 51,
+                                        "item/er_AgencyId@odata.bind": "@if(empty(outputs('Get_Policy')?['body/_er_agencyid_value']), null, outputs('Policy-Agency'))",
+                                        "item/er_AgentId@odata.bind": "@if(empty(outputs('Get_Policy')?['body/_er_brokerid_value']), null, outputs('Policy-Agent'))",
+                                        "item/er_Associationid@odata.bind": "@if(empty(outputs('Get_Policy')?['body/_er_associationid_value']), null, outputs('Policy-Association'))",
+                                        "item/er_CoBrokerid@odata.bind": "@if(empty(outputs('Get_Policy')?['body/_er_cobrokerid_value']), null, outputs('Policy-Co-Broker'))",
+                                        "item/customerid_account@odata.bind": "@if(empty(outputs('Get_Policy')?['body/_er_agencyid_value']), null, outputs('Policy-Agency'))",
+                                        "item/er_CustomerContactid@odata.bind": "@if(empty(outputs('Get_Policy')?['body/_er_customercontactid_value']), null, outputs('Policy-Customer-Contact'))",
+                                        "item/er_OfficeId@odata.bind": "@if(empty(outputs('Get_Policy')?['body/_er_officeid_value']), null, outputs('Policy-ER-Office'))",
+                                        "item/er_GroupIndividualid@odata.bind": "@if(empty(outputs('Get_Policy')?['body/_hsl_groupid_value']), null, outputs('Policy-Group'))",
+                                        "item/ownerid@odata.bind": "teams(@{parameters('envEmersonRogersServiceTeam (er_envEmersonRogersServiceTeam)')})",
+                                        "item/er_policyid@odata.bind": "hsl_policies(@{outputs('Get_Policy')?['body/hsl_policyid']})",
+                                        "item/er_TerritoryId@odata.bind": "@if(empty(outputs('Get_Office_for_Region')?['body/_er_territory_value']), null, outputs('GroupIndividual-Region'))",
+                                        "item/er_state@odata.bind": "@if(empty(outputs('Get_Policy')?['body/_er_stateid_value']), null, outputs('Policy-State'))",
+                                        "item/er_statecode": "@outputs('Get_Policy')?['body/er_statecode']"
+                                      },
+                                      "authentication": "@parameters('$authentication')"
+                                    }
+                                  },
+                                  "Update_Policy_7": {
+                                    "runAfter": {
+                                      "Add_Case_7": [
+                                        "Succeeded"
+                                      ]
+                                    },
+                                    "metadata": {
+                                      "operationMetadataId": "4c52bb4f-9a58-4a06-87ef-cd62fde68ee7"
+                                    },
+                                    "type": "OpenApiConnection",
+                                    "inputs": {
+                                      "host": {
+                                        "connectionName": "shared_commondataserviceforapps_1",
+                                        "operationId": "UpdateOnlyRecord",
+                                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                      },
+                                      "parameters": {
+                                        "entityName": "hsl_policies",
+                                        "recordId": "@outputs('Get_Policy')?['body/hsl_policyid']",
+                                        "item/er_crclastupdatedon": "@utcNow()",
+                                        "item/er_iscreaterenewalcase": false,
+                                        "item/er_RenewalCaseId@odata.bind": "incidents(@{outputs('Add_Case_7')?['body/incidentid']})"
+                                      },
+                                      "authentication": "@parameters('$authentication')"
+                                    }
+                                  }
+                                },
+                                "runAfter": {},
+                                "else": {
+                                  "actions": {
+                                    "Add_Case_6": {
+                                      "runAfter": {},
+                                      "metadata": {
+                                        "operationMetadataId": "27f33908-e189-4972-9e0f-83dda082d445"
+                                      },
+                                      "type": "OpenApiConnection",
+                                      "inputs": {
+                                        "host": {
+                                          "connectionName": "shared_commondataserviceforapps_1",
+                                          "operationId": "CreateRecord",
+                                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                        },
+                                        "parameters": {
+                                          "entityName": "incidents",
+                                          "item/title": "Policy Renewal | @{outputs('GroupIndividual-AccountName')} | @{outputs('Get_Policy')?['body/er_renewaldate']}",
+                                          "item/subjectid@odata.bind": "subjects(@{parameters('envVarSubject_PolicyRenewal (er_envVarSubject_PolicyRenewal)')})",
+                                          "item/er_branchcode": 52,
+                                          "item/er_AgencyId@odata.bind": "@if(empty(outputs('Get_Policy')?['body/_er_agencyid_value']), null, outputs('Policy-Agency'))",
+                                          "item/er_AgentId@odata.bind": "@if(empty(outputs('Get_Policy')?['body/_er_brokerid_value']), null, outputs('Policy-Agent'))",
+                                          "item/er_Associationid@odata.bind": "@if(empty(outputs('Get_Policy')?['body/_er_associationid_value']), null, outputs('Policy-Association'))",
+                                          "item/er_CoBrokerid@odata.bind": "@if(empty(outputs('Get_Policy')?['body/_er_cobrokerid_value']), null, outputs('Policy-Co-Broker'))",
+                                          "item/customerid_account@odata.bind": "@if(empty(outputs('Get_Policy')?['body/_hsl_groupid_value']), null, outputs('Policy-Group'))",
+                                          "item/er_CustomerContactid@odata.bind": "@if(empty(outputs('Get_Policy')?['body/_er_customercontactid_value']), null, outputs('Policy-Customer-Contact'))",
+                                          "item/er_OfficeId@odata.bind": "@if(empty(outputs('Get_Policy')?['body/_er_officeid_value']), null, outputs('Policy-ER-Office'))",
+                                          "item/er_GroupIndividualid@odata.bind": "@if(empty(outputs('Get_Policy')?['body/_hsl_groupid_value']), null, outputs('Policy-Group'))",
+                                          "item/ownerid@odata.bind": "teams(@{parameters('envMBAServiceTeam (er_envMBAServiceTeam)')})",
+                                          "item/er_policyid@odata.bind": "hsl_policies(@{outputs('Get_Policy')?['body/hsl_policyid']})",
+                                          "item/er_TerritoryId@odata.bind": "@if(empty(outputs('Get_Office_for_Region')?['body/_er_territory_value']), null, outputs('GroupIndividual-Region'))",
+                                          "item/er_state@odata.bind": "@if(empty(outputs('Get_Policy')?['body/_er_stateid_value']), null, outputs('Policy-State'))",
+                                          "item/er_statecode": "@outputs('Get_Policy')?['body/er_statecode']"
+                                        },
+                                        "authentication": "@parameters('$authentication')"
+                                      }
+                                    },
+                                    "Update_Policy_6": {
+                                      "runAfter": {
+                                        "Add_Case_6": [
+                                          "Succeeded"
+                                        ]
+                                      },
+                                      "metadata": {
+                                        "operationMetadataId": "4c52bb4f-9a58-4a06-87ef-cd62fde68ee7"
+                                      },
+                                      "type": "OpenApiConnection",
+                                      "inputs": {
+                                        "host": {
+                                          "connectionName": "shared_commondataserviceforapps_1",
+                                          "operationId": "UpdateOnlyRecord",
+                                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                        },
+                                        "parameters": {
+                                          "entityName": "hsl_policies",
+                                          "recordId": "@outputs('Get_Policy')?['body/hsl_policyid']",
+                                          "item/er_crclastupdatedon": "@utcNow()",
+                                          "item/er_iscreaterenewalcase": false,
+                                          "item/er_RenewalCaseId@odata.bind": "incidents(@{outputs('Add_Case_6')?['body/incidentid']})"
+                                        },
+                                        "authentication": "@parameters('$authentication')"
+                                      }
+                                    }
+                                  }
+                                },
+                                "expression": {
+                                  "equals": [
+                                    "@outputs('Get_Policy')?['body/er_branch']",
+                                    51
+                                  ]
+                                },
+                                "metadata": {
+                                  "operationMetadataId": "8755e0b3-1978-4716-b1de-d93c41a9939b"
+                                },
+                                "type": "If"
+                              }
+                            }
+                          },
+                          "expression": {
+                            "greater": [
+                              "@length(outputs('List_Matching_Policies_1')?['body/value'])",
+                              0
+                            ]
+                          },
+                          "metadata": {
+                            "operationMetadataId": "a2ad1e4e-a3e0-4d0c-add5-0fd3f3db3074"
+                          },
+                          "type": "If"
+                        },
+                        "List_Matching_Policies_1": {
+                          "runAfter": {},
+                          "metadata": {
+                            "operationMetadataId": "3658a529-9560-4c7c-b3a9-c937fb2f7482"
+                          },
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "host": {
+                              "connectionName": "shared_commondataserviceforapps_1",
+                              "operationId": "ListRecords",
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                            },
+                            "parameters": {
+                              "entityName": "hsl_policies",
+                              "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"false\">\n<entity name=\"hsl_policy\">\n<attribute name=\"ownerid\"/>\n<attribute name=\"hsl_groupid\"/>\n<attribute name=\"hsl_policyid\"/>\n<attribute name=\"er_branch\"/>\n<attribute name=\"er_renewaldate\"/>\n<attribute name=\"er_insurancecarrierid\"/>\n<attribute name=\"er_renewalcaseid\"/>\n<attribute name=\"hsl_lineofbusinessid\"/>\n<order attribute=\"hsl_name\" descending=\"false\"/>\n<filter type=\"and\">\n<condition attribute=\"statecode\" operator=\"eq\" value=\"0\"/>\n<condition attribute=\"hsl_groupid\" operator=\"eq\" value=\"@{outputs('Get_Policy')?['body/_hsl_groupid_value']}\" uitype=\"account\" />\n<condition attribute=\"er_insurancecarrierid\" operator=\"eq\" value=\"@{outputs('Get_Policy')?['body/_er_insurancecarrierid_value']}\" uitype=\"account\" />\n<condition attribute=\"er_renewaldate\" operator=\"on\" value=\"@{outputs('Get_Policy')?['body/er_renewaldate']}\"/>\n<condition attribute=\"hsl_policyid\" operator=\"ne\" value=\"@{outputs('Get_Policy')?['body/hsl_policyid']}\" uitype=\"hsl_policy\"/>\n</filter>\n</entity>\n</fetch>"
+                            },
+                            "authentication": "@parameters('$authentication')"
+                          }
+                        }
+                      },
+                      "runAfter": {
+                        "Get_Group_Individual_1": [
+                          "Succeeded"
+                        ]
+                      },
+                      "else": {
+                        "actions": {
+                          "Apply_to_each_4": {
+                            "foreach": "@outputs('List_Policy')?['body/value']",
+                            "actions": {
+                              "List_Policy_2": {
+                                "runAfter": {},
+                                "metadata": {
+                                  "operationMetadataId": "850dba8c-7c1f-4c1c-b0c5-96876a891ca2"
+                                },
+                                "type": "OpenApiConnection",
+                                "inputs": {
+                                  "host": {
+                                    "connectionName": "shared_commondataserviceforapps_1",
+                                    "operationId": "ListRecords",
+                                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                  },
+                                  "parameters": {
+                                    "entityName": "hsl_policies",
+                                    "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"false\">\n<entity name=\"hsl_policy\">\n<attribute name=\"ownerid\"/>\n<attribute name=\"hsl_groupid\"/>\n<attribute name=\"hsl_policyid\"/>\n<attribute name=\"er_branch\"/>\n<attribute name=\"er_renewaldate\"/>\n<attribute name=\"er_insurancecarrierid\"/>\n<attribute name=\"er_renewalcaseid\"/>\n<attribute name=\"hsl_lineofbusinessid\"/>\n<order attribute=\"hsl_groupid\" descending=\"false\"/>\n<filter type=\"and\">\n<condition attribute=\"hsl_groupid\" operator=\"eq\" value=\"@{outputs('Get_Policy')?['body/_hsl_groupid_value']}\" uitype=\"account\" />\n<condition attribute=\"er_insurancecarrierid\" operator=\"eq\" value=\"@{outputs('Get_Policy')?['body/_er_insurancecarrierid_value']}\" uitype=\"account\" />\n<condition attribute=\"er_renewaldate\" operator=\"on\" value=\"@{outputs('Get_Policy')?['body/er_renewaldate']}\"/>\n<condition attribute=\"er_renewalcaseid\" operator=\"ne\" value=\"@{items('Apply_to_each_4')?['_er_renewalcaseid_value']}\" uitype=\"incident\" />\n</filter>\n</entity>\n</fetch>"
+                                  },
+                                  "authentication": "@parameters('$authentication')"
+                                }
+                              },
+                              "Condition_check_List_Policies_that_do_not_have_the_Active_Renewal_Case_set": {
+                                "actions": {
+                                  "Apply_to_each_3": {
+                                    "foreach": "@outputs('List_Policy_2')?['body/value']",
+                                    "actions": {
+                                      "Get_Group_Individual_3": {
+                                        "runAfter": {},
+                                        "metadata": {
+                                          "operationMetadataId": "c4c4bc0a-03c7-4105-a9b5-9a0b912cfcd5"
+                                        },
+                                        "type": "OpenApiConnection",
+                                        "inputs": {
+                                          "host": {
+                                            "connectionName": "shared_commondataserviceforapps",
+                                            "operationId": "GetItem",
+                                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                          },
+                                          "parameters": {
+                                            "entityName": "accounts",
+                                            "recordId": "@items('Apply_to_each_3')?['_hsl_groupid_value']"
+                                          },
+                                          "authentication": "@parameters('$authentication')"
+                                        }
+                                      },
+                                      "Condition_Exclude_MBA_LOB_Group_Medical_5": {
+                                        "actions": {},
+                                        "runAfter": {
+                                          "Get_Group_Individual_3": [
+                                            "Succeeded"
+                                          ]
+                                        },
+                                        "else": {
+                                          "actions": {
+                                            "Update_Policies2": {
+                                              "runAfter": {},
+                                              "metadata": {
+                                                "operationMetadataId": "8b154837-02bc-4a11-8200-35314a6e35ab"
+                                              },
+                                              "type": "OpenApiConnection",
+                                              "inputs": {
+                                                "host": {
+                                                  "connectionName": "shared_commondataserviceforapps_1",
+                                                  "operationId": "UpdateOnlyRecord",
+                                                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                                },
+                                                "parameters": {
+                                                  "entityName": "hsl_policies",
+                                                  "recordId": "@items('Apply_to_each_3')?['hsl_policyid']",
+                                                  "item/er_crclastupdatedon": "@utcNow()",
+                                                  "item/er_iscreaterenewalcase": false,
+                                                  "item/er_RenewalCaseId@odata.bind": "incidents(@{items('Apply_to_each_4')?['_er_renewalcaseid_value']})"
+                                                },
+                                                "authentication": "@parameters('$authentication')"
+                                              }
+                                            }
+                                          }
+                                        },
+                                        "expression": {
+                                          "and": [
+                                            {
+                                              "equals": [
+                                                "@items('Apply_to_each_3')?['er_branch']",
+                                                52
+                                              ]
+                                            },
+                                            {
+                                              "equals": [
+                                                "@items('Apply_to_each_3')?['_hsl_lineofbusinessid_value']",
+                                                "@parameters('envLOBGroupMedical (er_envLOBGroupMedical)')"
+                                              ]
+                                            },
+                                            {
+                                              "not": {
+                                                "equals": [
+                                                  "@outputs('Get_Group_Individual_3')?['body/_er_benefitsserviceteamid_value']",
+                                                  "@null"
+                                                ]
+                                              }
+                                            }
+                                          ]
+                                        },
+                                        "metadata": {
+                                          "operationMetadataId": "ccc99a15-63ef-40d7-82ea-e402e7c2da4b"
+                                        },
+                                        "type": "If"
+                                      }
+                                    },
+                                    "runAfter": {},
+                                    "metadata": {
+                                      "operationMetadataId": "a5f11f74-9d17-4245-a675-61f4f555515c"
+                                    },
+                                    "type": "Foreach"
+                                  }
+                                },
+                                "runAfter": {
+                                  "List_Policy_2": [
+                                    "Succeeded"
+                                  ]
+                                },
+                                "expression": {
+                                  "greater": [
+                                    "@length(outputs('List_Policy_2')?['body/value'])",
+                                    0
+                                  ]
+                                },
+                                "metadata": {
+                                  "operationMetadataId": "51d86327-b183-425b-a1fa-03fd8af0e54d"
+                                },
+                                "type": "If"
+                              }
+                            },
+                            "runAfter": {},
+                            "metadata": {
+                              "operationMetadataId": "b277bdae-0ab9-41e4-937d-b8ca903b7dee"
+                            },
+                            "type": "Foreach"
+                          }
+                        }
+                      },
+                      "expression": {
+                        "and": [
+                          {
+                            "equals": [
+                              "@items('Apply_to_each_2')?['er_branch']",
+                              52
+                            ]
+                          },
+                          {
+                            "equals": [
+                              "@items('Apply_to_each_2')?['_hsl_lineofbusinessid_value']",
+                              "@parameters('envLOBGroupMedical (er_envLOBGroupMedical)')"
+                            ]
+                          },
+                          {
+                            "not": {
+                              "equals": [
+                                "@outputs('Get_Group_Individual_1')?['body/_er_benefitsserviceteamid_value']",
+                                "@null"
+                              ]
+                            }
+                          }
+                        ]
+                      },
+                      "metadata": {
+                        "operationMetadataId": "d20526e3-852e-4147-a0a4-bd518c61928f"
+                      },
+                      "type": "If"
+                    }
+                  },
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "0c5b2d67-3913-436d-8617-c8a8639dc486"
+                  },
+                  "type": "Foreach"
+                }
+              },
+              "runAfter": {
+                "List_Policy": [
+                  "Succeeded"
+                ]
+              },
+              "else": {
+                "actions": {
+                  "List_Matching_Policies_Not_Active_Renewal_Case": {
+                    "runAfter": {},
+                    "metadata": {
+                      "operationMetadataId": "cb9d559a-9786-4ad7-b1b6-85f104686fbb"
+                    },
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "host": {
+                        "connectionName": "shared_commondataserviceforapps_1",
+                        "operationId": "ListRecords",
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                      },
+                      "parameters": {
+                        "entityName": "hsl_policies",
+                        "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"false\">\n<entity name=\"hsl_policy\">\n<attribute name=\"ownerid\"/>\n<attribute name=\"hsl_groupid\"/>\n<attribute name=\"hsl_policyid\"/>\n<attribute name=\"er_branch\"/>\n<attribute name=\"er_renewaldate\"/>\n<attribute name=\"er_insurancecarrierid\"/>\n<attribute name=\"er_renewalcaseid\"/>\n<attribute name=\"hsl_lineofbusinessid\"/>\n<order attribute=\"hsl_groupid\" descending=\"false\"/>\n<filter type=\"and\">\n<condition attribute=\"statecode\" operator=\"eq\" value=\"0\"/>\n<condition attribute=\"hsl_groupid\" operator=\"eq\" value=\"@{outputs('Get_Policy')?['body/_hsl_groupid_value']}\" uitype=\"account\" />\n<condition attribute=\"er_insurancecarrierid\" operator=\"eq\" value=\"@{outputs('Get_Policy')?['body/_er_insurancecarrierid_value']}\" uitype=\"account\" />\n<condition attribute=\"er_renewaldate\" operator=\"on\" value=\"@{outputs('Get_Policy')?['body/er_renewaldate']}\"/>\n<condition attribute=\"hsl_policyid\" operator=\"ne\" value=\"@{outputs('Get_Policy')?['body/hsl_policyid']}\" uitype=\"hsl_policy\"/>\n</filter>\n</entity>\n</fetch>",
+                        "$expand": "hsl_groupid($select=accountid,er_BenefitsServiceTeamId)"
+                      },
+                      "authentication": "@parameters('$authentication')"
+                    }
+                  },
+                  "Condition_List_Returns_Matching_Policies_No_Active_Renewal_Cases": {
+                    "actions": {
+                      "Condition_Division_Emerson_Rogers_2": {
+                        "actions": {
+                          "Add_Case_3": {
+                            "runAfter": {},
+                            "metadata": {
+                              "operationMetadataId": "27f33908-e189-4972-9e0f-83dda082d445"
+                            },
+                            "type": "OpenApiConnection",
+                            "inputs": {
+                              "host": {
+                                "connectionName": "shared_commondataserviceforapps_1",
+                                "operationId": "CreateRecord",
+                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                              },
+                              "parameters": {
+                                "entityName": "incidents",
+                                "item/title": "Policy Renewal | @{outputs('GroupIndividual-AccountName')} | @{outputs('Get_Policy')?['body/er_renewaldate']}",
+                                "item/subjectid@odata.bind": "subjects(@{parameters('envVarSubject_PolicyRenewal (er_envVarSubject_PolicyRenewal)')})",
+                                "item/er_branchcode": 51,
+                                "item/er_AgencyId@odata.bind": "@if(empty(outputs('Get_Policy')?['body/_er_agencyid_value']), null, outputs('Policy-Agency'))",
+                                "item/er_AgentId@odata.bind": "@if(empty(outputs('Get_Policy')?['body/_er_brokerid_value']), null, outputs('Policy-Agent'))",
+                                "item/er_Associationid@odata.bind": "@if(empty(outputs('Get_Policy')?['body/_er_associationid_value']), null, outputs('Policy-Association'))",
+                                "item/er_CoBrokerid@odata.bind": "@if(empty(outputs('Get_Policy')?['body/_er_cobrokerid_value']), null, outputs('Policy-Co-Broker'))",
+                                "item/customerid_account@odata.bind": "@if(empty(outputs('Get_Policy')?['body/_er_agencyid_value']), null, outputs('Policy-Agency'))",
+                                "item/er_CustomerContactid@odata.bind": "@if(empty(outputs('Get_Policy')?['body/_er_customercontactid_value']), null, outputs('Policy-Customer-Contact'))",
+                                "item/er_OfficeId@odata.bind": "@if(empty(outputs('Get_Policy')?['body/_er_officeid_value']), null, outputs('Policy-ER-Office'))",
+                                "item/er_GroupIndividualid@odata.bind": "@if(empty(outputs('Get_Policy')?['body/_hsl_groupid_value']), null, outputs('Policy-Group'))",
+                                "item/ownerid@odata.bind": "teams(@{parameters('envEmersonRogersServiceTeam (er_envEmersonRogersServiceTeam)')})",
+                                "item/er_policyid@odata.bind": "hsl_policies(@{outputs('Get_Policy')?['body/hsl_policyid']})",
+                                "item/er_TerritoryId@odata.bind": "@if(empty(outputs('Get_Office_for_Region')?['body/_er_territory_value']), null, outputs('GroupIndividual-Region'))",
+                                "item/er_state@odata.bind": "@if(empty(outputs('Get_Policy')?['body/_er_stateid_value']), null, outputs('Policy-State'))",
+                                "item/er_statecode": "@outputs('Get_Policy')?['body/er_statecode']"
+                              },
+                              "authentication": "@parameters('$authentication')"
+                            }
+                          },
+                          "Update_Policy_3": {
+                            "runAfter": {
+                              "Set_variable_2": [
+                                "Succeeded"
+                              ]
+                            },
+                            "metadata": {
+                              "operationMetadataId": "4c52bb4f-9a58-4a06-87ef-cd62fde68ee7"
+                            },
+                            "type": "OpenApiConnection",
+                            "inputs": {
+                              "host": {
+                                "connectionName": "shared_commondataserviceforapps_1",
+                                "operationId": "UpdateOnlyRecord",
+                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                              },
+                              "parameters": {
+                                "entityName": "hsl_policies",
+                                "recordId": "@outputs('Get_Policy')?['body/hsl_policyid']",
+                                "item/er_crclastupdatedon": "@utcNow()",
+                                "item/er_iscreaterenewalcase": false,
+                                "item/er_RenewalCaseId@odata.bind": "incidents(@{outputs('Add_Case_3')?['body/incidentid']})"
+                              },
+                              "authentication": "@parameters('$authentication')"
+                            }
+                          },
+                          "Set_variable_2": {
+                            "runAfter": {
+                              "Add_Case_3": [
+                                "Succeeded"
+                              ]
+                            },
+                            "metadata": {
+                              "operationMetadataId": "3653c718-8a4a-4aff-9090-0fff6886ee32"
+                            },
+                            "type": "SetVariable",
+                            "inputs": {
+                              "name": "ActiveRenewalCase",
+                              "value": "@outputs('Add_Case_3')?['body/incidentid']"
+                            }
+                          }
+                        },
+                        "runAfter": {},
+                        "else": {
+                          "actions": {
+                            "Add_Case_2": {
+                              "runAfter": {},
+                              "metadata": {
+                                "operationMetadataId": "27f33908-e189-4972-9e0f-83dda082d445"
+                              },
+                              "type": "OpenApiConnection",
+                              "inputs": {
+                                "host": {
+                                  "connectionName": "shared_commondataserviceforapps_1",
+                                  "operationId": "CreateRecord",
+                                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                },
+                                "parameters": {
+                                  "entityName": "incidents",
+                                  "item/title": "Policy Renewal | @{outputs('GroupIndividual-AccountName')} | @{outputs('Get_Policy')?['body/er_renewaldate']}",
+                                  "item/subjectid@odata.bind": "subjects(@{parameters('envVarSubject_PolicyRenewal (er_envVarSubject_PolicyRenewal)')})",
+                                  "item/er_branchcode": 52,
+                                  "item/er_AgencyId@odata.bind": "@if(empty(outputs('Get_Policy')?['body/_er_agencyid_value']), null, outputs('Policy-Agency'))",
+                                  "item/er_AgentId@odata.bind": "@if(empty(outputs('Get_Policy')?['body/_er_brokerid_value']), null, outputs('Policy-Agent'))",
+                                  "item/er_Associationid@odata.bind": "@if(empty(outputs('Get_Policy')?['body/_er_associationid_value']), null, outputs('Policy-Association'))",
+                                  "item/er_CoBrokerid@odata.bind": "@if(empty(outputs('Get_Policy')?['body/_er_cobrokerid_value']), null, outputs('Policy-Co-Broker'))",
+                                  "item/customerid_account@odata.bind": "@if(empty(outputs('Get_Policy')?['body/_hsl_groupid_value']), null, outputs('Policy-Group'))",
+                                  "item/er_CustomerContactid@odata.bind": "@if(empty(outputs('Get_Policy')?['body/_er_customercontactid_value']), null, outputs('Policy-Customer-Contact'))",
+                                  "item/er_OfficeId@odata.bind": "@if(empty(outputs('Get_Policy')?['body/_er_officeid_value']), null, outputs('Policy-ER-Office'))",
+                                  "item/er_GroupIndividualid@odata.bind": "@if(empty(outputs('Get_Policy')?['body/_hsl_groupid_value']), null, outputs('Policy-Group'))",
+                                  "item/ownerid@odata.bind": "teams(@{parameters('envMBAServiceTeam (er_envMBAServiceTeam)')})",
+                                  "item/er_policyid@odata.bind": "hsl_policies(@{outputs('Get_Policy')?['body/hsl_policyid']})",
+                                  "item/er_TerritoryId@odata.bind": "@if(empty(outputs('Get_Office_for_Region')?['body/_er_territory_value']), null, outputs('GroupIndividual-Region'))",
+                                  "item/er_state@odata.bind": "@if(empty(outputs('Get_Policy')?['body/_er_stateid_value']), null, outputs('Policy-State'))",
+                                  "item/er_statecode": "@outputs('Get_Policy')?['body/er_statecode']"
+                                },
+                                "authentication": "@parameters('$authentication')"
+                              }
+                            },
+                            "Update_Policy_2": {
+                              "runAfter": {
+                                "Set_variable": [
+                                  "Succeeded"
+                                ]
+                              },
+                              "metadata": {
+                                "operationMetadataId": "4c52bb4f-9a58-4a06-87ef-cd62fde68ee7"
+                              },
+                              "type": "OpenApiConnection",
+                              "inputs": {
+                                "host": {
+                                  "connectionName": "shared_commondataserviceforapps_1",
+                                  "operationId": "UpdateOnlyRecord",
+                                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                },
+                                "parameters": {
+                                  "entityName": "hsl_policies",
+                                  "recordId": "@outputs('Get_Policy')?['body/hsl_policyid']",
+                                  "item/er_crclastupdatedon": "@utcNow()",
+                                  "item/er_iscreaterenewalcase": false,
+                                  "item/er_RenewalCaseId@odata.bind": "incidents(@{outputs('Add_Case_2')?['body/incidentid']})"
+                                },
+                                "authentication": "@parameters('$authentication')"
+                              }
+                            },
+                            "Set_variable": {
+                              "runAfter": {
+                                "Add_Case_2": [
+                                  "Succeeded"
+                                ]
+                              },
+                              "metadata": {
+                                "operationMetadataId": "7719959e-44f8-4eae-b6ec-c01d13637cfa"
+                              },
+                              "type": "SetVariable",
+                              "inputs": {
+                                "name": "ActiveRenewalCase",
+                                "value": "@outputs('Add_Case_2')?['body/incidentid']"
+                              }
+                            }
+                          }
+                        },
+                        "expression": {
+                          "equals": [
+                            "@outputs('Get_Policy')?['body/er_branch']",
+                            51
+                          ]
+                        },
+                        "metadata": {
+                          "operationMetadataId": "8755e0b3-1978-4716-b1de-d93c41a9939b"
+                        },
+                        "type": "If"
+                      },
+                      "Apply_to_each_5": {
+                        "foreach": "@outputs('List_Matching_Policies_Not_Active_Renewal_Case')?['body/value']",
+                        "actions": {
+                          "Get_Group_Individual_4": {
+                            "runAfter": {},
+                            "metadata": {
+                              "operationMetadataId": "d566360f-9b20-4251-a9df-fc5c7772cdf6"
+                            },
+                            "type": "OpenApiConnection",
+                            "inputs": {
+                              "host": {
+                                "connectionName": "shared_commondataserviceforapps_1",
+                                "operationId": "GetItem",
+                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                              },
+                              "parameters": {
+                                "entityName": "accounts",
+                                "recordId": "@items('Apply_to_each_5')?['_hsl_groupid_value']"
+                              },
+                              "authentication": "@parameters('$authentication')"
+                            }
+                          },
+                          "Condition_Exclude_MBA_Group_Medical_5": {
+                            "actions": {},
+                            "runAfter": {
+                              "Get_Group_Individual_4": [
+                                "Succeeded"
+                              ]
+                            },
+                            "else": {
+                              "actions": {
+                                "Update_Matching_Policies_with_Active_Renewal_Case": {
+                                  "runAfter": {},
+                                  "metadata": {
+                                    "operationMetadataId": "efafafa9-79de-48d7-a4ac-7bfe9d72bf88"
+                                  },
+                                  "type": "OpenApiConnection",
+                                  "inputs": {
+                                    "host": {
+                                      "connectionName": "shared_commondataserviceforapps_1",
+                                      "operationId": "UpdateOnlyRecord",
+                                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                    },
+                                    "parameters": {
+                                      "entityName": "hsl_policies",
+                                      "recordId": "@items('Apply_to_each_5')?['hsl_policyid']",
+                                      "item/er_crclastupdatedon": "@utcNow()",
+                                      "item/er_iscreaterenewalcase": false,
+                                      "item/er_RenewalCaseId@odata.bind": "incidents(@{variables('ActiveRenewalCase')})"
+                                    },
+                                    "authentication": "@parameters('$authentication')"
+                                  }
+                                }
+                              }
+                            },
+                            "expression": {
+                              "and": [
+                                {
+                                  "equals": [
+                                    "@items('Apply_to_each_5')?['er_branch']",
+                                    52
+                                  ]
+                                },
+                                {
+                                  "equals": [
+                                    "@items('Apply_to_each_5')?['_hsl_lineofbusinessid_value']",
+                                    "@parameters('envLOBGroupMedical (er_envLOBGroupMedical)')"
+                                  ]
+                                },
+                                {
+                                  "not": {
+                                    "equals": [
+                                      "@outputs('Get_Group_Individual_4')?['body/_er_benefitsserviceteamid_value']",
+                                      "@null"
+                                    ]
+                                  }
+                                }
+                              ]
+                            },
+                            "metadata": {
+                              "operationMetadataId": "6778f8e4-b297-40bf-956c-c4d801bf2d5b"
+                            },
+                            "type": "If"
+                          }
+                        },
+                        "runAfter": {
+                          "Condition_Division_Emerson_Rogers_2": [
+                            "Succeeded"
+                          ]
+                        },
+                        "metadata": {
+                          "operationMetadataId": "d364fff3-2779-4200-a47d-20c482b8df13"
+                        },
+                        "type": "Foreach"
+                      }
+                    },
+                    "runAfter": {
+                      "List_Matching_Policies_Not_Active_Renewal_Case": [
+                        "Succeeded"
+                      ]
+                    },
+                    "else": {
+                      "actions": {
+                        "Division_is_Emerson_Rogers_0": {
+                          "actions": {
+                            "Add_Case": {
+                              "runAfter": {},
+                              "metadata": {
+                                "operationMetadataId": "27f33908-e189-4972-9e0f-83dda082d445"
+                              },
+                              "type": "OpenApiConnection",
+                              "inputs": {
+                                "host": {
+                                  "connectionName": "shared_commondataserviceforapps_1",
+                                  "operationId": "CreateRecord",
+                                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                },
+                                "parameters": {
+                                  "entityName": "incidents",
+                                  "item/title": "Policy Renewal | @{outputs('GroupIndividual-AccountName')} | @{outputs('Get_Policy')?['body/er_renewaldate']}",
+                                  "item/subjectid@odata.bind": "subjects(@{parameters('envVarSubject_PolicyRenewal (er_envVarSubject_PolicyRenewal)')})",
+                                  "item/er_branchcode": 51,
+                                  "item/er_AgencyId@odata.bind": "@if(empty(outputs('Get_Policy')?['body/_er_agencyid_value']), null, outputs('Policy-Agency'))",
+                                  "item/er_AgentId@odata.bind": "@if(empty(outputs('Get_Policy')?['body/_er_brokerid_value']), null, outputs('Policy-Agent'))",
+                                  "item/er_Associationid@odata.bind": "@if(empty(outputs('Get_Policy')?['body/_er_associationid_value']), null, outputs('Policy-Association'))",
+                                  "item/er_CoBrokerid@odata.bind": "@if(empty(outputs('Get_Policy')?['body/_er_cobrokerid_value']), null, outputs('Policy-Co-Broker'))",
+                                  "item/customerid_account@odata.bind": "@if(empty(outputs('Get_Policy')?['body/_er_agencyid_value']), null, outputs('Policy-Agency'))",
+                                  "item/er_CustomerContactid@odata.bind": "@if(empty(outputs('Get_Policy')?['body/_er_customercontactid_value']), null, outputs('Policy-Customer-Contact'))",
+                                  "item/er_OfficeId@odata.bind": "@if(empty(outputs('Get_Policy')?['body/_er_officeid_value']), null, outputs('Policy-ER-Office'))",
+                                  "item/er_GroupIndividualid@odata.bind": "@if(empty(outputs('Get_Policy')?['body/_hsl_groupid_value']), null, outputs('Policy-Group'))",
+                                  "item/ownerid@odata.bind": "teams(@{parameters('envEmersonRogersServiceTeam (er_envEmersonRogersServiceTeam)')})",
+                                  "item/er_policyid@odata.bind": "hsl_policies(@{outputs('Get_Policy')?['body/hsl_policyid']})",
+                                  "item/er_TerritoryId@odata.bind": "@if(empty(outputs('Get_Office_for_Region')?['body/_er_territory_value']), null, outputs('GroupIndividual-Region'))",
+                                  "item/er_state@odata.bind": "@if(empty(outputs('Get_Policy')?['body/_er_stateid_value']), null, outputs('Policy-State'))",
+                                  "item/er_statecode": "@outputs('Get_Policy')?['body/er_statecode']"
+                                },
+                                "authentication": "@parameters('$authentication')"
+                              }
+                            },
+                            "Update_Policy": {
+                              "runAfter": {
+                                "Add_Case": [
+                                  "Succeeded"
+                                ]
+                              },
+                              "metadata": {
+                                "operationMetadataId": "4c52bb4f-9a58-4a06-87ef-cd62fde68ee7"
+                              },
+                              "type": "OpenApiConnection",
+                              "inputs": {
+                                "host": {
+                                  "connectionName": "shared_commondataserviceforapps_1",
+                                  "operationId": "UpdateOnlyRecord",
+                                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                },
+                                "parameters": {
+                                  "entityName": "hsl_policies",
+                                  "recordId": "@outputs('Get_Policy')?['body/hsl_policyid']",
+                                  "item/er_crclastupdatedon": "@utcNow()",
+                                  "item/er_iscreaterenewalcase": false,
+                                  "item/er_RenewalCaseId@odata.bind": "incidents(@{outputs('Add_Case')?['body/incidentid']})"
+                                },
+                                "authentication": "@parameters('$authentication')"
+                              }
+                            }
+                          },
+                          "runAfter": {},
+                          "else": {
+                            "actions": {
+                              "Add_Case_5": {
+                                "runAfter": {},
+                                "metadata": {
+                                  "operationMetadataId": "27f33908-e189-4972-9e0f-83dda082d445"
+                                },
+                                "type": "OpenApiConnection",
+                                "inputs": {
+                                  "host": {
+                                    "connectionName": "shared_commondataserviceforapps_1",
+                                    "operationId": "CreateRecord",
+                                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                  },
+                                  "parameters": {
+                                    "entityName": "incidents",
+                                    "item/title": "Policy Renewal | @{outputs('GroupIndividual-AccountName')} | @{outputs('Get_Policy')?['body/er_renewaldate']}",
+                                    "item/subjectid@odata.bind": "subjects(@{parameters('envVarSubject_PolicyRenewal (er_envVarSubject_PolicyRenewal)')})",
+                                    "item/er_branchcode": 52,
+                                    "item/er_AgencyId@odata.bind": "@if(empty(outputs('Get_Policy')?['body/_er_agencyid_value']), null, outputs('Policy-Agency'))",
+                                    "item/er_AgentId@odata.bind": "@if(empty(outputs('Get_Policy')?['body/_er_brokerid_value']), null, outputs('Policy-Agent'))",
+                                    "item/er_Associationid@odata.bind": "@if(empty(outputs('Get_Policy')?['body/_er_associationid_value']), null, outputs('Policy-Association'))",
+                                    "item/er_CoBrokerid@odata.bind": "@if(empty(outputs('Get_Policy')?['body/_er_cobrokerid_value']), null, outputs('Policy-Co-Broker'))",
+                                    "item/customerid_account@odata.bind": "@if(empty(outputs('Get_Policy')?['body/_hsl_groupid_value']), null, outputs('Policy-Group'))",
+                                    "item/er_CustomerContactid@odata.bind": "@if(empty(outputs('Get_Policy')?['body/_er_customercontactid_value']), null, outputs('Policy-Customer-Contact'))",
+                                    "item/er_OfficeId@odata.bind": "@if(empty(outputs('Get_Policy')?['body/_er_officeid_value']), null, outputs('Policy-ER-Office'))",
+                                    "item/er_GroupIndividualid@odata.bind": "@if(empty(outputs('Get_Policy')?['body/_hsl_groupid_value']), null, outputs('Policy-Group'))",
+                                    "item/ownerid@odata.bind": "teams(@{parameters('envMBAServiceTeam (er_envMBAServiceTeam)')})",
+                                    "item/er_policyid@odata.bind": "hsl_policies(@{outputs('Get_Policy')?['body/hsl_policyid']})",
+                                    "item/er_TerritoryId@odata.bind": "@if(empty(outputs('Get_Office_for_Region')?['body/_er_territory_value']), null, outputs('GroupIndividual-Region'))",
+                                    "item/er_state@odata.bind": "@if(empty(outputs('Get_Policy')?['body/_er_stateid_value']), null, outputs('Policy-State'))",
+                                    "item/er_statecode": "@outputs('Get_Policy')?['body/er_statecode']"
+                                  },
+                                  "authentication": "@parameters('$authentication')"
+                                }
+                              },
+                              "Update_Policy_5": {
+                                "runAfter": {
+                                  "Add_Case_5": [
+                                    "Succeeded"
+                                  ]
+                                },
+                                "metadata": {
+                                  "operationMetadataId": "4c52bb4f-9a58-4a06-87ef-cd62fde68ee7"
+                                },
+                                "type": "OpenApiConnection",
+                                "inputs": {
+                                  "host": {
+                                    "connectionName": "shared_commondataserviceforapps_1",
+                                    "operationId": "UpdateOnlyRecord",
+                                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                  },
+                                  "parameters": {
+                                    "entityName": "hsl_policies",
+                                    "recordId": "@outputs('Get_Policy')?['body/hsl_policyid']",
+                                    "item/er_crclastupdatedon": "@utcNow()",
+                                    "item/er_iscreaterenewalcase": false,
+                                    "item/er_RenewalCaseId@odata.bind": "incidents(@{outputs('Add_Case_5')?['body/incidentid']})"
+                                  },
+                                  "authentication": "@parameters('$authentication')"
+                                }
+                              }
+                            }
+                          },
+                          "expression": {
+                            "equals": [
+                              "@outputs('Get_Policy')?['body/er_branch']",
+                              51
+                            ]
+                          },
+                          "metadata": {
+                            "operationMetadataId": "8755e0b3-1978-4716-b1de-d93c41a9939b"
+                          },
+                          "type": "If"
+                        }
+                      }
+                    },
+                    "expression": {
+                      "greater": [
+                        "@length(outputs('List_Matching_Policies_Not_Active_Renewal_Case')?['body/value'])",
+                        0
+                      ]
+                    },
+                    "metadata": {
+                      "operationMetadataId": "3a100703-0cc6-4a90-b15c-92862e6bebff"
+                    },
+                    "type": "If"
+                  }
+                }
+              },
+              "expression": {
+                "greater": [
+                  "@length(outputs('List_Policy')?['body/value'])",
+                  0
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "94869141-c44d-473c-a9e9-208b1c7807f8"
+              },
+              "type": "If"
+            }
+          },
+          "runAfter": {
+            "Condition_Renewal_Date_is_between_115_and_120_Days_from_Today": [
+              "Succeeded"
+            ]
+          },
+          "else": {
+            "actions": {
+              "Update_a_row_Policy_Already_has_an_Active_Renewal_Case": {
+                "runAfter": {},
+                "metadata": {
+                  "operationMetadataId": "ef8f5a0f-46b0-4516-9c13-1520a18cc96e"
+                },
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "host": {
+                    "connectionName": "shared_commondataserviceforapps_1",
+                    "operationId": "UpdateOnlyRecord",
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                  },
+                  "parameters": {
+                    "entityName": "hsl_policies",
+                    "recordId": "@triggerOutputs()?['body/hsl_policyid']",
+                    "item/er_crclastupdatedon": "@utcNow()",
+                    "item/er_iscreaterenewalcase": false
+                  },
+                  "authentication": "@parameters('$authentication')"
+                }
+              }
+            }
+          },
+          "expression": {
+            "or": [
+              {
+                "equals": [
+                  "@outputs('Get_Policy')?['body/_er_renewalcaseid_value']",
+                  "@null"
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "not": {
+                      "equals": [
+                        "@outputs('Get_Policy')?['body/_er_renewalcaseid_value']",
+                        "@null"
+                      ]
+                    }
+                  },
+                  {
+                    "not": {
+                      "equals": [
+                        "@Body('Get_Policy')?['er_renewalcaseid']?['StateCode']",
+                        0
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "8209068d-dd77-4ed1-8616-65ff703283e4"
+          },
+          "type": "If"
+        },
+        "Compose-Initial-Active-Renewal-Case-Value": {
+          "runAfter": {
+            "Initialize_ActiveRenewalCase": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "a78a4bb4-1e5d-4033-8266-b8ca3fe22253"
+          },
+          "type": "Compose",
+          "inputs": "NoActiveRenewalCase"
+        },
+        "Condition_Renewal_Date_is_between_115_and_120_Days_from_Today": {
+          "actions": {},
+          "runAfter": {
+            "Condition_Exclude_MBA_LOB_Group_Medical": [
+              "Succeeded"
+            ]
+          },
+          "else": {
+            "actions": {
+              "Update_a_row_2": {
+                "runAfter": {},
+                "metadata": {
+                  "operationMetadataId": "b36c780a-dcef-4c00-8696-5d583efdd05c"
+                },
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "host": {
+                    "connectionName": "shared_commondataserviceforapps_1",
+                    "operationId": "UpdateOnlyRecord",
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                  },
+                  "parameters": {
+                    "entityName": "hsl_policies",
+                    "recordId": "@outputs('Get_Policy')?['body/hsl_policyid']",
+                    "item/er_crclastupdatedon": "@utcNow()",
+                    "item/er_iscreaterenewalcase": false
+                  },
+                  "authentication": "@parameters('$authentication')"
+                }
+              },
+              "Terminate_Not_in_Renewal_Range": {
+                "runAfter": {
+                  "Update_a_row_2": [
+                    "Succeeded"
+                  ]
+                },
+                "metadata": {
+                  "operationMetadataId": "4f04bd7a-0a78-4af0-8b5e-8a8a6275eea5"
+                },
+                "type": "Terminate",
+                "inputs": {
+                  "runStatus": "Cancelled"
+                }
+              }
+            }
+          },
+          "expression": {
+            "and": [
+              {
+                "greaterOrEquals": [
+                  "@outputs('Get_Policy')?['body/er_renewaldate']",
+                  "@addDays(utcNow(), 115, 'yyyy-MM-dd')"
+                ]
+              },
+              {
+                "lessOrEquals": [
+                  "@outputs('Get_Policy')?['body/er_renewaldate']",
+                  "@addDays(utcNow(), 120, 'yyyy-MM-dd')"
+                ]
+              }
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "b7cfc63c-4baf-452d-b636-bc2db85d7c24"
+          },
+          "type": "If"
+        },
+        "Condition_Create_Renewal_Case_has_already_been_set_back_to_No": {
+          "actions": {},
+          "runAfter": {
+            "Group_Individual_has_ER_Office_set": [
+              "Succeeded"
+            ]
+          },
+          "else": {
+            "actions": {
+              "Terminate_Create_Renewal_Case_has_already_been_set_back_to_No": {
+                "runAfter": {},
+                "metadata": {
+                  "operationMetadataId": "01829e3a-7915-4fdd-b4c5-7e072e205cc3"
+                },
+                "type": "Terminate",
+                "inputs": {
+                  "runStatus": "Cancelled"
+                }
+              }
+            }
+          },
+          "expression": {
+            "equals": [
+              "@outputs('Get_Policy')?['body/er_iscreaterenewalcase']",
+              true
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "ef39a522-ea46-4d7a-a0e3-99b93aa42de0"
+          },
+          "type": "If"
+        },
+        "GroupIndividual-AccountName": {
+          "runAfter": {
+            "Condition_Create_Renewal_Case_has_already_been_set_back_to_No": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "913a1296-5b7c-4181-b1f0-ef439ff0ebe4"
+          },
+          "type": "Compose",
+          "inputs": "@outputs('Get_Group_Individual')?['body/er_employergroupname']"
+        },
+        "Get_Group_Individual": {
+          "runAfter": {
+            "Get_Policy": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "69aa2e25-9d69-47be-919a-3b8f491fa42c"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "GetItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "accounts",
+              "recordId": "@outputs('Get_Policy')?['body/_hsl_groupid_value']"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "GroupIndividual-Region": {
+          "runAfter": {
+            "GroupIndividual-AccountName": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "6b13d0a1-d397-4c0b-a35d-04ba67ab2d5a"
+          },
+          "type": "Compose",
+          "inputs": "territories(@{outputs('Get_Office_for_Region')?['body/_er_territory_value']})"
+        },
+        "Group_Individual_has_ER_Office_set": {
+          "actions": {
+            "Get_Office_for_Region": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "a957c844-49b1-424b-8fd3-a72c6f355062"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps_1",
+                  "operationId": "GetItem",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "er_offices",
+                  "recordId": "@outputs('Get_Group_Individual')?['body/_er_officeid_value']"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            }
+          },
+          "runAfter": {
+            "Get_Group_Individual": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "not": {
+              "equals": [
+                "@outputs('Get_Group_Individual')?['body/_er_officeid_value']",
+                "@null"
+              ]
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "e928999a-6671-4267-85aa-f1da564d0020"
+          },
+          "type": "If"
+        }
+      },
+      "outputs": {}
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

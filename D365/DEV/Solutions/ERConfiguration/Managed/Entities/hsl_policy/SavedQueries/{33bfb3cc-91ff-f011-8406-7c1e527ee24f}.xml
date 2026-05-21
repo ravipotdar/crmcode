@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{33bfb3cc-91ff-f011-8406-7c1e527ee24f}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="hsl_name" select="1" icon="1" preview="1">
+        <row name="result" id="hsl_policyid">
+          <cell name="hsl_name" width="260" />
+          <cell name="hsl_policynumber" width="126" />
+          <cell name="er_agencyid" width="200" />
+          <cell name="hsl_originaleffectivedate" width="199" />
+          <cell name="hsl_effectivedate" width="205" />
+          <cell name="er_renewaldate" width="150" />
+          <cell name="er_est_comm" width="193" />
+          <cell name="er_cancellationdate" width="150" />
+          <cell name="ownerid" width="143" />
+          <cell name="statuscode" width="119" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical" distinct="false">
+        <entity name="hsl_policy">
+          <attribute name="hsl_name" />
+          <attribute name="ownerid" />
+          <attribute name="hsl_effectivedate" />
+          <attribute name="hsl_policynumber" />
+          <attribute name="er_renewaldate" />
+          <attribute name="er_est_comm" />
+          <attribute name="hsl_policyid" />
+          <attribute name="er_agencyid" />
+          <attribute name="hsl_originaleffectivedate" />
+          <attribute name="er_cancellationdate" />
+          <attribute name="statuscode" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.20260201.127546</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="All Policies From All Agencies" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

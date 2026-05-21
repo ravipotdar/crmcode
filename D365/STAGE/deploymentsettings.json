@@ -1,0 +1,45 @@
+{
+    "EnvironmentVariables": [
+        {
+            "SchemaName": "er_envCRMAppURL",
+            "Value": "https://emersonrogers-stage.crm.dynamics.com/"
+        }
+        ,
+        {
+            "SchemaName": "er_SharePointSite",
+            "Value": "https://usii.sharepoint.com/teams/ERCRM-STAGE"
+        }
+    ],
+    "ConnectionReferences": [
+        {
+            "LogicalName": "er_sharedcommondataserviceforapps_ccb53",
+            "ConnectionId": "shared-commondataser-c1d60c3a-bd41-453b-9921-d8521ec8884e",
+            "ConnectorId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+        }
+        ,
+        {
+            "LogicalName": "er_sharedwebcontents_4da51",
+            "ConnectionId": "3b86fd7fa3b64fbe86277b22cd38dbfb",
+            "ConnectorId": "/providers/Microsoft.PowerApps/apis/shared_webcontents"
+        }
+        ,
+        {
+            "LogicalName": "er_sharedsharepointonline_67b3e",
+            "ConnectionId": "4d0cb7efaa284bc19ff369a151185849",
+            "ConnectorId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+        }
+        ,
+        {
+          "LogicalName": "er_sharedwordonlinebusiness_c68d1",
+          "ConnectorId": "/providers/Microsoft.PowerApps/apis/shared_wordonlinebusiness",
+          "ConnectionId": "4abe5a5fdedc4ea9928d8f022c71fb7d"
+        }
+        ,
+        {
+          "LogicalName": "er_sharedconversionservice_a1b08",
+          "ConnectorId": "/providers/Microsoft.PowerApps/apis/shared_conversionservice",
+          "ConnectionId": "8a3c0f8c58bd43feabcd0db9c1585a13"
+        }
+
+    ]
+}

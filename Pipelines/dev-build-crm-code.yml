@@ -1,0 +1,31 @@
+# VERSION: 1.0.0
+
+trigger: none
+
+# trigger when a PR is created against develop
+# this is done to validate that the code being pushed to develop can compile
+# and is tested (provided there are unit tests to run)
+pr:
+  branches:
+    include:
+    - refs/heads/develop
+  paths:
+    include:
+    - Code/DEV
+
+stages:
+  - stage: BuildCode
+    displayName: Build Code
+    jobs:
+      - job: BuildCode
+        displayName: 'Build Code'
+        pool:
+          vmImage: windows-latest
+        steps:
+          # CHECKOUT THE SELECT BRANCH
+          - checkout: self
+
+          # BUILD ANYTHING (Visual Studio projects, VS Code projects, etc.)
+          - template: dev-build-crm-code-steps-template.yml
+            parameters:
+              CodeFolder: 'Code/DEV'

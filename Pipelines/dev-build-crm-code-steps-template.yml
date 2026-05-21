@@ -1,0 +1,269 @@
+# VERSION: 1.0.0
+
+parameters:
+  # The path in the repo where all code is stored for a source environment
+  # ex: 
+  # DataFolder: 'Code/DEV'
+  - name: CodeFolder
+    type: string
+  - name: WebResourcesDir
+    displayName: WebResourcesDir
+    type: string
+    default: Code/DEV/ER.HS.WebResources
+  - name: PCFJsonToYamlDir
+    displayName: PCFJsonToYamlDir
+    type: string
+    default: Code/DEV/ER.HS.PCF/JsonToYaml
+  - name: ERPCFPolicySearchDir
+    displayName: ERPCFPolicySearchDir     
+    type: string
+    default: Code/DEV/ER.HS.PCF/PolicySearch
+  - name: ERPCFCometAccountSearchDir
+    displayName: ERPCFCometAccountSearchDir
+    type: string
+    default: Code/DEV/ER.HS.PCF/CometAccountSearch 
+  - name: ERPCFMultiselectRecordsDir
+    displayName: ERPCFMultiselectRecordsDir
+    type: string
+    default: Code/DEV/ER.HS.PCF/MultiselectRecords    
+  - name: VersionFolder
+    displayName: VersionFolder
+    type: string
+    default: D365/DEV
+
+steps:
+    # BUILD WebResources
+  - task: NodeTool@0
+    displayName: Install Node JS tools
+    inputs:
+      versionSpec: '20.x'
+  - script: npm install
+    workingDirectory: ${{ parameters.WebResourcesDir }}
+    displayName: "WebResources Restore"
+  - script: npm run build
+    workingDirectory: ${{ parameters.WebResourcesDir }}
+    displayName: "WebResources Build"
+
+  # BUILD VISUAL STUDIO PROJECTS - PCF
+  - ${{ if ne(parameters.VersionFolder, '') }}:
+    - task: CopyFiles@2
+      displayName: 'Copy version.txt'
+      inputs:
+            SourceFolder: ${{ parameters.VersionFolder }}
+            Contents: version.txt
+            TargetFolder: '$(Build.ArtifactStagingDirectory)'
+    - task: PowerShell@2
+      displayName: 'Read Version File'
+      inputs:
+            targetType: inline
+            script: |    
+              $filePath = "$(Build.ArtifactStagingDirectory)/version.txt"
+              $data = Get-Content -Path $filePath
+              Write-Output "VERSION FROM FILE: $data"
+              Write-Output "##vso[task.setvariable variable=FileVersion]$data" 
+# PCFJsonToYaml - START 
+  - script: npm install
+    workingDirectory: ${{ parameters.PCFJsonToYamlDir }}
+    displayName: "PCFJsonToYaml Restore"
+  - script: npm run build
+    workingDirectory: ${{ parameters.PCFJsonToYamlDir }}
+    displayName: "PCFJsonToYaml Build"   
+  
+
+  # Update version in PCF solution.xml
+  - task: PowerShell@2
+    displayName: 'PCFJsonToYaml Set Solution Version'
+    inputs:
+         targetType: inline
+         script: |
+           $filePath = "${{ parameters.PCFJsonToYamlDir }}/Solution/src/Other/Solution.xml"
+           $xml = [xml](Get-Content -Path $filePath)
+           $original = $xml.SelectSingleNode('ImportExportXml/SolutionManifest/Version').InnerText
+           Write-Output "VERSION: $original"
+           $target = "$(FileVersion)"
+           Write-Output "VERSION: $target"
+           $xml.SelectSingleNode('ImportExportXml/SolutionManifest/Version').InnerText = $target
+           $xml.Save($filePath)
+
+  # Build PCF solution to get managed/unmanaged zip
+  - task: VSBuild@1
+    displayName: 'PCFJsonToYaml Build VS Solutions'
+    inputs:
+      solution: '${{ parameters.PCFJsonToYamlDir }}/Solution/ERPCFJsonToYaml.cdsproj'
+      # 16.0=vs2019  17.0=vs2022
+      vsVersion: "17.0" 
+      msbuildArgs: '/t:build /restore'
+
+  # Copy Rename as managed/unmanaged zip to artifacts
+  - task: PowerShell@2
+    displayName: 'PCFJsonToYaml Pack Unamanged'
+    inputs:
+     targetType: inline
+     script: Copy-Item -Path "${{ parameters.PCFJsonToYamlDir }}/Solution/bin/Debug/ERPCFJsonToYaml.zip" -Destination "$(build.artifactstagingdirectory)/ERPCFJsonToYaml_unmanaged_$(FileVersion).zip"
+
+  - task: PowerShell@2
+    displayName: 'PCFJsonToYaml Pack Managed'
+    inputs:
+     targetType: inline
+     script: Copy-Item -Path "${{ parameters.PCFJsonToYamlDir }}/Solution/bin/Debug/ERPCFJsonToYaml_managed.zip" -Destination "$(build.artifactstagingdirectory)/ERPCFJsonToYaml_managed_$(FileVersion).zip"
+ 
+# PCFJsonToYaml - END
+
+
+# PCFPolicySearch - START 
+  - script: npm install
+    workingDirectory: ${{ parameters.ERPCFPolicySearchDir }}
+    displayName: "PCFPolicySearch Restore"
+  - script: npm run build
+    workingDirectory: ${{ parameters.ERPCFPolicySearchDir }}
+    displayName: "PCFPolicySearch Build" 
+
+  # Update version in PCF solution.xml
+  - task: PowerShell@2
+    displayName: 'PCFPolicySearch Set Solution Version'
+    inputs:
+         targetType: inline
+         script: |
+           $filePath = "${{ parameters.ERPCFPolicySearchDir }}/Solution/src/Other/Solution.xml"
+           $xml = [xml](Get-Content -Path $filePath)
+           $original = $xml.SelectSingleNode('ImportExportXml/SolutionManifest/Version').InnerText
+           Write-Output "VERSION: $original"
+           $target = "$(FileVersion)"
+           Write-Output "VERSION: $target"
+           $xml.SelectSingleNode('ImportExportXml/SolutionManifest/Version').InnerText = $target
+           $xml.Save($filePath)
+
+  # Build PCF solution to get managed/unmanaged zip
+  - task: VSBuild@1
+    displayName: 'PCFPolicySearch Build VS Solutions'
+    inputs:
+      solution: '${{ parameters.ERPCFPolicySearchDir }}/Solution/Solution.cdsproj'
+      # 16.0=vs2019  17.0=vs2022
+      vsVersion: "17.0" 
+      msbuildArgs: '/t:build /restore'
+
+  # Copy Rename as managed/unmanaged zip to artifacts
+  - task: PowerShell@2
+    displayName: 'PCFPolicySearch Pack Unamanged'
+    inputs:
+     targetType: inline
+     script: Copy-Item -Path "${{ parameters.ERPCFPolicySearchDir }}/Solution/bin/Debug/Solution.zip" -Destination "$(build.artifactstagingdirectory)/ERPCFPolicySearch_unmanaged_$(FileVersion).zip"
+
+  - task: PowerShell@2
+    displayName: 'PCFPolicySearch Pack Managed'
+    inputs:
+     targetType: inline
+     script: Copy-Item -Path "${{ parameters.ERPCFPolicySearchDir }}/Solution/bin/Debug/Solution_managed.zip" -Destination "$(build.artifactstagingdirectory)/ERPCFPolicySearch_managed_$(FileVersion).zip"
+  
+# PCFPolicySearch - END
+
+# ERPCFCometAccountSearch - START 
+  - script: npm install
+    workingDirectory: ${{ parameters.ERPCFCometAccountSearchDir }}
+    displayName: "PCFCometAccountSearch Restore"
+  - script: npm run build
+    workingDirectory: ${{ parameters.ERPCFCometAccountSearchDir }}
+    displayName: "PCFCometAccountSearch Build" 
+
+  # Update version in PCF solution.xml
+  - task: PowerShell@2
+    displayName: 'PCFCometAccountSearch Set Solution Version'
+    inputs:
+         targetType: inline
+         script: |
+           $filePath = "${{ parameters.ERPCFCometAccountSearchDir }}/Solution/src/Other/Solution.xml"
+           $xml = [xml](Get-Content -Path $filePath)
+           $original = $xml.SelectSingleNode('ImportExportXml/SolutionManifest/Version').InnerText
+           Write-Output "VERSION: $original"
+           $target = "$(FileVersion)"
+           Write-Output "VERSION: $target"
+           $xml.SelectSingleNode('ImportExportXml/SolutionManifest/Version').InnerText = $target
+           $xml.Save($filePath)
+
+  # Build PCF solution to get managed/unmanaged zip
+  - task: VSBuild@1
+    displayName: 'PCFCometAccountSearch Build VS Solutions'
+    inputs:
+      solution: '${{ parameters.ERPCFCometAccountSearchDir }}/Solution/Solution.cdsproj'
+      # 16.0=vs2019  17.0=vs2022
+      vsVersion: "17.0" 
+      msbuildArgs: '/t:build /restore'
+
+  # Copy Rename as managed/unmanaged zip to artifacts
+  - task: PowerShell@2
+    displayName: 'PCFCometAccountSearch Pack Unamanged'
+    inputs:
+     targetType: inline
+     script: Copy-Item -Path "${{ parameters.ERPCFCometAccountSearchDir }}/Solution/bin/Debug/Solution.zip" -Destination "$(build.artifactstagingdirectory)/ERPCFCometAccountSearch_unmanaged_$(FileVersion).zip"
+
+  - task: PowerShell@2
+    displayName: 'PCFCometAccountSearch Pack Managed'
+    inputs:
+     targetType: inline
+     script: Copy-Item -Path "${{ parameters.ERPCFCometAccountSearchDir }}/Solution/bin/Debug/Solution_managed.zip" -Destination "$(build.artifactstagingdirectory)/ERPCFCometAccountSearch_managed_$(FileVersion).zip"
+  
+# ERPCFCometAccountSearch - END
+
+# ERPCFMultiselectRecords - START 
+  - script: npm install
+    workingDirectory: ${{ parameters.ERPCFMultiselectRecordsDir }}
+    displayName: "PCFMultiselectRecords Restore"
+  - script: npm run build
+    workingDirectory: ${{ parameters.ERPCFMultiselectRecordsDir }}
+    displayName: "PCFMultiselectRecords Build" 
+
+  # Update version in PCF solution.xml
+  - task: PowerShell@2
+    displayName: 'PCFMultiselectRecords Set Solution Version'
+    inputs:
+         targetType: inline
+         script: |
+           $filePath = "${{ parameters.ERPCFMultiselectRecordsDir }}/Solution/src/Other/Solution.xml"
+           $xml = [xml](Get-Content -Path $filePath)
+           $original = $xml.SelectSingleNode('ImportExportXml/SolutionManifest/Version').InnerText
+           Write-Output "VERSION: $original"
+           $target = "$(FileVersion)"
+           Write-Output "VERSION: $target"
+           $xml.SelectSingleNode('ImportExportXml/SolutionManifest/Version').InnerText = $target
+           $xml.Save($filePath)
+
+  # Build PCF solution to get managed/unmanaged zip
+  - task: VSBuild@1
+    displayName: 'PCFMultiselectRecords Build VS Solutions'
+    inputs:
+      solution: '${{ parameters.ERPCFMultiselectRecordsDir }}/Solution/Solution.cdsproj'
+      # 16.0=vs2019  17.0=vs2022
+      vsVersion: "17.0" 
+      msbuildArgs: '/t:build /restore'
+
+  # Copy Rename as managed/unmanaged zip to artifacts
+  - task: PowerShell@2
+    displayName: 'PCFMultiselectRecords Pack Unamanged'
+    inputs:
+     targetType: inline
+     script: Copy-Item -Path "${{ parameters.ERPCFMultiselectRecordsDir }}/Solution/bin/Debug/Solution.zip" -Destination "$(build.artifactstagingdirectory)/ERPCFMultiselectRecords_unmanaged_$(FileVersion).zip"
+
+  - task: PowerShell@2
+    displayName: 'PCFMultiselectRecords Pack Managed'
+    inputs:
+     targetType: inline
+     script: Copy-Item -Path "${{ parameters.ERPCFMultiselectRecordsDir }}/Solution/bin/Debug/Solution_managed.zip" -Destination "$(build.artifactstagingdirectory)/ERPCFMultiselectRecords_managed_$(FileVersion).zip"
+  
+# ERPCFMultiselectRecords - END
+  
+  # BUILD VISUAL STUDIO PROJECTS
+  - task: NuGetCommand@2
+    displayName: 'Restore VS Solutions'
+    inputs:
+      restoreSolution: '${{ parameters.CodeFolder }}/**/*.sln'
+      feedsToUse: config
+      nugetConfigPath: '${{ parameters.CodeFolder }}/NuGet.config'
+
+  - task: VSBuild@1
+    displayName: 'Build VS Solutions'
+    inputs:
+      solution: '${{ parameters.CodeFolder }}/**/*.sln'
+      # 16.0=vs2019  17.0=vs2022
+      vsVersion: "17.0" 
+
+  

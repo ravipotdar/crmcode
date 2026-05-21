@@ -1,0 +1,89 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{a8df42e3-c3bb-f011-bbd3-6045bdef49be}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="fullname" select="1" icon="1" preview="1">
+        <row name="result" id="leadid">
+          <cell name="subject" width="200" />
+          <cell name="er_leadtypecode" width="100" />
+          <cell name="er_branch" width="100" />
+          <cell name="leadsourcecode" width="100" />
+          <cell name="er_office" width="100" />
+          <cell name="er_agency" width="100" />
+          <cell name="er_agentid" width="100" />
+          <cell name="er_relationshiptypecode" width="100" />
+          <cell name="firstname" width="100" />
+          <cell name="lastname" width="100" />
+          <cell name="emailaddress1" width="100" />
+          <cell name="telephone1" width="100" />
+          <cell name="mobilephone" width="100" />
+          <cell name="er_plannedeffectivedate" width="170" />
+          <cell name="er_linkedin" width="100" />
+          <cell name="companyname" width="100" />
+          <cell name="address1_line1" width="100" />
+          <cell name="address1_line2" width="100" />
+          <cell name="address1_line3" width="100" />
+          <cell name="address1_city" width="100" />
+          <cell name="address1_country" width="100" />
+          <cell name="er_state" width="100" />
+          <cell name="address1_postalcode" width="100" />
+          <cell name="er_npnnumber" width="100" />
+          <cell name="er_leadstageagency" width="126" />
+          <cell name="er_leadclassification" width="100" />
+          <cell name="companyname" ishidden="1" width="100" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical" distinct="false">
+        <entity name="lead">
+          <attribute name="subject" />
+          <order attribute="subject" descending="true" />
+          <filter type="and">
+            <condition attribute="createdon" operator="tomorrow" />
+          </filter>
+          <attribute name="address1_postalcode" />
+          <attribute name="address1_line3" />
+          <attribute name="address1_line2" />
+          <attribute name="address1_line1" />
+          <attribute name="er_state" />
+          <attribute name="er_relationshiptypecode" />
+          <attribute name="er_office" />
+          <attribute name="er_npnnumber" />
+          <attribute name="mobilephone" />
+          <attribute name="er_linkedin" />
+          <attribute name="er_leadtypecode" />
+          <attribute name="leadsourcecode" />
+          <attribute name="er_leadclassification" />
+          <attribute name="lastname" />
+          <attribute name="firstname" />
+          <attribute name="emailaddress1" />
+          <attribute name="address1_country" />
+          <attribute name="companyname" />
+          <attribute name="address1_city" />
+          <attribute name="telephone1" />
+          <attribute name="er_agentid" />
+          <attribute name="er_agency" />
+          <attribute name="er_branch" />
+          <attribute name="leadid" />
+          <attribute name="er_leadstageagency" />
+          <attribute name="er_plannedeffectivedate" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.20251107.110804</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Lead Import Template" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Shows all leads." languagecode="1033" />
+    </Descriptions>
+  </savedquery>
+</savedqueries>

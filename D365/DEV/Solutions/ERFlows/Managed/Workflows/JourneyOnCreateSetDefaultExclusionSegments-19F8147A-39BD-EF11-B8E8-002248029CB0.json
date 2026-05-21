@@ -1,0 +1,775 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps_1": {
+        "impersonation": {},
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "envExclusionSegments (er_envExclusionSegments)": {
+          "defaultValue": "1e52cc2c-bfb8-ef11-b8e8-002248029cb0",
+          "type": "String",
+          "metadata": {
+            "schemaName": "er_envExclusionSegments",
+            "description": "List of default exclusion Segments GUID of entity msdynmkt_segment)"
+          }
+        }
+      },
+      "triggers": {
+        "When_a_Journey_created": {
+          "metadata": {
+            "operationMetadataId": "8b3d91a8-ed46-458a-b9d6-42ad895e1df9"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "SubscribeWebhookTrigger"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 1,
+              "subscriptionRequest/entityname": "msdynmkt_journey",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/name": "19f8147a-39bd-ef11-b8e8-002248029cb0"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Compose": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "35b4329d-4dcf-4417-af00-b4dec047554c"
+          },
+          "type": "Compose",
+          "inputs": "@json(triggerOutputs()?['body/msdynmkt_journeyjson'])"
+        },
+        "Parse_JSON": {
+          "runAfter": {
+            "Compose": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "7066fe9f-80af-4e62-894b-352320804342"
+          },
+          "type": "ParseJson",
+          "inputs": {
+            "content": "@outputs('Compose')",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "integer"
+                },
+                "typeName": {
+                  "type": "string"
+                },
+                "exitCriteria": {
+                  "type": "object",
+                  "properties": {
+                    "exitEvents": {
+                      "type": "array"
+                    }
+                  }
+                },
+                "contentVersion": {
+                  "type": "string"
+                },
+                "goal": {},
+                "trigger": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string"
+                    },
+                    "audience": {
+                      "type": "string"
+                    },
+                    "exclusionSegments": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "parameters": {
+                      "type": "object",
+                      "properties": {
+                        "startTime": {
+                          "type": "string"
+                        },
+                        "endTime": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                },
+                "actions": {
+                  "type": "object",
+                  "properties": {
+                    "9a639a22-dad1-4355-b208-43fc84921331": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "type": {
+                          "type": "string"
+                        },
+                        "displayName": {
+                          "type": "string"
+                        },
+                        "parameters": {
+                          "type": "object",
+                          "properties": {
+                            "persistedUIState": {
+                              "type": "object",
+                              "properties": {
+                                "cachedEmailEntity": {
+                                  "type": "object",
+                                  "properties": {
+                                    "msdynmkt_name": {
+                                      "type": "string"
+                                    },
+                                    "msdynmkt_subject": {
+                                      "type": "string"
+                                    },
+                                    "statecode": {
+                                      "type": "integer"
+                                    },
+                                    "statuscode": {
+                                      "type": "integer"
+                                    },
+                                    "createdon": {
+                                      "type": "string"
+                                    },
+                                    "modifiedon": {
+                                      "type": "string"
+                                    }
+                                  }
+                                },
+                                "links": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "name": {
+                                        "type": "string"
+                                      },
+                                      "value": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "name",
+                                      "value"
+                                    ]
+                                  }
+                                }
+                              }
+                            },
+                            "recipient": {
+                              "type": "object",
+                              "properties": {
+                                "title": {},
+                                "defaultValue": {},
+                                "type": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                "category": {
+                                  "type": "string"
+                                },
+                                "isInternal": {
+                                  "type": "boolean"
+                                },
+                                "binding": {
+                                  "type": "object",
+                                  "properties": {
+                                    "source": {
+                                      "type": "string"
+                                    },
+                                    "inputs": {
+                                      "type": "object",
+                                      "properties": {
+                                        "sourceType": {
+                                          "type": "object",
+                                          "properties": {
+                                            "value": {
+                                              "type": "string"
+                                            }
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "outputPath": {
+                                      "type": "string"
+                                    },
+                                    "outputType": {
+                                      "type": "string"
+                                    }
+                                  }
+                                },
+                                "touched": {
+                                  "type": "boolean"
+                                }
+                              }
+                            },
+                            "contentId": {
+                              "type": "string"
+                            },
+                            "messageDesignation": {
+                              "type": "integer"
+                            },
+                            "complianceSettingsId": {
+                              "type": "string"
+                            },
+                            "purposeId": {
+                              "type": "string"
+                            },
+                            "topicId": {},
+                            "placeholderBindings": {
+                              "type": "object",
+                              "properties": {
+                                "CompanyAddress": {
+                                  "type": "object",
+                                  "properties": {
+                                    "title": {
+                                      "type": "string"
+                                    },
+                                    "defaultValue": {},
+                                    "type": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "category": {
+                                      "type": "string"
+                                    },
+                                    "isInternal": {
+                                      "type": "boolean"
+                                    },
+                                    "binding": {
+                                      "type": "object",
+                                      "properties": {
+                                        "source": {
+                                          "type": "string"
+                                        },
+                                        "inputs": {
+                                          "type": "object",
+                                          "properties": {
+                                            "sourceType": {
+                                              "type": "object",
+                                              "properties": {
+                                                "value": {
+                                                  "type": "string"
+                                                }
+                                              }
+                                            }
+                                          }
+                                        },
+                                        "outputPath": {
+                                          "type": "string"
+                                        },
+                                        "outputType": {
+                                          "type": "string"
+                                        }
+                                      }
+                                    },
+                                    "touched": {
+                                      "type": "boolean"
+                                    }
+                                  }
+                                },
+                                "PreferenceCenter": {
+                                  "type": "object",
+                                  "properties": {
+                                    "title": {
+                                      "type": "string"
+                                    },
+                                    "defaultValue": {},
+                                    "type": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "category": {
+                                      "type": "string"
+                                    },
+                                    "isInternal": {
+                                      "type": "boolean"
+                                    },
+                                    "binding": {
+                                      "type": "object",
+                                      "properties": {
+                                        "source": {
+                                          "type": "string"
+                                        },
+                                        "inputs": {
+                                          "type": "object",
+                                          "properties": {
+                                            "sourceType": {
+                                              "type": "object",
+                                              "properties": {
+                                                "value": {
+                                                  "type": "string"
+                                                }
+                                              }
+                                            }
+                                          }
+                                        },
+                                        "outputPath": {
+                                          "type": "string"
+                                        },
+                                        "outputType": {
+                                          "type": "string"
+                                        }
+                                      }
+                                    },
+                                    "touched": {
+                                      "type": "boolean"
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            "placeholderBindingsOriginal": {
+                              "type": "object",
+                              "properties": {
+                                "CompanyAddress": {
+                                  "type": "object",
+                                  "properties": {
+                                    "title": {
+                                      "type": "string"
+                                    },
+                                    "defaultValue": {},
+                                    "type": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "category": {
+                                      "type": "string"
+                                    },
+                                    "isInternal": {
+                                      "type": "boolean"
+                                    },
+                                    "binding": {
+                                      "type": "object",
+                                      "properties": {
+                                        "source": {
+                                          "type": "string"
+                                        },
+                                        "inputs": {
+                                          "type": "object",
+                                          "properties": {
+                                            "sourceType": {
+                                              "type": "object",
+                                              "properties": {
+                                                "value": {
+                                                  "type": "string"
+                                                }
+                                              }
+                                            }
+                                          }
+                                        },
+                                        "outputPath": {
+                                          "type": "string"
+                                        },
+                                        "outputType": {
+                                          "type": "string"
+                                        }
+                                      }
+                                    },
+                                    "touched": {
+                                      "type": "boolean"
+                                    }
+                                  }
+                                },
+                                "PreferenceCenter": {
+                                  "type": "object",
+                                  "properties": {
+                                    "title": {
+                                      "type": "string"
+                                    },
+                                    "defaultValue": {},
+                                    "type": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "category": {
+                                      "type": "string"
+                                    },
+                                    "isInternal": {
+                                      "type": "boolean"
+                                    },
+                                    "binding": {
+                                      "type": "object",
+                                      "properties": {
+                                        "source": {
+                                          "type": "string"
+                                        },
+                                        "inputs": {
+                                          "type": "object",
+                                          "properties": {
+                                            "sourceType": {
+                                              "type": "object",
+                                              "properties": {
+                                                "value": {
+                                                  "type": "string"
+                                                }
+                                              }
+                                            }
+                                          }
+                                        },
+                                        "outputPath": {
+                                          "type": "string"
+                                        },
+                                        "outputType": {
+                                          "type": "string"
+                                        }
+                                      }
+                                    },
+                                    "touched": {
+                                      "type": "boolean"
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            "contentReadyToSend": {
+                              "type": "boolean"
+                            }
+                          }
+                        },
+                        "runAfter": {
+                          "type": "object",
+                          "properties": {}
+                        }
+                      }
+                    },
+                    "29f1d661-bedb-46a6-8d6b-b3bbaa4d66f9": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "type": {
+                          "type": "string"
+                        },
+                        "displayName": {
+                          "type": "string"
+                        },
+                        "parameters": {
+                          "type": "object",
+                          "properties": {
+                            "channelDefinitionId": {
+                              "type": "string"
+                            },
+                            "persistedUIState": {
+                              "type": "object",
+                              "properties": {
+                                "previewText": {
+                                  "type": "string"
+                                },
+                                "subtitle": {
+                                  "type": "string"
+                                },
+                                "message": {
+                                  "type": "string"
+                                },
+                                "imageId": {},
+                                "title": {
+                                  "type": "string"
+                                },
+                                "createdon": {
+                                  "type": "string"
+                                },
+                                "errors": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "componentId": {
+                                        "type": "string"
+                                      },
+                                      "message": {
+                                        "type": "string"
+                                      },
+                                      "type": {
+                                        "type": "string"
+                                      },
+                                      "displayed": {
+                                        "type": "boolean"
+                                      }
+                                    },
+                                    "required": [
+                                      "componentId",
+                                      "message",
+                                      "type",
+                                      "displayed"
+                                    ]
+                                  }
+                                },
+                                "links": {}
+                              }
+                            },
+                            "pushNotificationId": {
+                              "type": "string"
+                            },
+                            "messageDesignation": {},
+                            "complianceSettingsId": {
+                              "type": "string"
+                            },
+                            "purposeId": {
+                              "type": "string"
+                            },
+                            "topicId": {},
+                            "workflowId": {
+                              "type": "string"
+                            },
+                            "pushNotificationReadyToSend": {
+                              "type": "boolean"
+                            }
+                          }
+                        },
+                        "runAfter": {
+                          "type": "object",
+                          "properties": {
+                            "9a639a22-dad1-4355-b208-43fc84921331": {
+                              "type": "object",
+                              "properties": {
+                                "result": {
+                                  "type": "string"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "targetEntityLogicalNames": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "journeyUiFeatureFlags": {
+                  "type": "object",
+                  "properties": {
+                    "emailLinkTrackingV2": {
+                      "type": "boolean"
+                    },
+                    "clientUserAgentDetails": {
+                      "type": "boolean"
+                    },
+                    "uniqueLinkIds": {
+                      "type": "boolean"
+                    }
+                  }
+                },
+                "timeZoneCode": {
+                  "type": "integer"
+                },
+                "timeZoneWindowsName": {
+                  "type": "string"
+                },
+                "uiMetadata": {
+                  "type": "object",
+                  "properties": {
+                    "fromCopilot": {
+                      "type": "boolean"
+                    },
+                    "creationStartTime": {
+                      "type": "string"
+                    },
+                    "creationEndTime": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "name": {
+                  "type": "string"
+                },
+                "frequencyCapType": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        },
+        "Get_ExcludedSegments": {
+          "runAfter": {
+            "Parse_JSON": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "d39b51ba-006e-4f37-a65a-bc89f5ab90a6"
+          },
+          "type": "Compose",
+          "inputs": "@body('Parse_JSON')?['trigger']?['exclusionSegments']",
+          "description": "Get ExcludedSegments from current Journey"
+        },
+        "Initialize_variable_-_VarExcluded": {
+          "runAfter": {
+            "Get_ExcludedSegments": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "1c0b190d-f06e-49bf-abdf-8de3e7d32b52"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "VarExcluded",
+                "type": "array",
+                "value": "@outputs('Get_ExcludedSegments')"
+              }
+            ]
+          }
+        },
+        "Split_-_Default_Exclusion_Segments": {
+          "runAfter": {
+            "Initialize_variable_-_VarExcluded": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "2b5919ed-020b-4835-a48f-3445e21ace30"
+          },
+          "type": "Compose",
+          "inputs": "@split(parameters('envExclusionSegments (er_envExclusionSegments)'),';')",
+          "description": "split(parameters('envExclusionSegments (er_envExclusionSegments)'),';')"
+        },
+        "Apply_to_each": {
+          "foreach": "@split(parameters('envExclusionSegments (er_envExclusionSegments)'),';')",
+          "actions": {
+            "Condition": {
+              "actions": {},
+              "runAfter": {},
+              "else": {
+                "actions": {
+                  "Append_to_array_variable": {
+                    "runAfter": {},
+                    "metadata": {
+                      "operationMetadataId": "da1c95a8-253d-466e-bc8e-6d33dff8d5a7"
+                    },
+                    "type": "AppendToArrayVariable",
+                    "inputs": {
+                      "name": "VarExcluded",
+                      "value": "@items('Apply_to_each')"
+                    }
+                  }
+                }
+              },
+              "expression": {
+                "contains": [
+                  "@variables('VarExcluded')",
+                  "@items('Apply_to_each')"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "6fdd67b7-9c2f-44e3-8a9e-e3350ab4e6e4"
+              },
+              "type": "If"
+            }
+          },
+          "runAfter": {
+            "Split_-_Default_Exclusion_Segments": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "e3deaa60-7f82-4b83-9860-ff3651084a27"
+          },
+          "type": "Foreach"
+        },
+        "Compose_4": {
+          "runAfter": {
+            "Apply_to_each": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "daefa9a4-dc73-4dbd-96c1-ea8336319bb0"
+          },
+          "type": "Compose",
+          "inputs": "@setProperty(body('Parse_JSON')['trigger'],'exclusionSegments',variables('VarExcluded'))",
+          "description": "To Update segments in Exclusion Segments sub property of JSON setProperty(body('Parse_JSON')['trigger'],'exclusionSegments',variables('VarExcluded'))"
+        },
+        "Update_Exclusion_segments_property_of_JSON": {
+          "runAfter": {
+            "Compose_4": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "34c84989-1878-4c2e-bcec-0f7c180016f8"
+          },
+          "type": "Compose",
+          "inputs": "@setProperty(body('Parse_JSON'),'trigger',outputs('Compose_4'))",
+          "description": "To Update segments in Exclusion segments property of JSON   setProperty(body('Parse_JSON'),'trigger',outputs('Compose_4'))"
+        },
+        "Update_JSON_of_Journey": {
+          "runAfter": {
+            "Update_Exclusion_segments_property_of_JSON": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "223686e5-6e3c-420d-ba73-6d6fdc2d6028"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "UpdateOnlyRecord"
+            },
+            "parameters": {
+              "entityName": "msdynmkt_journeys",
+              "recordId": "@triggerOutputs()?['body/msdynmkt_journeyid']",
+              "item/msdynmkt_journeyjson": "@outputs('Update_Exclusion_segments_property_of_JSON')"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

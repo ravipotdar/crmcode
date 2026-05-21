@@ -1,0 +1,143 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "metadata": {
+            "operationMetadataId": "c7ade293-25ca-4875-be2d-c60bb7f7f798"
+          },
+          "type": "Request",
+          "kind": "Http",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "brokerofrecordrequestid": {
+                  "type": "string"
+                },
+                "triggeredby": {
+                  "type": "string"
+                },
+                "policyid": {
+                  "type": "string"
+                },
+                "createcommission": {
+                  "type": "boolean"
+                }
+              }
+            },
+            "method": "POST",
+            "triggerAuthenticationType": "All"
+          }
+        }
+      },
+      "actions": {
+        "Get_User": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "bf05224c-895d-4d85-99d3-e9354a21f34e"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "GetItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "systemusers",
+              "recordId": "@triggerBody()?['triggeredby']",
+              "$select": "systemuserid,domainname"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Run_a_Child_Flow": {
+          "runAfter": {
+            "Get_User": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "cfa430ec-f68b-4424-83cf-d1379bca4df9"
+          },
+          "type": "Workflow",
+          "inputs": {
+            "host": {
+              "workflowReferenceName": "56303d4d-ca08-f111-8406-7c1e527ee24f"
+            },
+            "body": {
+              "text": "@triggerBody()?['brokerofrecordrequestid']",
+              "text_1": "@outputs('Get_User')?['body/domainname']",
+              "text_2": "@triggerBody()?['triggeredby']"
+            },
+            "retryPolicy": {
+              "type": "none"
+            }
+          }
+        },
+        "Condition": {
+          "actions": {
+            "Call_BOR_|_Child_|_Create_Case": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "aaa965f8-b2ae-4e69-9c5f-24ea2bca6d41"
+              },
+              "type": "Workflow",
+              "inputs": {
+                "host": {
+                  "workflowReferenceName": "aa3f385c-e9fd-f011-8406-7ced8d1e51eb"
+                },
+                "body": {
+                  "text": "@triggerBody()?['policyid']",
+                  "text_1": "@outputs('Get_User')?['body/systemuserid']",
+                  "text_2": "@body('Run_a_Child_Flow')?['ncsrequestid']"
+                }
+              }
+            }
+          },
+          "runAfter": {
+            "Run_a_Child_Flow": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "equals": [
+              "@triggerBody()?['createcommission']",
+              "@true"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "aac857ae-fecb-4b5d-be7b-b1a2842a1419"
+          },
+          "type": "If"
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

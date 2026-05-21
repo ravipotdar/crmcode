@@ -1,0 +1,584 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps_1": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_Opportunity_Updated": {
+          "metadata": {
+            "operationMetadataId": "6c9b4f85-e598-4023-99ab-33206711af82"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 4,
+              "subscriptionRequest/entityname": "opportunity",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "er_agency,er_teamcode",
+              "subscriptionRequest/filterexpression": "er_teamcode ne null and _er_agency_value ne null"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Switch": {
+          "runAfter": {
+            "GetAgency": [
+              "Succeeded"
+            ]
+          },
+          "cases": {
+            "Medical": {
+              "case": 122210000,
+              "actions": {
+                "isMedicalAE_Blank": {
+                  "actions": {
+                    "Condition_6": {
+                      "actions": {
+                        "SetOpportunityOwner": {
+                          "runAfter": {},
+                          "metadata": {
+                            "operationMetadataId": "764fdf56-bdf7-4377-b2b9-4f82be7387e7"
+                          },
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "host": {
+                              "connectionName": "shared_commondataserviceforapps_1",
+                              "operationId": "UpdateOnlyRecord",
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                            },
+                            "parameters": {
+                              "entityName": "opportunities",
+                              "recordId": "@triggerOutputs()?['body/opportunityid']",
+                              "item/ownerid@odata.bind": "/systemusers(@{outputs('GetAgency')?['body/_er_medicalaeid_value']})"
+                            },
+                            "authentication": "@parameters('$authentication')"
+                          }
+                        }
+                      },
+                      "runAfter": {},
+                      "else": {
+                        "actions": {
+                          "Update_a_row": {
+                            "runAfter": {},
+                            "metadata": {
+                              "operationMetadataId": "8eecf972-1a60-4d11-831f-7a901a529a75"
+                            },
+                            "type": "OpenApiConnection",
+                            "inputs": {
+                              "host": {
+                                "connectionName": "shared_commondataserviceforapps_1",
+                                "operationId": "UpdateOnlyRecord",
+                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                              },
+                              "parameters": {
+                                "entityName": "opportunities",
+                                "recordId": "@triggerOutputs()?['body/opportunityid']",
+                                "item/er_OriginatingAEId@odata.bind": "/systemusers(@{outputs('GetAgency')?['body/_er_medicalaeid_value']})",
+                                "item/ownerid@odata.bind": "/systemusers(@{outputs('GetAgency')?['body/_er_medicalaeid_value']})"
+                              },
+                              "authentication": "@parameters('$authentication')"
+                            }
+                          }
+                        }
+                      },
+                      "expression": {
+                        "not": {
+                          "equals": [
+                            "@triggerOutputs()?['body/_er_originatingaeid_value']",
+                            "@null"
+                          ]
+                        }
+                      },
+                      "metadata": {
+                        "operationMetadataId": "ca6f98c1-958d-44f2-80f4-1b3e3d297683"
+                      },
+                      "type": "If"
+                    }
+                  },
+                  "runAfter": {},
+                  "expression": {
+                    "equals": [
+                      "@if(empty(outputs('GetAgency')?['body/_er_medicalaeid_value']),0,1)",
+                      1
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "1dc3fb78-ccde-4bdf-bf64-48a46313f6c1"
+                  },
+                  "type": "If"
+                }
+              }
+            },
+            "Ancillary": {
+              "case": 122210001,
+              "actions": {
+                "Condition": {
+                  "actions": {
+                    "Condition_7": {
+                      "actions": {
+                        "SetOpportunityOwner_2": {
+                          "runAfter": {},
+                          "metadata": {
+                            "operationMetadataId": "764fdf56-bdf7-4377-b2b9-4f82be7387e7"
+                          },
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "host": {
+                              "connectionName": "shared_commondataserviceforapps_1",
+                              "operationId": "UpdateOnlyRecord",
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                            },
+                            "parameters": {
+                              "entityName": "opportunities",
+                              "recordId": "@triggerOutputs()?['body/opportunityid']",
+                              "item/ownerid@odata.bind": "/systemusers(@{outputs('GetAgency')?['body/_er_ancillaryaeid_value']})"
+                            },
+                            "authentication": "@parameters('$authentication')"
+                          }
+                        }
+                      },
+                      "runAfter": {},
+                      "else": {
+                        "actions": {
+                          "Update_a_row_2": {
+                            "runAfter": {},
+                            "metadata": {
+                              "operationMetadataId": "c8c75984-8f06-45b5-ad69-8515b84c4652"
+                            },
+                            "type": "OpenApiConnection",
+                            "inputs": {
+                              "host": {
+                                "connectionName": "shared_commondataserviceforapps_1",
+                                "operationId": "UpdateOnlyRecord",
+                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                              },
+                              "parameters": {
+                                "entityName": "opportunities",
+                                "recordId": "@triggerOutputs()?['body/opportunityid']",
+                                "item/er_OriginatingAEId@odata.bind": "/systemusers(@{outputs('GetAgency')?['body/_er_ancillaryaeid_value']})",
+                                "item/ownerid@odata.bind": "/systemusers(@{outputs('GetAgency')?['body/_er_ancillaryaeid_value']})"
+                              },
+                              "authentication": "@parameters('$authentication')"
+                            }
+                          }
+                        }
+                      },
+                      "expression": {
+                        "not": {
+                          "equals": [
+                            "@triggerOutputs()?['body/_er_originatingaeid_value']",
+                            "@null"
+                          ]
+                        }
+                      },
+                      "metadata": {
+                        "operationMetadataId": "fcc2515b-040e-4c74-9b5a-01303f1a48ee"
+                      },
+                      "type": "If"
+                    }
+                  },
+                  "runAfter": {},
+                  "expression": {
+                    "equals": [
+                      "@if(empty(outputs('GetAgency')?['body/_er_ancillaryaeid_value']),0,1)",
+                      1
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "9ba0ece4-e2ba-43a2-9e94-031a04e72832"
+                  },
+                  "type": "If"
+                }
+              }
+            },
+            "Specialty": {
+              "case": 122210002,
+              "actions": {
+                "Condition_2": {
+                  "actions": {
+                    "Condition_8": {
+                      "actions": {
+                        "SetOpportunityOwner_3": {
+                          "runAfter": {},
+                          "metadata": {
+                            "operationMetadataId": "764fdf56-bdf7-4377-b2b9-4f82be7387e7"
+                          },
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "host": {
+                              "connectionName": "shared_commondataserviceforapps_1",
+                              "operationId": "UpdateOnlyRecord",
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                            },
+                            "parameters": {
+                              "entityName": "opportunities",
+                              "recordId": "@triggerOutputs()?['body/opportunityid']",
+                              "item/ownerid@odata.bind": "/systemusers(@{outputs('GetAgency')?['body/_er_specialtyaeid_value']})"
+                            },
+                            "authentication": "@parameters('$authentication')"
+                          }
+                        }
+                      },
+                      "runAfter": {},
+                      "else": {
+                        "actions": {
+                          "Update_a_row_3": {
+                            "runAfter": {},
+                            "metadata": {
+                              "operationMetadataId": "6d349a9c-8dc7-41d9-8566-d84b78d7cdc5"
+                            },
+                            "type": "OpenApiConnection",
+                            "inputs": {
+                              "host": {
+                                "connectionName": "shared_commondataserviceforapps_1",
+                                "operationId": "UpdateOnlyRecord",
+                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                              },
+                              "parameters": {
+                                "entityName": "opportunities",
+                                "recordId": "@triggerOutputs()?['body/opportunityid']",
+                                "item/er_OriginatingAEId@odata.bind": "/systemusers(@{outputs('GetAgency')?['body/_er_specialtyaeid_value']})",
+                                "item/ownerid@odata.bind": "/systemusers(@{outputs('GetAgency')?['body/_er_specialtyaeid_value']})"
+                              },
+                              "authentication": "@parameters('$authentication')"
+                            }
+                          }
+                        }
+                      },
+                      "expression": {
+                        "not": {
+                          "equals": [
+                            "@triggerOutputs()?['body/_er_originatingaeid_value']",
+                            "@null"
+                          ]
+                        }
+                      },
+                      "metadata": {
+                        "operationMetadataId": "a3b9a025-7354-43fc-8d44-d0f61acbb87e"
+                      },
+                      "type": "If"
+                    }
+                  },
+                  "runAfter": {},
+                  "expression": {
+                    "equals": [
+                      "@if(empty(outputs('GetAgency')?['body/_er_specialtyaeid_value']),0,1)",
+                      1
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "cb8600cb-26a3-4565-86bb-7e3b092af6b2"
+                  },
+                  "type": "If"
+                }
+              }
+            },
+            "Medicare": {
+              "case": 122210003,
+              "actions": {
+                "Condition_3": {
+                  "actions": {
+                    "Condition_9": {
+                      "actions": {
+                        "SetOpportunityOwner_4": {
+                          "runAfter": {},
+                          "metadata": {
+                            "operationMetadataId": "764fdf56-bdf7-4377-b2b9-4f82be7387e7"
+                          },
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "host": {
+                              "connectionName": "shared_commondataserviceforapps_1",
+                              "operationId": "UpdateOnlyRecord",
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                            },
+                            "parameters": {
+                              "entityName": "opportunities",
+                              "recordId": "@triggerOutputs()?['body/opportunityid']",
+                              "item/ownerid@odata.bind": "/systemusers(@{outputs('GetAgency')?['body/_er_medicareaeid_value']})"
+                            },
+                            "authentication": "@parameters('$authentication')"
+                          }
+                        }
+                      },
+                      "runAfter": {},
+                      "else": {
+                        "actions": {
+                          "Update_a_row_4": {
+                            "runAfter": {},
+                            "metadata": {
+                              "operationMetadataId": "4885e6a1-4862-4bb8-8d11-96d9fc89c38a"
+                            },
+                            "type": "OpenApiConnection",
+                            "inputs": {
+                              "host": {
+                                "connectionName": "shared_commondataserviceforapps_1",
+                                "operationId": "UpdateOnlyRecord",
+                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                              },
+                              "parameters": {
+                                "entityName": "opportunities",
+                                "recordId": "@triggerOutputs()?['body/opportunityid']",
+                                "item/er_OriginatingAEId@odata.bind": "/systemusers(@{outputs('GetAgency')?['body/_er_medicareaeid_value']})",
+                                "item/ownerid@odata.bind": "/systemusers(@{outputs('GetAgency')?['body/_er_medicareaeid_value']})"
+                              },
+                              "authentication": "@parameters('$authentication')"
+                            }
+                          }
+                        }
+                      },
+                      "expression": {
+                        "not": {
+                          "equals": [
+                            "@triggerOutputs()?['body/_er_originatingaeid_value']",
+                            "@null"
+                          ]
+                        }
+                      },
+                      "metadata": {
+                        "operationMetadataId": "7dc0e2c3-b89c-43ed-adcd-7b63dbf74d43"
+                      },
+                      "type": "If"
+                    }
+                  },
+                  "runAfter": {},
+                  "expression": {
+                    "equals": [
+                      "@if(empty(outputs('GetAgency')?['body/_er_medicareaeid_value']),0,1)",
+                      1
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "c0ff86f4-ef54-4409-898f-7a6393faa8ee"
+                  },
+                  "type": "If"
+                }
+              }
+            },
+            "Individual": {
+              "case": 122210004,
+              "actions": {
+                "Condition_4": {
+                  "actions": {
+                    "Condition_10": {
+                      "actions": {
+                        "SetOpportunityOwner_5": {
+                          "runAfter": {},
+                          "metadata": {
+                            "operationMetadataId": "764fdf56-bdf7-4377-b2b9-4f82be7387e7"
+                          },
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "host": {
+                              "connectionName": "shared_commondataserviceforapps_1",
+                              "operationId": "UpdateOnlyRecord",
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                            },
+                            "parameters": {
+                              "entityName": "opportunities",
+                              "recordId": "@triggerOutputs()?['body/opportunityid']",
+                              "item/ownerid@odata.bind": "/systemusers(@{outputs('GetAgency')?['body/_er_individualaeid_value']})"
+                            },
+                            "authentication": "@parameters('$authentication')"
+                          }
+                        }
+                      },
+                      "runAfter": {},
+                      "else": {
+                        "actions": {
+                          "Update_a_row_5": {
+                            "runAfter": {},
+                            "metadata": {
+                              "operationMetadataId": "9967fc21-1580-427f-8224-ebabb1bd5363"
+                            },
+                            "type": "OpenApiConnection",
+                            "inputs": {
+                              "host": {
+                                "connectionName": "shared_commondataserviceforapps_1",
+                                "operationId": "UpdateOnlyRecord",
+                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                              },
+                              "parameters": {
+                                "entityName": "opportunities",
+                                "recordId": "@triggerOutputs()?['body/opportunityid']",
+                                "item/er_OriginatingAEId@odata.bind": "/systemusers(@{outputs('GetAgency')?['body/_er_individualaeid_value']})",
+                                "item/ownerid@odata.bind": "/systemusers(@{outputs('GetAgency')?['body/_er_individualaeid_value']})"
+                              },
+                              "authentication": "@parameters('$authentication')"
+                            }
+                          }
+                        }
+                      },
+                      "expression": {
+                        "not": {
+                          "equals": [
+                            "@triggerOutputs()?['body/_er_originatingaeid_value']",
+                            "@null"
+                          ]
+                        }
+                      },
+                      "metadata": {
+                        "operationMetadataId": "654cb0db-2061-41a5-a6aa-69978b79f323"
+                      },
+                      "type": "If"
+                    }
+                  },
+                  "runAfter": {},
+                  "expression": {
+                    "equals": [
+                      "@if(empty(outputs('GetAgency')?['body/_er_individualaeid_value']),0,1)",
+                      1
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "f273bf6f-74a9-4c7e-ba2a-d03d0aa24de1"
+                  },
+                  "type": "If"
+                }
+              }
+            },
+            "Disability": {
+              "case": 122210005,
+              "actions": {
+                "Condition_5": {
+                  "actions": {
+                    "Condition_11": {
+                      "actions": {
+                        "SetOpportunityOwner_6": {
+                          "runAfter": {},
+                          "metadata": {
+                            "operationMetadataId": "764fdf56-bdf7-4377-b2b9-4f82be7387e7"
+                          },
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "host": {
+                              "connectionName": "shared_commondataserviceforapps_1",
+                              "operationId": "UpdateOnlyRecord",
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                            },
+                            "parameters": {
+                              "entityName": "opportunities",
+                              "recordId": "@triggerOutputs()?['body/opportunityid']",
+                              "item/ownerid@odata.bind": "/systemusers(@{outputs('GetAgency')?['body/_er_disabilityaeid_value']})"
+                            },
+                            "authentication": "@parameters('$authentication')"
+                          }
+                        }
+                      },
+                      "runAfter": {},
+                      "else": {
+                        "actions": {
+                          "Update_a_row_6": {
+                            "runAfter": {},
+                            "metadata": {
+                              "operationMetadataId": "7a7b8556-5040-4ddd-9a04-c6c9705f154f"
+                            },
+                            "type": "OpenApiConnection",
+                            "inputs": {
+                              "host": {
+                                "connectionName": "shared_commondataserviceforapps_1",
+                                "operationId": "UpdateOnlyRecord",
+                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                              },
+                              "parameters": {
+                                "entityName": "opportunities",
+                                "recordId": "@triggerOutputs()?['body/opportunityid']",
+                                "item/er_OriginatingAEId@odata.bind": "/systemusers(@{outputs('GetAgency')?['body/_er_disabilityaeid_value']})",
+                                "item/ownerid@odata.bind": "/systemusers(@{outputs('GetAgency')?['body/_er_disabilityaeid_value']})"
+                              },
+                              "authentication": "@parameters('$authentication')"
+                            }
+                          }
+                        }
+                      },
+                      "expression": {
+                        "not": {
+                          "equals": [
+                            "@triggerOutputs()?['body/_er_originatingaeid_value']",
+                            "@null"
+                          ]
+                        }
+                      },
+                      "metadata": {
+                        "operationMetadataId": "dff5fa15-765f-4bb8-8a6e-f16164886434"
+                      },
+                      "type": "If"
+                    }
+                  },
+                  "runAfter": {},
+                  "expression": {
+                    "equals": [
+                      "@if(empty(outputs('GetAgency')?['body/_er_disabilityaeid_value']),0,1)",
+                      1
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "a815ac83-8783-4053-93c2-647c131b7760"
+                  },
+                  "type": "If"
+                }
+              }
+            }
+          },
+          "default": {
+            "actions": {}
+          },
+          "expression": "@triggerOutputs()?['body/er_teamcode']",
+          "metadata": {
+            "operationMetadataId": "0b5988f0-85cb-46f6-b16c-a11e447c8666"
+          },
+          "type": "Switch"
+        },
+        "GetAgency": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "5af0a645-684e-4f17-9385-d1c6db1cfae1"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "GetItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "accounts",
+              "recordId": "@triggerOutputs()?['body/_er_agency_value']"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

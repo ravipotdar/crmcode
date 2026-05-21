@@ -1,0 +1,1 @@
+This folder contains the ER solutions.  The CI/CD pipeline will automatically extract the solutions and place them into their own folder on the **develop** branch.  They have to be manually merged to **main** branch when they are ready for deployment. 

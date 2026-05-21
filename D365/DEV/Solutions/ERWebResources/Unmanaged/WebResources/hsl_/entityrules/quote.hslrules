@@ -1,0 +1,3476 @@
+{
+  "entityName": "quote",
+  "hasUnpublishedChanges": false,
+  "lastPublished": "2026-04-30T01:15:25.3103364Z",
+  "rules": [
+    {
+      "actions": [
+        {
+          "type": "SetHidden",
+          "booleanClearMode": 1,
+          "clear": true,
+          "comment": null,
+          "enabled": true,
+          "fieldSet": {
+            "attributes": [],
+            "errorIfNotFound": false,
+            "formData": {
+              "8ab7c43c-4650-f011-877a-0022482f2992": {
+                "attributes": [
+                  "er_annualfee",
+                  "er_monthlyfees",
+                  "er_peremployeefee",
+                  "er_otherfees"
+                ],
+                "controls": [],
+                "sections": [],
+                "tabs": []
+              }
+            }
+          },
+          "id": "a9438d71-d30c-0a46-3981-6d912fdf83b0",
+          "invertRule": false,
+          "priority": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "In",
+        "left": {
+          "type": "AttributeValue",
+          "attributeName": "er_pricingcode"
+        },
+        "notIn": true,
+        "rightValues": [
+          {
+            "type": "ConstantOption",
+            "optionSetAttribute": "er_pricingcode",
+            "optionSetEntity": "quote",
+            "value": 852530001
+          }
+        ]
+      },
+      "enabled": false,
+      "id": "67beaa9d-a300-e94a-b194-9584e1679fb8",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "8ab7c43c-4650-f011-877a-0022482f2992"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Quote | Show Hide Pricing fields",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "createdOn": "2025-06-23T16:29:47.395Z",
+        "modifiedBy": {
+          "Id": "2e54fb62-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Marshal Stanes"
+        },
+        "modifiedOn": "2026-01-08T11:14:11.9936376Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "SetFieldValue",
+          "attribute": "er_totalannualpremium",
+          "autoTruncate": true,
+          "comment": null,
+          "deployment": 3,
+          "enabled": true,
+          "evaluateOnExistingRecordLoad": true,
+          "evaluateOnServerWhenAlreadySet": false,
+          "filterConditions": [],
+          "hideField": false,
+          "id": "285adbd0-a8b1-294c-338a-7ecd8ad34008",
+          "invertRule": false,
+          "priority": 1,
+          "value": {
+            "type": "Product",
+            "factors": [
+              {
+                "type": "AttributeValue",
+                "attributeName": null
+              },
+              {
+                "type": "RelatedValue",
+                "attributeName": "er_frequency",
+                "lookupFields": [
+                  "er_paymentfrequencyid"
+                ]
+              }
+            ]
+          },
+          "valueType": 0
+        }
+      ],
+      "alwaysExecute": true,
+      "childRules": [],
+      "comment": null,
+      "condition": null,
+      "enabled": false,
+      "id": "e555d355-ba82-204e-f1b8-2535f5d1d705",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "8ab7c43c-4650-f011-877a-0022482f2992"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Quote | Calculate Total Annual Premium",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "createdOn": "2025-07-02T14:15:40.393Z",
+        "modifiedBy": {
+          "Id": "2e54fb62-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Marshal Stanes"
+        },
+        "modifiedOn": "2026-01-16T16:18:48.396726Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "SetRequired",
+          "comment": null,
+          "enabled": true,
+          "fieldSet": {
+            "attributes": [],
+            "errorIfNotFound": false,
+            "formData": {
+              "8ab7c43c-4650-f011-877a-0022482f2992": {
+                "attributes": [
+                  "er_requotereasoncode"
+                ],
+                "controls": [],
+                "sections": [],
+                "tabs": []
+              }
+            }
+          },
+          "id": "228313c2-0cdb-3241-e7bb-986b5ac2aeb8",
+          "invertRule": false
+        },
+        {
+          "type": "SetDisabled",
+          "comment": null,
+          "enabled": true,
+          "fieldSet": {
+            "attributes": [],
+            "errorIfNotFound": false,
+            "formData": {
+              "8ab7c43c-4650-f011-877a-0022482f2992": {
+                "attributes": [
+                  "er_requotereasoncode"
+                ],
+                "controls": [],
+                "sections": [],
+                "tabs": []
+              }
+            }
+          },
+          "id": "3c85620b-4868-0b4b-e3b7-b243dc583c71",
+          "invertRule": true
+        },
+        {
+          "type": "SetFieldValue",
+          "attribute": "er_requotereasoncode",
+          "autoTruncate": true,
+          "comment": null,
+          "deployment": 1,
+          "enabled": true,
+          "evaluateOnExistingRecordLoad": true,
+          "evaluateOnServerWhenAlreadySet": false,
+          "filterConditions": [],
+          "hideField": false,
+          "id": "6f164152-61d5-fa45-4992-5103a733193d",
+          "invertRule": true,
+          "priority": 1,
+          "value": {
+            "type": "NullValue",
+            "expressionType": 5
+          },
+          "valueType": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": "Requote Reason, Requote Number",
+      "condition": {
+        "type": "In",
+        "left": {
+          "type": "AttributeValue",
+          "attributeName": "er_isrequote"
+        },
+        "notIn": false,
+        "rightValues": [
+          {
+            "type": "ConstantBoolean",
+            "optionSetAttribute": "er_isrequote",
+            "optionSetEntity": "quote",
+            "value": true
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "fb85a0ba-9854-7c44-3ab8-585bcab9c003",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "8ab7c43c-4650-f011-877a-0022482f2992"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Quote | When Requoted | Set Requote Reason Required",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "createdOn": "2025-07-17T12:10:42.409Z",
+        "modifiedBy": {
+          "Id": "2e54fb62-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Marshal Stanes"
+        },
+        "modifiedOn": "2026-04-30T01:15:16.836613Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "SetDisabled",
+          "comment": null,
+          "enabled": true,
+          "fieldSet": {
+            "attributes": [],
+            "errorIfNotFound": false,
+            "formData": {
+              "8ab7c43c-4650-f011-877a-0022482f2992": {
+                "attributes": [
+                  "er_outsourcevendorcode",
+                  "er_duedatefromvendor"
+                ],
+                "controls": [],
+                "sections": [],
+                "tabs": []
+              }
+            }
+          },
+          "id": "7de995ae-a229-6944-788e-04df33aecb36",
+          "invertRule": false
+        },
+        {
+          "type": "SetRequired",
+          "comment": null,
+          "enabled": true,
+          "fieldSet": {
+            "attributes": [],
+            "errorIfNotFound": false,
+            "formData": {
+              "8ab7c43c-4650-f011-877a-0022482f2992": {
+                "attributes": [
+                  "er_outsourcevendorcode",
+                  "er_duedatefromvendor"
+                ],
+                "controls": [],
+                "sections": [],
+                "tabs": []
+              }
+            }
+          },
+          "id": "bf01409b-1e4d-3c44-9e89-89b04ed32c28",
+          "invertRule": true
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "NullCheck",
+        "left": {
+          "type": "AttributeValue",
+          "attributeName": "er_vendorrequest"
+        },
+        "notNull": false
+      },
+      "enabled": true,
+      "id": "6f48faa7-6433-6a42-ffa4-6cf510487cae",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "8ab7c43c-4650-f011-877a-0022482f2992"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Quote | Set Enable and Mandatory Outsource vendor fields",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "createdOn": "2025-07-21T15:04:34.114Z",
+        "modifiedBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "modifiedOn": "2025-08-05T14:53:17.2155639Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "AttachEvent",
+          "actions": [
+            {
+              "type": "SetValue",
+              "attribute": "er_outsourcevendorcode",
+              "value": {
+                "type": "NullValue",
+                "expressionType": 5
+              }
+            },
+            {
+              "type": "SetValue",
+              "attribute": "er_duedatefromvendor",
+              "value": {
+                "type": "NullValue",
+                "expressionType": 7
+              }
+            }
+          ],
+          "comment": null,
+          "enabled": true,
+          "id": "414f4cd1-b33b-b847-ca8a-6bc565701f0d",
+          "invertRule": false,
+          "triggers": [
+            {
+              "type": "ValueChanged",
+              "alwaysExecute": false,
+              "attributeName": "er_vendorrequest",
+              "clientSideChangesOnly": true,
+              "condition": {
+                "type": "NullCheck",
+                "left": {
+                  "type": "AttributeValue",
+                  "attributeName": "er_vendorrequest"
+                },
+                "notNull": false
+              }
+            }
+          ]
+        }
+      ],
+      "alwaysExecute": true,
+      "childRules": [],
+      "comment": null,
+      "condition": null,
+      "enabled": true,
+      "id": "7993f5a8-9c85-ef4b-a7b7-41ce4663db00",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "8ab7c43c-4650-f011-877a-0022482f2992"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Quote | Clear Vendor fields",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "createdOn": "2025-07-25T17:39:35.927Z",
+        "modifiedBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "modifiedOn": "2025-09-12T12:38:27.0873354Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "SetHidden",
+          "booleanClearMode": 1,
+          "clear": false,
+          "comment": null,
+          "enabled": true,
+          "fieldSet": {
+            "attributes": [],
+            "errorIfNotFound": false,
+            "formData": {
+              "8ab7c43c-4650-f011-877a-0022482f2992": {
+                "attributes": [
+                  "er_parentquote"
+                ],
+                "controls": [],
+                "sections": [],
+                "tabs": []
+              }
+            }
+          },
+          "id": "d7eaa412-a706-224b-6b84-0d1a44e9299f",
+          "invertRule": false,
+          "priority": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "NullCheck",
+        "left": {
+          "type": "AttributeValue",
+          "attributeName": "er_parentquote"
+        },
+        "notNull": false
+      },
+      "enabled": true,
+      "id": "7db1871a-155b-ce4a-6b91-651a0e93cc3c",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "8ab7c43c-4650-f011-877a-0022482f2992"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Quote | Show and Hide Parent Quote",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "createdOn": "2025-07-30T11:24:29.6958609Z",
+        "modifiedBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "modifiedOn": "2025-07-30T11:24:29.6958609Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "AttachEvent",
+          "actions": [
+            {
+              "type": "SetValue",
+              "attribute": "er_fundingquotedcode",
+              "value": {
+                "type": "ConstantOption",
+                "optionSetAttribute": "er_fundingquotedcode",
+                "optionSetEntity": "quote",
+                "value": 122210001
+              }
+            }
+          ],
+          "comment": null,
+          "enabled": true,
+          "id": "0033b36a-36df-4f40-cf93-ca3dbac2bcf5",
+          "invertRule": false,
+          "triggers": [
+            {
+              "type": "ValueChanged",
+              "alwaysExecute": false,
+              "attributeName": "er_linesofcoveragecode",
+              "clientSideChangesOnly": true,
+              "condition": {
+                "type": "And",
+                "conditions": [
+                  {
+                    "type": "MultiOptionIsSelected",
+                    "comparisonType": 0,
+                    "invert": false,
+                    "left": {
+                      "type": "AttributeValue",
+                      "attributeName": "er_linesofcoveragecode"
+                    },
+                    "right": {
+                      "type": "ConstantOption",
+                      "optionSetAttribute": "er_linesofcoveragecode",
+                      "optionSetEntity": "quote",
+                      "value": 14
+                    }
+                  },
+                  {
+                    "type": "In",
+                    "left": {
+                      "type": "AttributeValue",
+                      "attributeName": "er_stateid"
+                    },
+                    "notIn": false,
+                    "rightValues": [
+                      {
+                        "type": "ConstantEntityReference",
+                        "value": {
+                          "Id": "8b3580f1-49d7-ef11-8eea-6045bd08cd52",
+                          "LogicalName": "hsl_state",
+                          "Name": "California"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "type": "ValueChanged",
+              "alwaysExecute": false,
+              "attributeName": "er_stateid",
+              "clientSideChangesOnly": true,
+              "condition": {
+                "type": "And",
+                "conditions": [
+                  {
+                    "type": "MultiOptionIsSelected",
+                    "comparisonType": 0,
+                    "invert": false,
+                    "left": {
+                      "type": "AttributeValue",
+                      "attributeName": "er_linesofcoveragecode"
+                    },
+                    "right": {
+                      "type": "ConstantOption",
+                      "optionSetAttribute": "er_linesofcoveragecode",
+                      "optionSetEntity": "quote",
+                      "value": 14
+                    }
+                  },
+                  {
+                    "type": "In",
+                    "left": {
+                      "type": "AttributeValue",
+                      "attributeName": "er_stateid"
+                    },
+                    "notIn": false,
+                    "rightValues": [
+                      {
+                        "type": "ConstantEntityReference",
+                        "value": {
+                          "Id": "8b3580f1-49d7-ef11-8eea-6045bd08cd52",
+                          "LogicalName": "hsl_state",
+                          "Name": "California"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "type": "AttachEvent",
+          "actions": [
+            {
+              "type": "SetValue",
+              "attribute": "er_fundingquotedcode",
+              "value": {
+                "type": "ConstantOption",
+                "optionSetAttribute": "er_fundingquotedcode",
+                "optionSetEntity": "quote",
+                "value": 122210001
+              }
+            }
+          ],
+          "comment": null,
+          "enabled": true,
+          "id": "2fdaab28-a9d9-5147-8e82-b712c3b95a22",
+          "invertRule": false,
+          "triggers": [
+            {
+              "type": "OnLoad",
+              "alwaysExecute": false,
+              "condition": {
+                "type": "And",
+                "conditions": [
+                  {
+                    "type": "MultiOptionIsSelected",
+                    "comparisonType": 0,
+                    "invert": false,
+                    "left": {
+                      "type": "AttributeValue",
+                      "attributeName": "er_linesofcoveragecode"
+                    },
+                    "right": {
+                      "type": "ConstantOption",
+                      "optionSetAttribute": "er_linesofcoveragecode",
+                      "optionSetEntity": "quote",
+                      "value": 14
+                    }
+                  },
+                  {
+                    "type": "In",
+                    "left": {
+                      "type": "AttributeValue",
+                      "attributeName": "er_stateid"
+                    },
+                    "notIn": false,
+                    "rightValues": [
+                      {
+                        "type": "ConstantEntityReference",
+                        "value": {
+                          "Id": "8b3580f1-49d7-ef11-8eea-6045bd08cd52",
+                          "LogicalName": "hsl_state",
+                          "Name": "California"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              "loadType": 3
+            }
+          ]
+        }
+      ],
+      "alwaysExecute": true,
+      "childRules": [],
+      "comment": "If State = California AND Coverage Quoted contains Medical; set Funding Requested = Fully Insured",
+      "condition": {
+        "type": "And",
+        "conditions": [
+          {
+            "type": "In",
+            "left": {
+              "type": "AttributeValue",
+              "attributeName": "er_stateid"
+            },
+            "notIn": false,
+            "rightValues": [
+              {
+                "type": "ConstantEntityReference",
+                "value": {
+                  "Id": "8b3580f1-49d7-ef11-8eea-6045bd08cd52",
+                  "LogicalName": "hsl_state",
+                  "Name": "California"
+                }
+              }
+            ]
+          },
+          {
+            "type": "In",
+            "left": {
+              "type": "AttributeValue",
+              "attributeName": "er_linesofcoveragecode"
+            },
+            "notIn": false,
+            "rightValues": [
+              {
+                "type": "ConstantMultiOption",
+                "optionSetAttribute": "er_linesofcoveragecode",
+                "optionSetEntity": "quote",
+                "value": [
+                  14
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "7fa03b49-2c22-3b40-70bd-08fe39c15083",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "8ab7c43c-4650-f011-877a-0022482f2992",
+          "04110678-9b68-f011-bec2-6045bded4dba"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Quotes | state is California and Coverage Quoted is Medical set Funding Requested to Fully Insured",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "2e54fb62-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Marshal Stanes"
+        },
+        "createdOn": "2025-08-08T14:12:55.413Z",
+        "modifiedBy": {
+          "Id": "2e54fb62-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Marshal Stanes"
+        },
+        "modifiedOn": "2025-08-12T16:01:13.3048995Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "SetRequired",
+          "comment": null,
+          "enabled": true,
+          "fieldSet": {
+            "attributes": [],
+            "errorIfNotFound": false,
+            "formData": {
+              "8ab7c43c-4650-f011-877a-0022482f2992": {
+                "attributes": [
+                  "er_linesofcoveragesoldcode"
+                ],
+                "controls": [],
+                "sections": [],
+                "tabs": []
+              },
+              "04110678-9b68-f011-bec2-6045bded4dba": {
+                "attributes": [
+                  "er_linesofcoveragesoldcode"
+                ],
+                "controls": [],
+                "sections": [],
+                "tabs": []
+              }
+            }
+          },
+          "id": "37a2d1be-ff85-d84c-f1bb-5932e981f9ec",
+          "invertRule": false
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": "If Status Reason = Accepted; Set Required Coverage Sold",
+      "condition": {
+        "type": "In",
+        "left": {
+          "type": "AttributeValue",
+          "attributeName": "statuscode"
+        },
+        "notIn": false,
+        "rightValues": [
+          {
+            "type": "ConstantOption",
+            "optionSetAttribute": "statuscode",
+            "optionSetEntity": "quote",
+            "value": 122210001
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "0365aaa6-c52f-d348-caba-8fe121b4e0e1",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "8ab7c43c-4650-f011-877a-0022482f2992",
+          "04110678-9b68-f011-bec2-6045bded4dba"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Quote | Set Required Coverage Sold",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "2e54fb62-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Marshal Stanes"
+        },
+        "createdOn": "2025-08-28T04:44:18.917Z",
+        "modifiedBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "modifiedOn": "2025-10-02T22:04:49.7550731Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "HidePicklistOptions",
+          "attribute": "er_quotetypecode",
+          "comment": null,
+          "enabled": true,
+          "id": "c06acdf0-c9fe-f54f-778e-4e0ad0205696",
+          "invertRule": false,
+          "isWhitelist": false,
+          "items": [
+            6
+          ],
+          "selectedOptionBehavior": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "In",
+        "left": {
+          "type": "AttributeValue",
+          "attributeName": "er_divisioncode"
+        },
+        "notIn": true,
+        "rightValues": [
+          {
+            "type": "ConstantOption",
+            "optionSetAttribute": "er_divisioncode",
+            "optionSetEntity": "quote",
+            "value": 52
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "e59d22ec-32ed-c147-1181-e11a832dfeb8",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "8ab7c43c-4650-f011-877a-0022482f2992",
+          "04110678-9b68-f011-bec2-6045bded4dba"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Quote | Filter Quote Type",
+      "tags": [
+        "MBA",
+        "Division"
+      ],
+      "tracking": {
+        "createdBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "createdOn": "2025-09-01T12:06:09.872Z",
+        "modifiedBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "modifiedOn": "2025-09-15T17:34:10.5147655Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "FilterLookup",
+          "attribute": "er_carrierid",
+          "comment": null,
+          "enabled": true,
+          "id": "8282fce8-9bfe-d749-5c93-5d155d0ef957",
+          "invertRule": false,
+          "orConditions": [
+            {
+              "attribute": "er_divisioncode",
+              "operator": 12,
+              "value": {
+                "type": "ConstantMultiOption",
+                "optionSetAttribute": "er_divisioncode",
+                "optionSetEntity": "account",
+                "value": [
+                  51
+                ]
+              }
+            }
+          ],
+          "verifyOnLoad": false
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": "Quote | Filter Carrier Lookup as per the Division - Emerson Rogers",
+      "condition": {
+        "type": "In",
+        "left": {
+          "type": "AttributeValue",
+          "attributeName": "er_divisioncode"
+        },
+        "notIn": false,
+        "rightValues": [
+          {
+            "type": "ConstantOption",
+            "optionSetAttribute": "er_divisioncode",
+            "optionSetEntity": "quote",
+            "value": 51
+          }
+        ]
+      },
+      "enabled": false,
+      "id": "24a59c6e-4714-7e4b-01a4-400df4eea6b1",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "8ab7c43c-4650-f011-877a-0022482f2992",
+          "04110678-9b68-f011-bec2-6045bded4dba"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Quote | Filter Carrier Lookup as per the Division - Emerson Rogers",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "80b54485-d7b6-ef11-b8e9-6045bd08d329",
+          "LogicalName": "systemuser",
+          "Name": "Pavani Kandanuru"
+        },
+        "createdOn": "2025-09-22T16:32:33.284Z",
+        "modifiedBy": {
+          "Id": "377da79d-7a11-f011-9988-6045bd08b91f",
+          "LogicalName": "systemuser",
+          "Name": "Chirag Fanse"
+        },
+        "modifiedOn": "2025-10-28T14:25:22.9808546Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "FilterLookup",
+          "attribute": "er_carrierid",
+          "comment": null,
+          "enabled": true,
+          "id": "391787a9-558c-604c-11a5-c13d61d96133",
+          "invertRule": false,
+          "orConditions": [
+            {
+              "attribute": "er_divisioncode",
+              "operator": 12,
+              "value": {
+                "type": "ConstantMultiOption",
+                "optionSetAttribute": "er_divisioncode",
+                "optionSetEntity": "account",
+                "value": [
+                  52
+                ]
+              }
+            }
+          ],
+          "verifyOnLoad": false
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "In",
+        "left": {
+          "type": "AttributeValue",
+          "attributeName": "er_divisioncode"
+        },
+        "notIn": false,
+        "rightValues": [
+          {
+            "type": "ConstantOption",
+            "optionSetAttribute": "er_divisioncode",
+            "optionSetEntity": "quote",
+            "value": 52
+          }
+        ]
+      },
+      "enabled": false,
+      "id": "abf6198c-43e4-574d-e58e-0e62f397017c",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "8ab7c43c-4650-f011-877a-0022482f2992",
+          "04110678-9b68-f011-bec2-6045bded4dba"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Quote | Filter Carrier Lookup as per the Division - MBA",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "80b54485-d7b6-ef11-b8e9-6045bd08d329",
+          "LogicalName": "systemuser",
+          "Name": "Pavani Kandanuru"
+        },
+        "createdOn": "2025-09-22T17:41:22.575Z",
+        "modifiedBy": {
+          "Id": "377da79d-7a11-f011-9988-6045bd08b91f",
+          "LogicalName": "systemuser",
+          "Name": "Chirag Fanse"
+        },
+        "modifiedOn": "2025-10-28T14:24:56.3633285Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "SetHidden",
+          "booleanClearMode": 1,
+          "clear": false,
+          "comment": null,
+          "enabled": true,
+          "fieldSet": {
+            "attributes": [],
+            "errorIfNotFound": false,
+            "formData": {
+              "8ab7c43c-4650-f011-877a-0022482f2992": {
+                "attributes": [],
+                "controls": [],
+                "sections": [
+                  "Summary_tab_section_payment",
+                  "Summary_tab_section_8"
+                ],
+                "tabs": []
+              },
+              "04110678-9b68-f011-bec2-6045bded4dba": {
+                "attributes": [],
+                "controls": [],
+                "sections": [],
+                "tabs": []
+              }
+            }
+          },
+          "id": "ec7fe1a2-febe-4248-d39f-2c4e3b6c32f2",
+          "invertRule": true,
+          "priority": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": "Quote | When Related Opportunity Type is Medicare | Set visible Medicare Sections",
+      "condition": {
+        "type": "In",
+        "left": {
+          "type": "RelatedValue",
+          "attributeName": "hsl_opportunitytypecode",
+          "lookupFields": [
+            "opportunityid"
+          ]
+        },
+        "notIn": false,
+        "rightValues": [
+          {
+            "type": "ConstantOption",
+            "optionSetAttribute": "hsl_opportunitytypecode",
+            "optionSetEntity": "opportunity",
+            "value": 122210004
+          }
+        ]
+      },
+      "enabled": false,
+      "id": "bae46688-245a-354f-1c8d-9692462f2719",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "8ab7c43c-4650-f011-877a-0022482f2992",
+          "04110678-9b68-f011-bec2-6045bded4dba"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Quote | When Related Opportunity Type is Medicare | Set visible Medicare Sections",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "80b54485-d7b6-ef11-b8e9-6045bd08d329",
+          "LogicalName": "systemuser",
+          "Name": "Pavani Kandanuru"
+        },
+        "createdOn": "2025-10-22T09:09:07.51Z",
+        "modifiedBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "modifiedOn": "2025-12-19T17:28:10.4166164Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "FilterLookup",
+          "attribute": "er_carrierid",
+          "comment": null,
+          "enabled": true,
+          "id": "0991606a-611b-2b40-5384-773d8f496726",
+          "invertRule": false,
+          "orConditions": [
+            {
+              "attribute": "er_address2_stateid",
+              "operator": 6,
+              "value": {
+                "type": "AttributeValue",
+                "attributeName": "er_stateid"
+              }
+            },
+            {
+              "attribute": "hsl_stateid",
+              "operator": 6,
+              "value": {
+                "type": "AttributeValue",
+                "attributeName": "er_stateid"
+              }
+            }
+          ],
+          "verifyOnLoad": false
+        }
+      ],
+      "alwaysExecute": true,
+      "childRules": [],
+      "comment": null,
+      "condition": null,
+      "enabled": false,
+      "id": "8b40e38e-e7e6-e64c-ce81-35dab228f235",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "8ab7c43c-4650-f011-877a-0022482f2992",
+          "04110678-9b68-f011-bec2-6045bded4dba"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Quote | Filter Carrier Lookup when State of Account is Quote",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "80b54485-d7b6-ef11-b8e9-6045bd08d329",
+          "LogicalName": "systemuser",
+          "Name": "Pavani Kandanuru"
+        },
+        "createdOn": "2025-10-22T17:51:45.09Z",
+        "modifiedBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "modifiedOn": "2025-10-22T20:08:06.5850022Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "SetFieldValue",
+          "attribute": "er_isquotereceivedafterduedate",
+          "autoTruncate": true,
+          "comment": null,
+          "deployment": 1,
+          "enabled": true,
+          "evaluateOnExistingRecordLoad": true,
+          "evaluateOnServerWhenAlreadySet": false,
+          "filterConditions": [],
+          "hideField": false,
+          "id": "27f5e065-7eb8-6149-b095-bd3361016dfb",
+          "invertRule": false,
+          "priority": 1,
+          "value": {
+            "type": "ConstantBoolean",
+            "optionSetAttribute": "er_isquotereceivedafterduedate",
+            "optionSetEntity": "quote",
+            "value": true
+          },
+          "valueType": 0
+        },
+        {
+          "type": "SetFieldValue",
+          "attribute": "er_isquotereceivedafterduedate",
+          "autoTruncate": true,
+          "comment": null,
+          "deployment": 1,
+          "enabled": true,
+          "evaluateOnExistingRecordLoad": true,
+          "evaluateOnServerWhenAlreadySet": false,
+          "filterConditions": [],
+          "hideField": false,
+          "id": "554a6b5c-b623-0247-6cab-44910e1d2ba5",
+          "invertRule": true,
+          "priority": 1,
+          "value": {
+            "type": "ConstantBoolean",
+            "optionSetAttribute": "er_isquotereceivedafterduedate",
+            "optionSetEntity": "quote",
+            "value": false
+          },
+          "valueType": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "And",
+        "conditions": [
+          {
+            "type": "NullCheck",
+            "left": {
+              "type": "AttributeValue",
+              "attributeName": "er_duedatefromcarrier"
+            },
+            "notNull": true
+          },
+          {
+            "type": "NullCheck",
+            "left": {
+              "type": "AttributeValue",
+              "attributeName": "er_responsefromcarrieron"
+            },
+            "notNull": true
+          },
+          {
+            "type": "Compare",
+            "comparisonType": 0,
+            "left": {
+              "type": "AttributeValue",
+              "attributeName": "er_responsefromcarrieron"
+            },
+            "right": {
+              "type": "AttributeValue",
+              "attributeName": "er_duedatefromcarrier"
+            }
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "1d9d8f34-84d1-fc4a-9e9d-5ad743dd550b",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "8ab7c43c-4650-f011-877a-0022482f2992"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Quote | Set 'Quote Received after Due Date'",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "createdOn": "2025-10-30T14:37:15.424Z",
+        "modifiedBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "modifiedOn": "2025-10-30T15:13:37.1343443Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "AttachEvent",
+          "actions": [
+            {
+              "type": "SetValue",
+              "attribute": "er_isquotereceivedafterduedate",
+              "value": {
+                "type": "ConstantBoolean",
+                "optionSetAttribute": "er_isquotereceivedafterduedate",
+                "optionSetEntity": "quote",
+                "value": true
+              }
+            }
+          ],
+          "comment": null,
+          "enabled": true,
+          "id": "a806fadb-752b-2745-bf9b-571203a3e5c9",
+          "invertRule": false,
+          "triggers": [
+            {
+              "type": "ValueChanged",
+              "alwaysExecute": false,
+              "attributeName": "er_responsefromcarrieron",
+              "clientSideChangesOnly": true,
+              "condition": {
+                "type": "And",
+                "conditions": [
+                  {
+                    "type": "NullCheck",
+                    "left": {
+                      "type": "AttributeValue",
+                      "attributeName": "er_duedatefromcarrier"
+                    },
+                    "notNull": true
+                  },
+                  {
+                    "type": "NullCheck",
+                    "left": {
+                      "type": "AttributeValue",
+                      "attributeName": "er_responsefromcarrieron"
+                    },
+                    "notNull": true
+                  },
+                  {
+                    "type": "Compare",
+                    "comparisonType": 0,
+                    "left": {
+                      "type": "AttributeValue",
+                      "attributeName": "er_responsefromcarrieron"
+                    },
+                    "right": {
+                      "type": "AttributeValue",
+                      "attributeName": "er_duedatefromcarrier"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "alwaysExecute": true,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "And",
+        "conditions": [
+          {
+            "type": "NullCheck",
+            "left": {
+              "type": "AttributeValue",
+              "attributeName": "er_duedatefromcarrier"
+            },
+            "notNull": true
+          },
+          {
+            "type": "NullCheck",
+            "left": {
+              "type": "AttributeValue",
+              "attributeName": "er_responsefromcarrieron"
+            },
+            "notNull": true
+          },
+          {
+            "type": "Compare",
+            "comparisonType": 2,
+            "left": {
+              "type": "AttributeValue",
+              "attributeName": "er_responsefromcarrieron"
+            },
+            "right": {
+              "type": "AttributeValue",
+              "attributeName": "er_duedatefromcarrier"
+            }
+          }
+        ]
+      },
+      "enabled": false,
+      "id": "dc90b814-ee35-324b-3783-1919debffb85",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "8ab7c43c-4650-f011-877a-0022482f2992"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Copy of Quote | Set 'Quote Received after Due Date'",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "createdOn": "2025-10-30T14:58:55.345Z",
+        "modifiedBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "modifiedOn": "2025-10-30T15:08:56.980321Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "SetHidden",
+          "booleanClearMode": 1,
+          "clear": true,
+          "comment": null,
+          "enabled": true,
+          "fieldSet": {
+            "attributes": [
+              "er_linesofcoveragesoldcode"
+            ],
+            "errorIfNotFound": false,
+            "formData": {
+              "8ab7c43c-4650-f011-877a-0022482f2992": {
+                "attributes": [],
+                "controls": [],
+                "sections": [],
+                "tabs": []
+              },
+              "04110678-9b68-f011-bec2-6045bded4dba": {
+                "attributes": [],
+                "controls": [],
+                "sections": [],
+                "tabs": []
+              }
+            }
+          },
+          "id": "3a51ae1f-e897-7a49-cda7-32c2a75c73a8",
+          "invertRule": true,
+          "priority": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": "Quote | When Quote Stage is Accepted or Won | Set visible Coverage Sold",
+      "condition": {
+        "type": "In",
+        "left": {
+          "type": "AttributeValue",
+          "attributeName": "statuscode"
+        },
+        "notIn": false,
+        "rightValues": [
+          {
+            "type": "ConstantOption",
+            "optionSetAttribute": "statuscode",
+            "optionSetEntity": "quote",
+            "value": 122210001
+          },
+          {
+            "type": "ConstantOption",
+            "optionSetAttribute": "statuscode",
+            "optionSetEntity": "quote",
+            "value": 4
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "98807912-32ba-e741-6488-aa8a9566956e",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "8ab7c43c-4650-f011-877a-0022482f2992",
+          "04110678-9b68-f011-bec2-6045bded4dba"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Quote | When Quote Stage is Accepted or Won | Set visible Coverage Sold",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "80b54485-d7b6-ef11-b8e9-6045bd08d329",
+          "LogicalName": "systemuser",
+          "Name": "Pavani Kandanuru"
+        },
+        "createdOn": "2025-12-17T10:48:59.258Z",
+        "modifiedBy": {
+          "Id": "2e54fb62-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Marshal Stanes"
+        },
+        "modifiedOn": "2026-01-13T22:39:17.7969288Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "AttachEvent",
+          "actions": [
+            {
+              "type": "SetValue",
+              "attribute": "er_quotedlives",
+              "value": {
+                "type": "RelatedValue",
+                "attributeName": "er_numeeeligible",
+                "lookupFields": [
+                  "opportunityid"
+                ]
+              }
+            }
+          ],
+          "comment": null,
+          "enabled": true,
+          "id": "a9005e48-d273-5e46-4299-570f2178961f",
+          "invertRule": false,
+          "triggers": [
+            {
+              "type": "OnLoad",
+              "alwaysExecute": false,
+              "condition": {
+                "type": "And",
+                "conditions": [
+                  {
+                    "type": "In",
+                    "left": {
+                      "type": "RelatedValue",
+                      "attributeName": "hsl_opportunitytypecode",
+                      "lookupFields": [
+                        "opportunityid"
+                      ]
+                    },
+                    "notIn": false,
+                    "rightValues": [
+                      {
+                        "type": "ConstantOption",
+                        "optionSetAttribute": "hsl_opportunitytypecode",
+                        "optionSetEntity": "opportunity",
+                        "value": 122210001
+                      }
+                    ]
+                  },
+                  {
+                    "type": "NullCheck",
+                    "left": {
+                      "type": "AttributeValue",
+                      "attributeName": "er_quotedlives"
+                    },
+                    "notNull": false
+                  }
+                ]
+              },
+              "loadType": 3
+            }
+          ]
+        },
+        {
+          "type": "AttachEvent",
+          "actions": [
+            {
+              "type": "SetValue",
+              "attribute": "er_quotedlives",
+              "value": {
+                "type": "RelatedValue",
+                "attributeName": "er_totalnumberenrolled",
+                "lookupFields": [
+                  "opportunityid"
+                ]
+              }
+            }
+          ],
+          "comment": null,
+          "enabled": true,
+          "id": "f29d40c2-e8eb-5c41-05b1-0df755f1da0d",
+          "invertRule": false,
+          "triggers": [
+            {
+              "type": "OnLoad",
+              "alwaysExecute": false,
+              "condition": {
+                "type": "And",
+                "conditions": [
+                  {
+                    "type": "In",
+                    "left": {
+                      "type": "RelatedValue",
+                      "attributeName": "hsl_opportunitytypecode",
+                      "lookupFields": [
+                        "opportunityid"
+                      ]
+                    },
+                    "notIn": false,
+                    "rightValues": [
+                      {
+                        "type": "ConstantOption",
+                        "optionSetAttribute": "hsl_opportunitytypecode",
+                        "optionSetEntity": "opportunity",
+                        "value": 122210003
+                      },
+                      {
+                        "type": "ConstantOption",
+                        "optionSetAttribute": "hsl_opportunitytypecode",
+                        "optionSetEntity": "opportunity",
+                        "value": 122210004
+                      }
+                    ]
+                  },
+                  {
+                    "type": "NullCheck",
+                    "left": {
+                      "type": "AttributeValue",
+                      "attributeName": "er_quotedlives"
+                    },
+                    "notNull": false
+                  }
+                ]
+              },
+              "loadType": 3
+            }
+          ]
+        }
+      ],
+      "alwaysExecute": true,
+      "childRules": [],
+      "comment": "If Opportunity Type = Employer Group; Set Quoted Lives = # of Employees Eligible\nIf Opportunity Type = Individual or Medicare; Set Quoted Lives = Total # Enrolled",
+      "condition": null,
+      "enabled": true,
+      "id": "bd159465-eaff-214b-1685-31a7a60d95d8",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "8ab7c43c-4650-f011-877a-0022482f2992",
+          "04110678-9b68-f011-bec2-6045bded4dba"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Quote | Set Quoted Lives",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "2e54fb62-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Marshal Stanes"
+        },
+        "createdOn": "2026-01-13T23:10:41.665Z",
+        "modifiedBy": {
+          "Id": "2e54fb62-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Marshal Stanes"
+        },
+        "modifiedOn": "2026-01-19T14:18:41.3397816Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "HidePicklistOptions",
+          "attribute": "er_linesofcoveragecode",
+          "comment": null,
+          "enabled": true,
+          "id": "dbf65c74-e8d8-784b-4d86-9f90a0550c47",
+          "invertRule": false,
+          "isWhitelist": true,
+          "items": [
+            122210005,
+            122210007,
+            122210001,
+            122210013,
+            122210016,
+            852530006,
+            122210018,
+            122210040,
+            122210020,
+            122210022,
+            122210025,
+            122210042,
+            122210051,
+            122210052,
+            122210053,
+            122210121,
+            122210066,
+            122210138,
+            122210140,
+            122210141,
+            122210146,
+            122210147,
+            122210148,
+            122210149,
+            122210150,
+            122210151,
+            122210152,
+            122210143,
+            122210144,
+            122210078,
+            122210136,
+            122210137,
+            25,
+            122210139
+          ],
+          "selectedOptionBehavior": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": "US 220880",
+      "condition": {
+        "type": "And",
+        "conditions": [
+          {
+            "type": "In",
+            "left": {
+              "type": "RelatedValue",
+              "attributeName": "er_accounttypechoice",
+              "lookupFields": [
+                "customerid:account"
+              ]
+            },
+            "notIn": false,
+            "rightValues": [
+              {
+                "type": "ConstantOption",
+                "optionSetAttribute": "er_accounttypechoice",
+                "optionSetEntity": "account",
+                "value": 4
+              }
+            ]
+          },
+          {
+            "type": "In",
+            "left": {
+              "type": "RelatedValue",
+              "attributeName": "er_divisioncode",
+              "lookupFields": [
+                "customerid:account"
+              ]
+            },
+            "notIn": false,
+            "rightValues": [
+              {
+                "type": "ConstantMultiOption",
+                "optionSetAttribute": "er_divisioncode",
+                "optionSetEntity": "account",
+                "value": [
+                  52
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "dbfc8ada-6b8f-ba4c-b1a3-a29f67b708d8",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "8ab7c43c-4650-f011-877a-0022482f2992",
+          "04110678-9b68-f011-bec2-6045bded4dba"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Quote | Filter Business Quoted | Division = MBA and Account Type = Employer Group",
+      "tags": [
+        "Coverage Quoted",
+        " Division"
+      ],
+      "tracking": {
+        "createdBy": {
+          "Id": "80b54485-d7b6-ef11-b8e9-6045bd08d329",
+          "LogicalName": "systemuser",
+          "Name": "Pavani Kandanuru"
+        },
+        "createdOn": "2026-01-27T18:48:28.936Z",
+        "modifiedBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "modifiedOn": "2026-04-13T22:40:54.972285Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "HidePicklistOptions",
+          "attribute": "er_linesofcoveragesoldcode",
+          "comment": null,
+          "enabled": true,
+          "id": "7e6b3e36-1721-1346-c499-feffac0be2f8",
+          "invertRule": false,
+          "isWhitelist": true,
+          "items": [
+            122210005,
+            122210007,
+            122210001,
+            122210013,
+            122210016,
+            852530006,
+            18,
+            22,
+            852530004,
+            30,
+            26,
+            122210002,
+            122210012,
+            122210014,
+            122210023,
+            122210018,
+            122210040,
+            122210020,
+            122210022,
+            122210025,
+            122210030,
+            852530001,
+            122210042,
+            15,
+            122210092,
+            122210093,
+            122210050,
+            122210051,
+            122210052,
+            122210053,
+            122210121,
+            122210055,
+            122210056,
+            122210057,
+            122210058,
+            122210059,
+            122210060,
+            122210061,
+            122210122,
+            122210066,
+            122210067,
+            122210068,
+            1,
+            122210123,
+            122210124,
+            122210125,
+            122210126,
+            122210127,
+            122210128,
+            122210129,
+            122210130,
+            122210131,
+            122210132,
+            122210133,
+            122210134,
+            122210078
+          ],
+          "selectedOptionBehavior": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": "US 220880",
+      "condition": {
+        "type": "And",
+        "conditions": [
+          {
+            "type": "In",
+            "left": {
+              "type": "AttributeValue",
+              "attributeName": "er_divisioncode"
+            },
+            "notIn": false,
+            "rightValues": [
+              {
+                "type": "ConstantOption",
+                "optionSetAttribute": "er_divisioncode",
+                "optionSetEntity": "quote",
+                "value": 51
+              }
+            ]
+          },
+          {
+            "type": "In",
+            "left": {
+              "type": "RelatedValue",
+              "attributeName": "er_accounttypechoice",
+              "lookupFields": [
+                "customerid:account"
+              ]
+            },
+            "notIn": false,
+            "rightValues": [
+              {
+                "type": "ConstantOption",
+                "optionSetAttribute": "er_accounttypechoice",
+                "optionSetEntity": "account",
+                "value": 4
+              }
+            ]
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "7365e942-3ff9-7e45-16ae-477a9d4a5c3d",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "8ab7c43c-4650-f011-877a-0022482f2992",
+          "04110678-9b68-f011-bec2-6045bded4dba"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": " Quote | Filter  Coverage  Sold | Division = ER & Account Type = Employer Group",
+      "tags": [
+        "Coverage Quoted",
+        " Division"
+      ],
+      "tracking": {
+        "createdBy": {
+          "Id": "80b54485-d7b6-ef11-b8e9-6045bd08d329",
+          "LogicalName": "systemuser",
+          "Name": "Pavani Kandanuru"
+        },
+        "createdOn": "2026-01-27T18:49:00.667Z",
+        "modifiedBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "modifiedOn": "2026-04-13T22:07:23.7132847Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "HidePicklistOptions",
+          "attribute": "er_linesofcoveragecode",
+          "comment": null,
+          "enabled": true,
+          "id": "dd70043d-b956-4d46-8583-405aff5f0233",
+          "invertRule": false,
+          "isWhitelist": true,
+          "items": [
+            122210044,
+            122210090,
+            122210047,
+            122210145,
+            122210143
+          ],
+          "selectedOptionBehavior": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": "US 220880",
+      "condition": {
+        "type": "And",
+        "conditions": [
+          {
+            "type": "In",
+            "left": {
+              "type": "RelatedValue",
+              "attributeName": "er_accounttypechoice",
+              "lookupFields": [
+                "customerid:account"
+              ]
+            },
+            "notIn": false,
+            "rightValues": [
+              {
+                "type": "ConstantOption",
+                "optionSetAttribute": "er_accounttypechoice",
+                "optionSetEntity": "account",
+                "value": 6
+              }
+            ]
+          },
+          {
+            "type": "In",
+            "left": {
+              "type": "RelatedValue",
+              "attributeName": "er_divisioncode",
+              "lookupFields": [
+                "customerid:account"
+              ]
+            },
+            "notIn": false,
+            "rightValues": [
+              {
+                "type": "ConstantMultiOption",
+                "optionSetAttribute": "er_divisioncode",
+                "optionSetEntity": "account",
+                "value": [
+                  51
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "2d8e5c3b-b2bb-774c-2196-bc6e27399d88",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "8ab7c43c-4650-f011-877a-0022482f2992",
+          "04110678-9b68-f011-bec2-6045bded4dba"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Quote | Filter Business Quoted | Account Type = Medicare and Division = ER",
+      "tags": [
+        "Coverage Quoted",
+        "Account Type"
+      ],
+      "tracking": {
+        "createdBy": {
+          "Id": "80b54485-d7b6-ef11-b8e9-6045bd08d329",
+          "LogicalName": "systemuser",
+          "Name": "Pavani Kandanuru"
+        },
+        "createdOn": "2026-01-27T18:54:25.448Z",
+        "modifiedBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "modifiedOn": "2026-04-13T22:41:57.1832584Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "HidePicklistOptions",
+          "attribute": "er_linesofcoveragesoldcode",
+          "comment": null,
+          "enabled": true,
+          "id": "e87837b8-be3f-db40-619b-02a85d2e92e3",
+          "invertRule": false,
+          "isWhitelist": true,
+          "items": [
+            122210044,
+            122210090,
+            122210045,
+            122210047,
+            122210092,
+            122210093
+          ],
+          "selectedOptionBehavior": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": "US 220880",
+      "condition": {
+        "type": "And",
+        "conditions": [
+          {
+            "type": "In",
+            "left": {
+              "type": "AttributeValue",
+              "attributeName": "er_divisioncode"
+            },
+            "notIn": false,
+            "rightValues": [
+              {
+                "type": "ConstantOption",
+                "optionSetAttribute": "er_divisioncode",
+                "optionSetEntity": "quote",
+                "value": 51
+              }
+            ]
+          },
+          {
+            "type": "In",
+            "left": {
+              "type": "RelatedValue",
+              "attributeName": "er_accounttypechoice",
+              "lookupFields": [
+                "customerid:account"
+              ]
+            },
+            "notIn": false,
+            "rightValues": [
+              {
+                "type": "ConstantOption",
+                "optionSetAttribute": "er_accounttypechoice",
+                "optionSetEntity": "account",
+                "value": 6
+              }
+            ]
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "7d688510-f72e-6846-47a3-460d4eb3dcdc",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "8ab7c43c-4650-f011-877a-0022482f2992",
+          "04110678-9b68-f011-bec2-6045bded4dba"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Quote | Filter Coverage Sold | Division = ER & Account Type = Medicare",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "80b54485-d7b6-ef11-b8e9-6045bd08d329",
+          "LogicalName": "systemuser",
+          "Name": "Pavani Kandanuru"
+        },
+        "createdOn": "2026-01-27T18:54:37.95Z",
+        "modifiedBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "modifiedOn": "2026-02-17T20:46:19.6050542Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "HidePicklistOptions",
+          "attribute": "er_linesofcoveragecode",
+          "comment": null,
+          "enabled": true,
+          "id": "92485d77-d276-9d4c-2a97-54aad090f333",
+          "invertRule": false,
+          "isWhitelist": true,
+          "items": [
+            122210072,
+            122210026,
+            122210027,
+            122210028,
+            122210029,
+            122210081,
+            122210083,
+            122210084,
+            122210035,
+            122210037,
+            122210038,
+            122210039,
+            122210049,
+            122210032,
+            122210031,
+            122210143
+          ],
+          "selectedOptionBehavior": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": "US 220880",
+      "condition": {
+        "type": "And",
+        "conditions": [
+          {
+            "type": "In",
+            "left": {
+              "type": "RelatedValue",
+              "attributeName": "er_accounttypechoice",
+              "lookupFields": [
+                "customerid:account"
+              ]
+            },
+            "notIn": false,
+            "rightValues": [
+              {
+                "type": "ConstantOption",
+                "optionSetAttribute": "er_accounttypechoice",
+                "optionSetEntity": "account",
+                "value": 5
+              }
+            ]
+          },
+          {
+            "type": "In",
+            "left": {
+              "type": "RelatedValue",
+              "attributeName": "er_divisioncode",
+              "lookupFields": [
+                "customerid:account"
+              ]
+            },
+            "notIn": false,
+            "rightValues": [
+              {
+                "type": "ConstantMultiOption",
+                "optionSetAttribute": "er_divisioncode",
+                "optionSetEntity": "account",
+                "value": [
+                  51
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "798f40cc-bcd7-c34b-8a80-4f1b17072ba0",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "8ab7c43c-4650-f011-877a-0022482f2992",
+          "04110678-9b68-f011-bec2-6045bded4dba"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Quote | Filter Business Quoted | Account Type = Individual Division = ER",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "80b54485-d7b6-ef11-b8e9-6045bd08d329",
+          "LogicalName": "systemuser",
+          "Name": "Pavani Kandanuru"
+        },
+        "createdOn": "2026-01-27T19:01:16.178Z",
+        "modifiedBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "modifiedOn": "2026-04-13T22:44:22.6848631Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "HidePicklistOptions",
+          "attribute": "er_linesofcoveragesoldcode",
+          "comment": null,
+          "enabled": true,
+          "id": "0cbbfdb2-1629-7048-e599-9fcbccc959d4",
+          "invertRule": false,
+          "isWhitelist": true,
+          "items": [
+            122210072,
+            122210026,
+            122210027,
+            122210028,
+            122210029,
+            122210079,
+            122210081,
+            122210083,
+            122210084,
+            122210035,
+            122210037,
+            122210039,
+            122210092,
+            122210093,
+            122210049,
+            122210080,
+            122210032,
+            122210038
+          ],
+          "selectedOptionBehavior": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": "US 220880",
+      "condition": {
+        "type": "And",
+        "conditions": [
+          {
+            "type": "In",
+            "left": {
+              "type": "AttributeValue",
+              "attributeName": "er_divisioncode"
+            },
+            "notIn": false,
+            "rightValues": [
+              {
+                "type": "ConstantOption",
+                "optionSetAttribute": "er_divisioncode",
+                "optionSetEntity": "quote",
+                "value": 51
+              }
+            ]
+          },
+          {
+            "type": "In",
+            "left": {
+              "type": "RelatedValue",
+              "attributeName": "er_accounttypechoice",
+              "lookupFields": [
+                "customerid:account"
+              ]
+            },
+            "notIn": false,
+            "rightValues": [
+              {
+                "type": "ConstantOption",
+                "optionSetAttribute": "er_accounttypechoice",
+                "optionSetEntity": "account",
+                "value": 5
+              }
+            ]
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "b418cf49-22e5-c24d-f393-95a41c269c09",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "8ab7c43c-4650-f011-877a-0022482f2992",
+          "04110678-9b68-f011-bec2-6045bded4dba"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Quote | Filter  Coverage Sold | Division = ER & Account Type = Individual",
+      "tags": [
+        "Division",
+        "Coverage Sold"
+      ],
+      "tracking": {
+        "createdBy": {
+          "Id": "80b54485-d7b6-ef11-b8e9-6045bd08d329",
+          "LogicalName": "systemuser",
+          "Name": "Pavani Kandanuru"
+        },
+        "createdOn": "2026-01-27T19:01:25.252Z",
+        "modifiedBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "modifiedOn": "2026-04-13T22:10:29.5387534Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "HidePicklistOptions",
+          "attribute": "er_linesofcoveragecode",
+          "comment": null,
+          "enabled": true,
+          "id": "68589c4d-c214-724f-088f-4c97b8e3a914",
+          "invertRule": false,
+          "isWhitelist": true,
+          "items": [
+            122210090,
+            122210045,
+            122210047,
+            122210091,
+            122210092,
+            122210093
+          ],
+          "selectedOptionBehavior": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": "US 220880",
+      "condition": {
+        "type": "And",
+        "conditions": [
+          {
+            "type": "In",
+            "left": {
+              "type": "AttributeValue",
+              "attributeName": "er_divisioncode"
+            },
+            "notIn": false,
+            "rightValues": [
+              {
+                "type": "ConstantOption",
+                "optionSetAttribute": "er_divisioncode",
+                "optionSetEntity": "quote",
+                "value": 52
+              }
+            ]
+          },
+          {
+            "type": "In",
+            "left": {
+              "type": "RelatedValue",
+              "attributeName": "er_accounttypechoice",
+              "lookupFields": [
+                "customerid:account"
+              ]
+            },
+            "notIn": false,
+            "rightValues": [
+              {
+                "type": "ConstantOption",
+                "optionSetAttribute": "er_accounttypechoice",
+                "optionSetEntity": "account",
+                "value": 6
+              }
+            ]
+          }
+        ]
+      },
+      "enabled": false,
+      "id": "ab17478d-41f6-0149-3c89-80bff7160559",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "8ab7c43c-4650-f011-877a-0022482f2992",
+          "04110678-9b68-f011-bec2-6045bded4dba"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Quote | Filter Coverage Quoted | Division = MBA & Account Type = Medicare",
+      "tags": [
+        "Division",
+        "coverage Quoted"
+      ],
+      "tracking": {
+        "createdBy": {
+          "Id": "80b54485-d7b6-ef11-b8e9-6045bd08d329",
+          "LogicalName": "systemuser",
+          "Name": "Pavani Kandanuru"
+        },
+        "createdOn": "2026-01-27T19:10:37.712Z",
+        "modifiedBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "modifiedOn": "2026-03-05T15:26:26.8748222Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "HidePicklistOptions",
+          "attribute": "er_linesofcoveragesoldcode",
+          "comment": null,
+          "enabled": true,
+          "id": "56be9132-65b9-454b-7daa-4ccccb8b5e17",
+          "invertRule": false,
+          "isWhitelist": true,
+          "items": [
+            122210090,
+            122210045,
+            122210047,
+            122210091,
+            122210092,
+            122210093
+          ],
+          "selectedOptionBehavior": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": "US 220880",
+      "condition": {
+        "type": "And",
+        "conditions": [
+          {
+            "type": "In",
+            "left": {
+              "type": "AttributeValue",
+              "attributeName": "er_divisioncode"
+            },
+            "notIn": false,
+            "rightValues": [
+              {
+                "type": "ConstantOption",
+                "optionSetAttribute": "er_divisioncode",
+                "optionSetEntity": "quote",
+                "value": 52
+              }
+            ]
+          },
+          {
+            "type": "In",
+            "left": {
+              "type": "RelatedValue",
+              "attributeName": "er_accounttypechoice",
+              "lookupFields": [
+                "customerid:account"
+              ]
+            },
+            "notIn": false,
+            "rightValues": [
+              {
+                "type": "ConstantOption",
+                "optionSetAttribute": "er_accounttypechoice",
+                "optionSetEntity": "account",
+                "value": 6
+              }
+            ]
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "b5cc92df-6183-a042-3db0-c71fa3fd4dbc",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "8ab7c43c-4650-f011-877a-0022482f2992",
+          "04110678-9b68-f011-bec2-6045bded4dba"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": " Quote | Filter Coverage Sold | Division = MBA & Account Type = Medicare",
+      "tags": [
+        "Division",
+        "Coverage Sold"
+      ],
+      "tracking": {
+        "createdBy": {
+          "Id": "80b54485-d7b6-ef11-b8e9-6045bd08d329",
+          "LogicalName": "systemuser",
+          "Name": "Pavani Kandanuru"
+        },
+        "createdOn": "2026-01-27T19:10:53.665Z",
+        "modifiedBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "modifiedOn": "2026-02-17T20:46:45.5316432Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "HidePicklistOptions",
+          "attribute": "er_linesofcoveragecode",
+          "comment": null,
+          "enabled": true,
+          "id": "8051b469-7b23-914c-e484-4b04b3654faa",
+          "invertRule": false,
+          "isWhitelist": true,
+          "items": [
+            122210072,
+            122210026,
+            122210027,
+            122210028,
+            122210029,
+            122210031,
+            122210032,
+            122210081,
+            122210000,
+            122210082,
+            122210083,
+            122210085,
+            122210086,
+            122210087,
+            122210088,
+            122210089,
+            122210037,
+            122210038,
+            122210039,
+            122210092,
+            122210093
+          ],
+          "selectedOptionBehavior": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": "US 220880",
+      "condition": {
+        "type": "And",
+        "conditions": [
+          {
+            "type": "In",
+            "left": {
+              "type": "AttributeValue",
+              "attributeName": "er_divisioncode"
+            },
+            "notIn": false,
+            "rightValues": [
+              {
+                "type": "ConstantOption",
+                "optionSetAttribute": "er_divisioncode",
+                "optionSetEntity": "quote",
+                "value": 52
+              }
+            ]
+          },
+          {
+            "type": "In",
+            "left": {
+              "type": "RelatedValue",
+              "attributeName": "er_accounttypechoice",
+              "lookupFields": [
+                "customerid:account"
+              ]
+            },
+            "notIn": false,
+            "rightValues": [
+              {
+                "type": "ConstantOption",
+                "optionSetAttribute": "er_accounttypechoice",
+                "optionSetEntity": "account",
+                "value": 5
+              }
+            ]
+          }
+        ]
+      },
+      "enabled": false,
+      "id": "1eca5761-6b78-d74d-0c83-0bed691fb01f",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "8ab7c43c-4650-f011-877a-0022482f2992",
+          "04110678-9b68-f011-bec2-6045bded4dba"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Quote | Filter Coverage Quoted | Division = MBA & Account Type = Individual",
+      "tags": [
+        "Division",
+        "Coverage Quoted"
+      ],
+      "tracking": {
+        "createdBy": {
+          "Id": "80b54485-d7b6-ef11-b8e9-6045bd08d329",
+          "LogicalName": "systemuser",
+          "Name": "Pavani Kandanuru"
+        },
+        "createdOn": "2026-01-27T19:20:47.565Z",
+        "modifiedBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "modifiedOn": "2026-03-05T15:26:10.1643638Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "HidePicklistOptions",
+          "attribute": "er_linesofcoveragesoldcode",
+          "comment": null,
+          "enabled": true,
+          "id": "5e71766a-ec84-b64a-0494-a14ccb11ae68",
+          "invertRule": false,
+          "isWhitelist": true,
+          "items": [
+            122210072,
+            122210026,
+            122210027,
+            122210028,
+            122210029,
+            122210031,
+            122210032,
+            122210081,
+            122210000,
+            122210082,
+            122210083,
+            122210085,
+            122210086,
+            122210087,
+            122210088,
+            122210089,
+            122210037,
+            122210038,
+            122210039,
+            122210092,
+            122210093
+          ],
+          "selectedOptionBehavior": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": "US 220880",
+      "condition": {
+        "type": "And",
+        "conditions": [
+          {
+            "type": "In",
+            "left": {
+              "type": "AttributeValue",
+              "attributeName": "er_divisioncode"
+            },
+            "notIn": false,
+            "rightValues": [
+              {
+                "type": "ConstantOption",
+                "optionSetAttribute": "er_divisioncode",
+                "optionSetEntity": "quote",
+                "value": 52
+              }
+            ]
+          },
+          {
+            "type": "In",
+            "left": {
+              "type": "RelatedValue",
+              "attributeName": "er_accounttypechoice",
+              "lookupFields": [
+                "customerid:account"
+              ]
+            },
+            "notIn": false,
+            "rightValues": [
+              {
+                "type": "ConstantOption",
+                "optionSetAttribute": "er_accounttypechoice",
+                "optionSetEntity": "account",
+                "value": 5
+              }
+            ]
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "df7628b4-62a0-0947-c094-75dbddd11284",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "8ab7c43c-4650-f011-877a-0022482f2992",
+          "04110678-9b68-f011-bec2-6045bded4dba"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Quote | Filter Coverage Sold | Division = MBA & Account Type = Individual",
+      "tags": [
+        "Division"
+      ],
+      "tracking": {
+        "createdBy": {
+          "Id": "80b54485-d7b6-ef11-b8e9-6045bd08d329",
+          "LogicalName": "systemuser",
+          "Name": "Pavani Kandanuru"
+        },
+        "createdOn": "2026-01-27T19:21:46.511Z",
+        "modifiedBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "modifiedOn": "2026-04-13T22:15:31.4099529Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "HidePicklistOptions",
+          "attribute": "er_linesofcoveragecode",
+          "comment": null,
+          "enabled": true,
+          "id": "26158a8d-4181-ac4a-eaac-146b23cdfa43",
+          "invertRule": false,
+          "isWhitelist": true,
+          "items": [
+            122210005,
+            122210007,
+            12,
+            2,
+            3,
+            4,
+            28,
+            5,
+            6,
+            7,
+            852530005,
+            852530007,
+            8,
+            24,
+            852530008,
+            9,
+            852530010,
+            27,
+            852530009,
+            13,
+            852530003,
+            14,
+            11,
+            16,
+            32,
+            852530006,
+            25,
+            17,
+            18,
+            852530002,
+            19,
+            20,
+            852530004,
+            852530000,
+            21,
+            30,
+            31,
+            29,
+            23,
+            122210002,
+            122210003,
+            122210004,
+            122210006,
+            122210008,
+            122210009,
+            122210010,
+            122210011,
+            122210014,
+            122210017,
+            122210019,
+            122210021,
+            122210023,
+            122210018,
+            122210033,
+            122210034,
+            122210036,
+            122210040,
+            122210020,
+            122210048,
+            122210054,
+            122210062,
+            122210063,
+            122210064,
+            122210065,
+            122210069,
+            122210070,
+            122210071,
+            122210073,
+            122210074,
+            122210075,
+            122210076,
+            122210077,
+            122210046,
+            122210025,
+            122210042,
+            122210092,
+            122210093,
+            122210094,
+            122210095,
+            122210096,
+            122210097,
+            122210098,
+            122210099,
+            122210100,
+            122210101,
+            122210102,
+            122210103,
+            122210104,
+            122210106,
+            122210107,
+            122210105,
+            122210108,
+            122210109,
+            122210110,
+            122210111,
+            122210112,
+            122210113,
+            122210114,
+            122210115,
+            122210116,
+            122210117,
+            122210118,
+            122210119,
+            122210120,
+            122210050,
+            122210051,
+            122210053,
+            122210121,
+            122210066,
+            1,
+            122210123,
+            122210124,
+            122210125,
+            122210126,
+            122210127,
+            122210128,
+            122210129,
+            122210130,
+            122210131,
+            122210132,
+            122210133,
+            122210134,
+            122210135,
+            122210078
+          ],
+          "selectedOptionBehavior": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": "US 220880",
+      "condition": {
+        "type": "And",
+        "conditions": [
+          {
+            "type": "In",
+            "left": {
+              "type": "AttributeValue",
+              "attributeName": "er_divisioncode"
+            },
+            "notIn": false,
+            "rightValues": [
+              {
+                "type": "ConstantOption",
+                "optionSetAttribute": "er_divisioncode",
+                "optionSetEntity": "quote",
+                "value": 52
+              }
+            ]
+          },
+          {
+            "type": "In",
+            "left": {
+              "type": "RelatedValue",
+              "attributeName": "er_accounttypechoice",
+              "lookupFields": [
+                "customerid:account"
+              ]
+            },
+            "notIn": false,
+            "rightValues": [
+              {
+                "type": "ConstantOption",
+                "optionSetAttribute": "er_accounttypechoice",
+                "optionSetEntity": "account",
+                "value": 4
+              }
+            ]
+          }
+        ]
+      },
+      "enabled": false,
+      "id": "1e01e427-545c-1648-4796-6308227ba1e0",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "8ab7c43c-4650-f011-877a-0022482f2992",
+          "04110678-9b68-f011-bec2-6045bded4dba"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Quote | Filter Coverage Quoted | Division = MBA & Account Type = Employer Group",
+      "tags": [
+        "Coverage Quoted"
+      ],
+      "tracking": {
+        "createdBy": {
+          "Id": "80b54485-d7b6-ef11-b8e9-6045bd08d329",
+          "LogicalName": "systemuser",
+          "Name": "Pavani Kandanuru"
+        },
+        "createdOn": "2026-01-27T19:42:42.19Z",
+        "modifiedBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "modifiedOn": "2026-03-05T15:26:53.2874229Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "HidePicklistOptions",
+          "attribute": "er_linesofcoveragesoldcode",
+          "comment": null,
+          "enabled": true,
+          "id": "1f697b99-94b5-8846-29b8-d2af6cbf51fe",
+          "invertRule": false,
+          "isWhitelist": true,
+          "items": [
+            122210005,
+            122210007,
+            12,
+            2,
+            3,
+            4,
+            28,
+            5,
+            6,
+            7,
+            852530005,
+            852530007,
+            8,
+            24,
+            852530008,
+            9,
+            852530010,
+            27,
+            852530009,
+            13,
+            852530003,
+            14,
+            11,
+            16,
+            32,
+            852530006,
+            25,
+            17,
+            18,
+            852530002,
+            19,
+            20,
+            852530004,
+            852530000,
+            21,
+            30,
+            31,
+            29,
+            23,
+            122210002,
+            122210003,
+            122210004,
+            122210006,
+            122210008,
+            122210009,
+            122210010,
+            122210011,
+            122210014,
+            122210017,
+            122210019,
+            122210021,
+            122210023,
+            122210018,
+            122210033,
+            122210034,
+            122210036,
+            122210040,
+            122210020,
+            122210048,
+            122210054,
+            122210062,
+            122210063,
+            122210064,
+            122210065,
+            122210069,
+            122210070,
+            122210071,
+            122210073,
+            122210074,
+            122210075,
+            122210076,
+            122210077,
+            122210046,
+            122210025,
+            122210042,
+            122210092,
+            122210093,
+            122210094,
+            122210095,
+            122210096,
+            122210097,
+            122210098,
+            122210099,
+            122210100,
+            122210101,
+            122210102,
+            122210103,
+            122210104,
+            122210106,
+            122210107,
+            122210105,
+            122210108,
+            122210109,
+            122210110,
+            122210111,
+            122210112,
+            122210113,
+            122210114,
+            122210115,
+            122210116,
+            122210117,
+            122210118,
+            122210119,
+            122210120,
+            122210050,
+            122210051,
+            122210053,
+            122210121,
+            122210066,
+            1,
+            122210123,
+            122210124,
+            122210125,
+            122210126,
+            122210127,
+            122210128,
+            122210129,
+            122210130,
+            122210131,
+            122210132,
+            122210133,
+            122210134,
+            122210135,
+            122210078
+          ],
+          "selectedOptionBehavior": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": "US 220880",
+      "condition": {
+        "type": "And",
+        "conditions": [
+          {
+            "type": "In",
+            "left": {
+              "type": "AttributeValue",
+              "attributeName": "er_divisioncode"
+            },
+            "notIn": false,
+            "rightValues": [
+              {
+                "type": "ConstantOption",
+                "optionSetAttribute": "er_divisioncode",
+                "optionSetEntity": "quote",
+                "value": 52
+              }
+            ]
+          },
+          {
+            "type": "In",
+            "left": {
+              "type": "RelatedValue",
+              "attributeName": "er_accounttypechoice",
+              "lookupFields": [
+                "customerid:account"
+              ]
+            },
+            "notIn": false,
+            "rightValues": [
+              {
+                "type": "ConstantOption",
+                "optionSetAttribute": "er_accounttypechoice",
+                "optionSetEntity": "account",
+                "value": 4
+              }
+            ]
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "43589a93-7e56-ec48-d796-ce3f0acfcf2c",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "8ab7c43c-4650-f011-877a-0022482f2992",
+          "04110678-9b68-f011-bec2-6045bded4dba"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Quote | Filter Coverage Sold | Division = MBA & Account Type = Employer Group",
+      "tags": [
+        "coverage sold"
+      ],
+      "tracking": {
+        "createdBy": {
+          "Id": "80b54485-d7b6-ef11-b8e9-6045bd08d329",
+          "LogicalName": "systemuser",
+          "Name": "Pavani Kandanuru"
+        },
+        "createdOn": "2026-01-28T09:44:26.276Z",
+        "modifiedBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "modifiedOn": "2026-02-17T20:47:05.0094064Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "HidePicklistOptions",
+          "attribute": "er_linesofcoveragecode",
+          "comment": null,
+          "enabled": true,
+          "id": "9b80b90d-6ee4-b64d-c6b9-6dc7ee7574a5",
+          "invertRule": false,
+          "isWhitelist": true,
+          "items": [
+            122210005,
+            122210007,
+            122210001,
+            122210013,
+            122210016,
+            852530006,
+            122210018,
+            122210040,
+            122210020,
+            122210022,
+            122210025,
+            122210030,
+            852530001,
+            122210042,
+            122210050,
+            122210051,
+            122210052,
+            122210053,
+            122210121,
+            122210055,
+            122210056,
+            122210057,
+            122210058,
+            122210059,
+            122210060,
+            122210061,
+            122210122,
+            122210066,
+            122210067,
+            122210068,
+            122210138,
+            122210140,
+            122210141,
+            122210146,
+            122210147,
+            122210148,
+            122210149,
+            122210150,
+            122210151,
+            122210152,
+            122210143,
+            122210078,
+            122210136,
+            122210137,
+            25,
+            122210139
+          ],
+          "selectedOptionBehavior": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": "US 220880",
+      "condition": {
+        "type": "And",
+        "conditions": [
+          {
+            "type": "In",
+            "left": {
+              "type": "RelatedValue",
+              "attributeName": "er_accounttypechoice",
+              "lookupFields": [
+                "customerid:account"
+              ]
+            },
+            "notIn": false,
+            "rightValues": [
+              {
+                "type": "ConstantOption",
+                "optionSetAttribute": "er_accounttypechoice",
+                "optionSetEntity": "account",
+                "value": 4
+              }
+            ]
+          },
+          {
+            "type": "In",
+            "left": {
+              "type": "AttributeValue",
+              "attributeName": "er_divisioncode"
+            },
+            "notIn": false,
+            "rightValues": [
+              {
+                "type": "ConstantOption",
+                "optionSetAttribute": "er_divisioncode",
+                "optionSetEntity": "quote",
+                "value": 51
+              }
+            ]
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "d7a2bd0a-7bef-4247-c4b9-b44ab442d163",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "8ab7c43c-4650-f011-877a-0022482f2992",
+          "04110678-9b68-f011-bec2-6045bded4dba"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Quote | Filter Business Quoted | Division = ER and Account Type = Employer Group",
+      "tags": [
+        "Coverage Quoted",
+        " Division"
+      ],
+      "tracking": {
+        "createdBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "createdOn": "2026-03-05T16:35:55.481Z",
+        "modifiedBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "modifiedOn": "2026-03-05T16:41:33.7311342Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "HidePicklistOptions",
+          "attribute": "er_linesofcoveragecode",
+          "comment": null,
+          "enabled": true,
+          "id": "7a2d4d7a-2836-0b47-208b-bb4e4cf8c214",
+          "invertRule": false,
+          "isWhitelist": true,
+          "items": [
+            122210090,
+            122210047,
+            122210145,
+            122210143
+          ],
+          "selectedOptionBehavior": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": "US 220880",
+      "condition": {
+        "type": "And",
+        "conditions": [
+          {
+            "type": "In",
+            "left": {
+              "type": "RelatedValue",
+              "attributeName": "er_accounttypechoice",
+              "lookupFields": [
+                "customerid:account"
+              ]
+            },
+            "notIn": false,
+            "rightValues": [
+              {
+                "type": "ConstantOption",
+                "optionSetAttribute": "er_accounttypechoice",
+                "optionSetEntity": "account",
+                "value": 6
+              }
+            ]
+          },
+          {
+            "type": "In",
+            "left": {
+              "type": "RelatedValue",
+              "attributeName": "er_divisioncode",
+              "lookupFields": [
+                "customerid:account"
+              ]
+            },
+            "notIn": false,
+            "rightValues": [
+              {
+                "type": "ConstantMultiOption",
+                "optionSetAttribute": "er_divisioncode",
+                "optionSetEntity": "account",
+                "value": [
+                  52
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "55abf041-acb8-7c41-43b1-5975c97b97a4",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "8ab7c43c-4650-f011-877a-0022482f2992",
+          "04110678-9b68-f011-bec2-6045bded4dba"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Quote | Filter Business Quoted | Account Type = Medicare and Division = MBA",
+      "tags": [
+        "Coverage Quoted",
+        "Account Type"
+      ],
+      "tracking": {
+        "createdBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "createdOn": "2026-04-13T22:42:03.762Z",
+        "modifiedBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "modifiedOn": "2026-04-13T22:42:43.9632979Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "HidePicklistOptions",
+          "attribute": "er_linesofcoveragecode",
+          "comment": null,
+          "enabled": true,
+          "id": "78ba0cd5-5564-ac4d-2d89-abea01e72255",
+          "invertRule": false,
+          "isWhitelist": true,
+          "items": [
+            122210072,
+            122210026,
+            122210027,
+            122210028,
+            122210029,
+            122210081,
+            122210083,
+            122210084,
+            122210037,
+            122210038,
+            122210039,
+            122210032,
+            122210031,
+            122210143
+          ],
+          "selectedOptionBehavior": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": "US 220880",
+      "condition": {
+        "type": "And",
+        "conditions": [
+          {
+            "type": "In",
+            "left": {
+              "type": "RelatedValue",
+              "attributeName": "er_accounttypechoice",
+              "lookupFields": [
+                "customerid:account"
+              ]
+            },
+            "notIn": false,
+            "rightValues": [
+              {
+                "type": "ConstantOption",
+                "optionSetAttribute": "er_accounttypechoice",
+                "optionSetEntity": "account",
+                "value": 5
+              }
+            ]
+          },
+          {
+            "type": "In",
+            "left": {
+              "type": "RelatedValue",
+              "attributeName": "er_divisioncode",
+              "lookupFields": [
+                "customerid:account"
+              ]
+            },
+            "notIn": false,
+            "rightValues": [
+              {
+                "type": "ConstantMultiOption",
+                "optionSetAttribute": "er_divisioncode",
+                "optionSetEntity": "account",
+                "value": [
+                  52
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "397ea493-b06f-5942-d1a3-a58ebb1e774d",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "8ab7c43c-4650-f011-877a-0022482f2992",
+          "04110678-9b68-f011-bec2-6045bded4dba"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Quote | Filter Business Quoted | Account Type = Individual Division = MBA",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "createdOn": "2026-04-13T22:44:31.419Z",
+        "modifiedBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "modifiedOn": "2026-04-13T22:45:20.2030948Z"
+      }
+    }
+  ],
+  "rulesEnabledFormIds": [
+    "8ab7c43c-4650-f011-877a-0022482f2992",
+    "04110678-9b68-f011-bec2-6045bded4dba"
+  ],
+  "serializationFormat": 0,
+  "showClearBooleansToNull": false,
+  "variables": [],
+  "versionNumber": 6
+}

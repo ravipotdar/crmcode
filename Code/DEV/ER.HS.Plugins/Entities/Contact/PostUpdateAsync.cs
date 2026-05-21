@@ -1,0 +1,74 @@
+﻿using ER.HS.Plugins.BusinessLogic.Services;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ER.HS.Plugins.Entities.Contact
+{
+    /// <summary>
+    /// This sample leverages the new PluginBase2<T> which supports and has helpers for plugins
+    /// written for CreateMultiple and UpdateMultiple.
+    /// More info: https://docs.hitachisolutions.com/hslxrmsdk/articles/upgrading-pluginbase-to-pluginbase2.html
+    /// 
+    /// <EntityName><Pre|Post><Message><Sync|Async> is a naming convention and registration style 
+    /// that works well when you want to implement multiple business requirements against the 
+    /// same event.
+    /// </summary>
+    public class PostUpdateAsync : PluginBase2<Dataverse.Model.Contact>, IPlugin
+    {
+
+        #region Configuration/Fields
+
+        protected override void LoadConfiguration(string? unsecureConfig, string? secureConfig)
+        {
+            // https://docs.hitachisolutions.com/hslxrmsdk/articles/getting-started-plugins.html#configuration
+            // Recommended approach is to use LoadConfiguration to deserialize the configuration.
+            // The platform gives a confusing error if the constructor throws an exception.
+            // LoadConfiguration will surface an error with a reasonable message to the user.
+            // Recommended approach is to use System.Text.Json.JsonSerializer to deserialize the configuration.
+            if (unsecureConfig == null)
+            {
+                throw new InvalidPluginExecutionException("Unsecure configuration is required for this plugin.");
+            }
+        }
+        #endregion
+
+
+        public override void ExecuteAction(IPluginEventContext2<Dataverse.Model.Contact> pluginEventContext)
+        {
+
+            try
+            {
+                var targets = pluginEventContext.Targets;
+
+                foreach (var target in targets)
+                {
+                    ContactLogic contactLogic = new ContactLogic(pluginEventContext.XrmContext);
+                    //US#263462 - New Automation - Remove Contacts Created Inadvertently during Qualification
+                    //Remove the Primary Contact from the related account.
+                    if (target.Input.StateCode?.Value == (int)ContactState.Inactive)
+                    {
+                        contactLogic.DeActivateContactOnLeadQualifyFromRatingHub(target, isRemovePrimaryContact: true);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new InvalidPluginExecutionException(ex.Message);
+            }
+        }
+
+        #region Constructors
+        public PostUpdateAsync()
+        {
+        }
+
+        public PostUpdateAsync(string unsecureConfig, string secureConfig)
+            : base(unsecureConfig, secureConfig)
+        {
+        }
+        #endregion
+    }
+}

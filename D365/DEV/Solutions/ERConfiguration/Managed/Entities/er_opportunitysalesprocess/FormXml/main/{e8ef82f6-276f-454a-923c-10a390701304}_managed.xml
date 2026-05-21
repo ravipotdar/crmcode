@@ -1,0 +1,369 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{e8ef82f6-276f-454a-923c-10a390701304}</formid>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab verticallayout="true" id="{925666a2-baf9-43a7-b1b8-b8e058268f9d}" name="StageStep3" locklevel="0" expanded="true" visible="false" labelid="{96c4074f-37d3-4659-969e-f3956f2185f2}">
+          <labels>
+            <label description="New" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showbar="false" columns="1" id="{edcf1093-8502-d4b9-f63a-881566555f30}" name="StageStep3_section1" labelid="{e86539e1-41f0-4e72-9337-e5b24152aa3a}">
+                  <labels>
+                    <label description="New" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{d8773b3c-cc63-4046-98ed-e7104aa0a684}" showlabel="true" visible="true" labelid="{6d26a221-7e2c-4778-bc76-bea737ab7d75}">
+                        <labels>
+                          <label description="Opportunity Type" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_opportunity_er_opportunitysalesprocess:hsl_opportunitytypecode" classid="{3ef39988-22bb-4f0b-bbbe-64b5a3748aee}" datafieldname="hsl_opportunitytypecode" disabled="false" relationship="bpf_opportunity_er_opportunitysalesprocess" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{16115d3f-9a6c-4fe3-91cb-df37e13d18c0}" showlabel="true" visible="true" labelid="{bb18eeb4-957c-4478-9f8b-3dacc8ee5ca2}">
+                        <labels>
+                          <label description="Identify Contact" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_opportunity_er_opportunitysalesprocess:parentcontactid" classid="{270bd3db-d9af-4782-9025-509e298dec0a}" datafieldname="parentcontactid" disabled="false" relationship="bpf_opportunity_er_opportunitysalesprocess" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{a65d732f-49e1-406c-851d-2233a0c8975c}" showlabel="true" visible="true" labelid="{470317de-b9a3-4ab3-901e-bf90354c9a6c}">
+                        <labels>
+                          <label description="Identify Account" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_opportunity_er_opportunitysalesprocess:parentaccountid" classid="{270bd3db-d9af-4782-9025-509e298dec0a}" datafieldname="parentaccountid" disabled="false" relationship="bpf_opportunity_er_opportunitysalesprocess" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{956d067b-9bd2-446e-b04f-a46c3a1135c3}" showlabel="true" visible="true" labelid="{f023b90d-b322-49a6-bfc3-2d02eb681f8e}">
+                        <labels>
+                          <label description="Summary" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_opportunity_er_opportunitysalesprocess:description" classid="{e0dece4b-6fc8-4a8f-a065-082708572369}" datafieldname="description" disabled="false" relationship="bpf_opportunity_er_opportunitysalesprocess" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{2dc6f765-d658-4224-b530-5135af9d0ee1}" showlabel="true" visible="true" labelid="{137f599d-688a-4c00-b2f1-a3a7c9d09765}">
+                        <labels>
+                          <label description="Potential Customer" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_opportunity_er_opportunitysalesprocess:customerid" classid="{270bd3db-d9af-4782-9025-509e298dec0a}" datafieldname="customerid" disabled="false" relationship="bpf_opportunity_er_opportunitysalesprocess" isrequired="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab verticallayout="true" id="{2338f779-0222-4062-9299-1fd82fd2a05e}" name="StageStep15" locklevel="0" expanded="true" visible="false" labelid="{f45a7fb6-8288-4241-ab69-4f3fbd957b54}">
+          <labels>
+            <label description="Gathering Info" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showbar="false" columns="1" id="{c31f1165-da89-4ae5-abf1-4692cf4c4542}" name="StageStep15_section1" labelid="{a5790e5e-2679-453e-9c31-24f354dab298}">
+                  <labels>
+                    <label description="Gathering Info" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{f916f86f-e9ae-422e-a571-b4f021c2d3eb}" showlabel="true" visible="true" labelid="{377fe554-2ffe-4b76-aeb3-c863311c9f3e}">
+                        <labels>
+                          <label description="Customer Need" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_opportunity_er_opportunitysalesprocess:customerneed" classid="{e0dece4b-6fc8-4a8f-a065-082708572369}" datafieldname="customerneed" disabled="false" relationship="bpf_opportunity_er_opportunitysalesprocess" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{acc829c9-2371-41be-8b13-fde5e6ca3b4f}" showlabel="true" visible="true" labelid="{7b04b95c-5f1d-4f98-a7b2-52903512e0d6}">
+                        <labels>
+                          <label description="Proposed Solution" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_opportunity_er_opportunitysalesprocess:proposedsolution" classid="{e0dece4b-6fc8-4a8f-a065-082708572369}" datafieldname="proposedsolution" disabled="false" relationship="bpf_opportunity_er_opportunitysalesprocess" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{fe7bea9b-63e7-444a-9071-314006abe2f4}" showlabel="true" visible="true" labelid="{1e32f44a-be98-4637-aa5a-25ce4648c439}">
+                        <labels>
+                          <label description="Appointment Date" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_opportunity_er_opportunitysalesprocess:er_appointmentdate" classid="{5b773807-9fb2-42db-97c3-7a91eff8adff}" datafieldname="er_appointmentdate" disabled="false" relationship="bpf_opportunity_er_opportunitysalesprocess" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{48df3d8b-2988-4e19-9a0b-89a02448fe3a}" showlabel="true" visible="true" labelid="{1a1cf37e-b168-4d73-bddd-757328cace02}">
+                        <labels>
+                          <label description="Permission to Contact Method" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_opportunity_er_opportunitysalesprocess:er_permissiontocontactmethod" classid="{3ef39988-22bb-4f0b-bbbe-64b5a3748aee}" datafieldname="er_permissiontocontactmethod" uniqueid="{bb55eba5-2a17-7a65-ad79-03d22235d613}" disabled="false" relationship="bpf_opportunity_er_opportunitysalesprocess" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{33d0721d-a6a4-4740-93df-7e157fab2609}" showlabel="true" visible="true" labelid="{928b4812-1b87-4791-9318-cd9a3ddc8c2a}">
+                        <labels>
+                          <label description="Permission to Contact Date" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_opportunity_er_opportunitysalesprocess:er_permissiontocontactdate" classid="{5b773807-9fb2-42db-97c3-7a91eff8adff}" datafieldname="er_permissiontocontactdate" disabled="false" relationship="bpf_opportunity_er_opportunitysalesprocess" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{47d77b43-ed97-4879-a6d8-9eaa912754ce}" showlabel="true" visible="true" labelid="{14049484-6515-4a7f-a3b9-6795056e2770}">
+                        <labels>
+                          <label description="Date SOA Completed" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_opportunity_er_opportunitysalesprocess:er_soafinalizedon" classid="{5b773807-9fb2-42db-97c3-7a91eff8adff}" datafieldname="er_soafinalizedon" uniqueid="{5b5ac4d3-64b3-6a3d-9401-56a5a38553dc}" disabled="true" relationship="bpf_opportunity_er_opportunitysalesprocess" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{db2df1f6-9a07-4bcb-8a75-57381198607c}" showlabel="true" visible="true" labelid="{4d79983e-f8b6-4792-90f2-31b3935d9179}">
+                        <labels>
+                          <label description="Consumer Consent Form" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_opportunity_er_opportunitysalesprocess:er_consumerconsentform" classid="{67fac785-cd58-4f9f-abb3-4b7ddc6ed5ed}" datafieldname="er_consumerconsentform" disabled="false" relationship="bpf_opportunity_er_opportunitysalesprocess" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{5dc8bb72-8bbf-4799-8d0c-2b56594dbd43}" showlabel="true" visible="true" labelid="{35c8ef0b-79c2-4c1a-8d58-911557ad55bf}">
+                        <labels>
+                          <label description="Date Sent" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_opportunity_er_opportunitysalesprocess:er_consumerconsentformdatesent" classid="{5b773807-9fb2-42db-97c3-7a91eff8adff}" datafieldname="er_consumerconsentformdatesent" disabled="false" relationship="bpf_opportunity_er_opportunitysalesprocess" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{405f1166-d3fd-4158-b269-129b3451f673}" showlabel="true" visible="true" labelid="{09a71aaf-6e17-4904-b161-4506e2de4682}">
+                        <labels>
+                          <label description="Date Received" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_opportunity_er_opportunitysalesprocess:er_consumerconsentformdatereceived" classid="{5b773807-9fb2-42db-97c3-7a91eff8adff}" datafieldname="er_consumerconsentformdatereceived" disabled="false" relationship="bpf_opportunity_er_opportunitysalesprocess" isrequired="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab verticallayout="true" id="{450801b4-e143-44e4-9678-6a72197a5578}" name="StageStep35" locklevel="0" expanded="true" visible="false" labelid="{1dd9f37d-4a5b-4819-b61b-0615c9aac95c}">
+          <labels>
+            <label description="Quoting" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showbar="false" columns="1" id="{43532cb1-b8ca-f38a-f016-09922c1ff56b}" name="StageStep35_section1" labelid="{1aaed8b1-5b3a-4b9a-ad8f-082aad893c0e}">
+                  <labels>
+                    <label description="Quoting" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{864a51f6-72c4-47d4-9f2c-f39c6bc94519}" showlabel="true" visible="true" labelid="{36e1b160-dc15-447d-8b49-dba47a51efe6}">
+                        <labels>
+                          <label description="Identify Sales Team" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_opportunity_er_opportunitysalesprocess:identifypursuitteam" classid="{67fac785-cd58-4f9f-abb3-4b7ddc6ed5ed}" datafieldname="identifypursuitteam" disabled="false" relationship="bpf_opportunity_er_opportunitysalesprocess" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{e311deee-db6f-4d32-8112-3443b6f6f8c2}" showlabel="true" visible="true" labelid="{f6e8256c-bc9e-4294-b710-eb00222a112b}">
+                        <labels>
+                          <label description="Develop Proposal" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_opportunity_er_opportunitysalesprocess:developproposal" classid="{67fac785-cd58-4f9f-abb3-4b7ddc6ed5ed}" datafieldname="developproposal" disabled="false" relationship="bpf_opportunity_er_opportunitysalesprocess" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{81df5bb6-cbf0-4109-841c-51d9c4433ff9}" showlabel="true" visible="true" labelid="{f2b14f4a-a38b-4e68-95b6-5fb41a5ea8e0}">
+                        <labels>
+                          <label description="Complete Internal Review" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_opportunity_er_opportunitysalesprocess:completeinternalreview" classid="{67fac785-cd58-4f9f-abb3-4b7ddc6ed5ed}" datafieldname="completeinternalreview" disabled="false" relationship="bpf_opportunity_er_opportunitysalesprocess" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{3c2b16b9-af12-47e3-bdc4-41860e0375bf}" showlabel="true" visible="true" labelid="{aa59dbba-f817-4fbd-8e4f-a98da0056d45}">
+                        <labels>
+                          <label description="Present Proposal" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_opportunity_er_opportunitysalesprocess:presentproposal" classid="{67fac785-cd58-4f9f-abb3-4b7ddc6ed5ed}" datafieldname="presentproposal" disabled="false" relationship="bpf_opportunity_er_opportunitysalesprocess" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{20604b13-9ebc-48f3-8394-381b8be4b50c}" showlabel="true" visible="true" labelid="{55f99e20-13ee-417b-a83c-67b65cd27f4a}">
+                        <labels>
+                          <label description="Vantage65 Profile" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_opportunity_er_opportunitysalesprocess:er_vantage65profile" classid="{67fac785-cd58-4f9f-abb3-4b7ddc6ed5ed}" datafieldname="er_vantage65profile" disabled="false" relationship="bpf_opportunity_er_opportunitysalesprocess" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{22ba5195-8355-464f-ade9-d5506d94c610}" showlabel="true" visible="true" labelid="{ce5696c1-687b-4819-8345-5f45108e2dc2}">
+                        <labels>
+                          <label description="Last Proposal Sent On" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_opportunity_er_opportunitysalesprocess:er_quotesenton" classid="{5b773807-9fb2-42db-97c3-7a91eff8adff}" datafieldname="er_quotesenton" uniqueid="{aba6cc2a-ac34-12aa-b878-b24e436aade3}" disabled="true" relationship="bpf_opportunity_er_opportunitysalesprocess" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{f6d49ea9-802f-466b-87fb-354eb4ece352}" showlabel="true" visible="true" labelid="{35515e01-d2d9-4157-aea8-7395ea1cf844}">
+                        <labels>
+                          <label description="How Quotes Sent" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_opportunity_er_opportunitysalesprocess:er_howquotessent" classid="{3ef39988-22bb-4f0b-bbbe-64b5a3748aee}" datafieldname="er_howquotessent" disabled="false" relationship="bpf_opportunity_er_opportunitysalesprocess" isrequired="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab verticallayout="true" id="{fcfa4d30-1cc9-4620-b4a7-ec179ea87b93}" name="StageStep51" locklevel="0" expanded="true" visible="false" labelid="{fb9bc398-3243-4901-bb36-93612e3059b1}">
+          <labels>
+            <label description="Deciding" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showbar="false" columns="1" id="{0c2e5cf2-5676-49e6-c6cb-afca831762d7}" name="StageStep51_section1" labelid="{dba4f3b3-750c-4df8-a37d-0279be321342}">
+                  <labels>
+                    <label description="Deciding" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{9ec6475d-64c1-4d13-b2c7-81127a9cee14}" showlabel="true" visible="true" labelid="{099ebe85-2d0c-43bb-beb9-fd9e30e342bb}">
+                        <labels>
+                          <label description="Current Situation" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_opportunity_er_opportunitysalesprocess:currentsituation" classid="{e0dece4b-6fc8-4a8f-a065-082708572369}" datafieldname="currentsituation" disabled="false" relationship="bpf_opportunity_er_opportunitysalesprocess" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{b6b24767-c8d5-4f83-92fd-f9f9f066b8a2}" showlabel="true" visible="true" labelid="{5af8ed60-8f81-474d-a270-f974e3080c4c}">
+                        <labels>
+                          <label description="Follow Up Date" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_opportunity_er_opportunitysalesprocess:er_followupdate" classid="{5b773807-9fb2-42db-97c3-7a91eff8adff}" datafieldname="er_followupdate" disabled="false" relationship="bpf_opportunity_er_opportunitysalesprocess" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{a5b48337-de7e-4f21-931f-b42107231e60}" showlabel="true" visible="true" labelid="{08ff0479-4688-4944-b7a4-4ed12fcda31c}">
+                        <labels>
+                          <label description="All Benefits Added" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_opportunity_er_opportunitysalesprocess:er_allbenefitsadded" classid="{67fac785-cd58-4f9f-abb3-4b7ddc6ed5ed}" datafieldname="er_allbenefitsadded" disabled="false" relationship="bpf_opportunity_er_opportunitysalesprocess" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{7994b7ce-b7ab-4806-b438-a3ac94ceb1fa}" showlabel="true" visible="true" labelid="{3ecf1620-4a00-4d04-9ad3-5d0983fe0f8c}">
+                        <labels>
+                          <label description="Summary" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_opportunity_er_opportunitysalesprocess:er_summary" classid="{4273edbd-ac1d-40d3-9fb2-095c621b552d}" datafieldname="er_summary" disabled="false" relationship="bpf_opportunity_er_opportunitysalesprocess" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{70703e5c-d910-423e-8215-2cfefa7dcfd0}" showlabel="true" visible="true" labelid="{b8954f3a-115b-48ef-9841-acd196d6b4cf}">
+                        <labels>
+                          <label description="Client Accepted " languagecode="1033" />
+                        </labels>
+                        <control id="bpf_opportunity_er_opportunitysalesprocess:er_clientacceptedcode" classid="{67fac785-cd58-4f9f-abb3-4b7ddc6ed5ed}" datafieldname="er_clientacceptedcode" disabled="false" relationship="bpf_opportunity_er_opportunitysalesprocess" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{49f9cea4-95b4-42eb-a11a-a1f3d6ca1dfb}" showlabel="true" visible="true" labelid="{c5a4be03-f9af-4df4-9a9c-c1f1d18590e2}">
+                        <labels>
+                          <label description="Information Verified" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_opportunity_er_opportunitysalesprocess:er_informationverified" classid="{3ef39988-22bb-4f0b-bbbe-64b5a3748aee}" datafieldname="er_informationverified" disabled="false" relationship="bpf_opportunity_er_opportunitysalesprocess" isrequired="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab verticallayout="true" id="{5af45914-7427-4fdd-9779-8d2396e3387a}" name="StageStep65" locklevel="0" expanded="true" visible="false" labelid="{1f8219d0-9a88-4eeb-8a1d-3ab1c27f47c8}">
+          <labels>
+            <label description="Installing" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showbar="false" columns="1" id="{8013b826-16c5-7f05-8162-c31ecb87f5c2}" name="StageStep65_section1" labelid="{6a7764cb-4b7c-4cb9-b442-d2cfa95ea9f0}">
+                  <labels>
+                    <label description="Installing" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{1bab9564-3cea-4269-801c-5b13f115b6ee}" showlabel="true" visible="true" labelid="{84d049aa-29cc-472d-a0c2-fb3ed2c2f505}">
+                        <labels>
+                          <label description="Current Situation" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_opportunity_er_opportunitysalesprocess:currentsituation" classid="{e0dece4b-6fc8-4a8f-a065-082708572369}" datafieldname="currentsituation" disabled="false" relationship="bpf_opportunity_er_opportunitysalesprocess" isrequired="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab verticallayout="true" id="{7bcd18a1-0212-4bd4-af9d-c2d4a89cc423}" name="StageStep69" locklevel="0" expanded="true" visible="false" labelid="{907c4e00-47bc-4248-95b2-808218bc5248}">
+          <labels>
+            <label description="Closed" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showbar="false" columns="1" id="{880d26cb-733e-922a-b835-a46e2c065faa}" name="StageStep69_section1" labelid="{ab657d34-e330-493e-8b16-9ed564208a8a}">
+                  <labels>
+                    <label description="Closed" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{f5839410-828c-4b0c-8162-5c1947748ef9}" showlabel="true" visible="true" labelid="{6737b3a7-8a43-4be9-ba4c-05a7e0bfef8f}">
+                        <labels>
+                          <label description="Current Situation" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_opportunity_er_opportunitysalesprocess:currentsituation" classid="{e0dece4b-6fc8-4a8f-a065-082708572369}" datafieldname="currentsituation" disabled="false" relationship="bpf_opportunity_er_opportunitysalesprocess" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{37a3d1bb-f019-4191-ae6a-5e91d51b9e60}" showlabel="true" visible="true" labelid="{fc71a813-b23e-4b2d-94b3-2ef9c34eb012}">
+                        <labels>
+                          <label description="Close As" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_opportunity_er_opportunitysalesprocess:er_closeas" classid="{3ef39988-22bb-4f0b-bbbe-64b5a3748aee}" datafieldname="er_closeas" disabled="false" relationship="bpf_opportunity_er_opportunitysalesprocess" isrequired="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Information" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

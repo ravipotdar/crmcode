@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{57b15166-7c25-43ec-b4f6-4679c1cc29ad}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="er_name" select="1" icon="1" preview="1">
+        <row name="result" id="er_carriercodesid">
+          <cell name="er_name" width="90" />
+          <cell name="er_carrierid" width="200" />
+          <cell name="er_codetypecode" width="130" />
+          <cell name="er_code" width="125" />
+          <cell name="er_description" width="190" disableSorting="1" />
+          <cell name="er_appointmentmethodcode" width="200" />
+          <cell name="er_statescode" width="150" disableSorting="1" />
+          <cell name="createdon" width="150" />
+          <cell name="statecode" width="125" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="er_carriercodes">
+          <attribute name="er_name" />
+          <order attribute="er_name" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="1" />
+          </filter>
+          <attribute name="er_description" />
+          <attribute name="er_codetypecode" />
+          <attribute name="er_code" />
+          <attribute name="er_carrierid" />
+          <attribute name="er_appointmentmethodcode" />
+          <attribute name="er_statescode" />
+          <attribute name="er_carriercodesid" />
+          <attribute name="createdon" />
+          <attribute name="statecode" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.20251209.117412</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Inactive Carrier Codes" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

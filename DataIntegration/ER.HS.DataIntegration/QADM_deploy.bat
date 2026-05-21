@@ -1,0 +1,1 @@
+Deploy_SQL.bat "DC213286SSQ100,11427"  "ERC_CrmIntegration_Stage_QADM"

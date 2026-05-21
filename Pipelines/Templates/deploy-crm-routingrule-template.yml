@@ -1,0 +1,168 @@
+parameters:
+  # Environment and Operation
+  - name: PowerPlatformSPN
+    displayName: PowerPlatformSPN
+    type: string
+
+  - name: Operation
+    displayName: Operation
+    type: string
+    values: ['PRE', 'POST']
+
+steps:
+  - download: current
+    artifact: RoutingRuleArtifact
+
+  # Install Power Platform tools
+  - task: microsoft-IsvExpTools.PowerPlatform-BuildTools.tool-installer.PowerPlatformToolInstaller@2
+    displayName: 'Power Platform Tool Installer'
+
+  # Set Target PowerPlatform connection variables
+  - task: PowerPlatformSetConnectionVariables@2
+    name: TargetPowerPlatformAuth_${{ parameters.Operation }}
+    inputs:
+      authenticationType: 'PowerPlatformSPN'
+      PowerPlatformSPN: ${{ parameters.PowerPlatformSPN }}
+
+  # Access Routing Rules
+  - task: PowerShell@2
+    displayName: 'Process Routing Rules : ${{ parameters.Operation }}'
+    env:
+      targetServicePrincipalId: $(TargetPowerPlatformAuth_${{ parameters.Operation }}.BuildTools.ApplicationId)
+      targetServicePrincipalKey: $(TargetPowerPlatformAuth_${{ parameters.Operation }}.BuildTools.ClientSecret)
+      targetTenantId: $(TargetPowerPlatformAuth_${{ parameters.Operation }}.BuildTools.TenantId)
+      targetResourceUrl: $(TargetPowerPlatformAuth_${{ parameters.Operation }}.BuildTools.DataverseConnectionString)
+      operation: ${{ parameters.Operation }}
+    inputs:
+      targetType: 'inline'
+      script: |
+        $targetClientId = $env:targetServicePrincipalId
+        $targetClientSecret = $env:targetServicePrincipalKey
+        $targetTenantId = $env:targetTenantId
+       
+        # Extract URLs from connection strings
+        function ExtractUrl {
+            param ($connectionString)
+            $parts = $connectionString -split ";"
+            foreach ($part in $parts) {
+                if ($part -match "^url=(.+)$") {
+                    return $matches[1]
+                }
+            }
+            return $null
+        }
+
+        $targetResourceUrl = ExtractUrl $env:targetResourceUrl
+       
+        if ([string]::IsNullOrWhiteSpace($targetResourceUrl)) {
+          Write-Error "Error: Target Resource URL is not set."
+          exit 1
+        }
+        
+        # Obtain Access Tokens
+        function GetAccessToken {
+            param ($clientId, $clientSecret, $tenantId, $resourceUrl)
+            $tokenUrl = "https://login.microsoftonline.com/$tenantId/oauth2/v2.0/token"
+            $body = @{
+              client_id = $clientId
+              client_secret = $clientSecret
+              grant_type = "client_credentials"
+              scope = "$resourceUrl/.default"
+            } 
+
+            try 
+            {
+                $response = Invoke-RestMethod -Method Post -Uri $tokenUrl -Body $body  
+                return $response.access_token
+            } catch {
+                Write-Error "Failed to obtain access token: $_"
+                exit 1
+            }
+        }
+
+        $targetAccessToken = GetAccessToken $targetClientId $targetClientSecret $targetTenantId $targetResourceUrl
+       
+        if ([string]::IsNullOrWhiteSpace($targetAccessToken)) {
+          Write-Error "Error: Access Token is missing."
+          exit 1
+        }
+
+        $headers = @{
+          "Authorization" = "Bearer $targetAccessToken"
+          "Content-Type"  = "application/json"
+          "OData-MaxVersion" = "4.0"
+          "OData-Version"    = "4.0"
+        }
+
+        # Fetch and Update Routing Rules
+        $targetApiUrl = "${targetResourceUrl}/api/data/v9.2"
+        
+        $rules = (Invoke-RestMethod -Uri "$targetApiUrl/routingrules" -Headers $headers -Method Get).value
+        foreach ($rule in $rules) {
+            Write-Host " operation: $env:operation"
+            Write-Host " statecode: $($rule.statecode)"
+            if ($rule.statecode -eq 1 -and $env:operation -eq 'PRE') 
+            { 
+                $ruleBody = @{ statecode = 0; statuscode = 1 } | ConvertTo-Json
+                Invoke-RestMethod -Uri "$targetApiUrl/routingrules($($rule.routingruleid))" -Headers $headers -Method Patch -Body $ruleBody -ContentType 'application/json'
+                Write-Host "Routing rule deactivated successfully"
+            } 
+            elseif ($rule.statecode -eq 0 -and $env:operation -eq 'POST')  
+            {
+               $filePath = "$(Pipeline.Workspace)/RoutingRuleArtifact/sourceRoutingResults.json"
+                
+                # Check if it's there, if not, find it anywhere in that folder
+                if (-not (Test-Path $filePath)) {
+                    Write-Host "Direct path not found, searching folder..."
+                    $file = Get-ChildItem -Path "$(Pipeline.Workspace)/RoutingRuleArtifact" -Filter "sourceRoutingResults.json" -Recurse | Select-Object -First 1
+                    if ($null -eq $file) { 
+                        Write-Error "File still not found!"; exit 1 
+                    }
+                    $filePath = $file.FullName
+                }
+
+                $data = Get-Content -Path $filePath -Raw | ConvertFrom-Json
+                $sourceItems = $data.Items 
+
+                # 2. Check if null to avoid errors
+                if ($null -eq $sourceItems) { 
+                    Write-Error "No rules found in environment variable."; exit 1 
+                }
+              
+                $targetItemsUrl = "$targetApiUrl/routingruleitems?`$select=_routedqueueid_value,_routingruleid_value,routingruleitemid&`$filter=_routingruleid_value eq $($rule.routingruleid)"
+                $targetItems = (Invoke-RestMethod -Uri $targetItemsUrl -Headers $headers -Method Get).value
+                
+                foreach ($item in $targetItems) {
+                   
+                    foreach ($sourceItem in $sourceItems) {
+                        # Ensure the routingruleitemid match exactly with source and target
+                        if ($item.routingruleitemid -eq $sourceItem.routingruleitemid) {
+                            
+                            $targetQueueId = $sourceItem._routedqueueid_value
+                
+                            if (-not [string]::IsNullOrWhiteSpace($targetQueueId)) {
+                               
+                                $itemUpdate = @{ 
+                                    "routedqueueid@odata.bind" = "/queues($targetQueueId)" 
+                                } | ConvertTo-Json
+                
+                                Write-Host "Updating Item $($item.routingruleitemid) with Queue: $targetQueueId"
+                                
+                                Invoke-RestMethod -Uri "$targetApiUrl/routingruleitems($($item.routingruleitemid))" `
+                                                  -Headers $headers `
+                                                  -Method Patch `
+                                                  -Body $itemUpdate `
+                                                  -ContentType 'application/json'
+                            }
+                        }
+                    }
+                }
+
+                $ruleBody = @{ statecode = 1; statuscode = 2 } | ConvertTo-Json
+                Invoke-RestMethod -Uri "$targetApiUrl/routingrules($($rule.routingruleid))" -Headers $headers -Method Patch -Body $ruleBody -ContentType 'application/json'
+                Write-Host "Routing rule activated successfully"
+
+            }
+        }
+
+        Write-Host "Process completed successfully."

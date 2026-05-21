@@ -1,0 +1,162 @@
+{
+  "entityName": "er_opportunitycurrentcarrier",
+  "hasUnpublishedChanges": false,
+  "lastPublished": "2026-01-16T10:01:18.09936Z",
+  "rules": [
+    {
+      "actions": [
+        {
+          "type": "FilterLookup",
+          "attribute": "er_currentcarrierid",
+          "comment": null,
+          "enabled": true,
+          "id": "50ac6e77-09f7-2145-49bd-7c277f805ed0",
+          "invertRule": false,
+          "orConditions": [
+            {
+              "attribute": "er_divisioncode",
+              "operator": 12,
+              "value": {
+                "type": "ConstantMultiOption",
+                "optionSetAttribute": "er_divisioncode",
+                "optionSetEntity": "account",
+                "value": [
+                  51
+                ]
+              }
+            }
+          ],
+          "verifyOnLoad": false
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "In",
+        "left": {
+          "type": "RelatedValue",
+          "attributeName": "er_branchcode",
+          "lookupFields": [
+            "er_opportunityid"
+          ]
+        },
+        "notIn": false,
+        "rightValues": [
+          {
+            "type": "ConstantOption",
+            "optionSetAttribute": "er_branchcode",
+            "optionSetEntity": "opportunity",
+            "value": 51
+          }
+        ]
+      },
+      "enabled": false,
+      "id": "94ca14ef-b23a-6f42-34a8-95fb74495e8b",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "d03fb8f5-466d-4c99-a048-36729be0a181"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Opportunity Current Carrier | When Division is ER | Filter Current Carrier ",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "80b54485-d7b6-ef11-b8e9-6045bd08d329",
+          "LogicalName": "systemuser",
+          "Name": "Pavani Kandanuru"
+        },
+        "createdOn": "2025-09-30T12:19:50.611Z",
+        "modifiedBy": {
+          "Id": "377da79d-7a11-f011-9988-6045bd08b91f",
+          "LogicalName": "systemuser",
+          "Name": "Chirag Fanse"
+        },
+        "modifiedOn": "2026-01-16T10:00:50.6474799Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "FilterLookup",
+          "attribute": "er_currentcarrierid",
+          "comment": null,
+          "enabled": true,
+          "id": "45b948fa-7d53-224a-e297-2d2e459fcdee",
+          "invertRule": false,
+          "orConditions": [
+            {
+              "attribute": "er_divisioncode",
+              "operator": 12,
+              "value": {
+                "type": "ConstantMultiOption",
+                "optionSetAttribute": "er_divisioncode",
+                "optionSetEntity": "account",
+                "value": [
+                  52
+                ]
+              }
+            }
+          ],
+          "verifyOnLoad": false
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "In",
+        "left": {
+          "type": "RelatedValue",
+          "attributeName": "er_branchcode",
+          "lookupFields": [
+            "er_opportunityid"
+          ]
+        },
+        "notIn": false,
+        "rightValues": [
+          {
+            "type": "ConstantOption",
+            "optionSetAttribute": "er_branchcode",
+            "optionSetEntity": "opportunity",
+            "value": 52
+          }
+        ]
+      },
+      "enabled": false,
+      "id": "cc20397e-6fd5-8848-8786-43bf87ae3ba5",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "d03fb8f5-466d-4c99-a048-36729be0a181"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Opportunity Current Carrier | When Division is MBA | Filter Current Carrier",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "80b54485-d7b6-ef11-b8e9-6045bd08d329",
+          "LogicalName": "systemuser",
+          "Name": "Pavani Kandanuru"
+        },
+        "createdOn": "2025-09-30T12:21:28.059Z",
+        "modifiedBy": {
+          "Id": "377da79d-7a11-f011-9988-6045bd08b91f",
+          "LogicalName": "systemuser",
+          "Name": "Chirag Fanse"
+        },
+        "modifiedOn": "2026-01-16T10:01:04.8876365Z"
+      }
+    }
+  ],
+  "rulesEnabledFormIds": [
+    "d03fb8f5-466d-4c99-a048-36729be0a181"
+  ],
+  "serializationFormat": 0,
+  "showClearBooleansToNull": false,
+  "variables": [],
+  "versionNumber": 6
+}

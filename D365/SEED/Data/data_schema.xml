@@ -1,0 +1,244 @@
+<entities >
+  <entity name="businessunit" displayname="Business Unit" etc="10" primaryidfield="businessunitid" primarynamefield="name" disableplugins="false" skipupdate="false">
+    <fields>
+      <field updateCompare="true" displayname="Business Unit" name="businessunitid" type="guid" primaryKey="true" />
+      <field displayname="Name" name="name" type="string" />
+      <field displayname="Parent Business" name="parentbusinessunitid" type="entityreference" lookupType="businessunit" />
+    </fields>
+    <filter>    &lt;filter&gt;
+      &lt;condition attribute="parentbusinessunitid" operator="not-null" /&gt;
+      &lt;condition attribute="isdisabled" operator="eq" value="0" /&gt;
+    &lt;/filter&gt;</filter>
+  </entity>
+
+  <entity name="team" displayname="Team" etc="9" primaryidfield="teamid" primarynamefield="name" disableplugins="false" skipupdate="false">
+    <fields>
+      <field updateCompare="true" displayname="Team" name="teamid" type="guid" primaryKey="true" />
+      <field displayname="Team Name" name="name" type="string" />
+      <field displayname="Description" name="description" type="string" />
+      <field displayname="Team Type" name="teamtype" type="optionsetvalue" />
+      <field displayname="Business Unit" name="businessunitid" type="entityreference" lookupType="businessunit" />
+    </fields>
+    <filter>    &lt;filter&gt;
+      &lt;condition attribute="teamid" operator="in"&gt;
+        &lt;value&gt;316c7ecb-07ec-f011-8544-000d3a311731&lt;/value&gt;
+        &lt;value&gt;3c9aa632-07ec-f011-8544-0022480c2e81&lt;/value&gt;
+      &lt;/condition&gt;
+    &lt;/filter&gt;</filter>
+  </entity>
+
+  <entity name="subject" displayname="Subject" etc="129" primaryidfield="subjectid" primarynamefield="title" disableplugins="false" skipupdate="false">
+    <fields>
+      <field updateCompare="true" displayname="Subject" name="subjectid" type="guid" primaryKey="true" />
+      <field displayname="Parent Subject" name="parentsubject" type="entityreference" lookupType="subject" />
+      <field displayname="Title" name="title" type="string" />
+      <field displayname="Description" name="description" type="string" />
+      <field displayname="Feature Mask" name="featuremask" type="number" />
+    </fields>
+  </entity>
+  
+  <entity name="queue" displayname="Queue" etc="2020" primaryidfield="queueid" primarynamefield="name" disableplugins="false" skipupdate="false">
+    <fields>
+      <field updateCompare="true" displayname="Queue" name="queueid" type="guid" primaryKey="true" />
+      <field displayname="Status" name="statecode" type="state" />
+      <field displayname="Status Reason" name="statuscode" type="status" />
+      <field displayname="Type" name="queueviewtype" type="optionsetvalue" />
+      <field displayname="Unique Name" name="msdyn_uniquename" type="string" customfield="true" />
+      <field displayname="Queue type" name="msdyn_queuetype" type="optionsetvalue" customfield="true" />
+      <field displayname="Name" name="name" type="string" />
+      <field displayname="Description" name="description" type="string" />
+      <field displayname="Office" name="er_officeid" type="entityreference" lookupType="er_office" customfield="true" />
+      <field displayname="Default Subject" name="er_defaultsubjectid" type="entityreference" lookupType="subject" customfield="true" />
+      <field displayname="Region" name="er_regionid" type="entityreference" lookupType="territory" customfield="true" />
+      <field displayname="State" name="er_stateid" type="entityreference" lookupType="hsl_state" customfield="true" />
+      <field displayname="Incoming Email" name="emailaddress" type="string" />
+    </fields>
+    <filter>
+        &lt;filter type=&quot;or&quot;&gt;
+      &lt;condition attribute=&quot;name&quot; operator=&quot;like&quot; value=&quot;%Incoming Email%&quot; /&gt;
+      &lt;filter type=&quot;and&quot;&gt;
+        &lt;condition attribute=&quot;name&quot; operator=&quot;not-like&quot; value=&quot;%Incoming Email%&quot; /&gt;
+        &lt;condition attribute=&quot;name&quot; operator=&quot;not-like&quot; value=&quot;&amp;lt;%&quot; /&gt;
+        &lt;condition attribute=&quot;name&quot; operator=&quot;not-like&quot; value=&quot;Default%&quot; /&gt;
+      &lt;/filter&gt;
+    &lt;/filter&gt;
+    </filter>
+  </entity>
+
+  <entity name="hsl_state" displayname="State" etc="11152" primaryidfield="hsl_stateid" primarynamefield="hsl_name" disableplugins="true" skipupdate="false">
+    <fields>
+      <field updateCompare="true" displayname="State" name="hsl_stateid" type="guid" primaryKey="true" />
+      <field displayname="Territory" name="er_territory" type="entityreference" lookupType="territory" customfield="true" />
+      <field displayname="Status" name="statecode" type="state" />
+      <field displayname="Status Reason" name="statuscode" type="status" />
+      <field displayname="Abbreviation" name="hsl_abbreviation" type="string" customfield="true" />
+      <field displayname="Name" name="hsl_name" type="string" customfield="true" />
+      <field displayname="Primary Name" name="hsl_primaryname" type="string" customfield="true" />
+    </fields>
+  </entity>
+  <entity name="territory" displayname="Territory" etc="2013" primaryidfield="territoryid" primarynamefield="name" disableplugins="true">
+    <fields>
+      <field displayname="Parent" name="parentterritoryid" type="entityreference" lookupType="territory" />
+      <field updateCompare="true" displayname="Territory" name="territoryid" type="guid" primaryKey="true" />
+      <field displayname="Territory Name" name="name" type="string" />
+      <field displayname="Description" name="description" type="string" />
+    </fields>
+  </entity>
+  <entity name="er_office" displayname="Office" etc="11721" primaryidfield="er_officeid" primarynamefield="er_name" disableplugins="true" skipupdate="false">
+    <fields>
+      <field displayname="Comet Location ID" name="er_cometlocationid" type="string" customfield="true" />
+      <field displayname="Division(s)" name="er_divisioncode" type="optionsetvaluecollection" customfield="true" />
+      <field displayname="External Id" name="er_externalid" type="string" customfield="true" />
+      <field displayname="Name" name="er_name" type="string" customfield="true" />
+      <field updateCompare="true" displayname="Office" name="er_officeid" type="guid" primaryKey="true" />
+      <field displayname="State" name="er_state" type="entityreference" lookupType="hsl_state" customfield="true" />
+      <field displayname="Status" name="statecode" type="state" />
+      <field displayname="Status Reason" name="statuscode" type="status" />
+      <field displayname="Territory" name="er_territory" type="entityreference" lookupType="territory" customfield="true" />
+    </fields>
+  </entity>
+
+  <entity name="hsl_tasklist" displayname="Task List Template" etc="11150" primaryidfield="hsl_tasklistid" primarynamefield="hsl_name" disableplugins="true" skipupdate="false">
+    <fields>
+      <field displayname="Task List Name" name="hsl_name" type="string" customfield="true" />
+      <field updateCompare="true" displayname="Task List" name="hsl_tasklistid" type="guid" primaryKey="true" />
+      <field displayname="Status" name="statecode" type="state" />
+      <field displayname="Status Reason" name="statuscode" type="status" />
+    </fields>
+  </entity>
+  <entity name="hsl_tasklistcategory" displayname="Task List Category" etc="11161" primaryidfield="hsl_tasklistcategoryid" primarynamefield="hsl_name" disableplugins="true" skipupdate="false">
+    <fields>
+      <field updateCompare="true"   displayname="Task List Category" name="hsl_tasklistcategoryid" type="guid" primaryKey="true" />
+      <field displayname="Name" name="hsl_name" type="string" customfield="true" />
+      <field displayname="Status" name="statecode" type="state" />
+      <field displayname="Status Reason" name="statuscode" type="status" />
+    </fields>
+  </entity>
+  <entity name="hsl_tasklistitem"   displayname="Task List Item" etc="11171" primaryidfield="hsl_tasklistitemid" primarynamefield="hsl_name" disableplugins="false" skipupdate="false">
+    <fields>
+      <field displayname="Task Type" name="hsl_tasktypeid" type="entityreference" lookupType="hsl_tasklisttype" customfield="true" />
+      <field displayname="Task List Template" name="hsl_tasklist" type="entityreference" lookupType="hsl_tasklist" customfield="true" />
+      <field updateCompare="true"   displayname="Task List Item" name="hsl_tasklistitemid" type="guid" primaryKey="true" />
+      <field displayname="Template Category" name="hsl_tasklisttemplatecategoryid" type="entityreference" lookupType="hsl_tasklisttemplatecategory" customfield="true" />
+      <field displayname="Status" name="statecode" type="state" />
+      <field displayname="Status Reason" name="statuscode" type="status" />
+      <field displayname="Priority" name="hsl_prioritycode" type="optionsetvalue" customfield="true" />
+      <field displayname="Sequence" name="hsl_sequence" type="number" customfield="true" />
+      <field displayname="Category Sequence" name="hsl_catsequence" type="number" customfield="true" />
+      <field displayname="Description" name="hsl_description" type="string" customfield="true" />
+      <field displayname="Duration Days" name="hsl_durationdays" type="number" customfield="true" />
+      <field displayname="Name" name="hsl_name" type="string" customfield="true" />
+      <field displayname="Start Date Offset" name="hsl_startdateoffset" type="number" customfield="true" />
+      <field displayname="Time of Day" name="hsl_timeofdaycode" type="optionsetvalue" customfield="true" />
+    </fields>
+  </entity>
+  <entity name="hsl_tasklisttype"   displayname="Task List Type" etc="11174" primaryidfield="hsl_tasklisttypeid" primarynamefield="hsl_name" disableplugins="false" skipupdate="false">
+    <fields>
+      <field displayname="Name" name="hsl_name" type="string" customfield="true" />
+      <field displayname="Status" name="statecode" type="state" />
+      <field displayname="Status Reason" name="statuscode" type="status" />
+      <field updateCompare="true"   displayname="Task List Type" name="hsl_tasklisttypeid" type="guid" primaryKey="true" />
+    </fields>
+  </entity>
+  <entity name="hsl_tasklisttemplatecategory"  displayname="Task List Template Category" etc="11173" primaryidfield="hsl_tasklisttemplatecategoryid" primarynamefield="hsl_name" disableplugins="false" skipupdate="false">
+    <fields>
+      <field displayname="Name" name="hsl_name" type="string" customfield="true" />
+      <field displayname="Status" name="statecode" type="state" />
+      <field displayname="Status Reason" name="statuscode" type="status" />
+      <field displayname="Task List Category" name="hsl_tasklistcategoryid" type="entityreference" lookupType="hsl_tasklistcategory" customfield="true" />
+      <field displayname="Task List Template" name="hsl_tasklisttemplateid" type="entityreference" lookupType="hsl_tasklist" customfield="true" />
+      <field updateCompare="true"   displayname="Task List Template Category" name="hsl_tasklisttemplatecategoryid" type="guid" primaryKey="true" />
+    </fields>
+  </entity>
+  <entity name="hsl_tasklistitemrelationship"  displayname="Task List Item Relationship" etc="11172" primaryidfield="hsl_tasklistitemrelationshipid" primarynamefield="hsl_name" disableplugins="false" skipupdate="false">
+    <fields>
+      <field displayname="Relationship Type" name="hsl_relationshiptypecode" type="optionsetvalue" customfield="true" />
+      <field displayname="Right" name="hsl_righttasklistitemid" type="entityreference" lookupType="hsl_tasklistitem" customfield="true" />
+      <field displayname="Status" name="statecode" type="state" />
+      <field displayname="Status Reason" name="statuscode" type="status" />
+      <field updateCompare="true"   displayname="Task List Item Relationship" name="hsl_tasklistitemrelationshipid" type="guid" primaryKey="true" />
+      <field displayname="Task List Template" name="hsl_tasklisttemplateid" type="entityreference" lookupType="hsl_tasklist" customfield="true" />
+      <field displayname="Left" name="hsl_lefttasklistitemid" type="entityreference" lookupType="hsl_tasklistitem" customfield="true" />
+      <field displayname="Name" name="hsl_name" type="string" customfield="true" />
+    </fields>
+  </entity>
+  <entity name="hsl_taskrelationship"  displayname="Task Relationship" etc="11175" primaryidfield="hsl_taskrelationshipid" primarynamefield="hsl_name" disableplugins="false" skipupdate="false">
+    <fields>
+      <field updateCompare="true"   displayname="Task Relationship" name="hsl_taskrelationshipid" type="guid" primaryKey="true" />
+      <field displayname="Left" name="hsl_lefttaskid" type="entityreference" lookupType="task" customfield="true" />
+      <field displayname="Right" name="hsl_righttaskid" type="entityreference" lookupType="task" customfield="true" />
+      <field displayname="Relationship Type" name="hsl_relationshiptypecode" type="optionsetvalue" customfield="true" />
+      <field displayname="Name" name="hsl_name" type="string" customfield="true" />
+      <field displayname="Status" name="statecode" type="state" />
+      <field displayname="Status Reason" name="statuscode" type="status" />
+    </fields>
+  </entity>
+<entity name="hsl_naics" displayname="NAICS" etc="11182" primaryidfield="hsl_naicsid" primarynamefield="hsl_name" disableplugins="true" skipupdate="false">
+	<fields>
+		<field updateCompare="true" displayname="NAICS" name="hsl_naicsid" type="guid" primaryKey="true" />
+		<field displayname="NAICS Code" name="hsl_naicscode" type="string" customfield="true" />
+		<field displayname="Name" name="hsl_name" type="string" customfield="true" />
+		<field displayname="Status" name="statecode" type="state" />
+		<field displayname="Status Reason" name="statuscode" type="status" />
+	</fields>
+</entity>
+  <entity name="contact" displayname="Contact" etc="2" primaryidfield="contactid" primarynamefield="fullname" disableplugins="true" skipupdate="false">
+    <fields>
+      <field updateCompare="true" displayname="Contact" name="contactid" type="guid" primaryKey="true" />
+      <field displayname="First Name" name="firstname" type="string" />
+      <field displayname="Last Name" name="lastname" type="string" />
+      <field displayname="Status" name="statecode" type="state" />
+      <field displayname="Status Reason" name="statuscode" type="status" />
+    </fields>
+    <!--#200397 Used the contact “Unknown Agent” (ID: 6376d36c-cfa9-f011-bbd2-000d3a5a058f) on the Opportunity to filter Agents (Contacts) and set the default Agent on the Opportunity based on the Agency -->
+    <filter>
+      &lt;filter&gt;
+      &lt;condition attribute="contactid" operator="eq" value="6376d36c-cfa9-f011-bbd2-000d3a5a058f" /&gt;
+      &lt;/filter&gt;
+    </filter>
+  </entity>
+  <entity name="hsl_lineofbusiness" displayname="Line of Business" etc="11162" primaryidfield="hsl_lineofbusinessid" primarynamefield="hsl_name" disableplugins="true" skipupdate="false">
+    <fields>
+      <field displayname="Ins Type (Comet)" name="er_instype" type="string" customfield="true" />
+      <field updateCompare="true" displayname="Line of Business" name="hsl_lineofbusinessid" type="guid" primaryKey="true" />
+      <field displayname="Is Disability LOB" name="er_isdisabilitylob" type="bool" customfield="true" />
+      <field displayname="Insurance Type Grouping" name="er_insurancetypegrouping" type="optionsetvalue" customfield="true" />
+      <field displayname="Line(s) of Coverage" name="er_linesofcoveragecode" type="optionsetvaluecollection" customfield="true" />
+      <field displayname="Insured Type" name="er_insuredtype" type="optionsetvalue" customfield="true" />
+      <field displayname="Name" name="hsl_name" type="string" customfield="true" />
+      <field displayname="Status" name="statecode" type="state" />
+      <field displayname="Status Reason" name="statuscode" type="status" />
+    </fields>
+  </entity>
+  <entity name="er_paymentfrequency" displayname="Payment Frequency" etc="11828" primaryidfield="er_paymentfrequencyid" primarynamefield="er_name" disableplugins="true" skipupdate="false">
+    <fields>
+      <field updateCompare="true" displayname="Payment Frequency" name="er_paymentfrequencyid" type="guid" primaryKey="true" />
+      <field displayname="Status Reason" name="statuscode" type="status" />
+      <field displayname="Status" name="statecode" type="state" />
+      <field displayname="ren_mode_id" name="er_ren_mode_id" type="string" customfield="true" />
+      <field displayname="Name" name="er_name" type="string" customfield="true" />
+      <field displayname="Frequency" name="er_frequency" type="number" customfield="true" />
+    </fields>
+  </entity>
+  <entity name="account" displayname="Account" etc="1" primaryidfield="accountid" primarynamefield="name" disableplugins="true" skipupdate="false">
+    <fields>
+      <field updateCompare="true" displayname="Account" name="accountid" type="guid" primaryKey="true" />
+      <field displayname="Account Name" name="name" type="string" />
+      <field displayname="Account Type" name="er_accounttypechoice" type="optionsetvalue" customfield="true" />
+      <field displayname="Commission Carrier" name="er_commissioncarrieryn" type="bool" customfield="true" />
+      <field displayname="Insurance Carrier" name="er_insurancecarrieryn" type="bool" customfield="true" />
+    </fields>
+    <!--#213992 When a case is created from an email and the account/contact can not be determined, the plugin will use the “NO ACCOUNT SELECTED" in the customerid field -->
+    <!--#220214 Vendors (aka Carrier that aren't Commission nor Insurance Carriers) that will be needed for data migration  -->
+    <filter>    &lt;filter type="or"&gt;
+      &lt;filter type="and"&gt;
+        &lt;condition attribute="accountid" operator="eq" value="e71cba4d-14a9-f011-bbd3-6045bded4dba" /&gt;
+      &lt;/filter&gt;
+      &lt;filter type="and"&gt;
+        &lt;condition attribute="er_commissioncarrieryn" operator="eq" value="0" /&gt;
+        &lt;condition attribute="er_insurancecarrieryn" operator="eq" value="0" /&gt;
+        &lt;condition attribute="er_accounttypechoice" operator="eq" value="7" /&gt;
+      &lt;/filter&gt;
+    &lt;/filter&gt;</filter>
+  </entity>
+</entities>

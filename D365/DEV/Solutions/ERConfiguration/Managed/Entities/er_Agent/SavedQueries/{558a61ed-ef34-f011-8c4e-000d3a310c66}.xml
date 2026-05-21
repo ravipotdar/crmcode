@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{558a61ed-ef34-f011-8c4e-000d3a310c66}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="er_name" select="1" icon="1" preview="1">
+        <row name="result" id="er_agentid">
+          <cell name="statecode" width="104" />
+          <cell name="er_cometid" width="154" />
+          <cell name="er_name" width="300" />
+          <cell name="er_branchname" width="134" />
+          <cell name="er_description" width="229" />
+          <cell name="er_specialcode" width="87" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical">
+        <entity name="er_agent">
+          <attribute name="er_agentid" />
+          <attribute name="er_description" />
+          <attribute name="er_cometid" />
+          <attribute name="statecode" />
+          <attribute name="er_name" />
+          <attribute name="er_specialcode" />
+          <order attribute="statecode" descending="false" />
+          <order attribute="er_name" descending="false" />
+          <attribute name="er_branchname" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.20250519.77235</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Agent View For Account Summary" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

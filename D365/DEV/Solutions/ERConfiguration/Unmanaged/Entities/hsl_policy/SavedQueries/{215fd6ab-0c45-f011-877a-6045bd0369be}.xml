@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{215fd6ab-0c45-f011-877a-6045bd0369be}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="hsl_name" select="1" icon="1" preview="1">
+        <row name="result" id="hsl_policyid">
+          <cell name="hsl_name" width="260" />
+          <cell name="hsl_policynumber" width="152" />
+          <cell name="er_agencyid" width="208" />
+          <cell name="er_brokerid" width="182" />
+          <cell name="hsl_groupid" width="300" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
+          <cell name="er_est_prem" width="181" />
+          <cell name="hsl_effectivedate" width="214" />
+          <cell name="er_renewaldate" width="150" />
+          <cell name="er_dayssincelastpaid" width="206" />
+          <cell name="ownerid" width="192" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical" distinct="false">
+        <entity name="hsl_policy">
+          <attribute name="hsl_name" />
+          <attribute name="ownerid" />
+          <attribute name="hsl_policynumber" />
+          <attribute name="hsl_effectivedate" />
+          <attribute name="hsl_groupid" />
+          <attribute name="er_renewaldate" />
+          <attribute name="er_est_prem" />
+          <attribute name="er_brokerid" />
+          <attribute name="hsl_policyid" />
+          <filter type="and">
+            <condition attribute="er_case_cov_id" operator="null" />
+            <condition attribute="er_addpolicyinncs" operator="eq" value="1" />
+          </filter>
+          <attribute name="er_dayssincelastpaid" />
+          <attribute name="er_agencyid" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.20250607.81214</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Policies Not Completed in NCS" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

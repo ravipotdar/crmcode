@@ -1,0 +1,55 @@
+# VERSION: 1.2.0
+
+# Trigger on Tag for automatic all envrionment deployment
+trigger:
+  tags:
+    include:
+    - 'crm-seed-*'
+  branches:
+    exclude:
+    - '*'
+
+# Disable pull request (PR) triggers
+pr: none
+
+parameters:
+
+  # Whether to perform data import or not
+  # ex: 
+  # ImportData: false
+  - name: ImportData
+    displayName: Import Data?
+    type: boolean
+    default: true
+
+  # The solution version to use intead of the version in the repo
+  # Must be in the major.minor.revision.build format or will be skipped
+  # ex: 
+  # SolutionVersionOverride: '1.0.0.0'
+  - name: SolutionVersionOverride
+    displayName: Solution Version Override
+    type: string
+    default: 'skip'
+
+stages:
+  - template: "Templates/deploy-crm-stages-template.yml"
+    parameters:
+      DataFolder: 'D365/SEED/Data'
+      VersionFolder: 'D365/SEED'
+      TargetEnvironments:
+        - name: UAT
+          PowerPlatformSPN: >-
+            PowerPlatformServicePrincipal-UAT
+          ManualValidation: false
+        - name: STAGE
+          PowerPlatformSPN: >-
+            PowerPlatformServicePrincipal-STAGE
+          ManualValidation: false
+        - name: PROD
+          PowerPlatformSPN: >-
+            PowerPlatformServicePrincipal-PROD
+          ManualValidation: false
+      ImportSolutions: false
+      ImportData: ${{ parameters.ImportData }}
+      SolutionVersionOverride: '${{ parameters.SolutionVersionOverride }}'
+      DeployInParallel: true

@@ -1,0 +1,517 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "envMBALeadsOwningTeam (er_envMBALeadsOwningTeam)": {
+          "defaultValue": "9d55476c-bd38-f111-88b5-0022482dc935",
+          "type": "String",
+          "metadata": {
+            "schemaName": "er_envMBALeadsOwningTeam"
+          }
+        }
+      },
+      "triggers": {
+        "Form_Submitted": {
+          "metadata": {
+            "operationMetadataId": "666f81e8-089f-45bf-ab31-0125e00ee966"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "msdynmkt_marketingformsubmission",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "statuscode",
+              "subscriptionRequest/filterexpression": "statuscode eq 575440002 and _msdynmkt_createdentity_value ne null"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "GetLead": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "43710e79-4fcf-43ad-a9b2-0c6072600553"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "leads",
+              "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"true\">\n<entity name=\"lead\">\n<attribute name=\"fullname\"/>\n<attribute name=\"companyname\"/>\n<attribute name=\"telephone1\"/>\n<attribute name=\"leadid\"/>\n<attribute name=\"emailaddress1\"/>\n<attribute name=\"firstname\"/>\n<attribute name=\"lastname\"/>\n<order attribute=\"fullname\" descending=\"false\"/>\n<link-entity name=\"msdynmkt_createdentitylink\" from=\"msdynmkt_targetlead\" to=\"leadid\" link-type=\"inner\" alias=\"aa\">\n<link-entity name=\"msdynmkt_marketingformsubmission\" from=\"msdynmkt_createdentity\" to=\"msdynmkt_createdentitylinkid\" link-type=\"inner\" alias=\"ab\">\n<filter type=\"and\">\n<condition attribute=\"msdynmkt_marketingformsubmissionid\" operator=\"eq\"  value=\"{@{triggerOutputs()?['body/msdynmkt_marketingformsubmissionid']}}\"/>\n</filter>\n</link-entity>\n</link-entity>\n</entity>\n</fetch>",
+              "$top": 1
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "GetContact": {
+          "runAfter": {
+            "GetLead": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "37c45ff4-136c-4197-9db6-7f6126daa790"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "contacts",
+              "$filter": "statecode eq 0 and emailaddress1 eq '@{first(outputs('GetLead')?['body/value'])?['emailaddress1']}'"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "CheckContact": {
+          "actions": {},
+          "runAfter": {
+            "Initialize_varLeadOwner": [
+              "Succeeded"
+            ]
+          },
+          "else": {
+            "actions": {
+              "CheckForm_Type": {
+                "actions": {
+                  "CheckLeadType": {
+                    "actions": {},
+                    "runAfter": {},
+                    "else": {
+                      "actions": {
+                        "Set_varLeadOwner": {
+                          "runAfter": {},
+                          "metadata": {
+                            "operationMetadataId": "772b5503-ca50-48cb-be45-fb48bdc77183"
+                          },
+                          "type": "SetVariable",
+                          "inputs": {
+                            "name": "varLeadOwner",
+                            "value": "@parameters('envMBALeadsOwningTeam (er_envMBALeadsOwningTeam)')"
+                          }
+                        }
+                      }
+                    },
+                    "expression": {
+                      "and": [
+                        {
+                          "equals": [
+                            "@outputs('GetLeadByID')?['body/er_leadtypecode']",
+                            5
+                          ]
+                        },
+                        {
+                          "not": {
+                            "equals": [
+                              "@outputs('GetLeadByID')?['body/er_interestedlobcode']",
+                              122210002
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    "metadata": {
+                      "operationMetadataId": "620d2641-bbfe-4efa-b3cb-1125758915f0"
+                    },
+                    "type": "If"
+                  }
+                },
+                "runAfter": {
+                  "Get_MarketingForm": [
+                    "Succeeded"
+                  ]
+                },
+                "else": {
+                  "actions": {
+                    "CheckOffice": {
+                      "actions": {},
+                      "runAfter": {},
+                      "else": {
+                        "actions": {
+                          "GetOffice": {
+                            "runAfter": {},
+                            "metadata": {
+                              "operationMetadataId": "139138cd-9b7a-4361-8595-14629f40d532"
+                            },
+                            "type": "OpenApiConnection",
+                            "inputs": {
+                              "host": {
+                                "connectionName": "shared_commondataserviceforapps",
+                                "operationId": "GetItem",
+                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                              },
+                              "parameters": {
+                                "entityName": "er_offices",
+                                "recordId": "@outputs('GetLeadByID')?['body/_er_office_value']"
+                              },
+                              "authentication": "@parameters('$authentication')"
+                            }
+                          },
+                          "Switch": {
+                            "runAfter": {
+                              "GetOffice": [
+                                "Succeeded"
+                              ]
+                            },
+                            "cases": {
+                              "Medical": {
+                                "case": 122210000,
+                                "actions": {
+                                  "Set_varLeadOwner1": {
+                                    "runAfter": {},
+                                    "metadata": {
+                                      "operationMetadataId": "4384e9d2-290f-472f-8b06-7f3d06d0e839"
+                                    },
+                                    "type": "SetVariable",
+                                    "inputs": {
+                                      "name": "varLeadOwner",
+                                      "value": "@outputs('GetOffice')?['body/_er_medicalmarketleaderid_value']"
+                                    }
+                                  }
+                                }
+                              },
+                              "Ancillary": {
+                                "case": 122210001,
+                                "actions": {
+                                  "Set_varLeadOwner1_2": {
+                                    "runAfter": {},
+                                    "metadata": {
+                                      "operationMetadataId": "fd1b419f-3e01-435d-8793-db227419e676"
+                                    },
+                                    "type": "SetVariable",
+                                    "inputs": {
+                                      "name": "varLeadOwner",
+                                      "value": "@outputs('GetOffice')?['body/_er_ancillarymarketleaderid_value']"
+                                    }
+                                  }
+                                }
+                              },
+                              "Individual": {
+                                "case": 122210007,
+                                "actions": {
+                                  "Set_varLeadOwner1_3": {
+                                    "runAfter": {},
+                                    "metadata": {
+                                      "operationMetadataId": "2ef968d4-3793-4bc5-b0c2-825b67fd8730"
+                                    },
+                                    "type": "SetVariable",
+                                    "inputs": {
+                                      "name": "varLeadOwner",
+                                      "value": "@outputs('GetOffice')?['body/_er_individualmarketleaderid_value']"
+                                    }
+                                  }
+                                }
+                              },
+                              "Medicare": {
+                                "case": 122210002,
+                                "actions": {
+                                  "Set_varLeadOwner1_4": {
+                                    "runAfter": {},
+                                    "metadata": {
+                                      "operationMetadataId": "058bb7f5-3f3b-4fe2-bbca-30c3ee636e24"
+                                    },
+                                    "type": "SetVariable",
+                                    "inputs": {
+                                      "name": "varLeadOwner",
+                                      "value": "@outputs('GetOffice')?['body/_er_medicaremarketleaderid_value']"
+                                    }
+                                  }
+                                }
+                              },
+                              "Specialty": {
+                                "case": 122210003,
+                                "actions": {
+                                  "Set_varLeadOwner1_5": {
+                                    "runAfter": {},
+                                    "metadata": {
+                                      "operationMetadataId": "aab5c2d9-4802-4215-8fbd-ac6f65286746"
+                                    },
+                                    "type": "SetVariable",
+                                    "inputs": {
+                                      "name": "varLeadOwner",
+                                      "value": "@outputs('GetOffice')?['body/_er_specialtymarketleaderid_value']"
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            "default": {
+                              "actions": {}
+                            },
+                            "expression": "@outputs('GetLeadByID')?['body/er_interestedlobcode']",
+                            "metadata": {
+                              "operationMetadataId": "26a52f2b-d828-45b6-8136-5500236803f7"
+                            },
+                            "type": "Switch"
+                          }
+                        }
+                      },
+                      "expression": {
+                        "equals": [
+                          "@empty(outputs('GetLeadByID')?['body/_er_office_value'])",
+                          "@true"
+                        ]
+                      },
+                      "metadata": {
+                        "operationMetadataId": "4cbbb9ff-966c-4049-80f3-1561689b75cc"
+                      },
+                      "type": "If"
+                    }
+                  }
+                },
+                "expression": {
+                  "contains": [
+                    "@outputs('Get_MarketingForm')?['body/msdynmkt_name']",
+                    "MBA"
+                  ]
+                },
+                "metadata": {
+                  "operationMetadataId": "475f3c88-c340-4191-8a99-5841dcda87e2"
+                },
+                "type": "If"
+              },
+              "Get_MarketingForm": {
+                "runAfter": {},
+                "metadata": {
+                  "operationMetadataId": "be96684c-a112-4adc-bbf2-e7ece7eeb321"
+                },
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "host": {
+                    "connectionName": "shared_commondataserviceforapps",
+                    "operationId": "GetItem",
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                  },
+                  "parameters": {
+                    "entityName": "msdynmkt_marketingforms",
+                    "recordId": "@triggerOutputs()?['body/_msdynmkt_marketingformid_value']"
+                  },
+                  "authentication": "@parameters('$authentication')"
+                }
+              },
+              "Update_Lead_Owner": {
+                "runAfter": {
+                  "CheckForm_Type": [
+                    "Succeeded"
+                  ]
+                },
+                "metadata": {
+                  "operationMetadataId": "37c13905-0524-4740-8a78-6c8935da336e"
+                },
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "host": {
+                    "connectionName": "shared_commondataserviceforapps",
+                    "operationId": "UpdateOnlyRecord",
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                  },
+                  "parameters": {
+                    "entityName": "leads",
+                    "recordId": "@outputs('GetLeadByID')?['body/leadid']",
+                    "item/ownerid@odata.bind": "/systemusers(@{variables('varLeadOwner')})"
+                  },
+                  "authentication": "@parameters('$authentication')"
+                }
+              }
+            }
+          },
+          "expression": {
+            "greater": [
+              "@length(outputs('GetContact')?['body/value'])",
+              0
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "f38bdfc5-2d66-4a84-98a7-67e2e023296a"
+          },
+          "type": "If"
+        },
+        "Initialize_varForm": {
+          "runAfter": {
+            "GetLeadByID": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "41b5932a-001f-4ff0-977b-0abee300812d"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "VarForm",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "Initialize_varLeadOwner": {
+          "runAfter": {
+            "Initialize_varForm": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "8d3bd73a-69c4-43f1-b96b-709f60dd979a"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "varLeadOwner",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "GetLeadByID": {
+          "runAfter": {
+            "GetContact": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "154e947a-b31c-42a9-be45-1c60b618635f"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "GetItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "leads",
+              "recordId": "@first(outputs('GetLead')?['body/value'])?['leadid']"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "CheckSourceEmail": {
+          "actions": {
+            "Update_Lead_Source": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "93dccaca-167d-4f56-a29d-9bd921b91d15"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "UpdateOnlyRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "leads",
+                  "recordId": "@outputs('GetLeadByID')?['body/leadid']",
+                  "item/leadsourcecode": 13
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            }
+          },
+          "runAfter": {
+            "Initialize_varLeadOwner": [
+              "Succeeded"
+            ]
+          },
+          "else": {
+            "actions": {
+              "Update_Lead_Source_2": {
+                "runAfter": {},
+                "metadata": {
+                  "operationMetadataId": "32eefa8f-fd3a-4132-91df-7da55e4c5e91"
+                },
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "host": {
+                    "connectionName": "shared_commondataserviceforapps",
+                    "operationId": "UpdateOnlyRecord",
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                  },
+                  "parameters": {
+                    "entityName": "leads",
+                    "recordId": "@outputs('GetLeadByID')?['body/leadid']",
+                    "item/leadsourcecode": 34
+                  },
+                  "authentication": "@parameters('$authentication')"
+                }
+              }
+            }
+          },
+          "expression": {
+            "equals": [
+              "@empty(outputs('GetLeadByID')?['body/_msdynmkt_emailid_value'])",
+              "@true"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "db682dc8-ee88-44a2-add4-445ba6a5ff7f"
+          },
+          "type": "If"
+        },
+        "Set_SourceURL_on_Lead": {
+          "runAfter": {
+            "Initialize_varLeadOwner": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "ec27cc25-19d2-40ae-8e7e-3976c09dde2a"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "UpdateOnlyRecord",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "leads",
+              "recordId": "@first(outputs('GetLead')?['body/value'])?['leadid']",
+              "item/er_sourceurl_text": "@triggerOutputs()?['body/msdynmkt_pageurl']"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

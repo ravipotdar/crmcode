@@ -1,0 +1,251 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{9774341b-99f3-44b8-b7fa-2ad3aadefa62}</formid>
+    <IntroducedVersion>8.2.0.0</IntroducedVersion>
+    <FormPresentation>0</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <hiddencontrols solutionaction="Removed" />
+      <tabs>
+        <tab name="general" id="{9575be08-7daa-7761-ccdc-7e9d414c5874}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" ordinalvalue="0" solutionaction="Removed" />
+        <tab verticallayout="true" id="{6b9ce798-221a-4260-90b2-2a95ed51a5bc}" name="StageStep2" locklevel="0" expanded="true" visible="false" labelid="{73bddbd7-22e6-4db4-adf6-f6c5bcb67f24}" ordinalvalue="0" solutionaction="Added">
+          <labels>
+            <label description="Qualify" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%" id="0">
+              <sections>
+                <section showbar="false" columns="1" id="{39a0d55a-c438-745c-b518-fa96b4654ffe}" name="StageStep2_section1" labelid="{73389d83-edcd-4338-8444-3e1fa7bcdc05}" ordinalvalue="0">
+                  <labels>
+                    <label description="Qualify" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{6a08cd33-eb33-450e-ab76-5036b1d47dcd}" showlabel="true" visible="true" labelid="{13022de4-5360-4dcb-977e-984964999c82}" ordinalvalue="10000">
+                        <labels>
+                          <label description="Identify contact" languagecode="1033" />
+                        </labels>
+                        <control id="lk_opportunitysalesprocess_opportunityid:parentcontactid" classid="{270bd3db-d9af-4782-9025-509e298dec0a}" datafieldname="parentcontactid" disabled="false" relationship="lk_opportunitysalesprocess_opportunityid" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{db34722c-7eb7-4c5c-b141-3e6695953d53}" showlabel="true" visible="true" labelid="{2ce58389-4ec2-4175-a8d8-2a31f03adc54}" ordinalvalue="10001">
+                        <labels>
+                          <label description="Identify account" languagecode="1033" />
+                        </labels>
+                        <control id="lk_opportunitysalesprocess_opportunityid:parentaccountid" classid="{270bd3db-d9af-4782-9025-509e298dec0a}" datafieldname="parentaccountid" disabled="false" relationship="lk_opportunitysalesprocess_opportunityid" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{d5d16833-ecf9-4ab6-a35f-02f7e43e8fdd}" showlabel="true" visible="true" labelid="{cc2883bb-844e-49e9-81d1-811a0b4ab835}" ordinalvalue="10002">
+                        <labels>
+                          <label description="Purchase timeframe" languagecode="1033" />
+                        </labels>
+                        <control id="lk_opportunitysalesprocess_opportunityid:purchasetimeframe" classid="{3ef39988-22bb-4f0b-bbbe-64b5a3748aee}" datafieldname="purchasetimeframe" disabled="false" relationship="lk_opportunitysalesprocess_opportunityid" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{a18e18b2-8a85-4f2e-96ca-72745e7e73bc}" showlabel="true" visible="true" labelid="{cbd6447e-7f62-4985-9577-6633ae578d3d}" ordinalvalue="10003">
+                        <labels>
+                          <label description="Estimated budget" languagecode="1033" />
+                        </labels>
+                        <control id="lk_opportunitysalesprocess_opportunityid:budgetamount" classid="{533b9e00-756b-4312-95a0-dc888637ac78}" datafieldname="budgetamount" disabled="false" relationship="lk_opportunitysalesprocess_opportunityid" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{04f11eb9-679f-4fe2-8687-659e49edc946}" showlabel="true" visible="true" labelid="{2a8dc157-41fa-413b-92b5-cb6c865f88e9}" ordinalvalue="10004">
+                        <labels>
+                          <label description="Purchase process" languagecode="1033" />
+                        </labels>
+                        <control id="lk_opportunitysalesprocess_opportunityid:purchaseprocess" classid="{3ef39988-22bb-4f0b-bbbe-64b5a3748aee}" datafieldname="purchaseprocess" disabled="false" relationship="lk_opportunitysalesprocess_opportunityid" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{855e21ca-fb4d-43b7-bd18-9c75cd8ff603}" showlabel="true" visible="true" labelid="{65ad758c-b3be-4d26-9f3e-404588b044eb}" ordinalvalue="10005">
+                        <labels>
+                          <label description="Identify decision maker" languagecode="1033" />
+                        </labels>
+                        <control id="lk_opportunitysalesprocess_opportunityid:decisionmaker" classid="{67fac785-cd58-4f9f-abb3-4b7ddc6ed5ed}" datafieldname="decisionmaker" disabled="false" relationship="lk_opportunitysalesprocess_opportunityid" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{ad3ada95-daaa-4307-b79a-2ebf8beb1a18}" showlabel="true" visible="true" labelid="{cdd3383c-7293-4a13-96b7-a6b6016f2b04}" ordinalvalue="10006">
+                        <labels>
+                          <label description="Capture summary" languagecode="1033" />
+                        </labels>
+                        <control id="lk_opportunitysalesprocess_opportunityid:description" classid="{e0dece4b-6fc8-4a8f-a065-082708572369}" datafieldname="description" disabled="false" relationship="lk_opportunitysalesprocess_opportunityid" isrequired="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab verticallayout="true" id="{650e06b4-789b-46c1-822b-0da76bedb1ed}" name="StageStep17" locklevel="0" expanded="true" visible="false" labelid="{0240c4c6-d031-4637-a4c3-b79cafb8243f}" ordinalvalue="1" solutionaction="Added">
+          <labels>
+            <label description="Develop" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%" id="0">
+              <sections>
+                <section showbar="false" columns="1" id="{6eb2bfa3-da87-1843-abde-5ab7bb0e6c5f}" name="StageStep17_section1" labelid="{49d86d53-fc6c-4adc-902d-03352e6f5c94}" ordinalvalue="0">
+                  <labels>
+                    <label description="Develop" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{2eb53db2-d179-448d-a9ce-17192a45ec07}" showlabel="true" visible="true" labelid="{d439c78c-bd1b-4232-8532-8c68f6f0fe35}" ordinalvalue="10000">
+                        <labels>
+                          <label description="Customer need" languagecode="1033" />
+                        </labels>
+                        <control id="lk_opportunitysalesprocess_opportunityid:customerneed" classid="{e0dece4b-6fc8-4a8f-a065-082708572369}" datafieldname="customerneed" disabled="false" relationship="lk_opportunitysalesprocess_opportunityid" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{84741cf0-35ca-4b2e-b474-b8a7699b4e5d}" showlabel="true" visible="true" labelid="{64cb3f19-77c8-49fe-b0c4-8393fddfd06e}" ordinalvalue="10001">
+                        <labels>
+                          <label description="Proposed solution" languagecode="1033" />
+                        </labels>
+                        <control id="lk_opportunitysalesprocess_opportunityid:proposedsolution" classid="{e0dece4b-6fc8-4a8f-a065-082708572369}" datafieldname="proposedsolution" disabled="false" relationship="lk_opportunitysalesprocess_opportunityid" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{db4248b2-6b43-4a06-9c03-46c7760443a2}" showlabel="true" visible="true" labelid="{928ca7d3-018b-44e8-b8dc-ccfbe6f42a43}" ordinalvalue="10002">
+                        <labels>
+                          <label description="Identify stakeholders" languagecode="1033" />
+                        </labels>
+                        <control id="lk_opportunitysalesprocess_opportunityid:identifycustomercontacts" classid="{67fac785-cd58-4f9f-abb3-4b7ddc6ed5ed}" datafieldname="identifycustomercontacts" disabled="false" relationship="lk_opportunitysalesprocess_opportunityid" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{bc666740-b46f-4c65-80e5-2848b6d6c382}" showlabel="true" visible="true" labelid="{4ace1dba-fb2e-4d70-95c2-13378f7762be}" ordinalvalue="10003">
+                        <labels>
+                          <label description="Identify competitors" languagecode="1033" />
+                        </labels>
+                        <control id="lk_opportunitysalesprocess_opportunityid:identifycompetitors" classid="{67fac785-cd58-4f9f-abb3-4b7ddc6ed5ed}" datafieldname="identifycompetitors" disabled="false" relationship="lk_opportunitysalesprocess_opportunityid" isrequired="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab verticallayout="true" id="{d3ca8878-8d7b-47b9-852d-fcd838790cfd}" name="StageStep26" locklevel="0" expanded="true" visible="false" labelid="{e7f4c68a-90fd-4c4f-a1a3-d5e97df451d7}" ordinalvalue="2" solutionaction="Added">
+          <labels>
+            <label description="Propose" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%" id="0">
+              <sections>
+                <section showbar="false" columns="1" id="{3caf009e-a909-b04b-4ed5-4858e5361c1d}" name="StageStep26_section1" labelid="{af98b3fb-e190-49a9-804a-67837a91fcab}" ordinalvalue="0">
+                  <labels>
+                    <label description="Propose" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{0d82da09-5708-4ca6-8a28-cc1e86946e1a}" showlabel="true" visible="true" labelid="{6575c63c-ee3a-4178-b2ea-70a2f2cb69ae}" ordinalvalue="10000">
+                        <labels>
+                          <label description="Identify sales team" languagecode="1033" />
+                        </labels>
+                        <control id="lk_opportunitysalesprocess_opportunityid:identifypursuitteam" classid="{67fac785-cd58-4f9f-abb3-4b7ddc6ed5ed}" datafieldname="identifypursuitteam" disabled="false" relationship="lk_opportunitysalesprocess_opportunityid" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{0c4d4c32-e063-448a-b2a1-3cacdaccfc7e}" showlabel="true" visible="true" labelid="{664fbed4-e86c-4b71-8af4-fc659237c3ed}" ordinalvalue="10001">
+                        <labels>
+                          <label description="Develop proposal" languagecode="1033" />
+                        </labels>
+                        <control id="lk_opportunitysalesprocess_opportunityid:developproposal" classid="{67fac785-cd58-4f9f-abb3-4b7ddc6ed5ed}" datafieldname="developproposal" disabled="false" relationship="lk_opportunitysalesprocess_opportunityid" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{478133c6-4710-4c4b-8f0c-7e9738b284fb}" showlabel="true" visible="true" labelid="{c0f0940f-418b-4bc8-9bb6-110b0045daf8}" ordinalvalue="10002">
+                        <labels>
+                          <label description="Complete internal review" languagecode="1033" />
+                        </labels>
+                        <control id="lk_opportunitysalesprocess_opportunityid:completeinternalreview" classid="{67fac785-cd58-4f9f-abb3-4b7ddc6ed5ed}" datafieldname="completeinternalreview" disabled="false" relationship="lk_opportunitysalesprocess_opportunityid" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{22630029-125d-4cc4-8c05-eca344b88a2f}" showlabel="true" visible="true" labelid="{eee2b53a-8854-4896-a552-f8ee3949ed29}" ordinalvalue="10003">
+                        <labels>
+                          <label description="Present Proposal" languagecode="1033" />
+                        </labels>
+                        <control id="lk_opportunitysalesprocess_opportunityid:presentproposal" classid="{67fac785-cd58-4f9f-abb3-4b7ddc6ed5ed}" datafieldname="presentproposal" disabled="false" relationship="lk_opportunitysalesprocess_opportunityid" isrequired="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab verticallayout="true" id="{bb7e830a-61bd-441b-b1fd-6bb104ffa027}" name="StageStep35" locklevel="0" expanded="true" visible="false" labelid="{513764be-23ca-49ef-ace8-ba2b8b14cdc2}" ordinalvalue="3" solutionaction="Added">
+          <labels>
+            <label description="Close" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%" id="0">
+              <sections>
+                <section showbar="false" columns="1" id="{ea013e3d-cf8a-dc5e-b705-1ecb4f269238}" name="StageStep35_section1" labelid="{1287c90c-2e24-454f-8d74-414e411fa5a0}" ordinalvalue="0">
+                  <labels>
+                    <label description="Close" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{13b4f0ae-07dc-46da-b318-7b72b59955f4}" showlabel="true" visible="true" labelid="{23c84fa3-e16d-450c-ae10-4d46063a6e27}" ordinalvalue="10000">
+                        <labels>
+                          <label description="Complete final proposal" languagecode="1033" />
+                        </labels>
+                        <control id="lk_opportunitysalesprocess_opportunityid:completefinalproposal" classid="{67fac785-cd58-4f9f-abb3-4b7ddc6ed5ed}" datafieldname="completefinalproposal" disabled="false" relationship="lk_opportunitysalesprocess_opportunityid" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{6ae856ba-3e2a-4ff9-8ba8-eda0897f6149}" showlabel="true" visible="true" labelid="{8502f03d-4a9c-4e7b-ba13-5dbd9852068f}" ordinalvalue="10001">
+                        <labels>
+                          <label description="Present final proposal" languagecode="1033" />
+                        </labels>
+                        <control id="lk_opportunitysalesprocess_opportunityid:presentfinalproposal" classid="{67fac785-cd58-4f9f-abb3-4b7ddc6ed5ed}" datafieldname="presentfinalproposal" disabled="false" relationship="lk_opportunitysalesprocess_opportunityid" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{e2a645c3-f407-4a1b-bbbd-df13ea74eb71}" showlabel="true" visible="true" labelid="{8646f79d-576c-43f9-b37a-a8d4076ad6cf}" ordinalvalue="10002">
+                        <labels>
+                          <label description="Confirm decision date" languagecode="1033" />
+                        </labels>
+                        <control id="lk_opportunitysalesprocess_opportunityid:finaldecisiondate" classid="{5b773807-9fb2-42db-97c3-7a91eff8adff}" datafieldname="finaldecisiondate" disabled="false" relationship="lk_opportunitysalesprocess_opportunityid" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{34597dec-dd2b-4643-a872-3335132c5c06}" showlabel="true" visible="true" labelid="{2765c59e-0acf-4f9b-bda8-48e782c9401f}" ordinalvalue="10003">
+                        <labels>
+                          <label description="Send thank you" languagecode="1033" />
+                        </labels>
+                        <control id="lk_opportunitysalesprocess_opportunityid:sendthankyounote" classid="{67fac785-cd58-4f9f-abb3-4b7ddc6ed5ed}" datafieldname="sendthankyounote" disabled="false" relationship="lk_opportunitysalesprocess_opportunityid" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{8a5df397-3d76-4a14-9218-8ec9979a8669}" showlabel="true" visible="true" labelid="{5977c64b-c7d4-4ef7-b4ea-4889757787a8}" ordinalvalue="10004">
+                        <labels>
+                          <label description="File de-brief" languagecode="1033" />
+                        </labels>
+                        <control id="lk_opportunitysalesprocess_opportunityid:filedebrief" classid="{67fac785-cd58-4f9f-abb3-4b7ddc6ed5ed}" datafieldname="filedebrief" disabled="false" relationship="lk_opportunitysalesprocess_opportunityid" isrequired="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <footer id="{734bf81d-0937-4ba9-a4c3-5f9685717765}" columns="1" celllabelposition="Left" celllabelalignment="Left" labelwidth="115" solutionaction="Removed" />
+    </form>
+    <LocalizedNames>
+      <LocalizedName description="OpportunitySalesProcesses" languagecode="1033" />
+    </LocalizedNames>
+  </systemform>
+</forms>

@@ -1,0 +1,124 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps_1": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_Status_Reason_Of_Opportunity_Sales_Process_updated_as_Finish": {
+          "metadata": {
+            "operationMetadataId": "50b0589e-64a6-4118-a98a-11088c06215e"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "er_opportunitysalesprocess",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "statuscode",
+              "subscriptionRequest/filterexpression": "statuscode eq 2"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "List_Opportunity_Stage_Durations": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "38f6c3d2-d851-4fca-aec1-b0b2176e7872"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "er_opportunitystagedurationses",
+              "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"false\">\n<entity name=\"er_opportunitystagedurations\">\n<attribute name=\"er_opportunitystagedurationsid\"/>\n<attribute name=\"er_name\"/>\n<attribute name=\"createdon\"/>\n<order attribute=\"createdon\" descending=\"true\"/>\n  <filter type=\"and\">\n      <condition attribute=\"er_opportunity\" operator=\"eq\" uitype=\"opportunity\" value=\"@{triggerOutputs()?['body/_bpf_opportunityid_value']}\" />\n      <condition attribute=\"er_stageentrydate\" operator=\"not-null\" />\n      <condition attribute=\"er_stageexitdate\" operator=\"null\" />\n</filter>\n</entity>\n</fetch>",
+              "$top": 1
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Apply_to_each": {
+          "foreach": "@outputs('List_Opportunity_Stage_Durations')?['body/value']",
+          "actions": {
+            "Update_Exit_date_of_Close_Opportunity_stage_Duration": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "64525d61-7f8a-4d82-829a-5bc0cc89cce2"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps_1",
+                  "operationId": "UpdateOnlyRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "er_opportunitystagedurationses",
+                  "recordId": "@items('Apply_to_each')?['er_opportunitystagedurationsid']",
+                  "item/er_Opportunity@odata.bind": "opportunities(@{triggerOutputs()?['body/_bpf_opportunityid_value']})",
+                  "item/er_processid": "workflows(@{triggerOutputs()?['body/_processid_value']})",
+                  "item/er_stageexitdate": "@triggerOutputs()?['body/modifiedon']"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            }
+          },
+          "runAfter": {
+            "Compose": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "b1fa671c-5cc3-433b-8c99-62b3c4fb137e"
+          },
+          "type": "Foreach"
+        },
+        "Compose": {
+          "runAfter": {
+            "List_Opportunity_Stage_Durations": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "1722959c-e05e-43c2-b74c-58f8aa43bcab"
+          },
+          "type": "Compose",
+          "inputs": "@length(outputs('List_Opportunity_Stage_Durations')?['body/value'])"
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

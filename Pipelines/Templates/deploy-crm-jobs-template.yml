@@ -1,0 +1,306 @@
+# VERSION: 1.2.1
+
+# DESCRIPTION:
+# A JOBS template used to deploy solutions and data from an artifact to a
+# target environment.
+
+# USAGE:
+# You shouldn't need to use this directly.  Instead use the STAGES template(s).
+
+parameters:
+  # The Power Platform Service Connection name
+  # for the environment to export from
+  # ex: 
+  # PowerPlatformSPN: 'My Connection Name'
+  - name: PowerPlatformSPN
+    type: string
+
+  # A short name for the environment 
+  # (only use alpha-numeric characters)
+  # ex: 
+  # EnvironmentName: 'DEV'
+  - name: EnvironmentName
+    type: string
+
+  # The list of solutions to export
+  # ex: 
+  # Solutions:
+  #   - SalesWebresources
+  #   - SalesConfiguration
+  #   - SalesPlugins
+  #   - SalesFlows
+  - name: Solutions
+    type: object
+
+  # Whether to perform an update or upgrade during solution import
+  # ex: 
+  # Mode: 'upgrade' or 'update'
+  - name: Mode
+    type: string
+
+  # The file name of the deployment settings file
+  # ex: 
+  # DeploymentSettingsFileName: 'deploymentsettings.json'
+  - name: DeploymentSettingsFileName
+    type: string
+
+  # The file name of the application list file
+  # ex: 
+  # ApplicationListFileName: 'applications.json'
+  - name: ApplicationListFileName
+    type: string
+
+  # The list of solutions to delete before the import
+  # WARNING: This should only be used for plugin solutions, 
+  #          but remember that secure config will be lost.
+  #          NEVER use this with a solution with table in it
+  #          or you may have data loss
+  # ex: 
+  # DeleteSolutions:
+  #   - SalesPlugins
+  - name: DeleteSolutions
+    type: object
+
+  # Whether to perform solution imports or not
+  # ex: 
+  # ImportSolutions: true
+  - name: ImportSolutions
+    type: boolean
+
+  # Whether to perform data import or not
+  # ex: 
+  # ImportData: false
+  - name: ImportData
+    type: boolean
+
+  # Whether to pause the execution to wait for
+  # manual validation
+  # ex:
+  # ManualValidation: true
+  - name: ManualValidation
+    type: boolean
+  
+  # The Routing Rules Solution's UniqueName
+  # RoutingRuleSolution: 'MyRoutingRules'
+  - name: RoutingRuleSolution
+    type: string
+    default: ''
+
+
+jobs:
+  - ${{ if eq(parameters.ManualValidation, true) }}:
+    - job: WaitForApproval
+      displayName: Wait for Approval
+      pool: server
+      timeoutInMinutes: 60
+      steps:
+        - task: ManualValidation@0
+          timeoutInMinutes: 60 # task times out in 1 day
+          inputs:
+            notifyUsers: ''
+            instructions: 'Manually Resume'
+            onTimeout: 'reject'
+
+  - deployment: Deploy${{ parameters.EnvironmentName }}
+    displayName: 'Deploy'
+    timeoutInMinutes: 0
+    pool:
+      vmImage: windows-latest
+    environment: ${{ parameters.EnvironmentName }}
+    
+    ${{ if eq(parameters.ManualValidation, true) }}:
+      dependsOn: WaitForApproval
+    strategy:
+      runOnce:
+        deploy:
+          steps:
+            # INSTALL TOOLS
+            - task: microsoft-IsvExpTools.PowerPlatform-BuildTools.tool-installer.PowerPlatformToolInstaller@2
+              displayName: 'Power Platform Tool Installer'
+           
+            # SET CONNECTION VARIABLES 
+            - task: microsoft-IsvExpTools.PowerPlatform-BuildTools.set-connection-variables.PowerPlatformSetConnectionVariables@2
+              displayName: 'Power Platform Retry & Timeout Setting'
+              retryCountOnTaskFailure: 3
+              timeoutInMinutes: 2
+              inputs:
+                authenticationType: PowerPlatformSPN
+                PowerPlatformSPN: '${{ parameters.PowerPlatformSPN }}'
+                
+
+            # DOWNLOAD THE PREVIOUS STAGE ARTIFACT
+            - download: current
+              artifact: Artifact
+
+            # LOG PARAMETERS
+            - task: PowerShell@2
+              displayName: 'Log Parameters'
+              inputs:
+                targetType: inline
+                script: |
+                  echo "${{ convertToJson(parameters) }}"            
+                  
+            # INSTALL APPLICATIONS
+            - ${{ if ne(parameters.ApplicationListFileName, '') }}:
+              - task: microsoft-IsvExpTools.PowerPlatform-BuildTools.install-application.PowerPlatformInstallApplication@2
+                displayName: 'Install Applications'
+                inputs:
+                  authenticationType: PowerPlatformSPN
+                  PowerPlatformSPN: '${{ parameters.PowerPlatformSPN }}'
+                  ApplicationList: '$(Pipeline.Workspace)/Artifact/${{ parameters.ApplicationListFileName }}'
+
+            # DELETE SOLUTIONS
+            - ${{each Solution in parameters.DeleteSolutions}}:
+              - task: microsoft-IsvExpTools.PowerPlatform-BuildTools.delete-solution.PowerPlatformDeleteSolution@2
+                displayName: 'Uninstalling ${{ Solution }}'
+                inputs:
+                  authenticationType: PowerPlatformSPN
+                  PowerPlatformSPN: '${{ parameters.PowerPlatformSPN }}'
+                  SolutionName: "${{ Solution }}"
+                continueOnError: true
+
+            # DEPLOY SOLUTIONS
+            - ${{ if eq(parameters.ImportSolutions, true) }}:
+              - ${{each Solution in parameters.Solutions}}:
+                # THIS IS A PLACEHOLDER TASK THAT JUST SHOW IN THE ADO RUN TO GROUP SOLUTION STEPS
+                - task: PowerShell@2
+                  displayName: '== ${{ Solution }} =='
+                  inputs:
+                    targetType: inline
+                    script: |
+                      Write-Host "Building ${{ Solution }}"
+
+                # GET THE SOLUTION FILE NAME
+                - task: PowerShell@2
+                  displayName: 'Find Solution File Name'
+                  inputs:
+                    targetType: inline
+                    script: |
+                      $file = Get-ChildItem -Path "$(Pipeline.Workspace)/Artifact" -Filter "${{ Solution }}_*.zip" | Select-Object -First 1
+                      $importSolution = $false
+                      if ($file -ne $null) {
+                          $filePath = $file.FullName
+                          $importSolution = $true
+                          Write-Output "FILE: $filePath"
+                          Write-Output "##vso[task.setvariable variable=SolutionFile]$filePath"
+                      } else {
+                          Write-Output "Couldn't find solution file for solution '$(Solution)'"
+                      }
+                      Write-Output "##vso[task.setvariable variable=ImportSolution]$importSolution"
+
+                
+                # DE-ACTIVATE ROUTING RULE
+                - ${{ if eq(Solution, parameters.RoutingRuleSolution) }}:
+                  - template: deploy-crm-routingrule-template.yml
+                    parameters:
+                      PowerPlatformSPN: ${{ parameters.PowerPlatformSPN }} 
+                      Operation: 'PRE'
+
+                # IMPORT THE SOLUTION AS UPDATE
+                - ${{ if or(eq(parameters.Mode, 'update'), eq(Solution, 'ERPlugins'), eq(Solution, 'ERWebResources')) }}:
+                  - task: microsoft-IsvExpTools.PowerPlatform-BuildTools.import-solution.PowerPlatformImportSolution@2
+                    displayName: 'Import Solution (update)'
+                    condition: and(succeeded(), eq(variables.ImportSolution, true))
+                    retryCountOnTaskFailure: 3
+                    inputs:
+                      authenticationType: PowerPlatformSPN
+                      PowerPlatformSPN: '${{ parameters.PowerPlatformSPN }}'
+                      SolutionInputFile: '$(SolutionFile)'
+                      AsyncOperation: true
+                      MaxAsyncWaitTime: 240
+                      StageAndUpgrade: false
+                      # OverwriteUnmanagedCustomizations: true
+                      # SkipProductUpdateDependencies: true
+                      # SkipLowerVersion: true
+                      PublishWorkflows: true
+                      ${{ if ne(parameters.DeploymentSettingsFileName, '') }}:
+                        UseDeploymentSettingsFile: true
+                        DeploymentSettingsFile: '$(Pipeline.Workspace)/Artifact/deploymentsettings/${{ parameters.EnvironmentName }}/${{ parameters.DeploymentSettingsFileName }}'
+
+                # IMPORT THE SOLUTION AS UPGRADE
+                - ${{ if and(eq(parameters.Mode, 'upgrade'), ne(Solution, 'ERPlugins'), ne(Solution, 'ERWebResources')) }}:
+                  - task: microsoft-IsvExpTools.PowerPlatform-BuildTools.import-solution.PowerPlatformImportSolution@2
+                    displayName: 'Import Solution (upgrade)'
+                    condition: and(succeeded(), eq(variables.ImportSolution, true))
+                    retryCountOnTaskFailure: 3
+                    inputs:
+                      authenticationType: PowerPlatformSPN
+                      PowerPlatformSPN: '${{ parameters.PowerPlatformSPN }}'
+                      SolutionInputFile: '$(SolutionFile)'
+                      AsyncOperation: true
+                      MaxAsyncWaitTime: 240
+                      StageAndUpgrade: true
+                      # OverwriteUnmanagedCustomizations: true
+                      # SkipProductUpdateDependencies: true
+                      # SkipLowerVersion: true
+                      PublishWorkflows: true
+                      ${{ if ne(parameters.DeploymentSettingsFileName, '') }}:
+                        UseDeploymentSettingsFile: true
+                        DeploymentSettingsFile: '$(Pipeline.Workspace)/Artifact/deploymentsettings/${{ parameters.EnvironmentName }}/${{ parameters.DeploymentSettingsFileName }}'
+
+                # SET ROUTING RULE ITEM QUEUE ID FROM SOURCE AND ACTIVATE ROUTING RULE
+                - ${{ if eq(Solution, parameters.RoutingRuleSolution) }}:
+                  - template: deploy-crm-routingrule-template.yml
+                    parameters:
+                      PowerPlatformSPN: ${{ parameters.PowerPlatformSPN }}
+                      Operation: 'POST'
+
+                # IMPORT THE SOLUTION AS "Stage for upgrade"
+                - ${{ if and(eq(parameters.Mode, 'Stage for upgrade'), eq(Solution, 'CoreSchema')) }}:
+                  - task: microsoft-IsvExpTools.PowerPlatform-BuildTools.import-solution.PowerPlatformImportSolution@2
+                    displayName: 'Import Solution (Stage for upgrade)'
+                    condition: and(succeeded(), eq(variables.ImportSolution, true))
+                    inputs:
+                      authenticationType: PowerPlatformSPN
+                      PowerPlatformSPN: '${{ parameters.PowerPlatformSPN }}'
+                      SolutionInputFile: '$(SolutionFile)'
+                      AsyncOperation: true
+                      MaxAsyncWaitTime: 240
+                      HoldingSolution: true
+                      PublishWorkflows: true
+                      ${{ if ne(parameters.DeploymentSettingsFileName, '') }}:
+                        UseDeploymentSettingsFile: true
+                        DeploymentSettingsFile: '$(Pipeline.Workspace)/Artifact/deploymentsettings/${{ parameters.EnvironmentName }}/${{ parameters.DeploymentSettingsFileName }}'
+
+                  - task: microsoft-IsvExpTools.PowerPlatform-BuildTools.apply-solution-upgrade.PowerPlatformApplySolutionUpgrade@2
+                    displayName: 'Import Solution (Apply Upgrade)'
+                    condition: and(succeeded(), eq(variables.ImportSolution, true))
+                    inputs:
+                      authenticationType: PowerPlatformSPN
+                      PowerPlatformSPN: '${{ parameters.PowerPlatformSPN }}'
+                      SolutionName: '${{ Solution }}' 
+                      AsyncOperation: true
+                      MaxAsyncWaitTime: 240
+                      PublishWorkflows: true
+                      ${{ if ne(parameters.DeploymentSettingsFileName, '') }}:
+                        UseDeploymentSettingsFile: true
+                        DeploymentSettingsFile: '$(Pipeline.Workspace)/Artifact/deploymentsettings/${{ parameters.EnvironmentName }}/${{ parameters.DeploymentSettingsFileName }}'
+            # CHECK FOR DATA ZIP
+            - task: PowerShell@2
+              displayName: 'Check for Data Zip'
+              inputs:
+                targetType: inline
+                script: |
+                  $fileExists = Test-Path -Path "$(Pipeline.Workspace)/Artifact/data.zip"
+                  Write-Output "Data File Exists: $fileExists"
+                  Write-Output "##vso[task.setvariable variable=DataFileExists]$fileExists"
+
+            # DEPLOY DATA
+            - ${{ if eq(parameters.ImportData, true) }}:
+              - task: microsoft-IsvExpTools.PowerPlatform-BuildTools.import-data.PowerPlatformImportData@2
+                displayName: 'Import Data'
+                condition: and(succeeded(), eq(variables.DataFileExists, true))
+                inputs:
+                  authenticationType: PowerPlatformSPN
+                  PowerPlatformSPN: '${{ parameters.PowerPlatformSPN }}'
+                  DataFile: '$(Pipeline.Workspace)/Artifact/data.zip'
+
+            # # PUBLISH CUSTOMIZATIONS
+            # - ${{ if eq(parameters.ImportSolutions, true) }}:
+            #   - task: microsoft-IsvExpTools.PowerPlatform-BuildTools.publish-customizations.PowerPlatformPublishCustomizations@2
+            #     displayName: 'Publish Customizations'
+            #     inputs:
+            #       authenticationType: 'PowerPlatformSPN'
+            #       PowerPlatformSPN: ${{ parameters.PowerPlatformSPN }}
+            #       MaxAsyncWaitTime: 240
+

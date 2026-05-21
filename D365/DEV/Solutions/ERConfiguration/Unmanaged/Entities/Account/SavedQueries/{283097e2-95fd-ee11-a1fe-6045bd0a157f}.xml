@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{283097e2-95fd-ee11-a1fe-6045bd0a157f}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="name" select="1" preview="1" icon="1">
+        <row name="result" id="accountid">
+          <cell name="name" width="200" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
+          <cell name="accountnumber" width="100" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
+          <cell name="hsl_clientnumber" width="100" />
+          <cell name="hsl_grouptypecode" width="108" />
+          <cell name="a_410707b195544cd984376608b1802904.fullname" width="200" disableSorting="1" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
+          <cell name="hsl_stateid" width="100" />
+          <cell name="address1_postalcode" width="100" />
+          <cell name="ownerid" width="147" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical" distinct="false">
+        <entity name="account">
+          <attribute name="name" />
+          <attribute name="accountnumber" />
+          <order attribute="name" descending="false" />
+          <filter type="and">
+            <condition attribute="customertypecode" operator="eq" value="864630000" />
+            <condition attribute="statecode" operator="eq" value="1" />
+          </filter>
+          <link-entity name="contact" from="contactid" to="primarycontactid" visible="false" link-type="outer" alias="a_410707b195544cd984376608b1802904">
+            <attribute name="fullname" />
+          </link-entity>
+          <attribute name="ownerid" />
+          <attribute name="hsl_clientnumber" />
+          <attribute name="hsl_grouptypecode" />
+          <attribute name="accountid" />
+          <attribute name="hsl_stateid" />
+          <attribute name="address1_postalcode" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.4</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Groups - All Inactive Parent Groups" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

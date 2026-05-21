@@ -1,0 +1,305 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps_1": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_a_Case_is_Added_or_Modified": {
+          "metadata": {
+            "operationMetadataId": "fffc4442-c086-4465-bcf8-b1c92a8d07ee"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 4,
+              "subscriptionRequest/entityname": "incident",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "er_isrenewalopportunityrequired",
+              "subscriptionRequest/filterexpression": "er_isrenewalopportunityrequired eq true"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Case_contains_Policy": {
+          "actions": {
+            "Get_Policy": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "f71cdfe4-611a-4186-bdf8-69979fd15424"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps_1",
+                  "operationId": "GetItem",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "hsl_policies",
+                  "recordId": "@triggerOutputs()?['body/_er_policyid_value']"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Policy_contains_Group_Individual": {
+              "actions": {
+                "Get_Group_or_Individual_Value": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "88b28c2a-2487-4f93-84bc-89af67c53754"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps_1",
+                      "operationId": "GetItem",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "accounts",
+                      "recordId": "@outputs('Get_Policy')?['body/_hsl_groupid_value']"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                },
+                "Switch": {
+                  "runAfter": {
+                    "Get_Group_or_Individual_Value": [
+                      "Succeeded"
+                    ]
+                  },
+                  "cases": {
+                    "Case_-_Individual": {
+                      "case": 5,
+                      "actions": {
+                        "Set_variable_-_varOppType_-_Individual": {
+                          "runAfter": {},
+                          "metadata": {
+                            "operationMetadataId": "6e94ab79-1544-41dc-acb3-d13207ea1b19"
+                          },
+                          "type": "SetVariable",
+                          "inputs": {
+                            "name": "varOppType",
+                            "value": 122210003
+                          }
+                        }
+                      }
+                    },
+                    "Case_-_Employer_Group": {
+                      "case": 4,
+                      "actions": {
+                        "Set_variable_-_varOppType_2": {
+                          "runAfter": {},
+                          "metadata": {
+                            "operationMetadataId": "d40476a5-499a-4009-bd8f-1074241f8b50"
+                          },
+                          "type": "SetVariable",
+                          "inputs": {
+                            "name": "varOppType",
+                            "value": 122210001
+                          }
+                        }
+                      }
+                    },
+                    "Case_-_Medicare": {
+                      "case": 6,
+                      "actions": {
+                        "Set_variable_-_varOppType_1": {
+                          "runAfter": {},
+                          "metadata": {
+                            "operationMetadataId": "9486e1f8-e2f6-4d5c-9529-b15ede4725a1"
+                          },
+                          "type": "SetVariable",
+                          "inputs": {
+                            "name": "varOppType",
+                            "value": 122210004
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "default": {
+                    "actions": {}
+                  },
+                  "expression": "@outputs('Get_Group_or_Individual_Value')?['body/er_accounttypechoice']",
+                  "metadata": {
+                    "operationMetadataId": "e6e92954-1f84-4a88-b7f2-cdad7d2377f1"
+                  },
+                  "type": "Switch"
+                },
+                "Update_Case": {
+                  "runAfter": {
+                    "Add_Opportunity": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "03385397-3ae8-4b97-a372-4591e5ca1b4d"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps_1",
+                      "operationId": "UpdateOnlyRecord",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "incidents",
+                      "recordId": "@triggerOutputs()?['body/incidentid']",
+                      "item/er_RenewalOpportunityId@odata.bind": "opportunities(@{outputs('Add_Opportunity')?['body/opportunityid']})"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                },
+                "Add_Opportunity": {
+                  "runAfter": {
+                    "Switch": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "409dcd4c-fb4c-411f-8275-ab3267eea982"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps_1",
+                      "operationId": "CreateRecord",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "opportunities",
+                      "item/er_Agency@odata.bind": "@if(\n    empty(outputs('Get_Policy')?['body/_er_agencyid_value']),\n    null,\n    concat('/hsl_policies(', outputs('Get_Policy')?['body/_er_agencyid_value'], ')')\n)",
+                      "item/transactioncurrencyid@odata.bind": "@if(empty(outputs('Get_Group_or_Individual_Value')?['body/_transactioncurrencyid_value']),null,concat('/accounts(', outputs('Get_Group_or_Individual_Value')?['body/_transactioncurrencyid_value'], ')'))",
+                      "item/er_branchcode": "@outputs('Get_Policy')?['body/er_branch']",
+                      "item/er_linesofcoveragecode": "@if(empty(string(outputs('Get_Line_of_Business')?['body/er_lineofbusinesscode'])),null,string(outputs('Get_Line_of_Business')?['body/er_lineofbusinesscode']))",
+                      "item/er_opportunitysubtypecode": 122210001,
+                      "item/hsl_opportunitytypecode": "@variables('varOppType')",
+                      "item/hsl_plannedeffectivedate": "@outputs('Get_Policy')?['body/er_renewaldate']",
+                      "item/er_stateid@odata.bind": "@if(\r\n    empty(outputs('Get_Policy')?['body/_er_stateid_value']),\r\n    null,\r\n    concat('/hsl_states(', outputs('Get_Policy')?['body/_er_stateid_value'], ')')\r\n)",
+                      "item/er_zip": "@outputs('Get_Group_or_Individual_VAlue')?['body/address1_postalcode']",
+                      "item/er_AgentId@odata.bind": "@if(\n    empty(outputs('Get_Policy')?['body/_er_brokerid_value']),\n    null,\n    concat('/hsl_policies(', outputs('Get_Policy')?['body/_er_brokerid_value'], ')')\n)",
+                      "item/er_county": "@outputs('Get_Group_or_Individual_Value')?['body/address1_county']",
+                      "item/parentcontactid@odata.bind": "@if(\n    empty(outputs('Get_Policy')?['body/_er_customercontactid_value']),\n    null,\n    concat('/hsl_policies(', outputs('Get_Policy')?['body/_er_customercontactid_value'], ')')\n)",
+                      "item/er_OfficeId@odata.bind": "@if(\n    empty(outputs('Get_Policy')?['body/_er_officeid_value']),\n    null,\n    concat('/hsl_policies(', outputs('Get_Policy')?['body/_er_officeid_value'], ')')\n)",
+                      "item/owningbusinessunit@odata.bind": "businessunits(@{outputs('Get_Group_or_Individual_Value')?['body/_owningbusinessunit_value']})",
+                      "item/customerid_account@odata.bind": "accounts(@{outputs('Get_Group_or_Individual_Value')?['body/accountid']})",
+                      "item/er_PrimaryAssociation@odata.bind": "@if(equals(outputs('Get_Policy')?['body/er_branch'],52),\r\n\tif(empty(outputs('Get_Policy')?['body/_er_associationid_value']),\r\n    null,\r\n    concat('/accounts(', outputs('Get_Policy')?['body/_er_associationid_value'], ')')\r\n\t),\r\n\tnull)",
+                      "item/er_siccode": "@outputs('Get_Group_or_Individual_Value')?['body/sic']",
+                      "item/er_teamcode": "@outputs('Get_Policy')?['body/er_teamcode']",
+                      "item/er_cobroker@odata.bind": "@if(equals(outputs('Get_Policy')?['body/er_branch'],52),if(\r\n    empty(outputs('Get_Policy')?['body/_er_cobrokerid_value']),\r\n    null,\r\n    concat('/accounts(', outputs('Get_Policy')?['body/_er_cobrokerid_value'], ')')\r\n\t),null)",
+                      "item/ownerid@odata.bind": "@if(equals(outputs('Get_Group_or_Individual_Value')?['body/_ownerid_value@Microsoft.Dynamics.CRM.lookuplogicalname'],'systemuser'),\r\n\tconcat('/systemusers(', outputs('Get_Group_or_Individual_Value')?['body/_ownerid_value'], ')'),\r\n\tconcat('/teams(', outputs('Get_Group_or_Individual_Value')?['body/_ownerid_value'], ')'))"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              },
+              "runAfter": {
+                "Get_Line_of_Business": [
+                  "Succeeded"
+                ]
+              },
+              "expression": {
+                "not": {
+                  "equals": [
+                    "@outputs('Get_Policy')?['body/_hsl_groupid_value']",
+                    "@null"
+                  ]
+                }
+              },
+              "metadata": {
+                "operationMetadataId": "21e61d49-01d2-4c18-ac9b-74284a97dfeb"
+              },
+              "type": "If"
+            },
+            "Get_Line_of_Business": {
+              "runAfter": {
+                "Get_Policy": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "0a2d04ca-64fa-4d0a-ac78-19d398062ec6"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps_1",
+                  "operationId": "GetItem",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "hsl_lineofbusinesses",
+                  "recordId": "@outputs('Get_Policy')?['body/_hsl_lineofbusinessid_value']"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            }
+          },
+          "runAfter": {
+            "Initialize_variable_-_varOppType": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "not": {
+              "equals": [
+                "@triggerOutputs()?['body/_er_policyid_value']",
+                "@null"
+              ]
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "50e00607-244e-4b02-8aea-757bdc50936c"
+          },
+          "type": "If"
+        },
+        "Initialize_variable_-_varOppType": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "ef5741c5-8175-48df-813a-2a0b0e0ee444"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "varOppType",
+                "type": "integer"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

@@ -1,0 +1,54 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{6b55db35-9912-f111-8407-7c1e520b100a}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="er_name" select="1" icon="1" preview="1">
+        <row name="result" id="er_accountassociationid">
+          <cell name="er_accountid" width="300" />
+          <cell name="a_b71049d915ed49d88f222d3e9e69351b.er_accounttypechoice" width="173" />
+          <cell name="a_b71049d915ed49d88f222d3e9e69351b.er_policystatuscode" width="180" />
+          <cell name="a_b71049d915ed49d88f222d3e9e69351b.er_officeid" width="173" />
+          <cell name="a_b71049d915ed49d88f222d3e9e69351b.primarycontactid" width="200" />
+          <cell name="a_b71049d915ed49d88f222d3e9e69351b.ownerid" width="178" />
+          <cell name="a_b71049d915ed49d88f222d3e9e69351b.er_accountmanagerid" width="188" />
+          <cell name="a_b71049d915ed49d88f222d3e9e69351b.er_cobrokerid" width="175" />
+          <cell name="a_b71049d915ed49d88f222d3e9e69351b.er_referraltypenew" width="178" />
+          <cell name="a_b71049d915ed49d88f222d3e9e69351b.hsl_eligibleemployees" width="179" />
+          <cell name="statecode" width="150" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="er_accountassociation">
+          <attribute name="er_accountassociationid" />
+          <attribute name="statecode" />
+          <attribute name="er_accountid" />
+          <order attribute="er_accountid" descending="false" />
+          <link-entity alias="a_b71049d915ed49d88f222d3e9e69351b" name="account" to="er_accountid" from="accountid" link-type="outer" visible="false">
+            <attribute name="er_accounttypechoice" />
+            <attribute name="er_policystatuscode" />
+            <attribute name="primarycontactid" />
+            <attribute name="er_accountmanagerid" />
+            <attribute name="ownerid" />
+            <attribute name="er_cobrokerid" />
+            <attribute name="er_referraltypenew" />
+            <attribute name="hsl_eligibleemployees" />
+            <attribute name="er_officeid" />
+          </link-entity>
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.20260225.133594</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="All Association Accounts" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

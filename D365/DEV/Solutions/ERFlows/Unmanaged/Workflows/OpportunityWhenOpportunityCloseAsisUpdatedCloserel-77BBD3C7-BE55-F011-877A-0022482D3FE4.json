@@ -1,0 +1,555 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_an_Opportunity_Close_as_is_updated": {
+          "metadata": {
+            "operationMetadataId": "0129b356-cad7-43fc-b5cb-eb9c08469ada"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "opportunity",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "er_closeas ",
+              "subscriptionRequest/filterexpression": "er_closeas eq 0 or er_closeas eq 1"
+            },
+            "authentication": "@parameters('$authentication')"
+          },
+          "conditions": []
+        }
+      },
+      "actions": {
+        "Check_Close_as_is_Lost_": {
+          "actions": {
+            "Add_an_Opportunity_Closure_Close_As_Lost": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "a01906a5-26a3-4ec7-9885-713d848551b7"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "CreateRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "opportunitycloses",
+                  "item/opportunityid@odata.bind": "opportunities(@{triggerOutputs()?['body/opportunityid']})",
+                  "item/opportunitystatecode": 2,
+                  "item/opportunitystatuscode": 4,
+                  "item/subject": "Lost Opportunity"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "List_Active_Policy_Renewal_Cases": {
+              "runAfter": {
+                "Add_an_Opportunity_Closure_Close_As_Lost": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "9e4bf1cd-f643-443e-bbb3-17799a55ab11"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "incidents",
+                  "$filter": "_subjectid_value eq 750636e5-ae76-f011-b4cc-6045bded4dba and _er_originatingopportunityid_value eq @{triggerOutputs()?['body/opportunityid']} and statecode eq 0"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Apply_to_each_3": {
+              "foreach": "@outputs('List_Active_Policy_Renewal_Cases')?['body/value']",
+              "actions": {
+                "CancelCase": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "a08b8a80-91f3-4397-b677-2c3007faa22c"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "UpdateOnlyRecord",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "incidents",
+                      "recordId": "@items('Apply_to_each_3')?['incidentid']",
+                      "item/statecode": 2,
+                      "item/statuscode": 6
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              },
+              "runAfter": {
+                "List_Active_Policy_Renewal_Cases": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "964f4f97-9e01-4083-be0c-d9d5980385d5"
+              },
+              "type": "Foreach"
+            }
+          },
+          "runAfter": {
+            "List_Returns_Related_Draft_Active_Quotes": [
+              "Succeeded"
+            ]
+          },
+          "else": {
+            "actions": {
+              "Check_Close_as_is_Won": {
+                "actions": {
+                  "Add_an_Opportunity_Closure_Close_As_Won": {
+                    "runAfter": {},
+                    "metadata": {
+                      "operationMetadataId": "a01906a5-26a3-4ec7-9885-713d848551b7"
+                    },
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "host": {
+                        "connectionName": "shared_commondataserviceforapps",
+                        "operationId": "CreateRecord",
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                      },
+                      "parameters": {
+                        "entityName": "opportunitycloses",
+                        "item/opportunityid@odata.bind": "opportunities(@{triggerOutputs()?['body/opportunityid']})",
+                        "item/opportunitystatecode": 1,
+                        "item/opportunitystatuscode": 3,
+                        "item/subject": "Won Opportunity"
+                      },
+                      "authentication": "@parameters('$authentication')"
+                    }
+                  }
+                },
+                "runAfter": {},
+                "expression": {
+                  "equals": [
+                    "@triggerOutputs()?['body/er_closeas']",
+                    1
+                  ]
+                },
+                "metadata": {
+                  "operationMetadataId": "a14a68ca-46eb-48cd-ae20-57ac013726d6"
+                },
+                "type": "If"
+              }
+            }
+          },
+          "expression": {
+            "equals": [
+              "@triggerOutputs()?['body/er_closeas']",
+              0
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "3321e933-348a-406a-a64f-f71a5c2b114e"
+          },
+          "type": "If"
+        },
+        "List_Related_Draft_Active_Quotes": {
+          "runAfter": {
+            "Get_Opportunity": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "b87a822c-db84-4e2e-bc81-280ac6e1b2a4"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "quotes",
+              "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"false\">\n  <entity name=\"quote\">\n    <attribute name=\"name\" />\n    <attribute name=\"customerid\" />\n    <attribute name=\"statecode\" />\n    <attribute name=\"totalamount\" />\n    <attribute name=\"quoteid\" />\n    <attribute name=\"createdon\" />\n    <order attribute=\"name\" descending=\"false\" />\n    <filter type=\"and\">\n    <filter type=\"or\">\n    <condition attribute=\"statecode\" operator=\"eq\" value=\"1\"/>\n    <condition attribute=\"statecode\" operator=\"eq\" value=\"0\"/>\n      </filter>\n      <condition attribute=\"opportunityid\" operator=\"eq\" value=\"@{triggerOutputs()?['body/opportunityid']}\" />\n    </filter>\n  </entity>\n</fetch>"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "List_Returns_Related_Draft_Active_Quotes": {
+          "actions": {
+            "Apply_to_each": {
+              "foreach": "@outputs('List_Related_Draft_Active_Quotes')?['body/value']",
+              "actions": {
+                "Condition": {
+                  "actions": {
+                    "Update_Quote_as_Active": {
+                      "runAfter": {},
+                      "metadata": {
+                        "operationMetadataId": "28d1dce5-77d3-4a9d-ab4f-05a90b6ef181"
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "connectionName": "shared_commondataserviceforapps",
+                          "operationId": "UpdateOnlyRecord",
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                        },
+                        "parameters": {
+                          "entityName": "quotes",
+                          "recordId": "@items('Apply_to_each')?['quoteid']",
+                          "item/statuscode": 3,
+                          "item/statecode": 1
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      }
+                    },
+                    "Unbound_Action_CloseQuote": {
+                      "runAfter": {
+                        "Update_Quote_as_Active": [
+                          "Succeeded"
+                        ]
+                      },
+                      "metadata": {
+                        "operationMetadataId": "324c4f71-f1a3-420e-b7f5-dea9554a149f"
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "connectionName": "shared_commondataserviceforapps",
+                          "operationId": "PerformUnboundAction",
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                        },
+                        "parameters": {
+                          "actionName": "@trim('CloseQuote')",
+                          "item": {
+                            "Status": 122210003,
+                            "QuoteClose": {
+                              "subject": "Auto-Rejected",
+                              "quoteid@odata.bind": "quotes(@{items('Apply_to_each')?['quoteid']})"
+                            }
+                          }
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      }
+                    }
+                  },
+                  "runAfter": {},
+                  "else": {
+                    "actions": {
+                      "Condition_2": {
+                        "actions": {},
+                        "runAfter": {},
+                        "else": {
+                          "actions": {
+                            "List_Related_Draft_Active_Quotes_2": {
+                              "runAfter": {},
+                              "metadata": {
+                                "operationMetadataId": "b87a822c-db84-4e2e-bc81-280ac6e1b2a4"
+                              },
+                              "type": "OpenApiConnection",
+                              "inputs": {
+                                "host": {
+                                  "connectionName": "shared_commondataserviceforapps",
+                                  "operationId": "ListRecords",
+                                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                },
+                                "parameters": {
+                                  "entityName": "quotes",
+                                  "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"false\">\n  <entity name=\"quote\">\n    <attribute name=\"name\" />\n    <attribute name=\"customerid\" />\n    <attribute name=\"statecode\" />\n    <attribute name=\"totalamount\" />\n    <attribute name=\"quoteid\" />\n    <attribute name=\"createdon\" />\n    <order attribute=\"name\" descending=\"false\" />\n    <filter type=\"and\">\n    <filter type=\"or\">\n    <condition attribute=\"statecode\" operator=\"eq\" value=\"1\"/>\n    <condition attribute=\"statecode\" operator=\"eq\" value=\"0\"/>\n      </filter>\n      <condition attribute=\"opportunityid\" operator=\"eq\" value=\"@{triggerOutputs()?['body/opportunityid']}\" />\n<condition attribute=\"statuscode\" operator=\"ne\" value=\"122210001\"/>\n    </filter>\n  </entity>\n</fetch>"
+                                },
+                                "authentication": "@parameters('$authentication')"
+                              }
+                            },
+                            "Condition_3": {
+                              "actions": {
+                                "Apply_to_each_2": {
+                                  "foreach": "@outputs('List_Related_Draft_Active_Quotes_2')?['body/value']",
+                                  "actions": {
+                                    "Update_Quote_as_Active_2": {
+                                      "runAfter": {},
+                                      "metadata": {
+                                        "operationMetadataId": "28d1dce5-77d3-4a9d-ab4f-05a90b6ef181"
+                                      },
+                                      "type": "OpenApiConnection",
+                                      "inputs": {
+                                        "host": {
+                                          "connectionName": "shared_commondataserviceforapps",
+                                          "operationId": "UpdateOnlyRecord",
+                                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                        },
+                                        "parameters": {
+                                          "entityName": "quotes",
+                                          "recordId": "@items('Apply_to_each_2')?['quoteid']",
+                                          "item/statuscode": 3,
+                                          "item/statecode": 1
+                                        },
+                                        "authentication": "@parameters('$authentication')"
+                                      }
+                                    },
+                                    "Unbound_Action_CloseQuote_2": {
+                                      "runAfter": {
+                                        "Update_Quote_as_Active_2": [
+                                          "Succeeded"
+                                        ]
+                                      },
+                                      "metadata": {
+                                        "operationMetadataId": "324c4f71-f1a3-420e-b7f5-dea9554a149f"
+                                      },
+                                      "type": "OpenApiConnection",
+                                      "inputs": {
+                                        "host": {
+                                          "connectionName": "shared_commondataserviceforapps",
+                                          "operationId": "PerformUnboundAction",
+                                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                        },
+                                        "parameters": {
+                                          "actionName": "@trim('CloseQuote')",
+                                          "item": {
+                                            "Status": 122210003,
+                                            "QuoteClose": {
+                                              "subject": "Auto-Rejected",
+                                              "quoteid@odata.bind": "quotes(@{items('Apply_to_each_2')?['quoteid']})"
+                                            }
+                                          }
+                                        },
+                                        "authentication": "@parameters('$authentication')"
+                                      }
+                                    }
+                                  },
+                                  "runAfter": {},
+                                  "metadata": {
+                                    "operationMetadataId": "4a8511b4-1a42-4712-acda-a4a0b5b7b6f8"
+                                  },
+                                  "type": "Foreach"
+                                }
+                              },
+                              "runAfter": {
+                                "List_Related_Draft_Active_Quotes_2": [
+                                  "Succeeded"
+                                ]
+                              },
+                              "else": {
+                                "actions": {
+                                  "List_Related_Accepted_Quotes": {
+                                    "runAfter": {},
+                                    "metadata": {
+                                      "operationMetadataId": "b87a822c-db84-4e2e-bc81-280ac6e1b2a4"
+                                    },
+                                    "type": "OpenApiConnection",
+                                    "inputs": {
+                                      "host": {
+                                        "connectionName": "shared_commondataserviceforapps",
+                                        "operationId": "ListRecords",
+                                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                      },
+                                      "parameters": {
+                                        "entityName": "quotes",
+                                        "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"false\">\n  <entity name=\"quote\">\n    <attribute name=\"name\" />\n    <attribute name=\"customerid\" />\n    <attribute name=\"statecode\" />\n    <attribute name=\"totalamount\" />\n    <attribute name=\"quoteid\" />\n    <attribute name=\"createdon\" />\n    <order attribute=\"name\" descending=\"false\" />\n    <filter type=\"and\">\n    <filter type=\"or\">\n    <condition attribute=\"statecode\" operator=\"eq\" value=\"1\"/>\n    <condition attribute=\"statecode\" operator=\"eq\" value=\"0\"/>\n      </filter>\n      <condition attribute=\"opportunityid\" operator=\"eq\" value=\"@{triggerOutputs()?['body/opportunityid']}\" />\n<condition attribute=\"statuscode\" operator=\"eq\" value=\"122210001\"/>\n    </filter>\n  </entity>\n</fetch>"
+                                      },
+                                      "authentication": "@parameters('$authentication')"
+                                    }
+                                  },
+                                  "Condition_4": {
+                                    "actions": {
+                                      "Apply_to_each_4": {
+                                        "foreach": "@outputs('List_Related_Accepted_Quotes')?['body/value']",
+                                        "actions": {
+                                          "Update_Quote_as_Active_3": {
+                                            "runAfter": {},
+                                            "metadata": {
+                                              "operationMetadataId": "28d1dce5-77d3-4a9d-ab4f-05a90b6ef181"
+                                            },
+                                            "type": "OpenApiConnection",
+                                            "inputs": {
+                                              "host": {
+                                                "connectionName": "shared_commondataserviceforapps",
+                                                "operationId": "UpdateOnlyRecord",
+                                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                              },
+                                              "parameters": {
+                                                "entityName": "quotes",
+                                                "recordId": "@items('Apply_to_each_4')?['quoteid']",
+                                                "item/statuscode": 3,
+                                                "item/statecode": 1
+                                              },
+                                              "authentication": "@parameters('$authentication')"
+                                            }
+                                          },
+                                          "Unbound_Action_CloseQuote_3": {
+                                            "runAfter": {
+                                              "Update_Quote_as_Active_3": [
+                                                "Succeeded"
+                                              ]
+                                            },
+                                            "metadata": {
+                                              "operationMetadataId": "324c4f71-f1a3-420e-b7f5-dea9554a149f"
+                                            },
+                                            "type": "OpenApiConnection",
+                                            "inputs": {
+                                              "host": {
+                                                "connectionName": "shared_commondataserviceforapps",
+                                                "operationId": "PerformUnboundAction",
+                                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                              },
+                                              "parameters": {
+                                                "actionName": "@trim('WinQuote')",
+                                                "item": {
+                                                  "Status": 4,
+                                                  "QuoteClose": {
+                                                    "subject": "Won",
+                                                    "quoteid@odata.bind": "quotes(@{items('Apply_to_each_4')?['quoteid']})"
+                                                  }
+                                                }
+                                              },
+                                              "authentication": "@parameters('$authentication')"
+                                            }
+                                          }
+                                        },
+                                        "runAfter": {},
+                                        "metadata": {
+                                          "operationMetadataId": "4a8511b4-1a42-4712-acda-a4a0b5b7b6f8"
+                                        },
+                                        "type": "Foreach"
+                                      }
+                                    },
+                                    "runAfter": {
+                                      "List_Related_Accepted_Quotes": [
+                                        "Succeeded"
+                                      ]
+                                    },
+                                    "expression": {
+                                      "greater": [
+                                        "@length(outputs('List_Related_Accepted_Quotes')?['body/value'])",
+                                        0
+                                      ]
+                                    },
+                                    "metadata": {
+                                      "operationMetadataId": "bb52784d-0cf1-4e1c-9c6c-cace56006aad"
+                                    },
+                                    "type": "If"
+                                  }
+                                }
+                              },
+                              "expression": {
+                                "greater": [
+                                  "@length(outputs('List_Related_Draft_Active_Quotes_2')?['body/value'])",
+                                  0
+                                ]
+                              },
+                              "metadata": {
+                                "operationMetadataId": "bb52784d-0cf1-4e1c-9c6c-cace56006aad"
+                              },
+                              "type": "If"
+                            }
+                          }
+                        },
+                        "expression": {
+                          "equals": [
+                            "@items('Apply_to_each')?['statuscode']",
+                            122210001
+                          ]
+                        },
+                        "metadata": {
+                          "operationMetadataId": "19965a8f-437d-43b1-bb6a-77a5eb2f88df"
+                        },
+                        "type": "If"
+                      }
+                    }
+                  },
+                  "expression": {
+                    "equals": [
+                      "@outputs('Get_Opportunity')?['body/er_closeas']",
+                      0
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "c21e23e6-ee29-449b-b92f-0e006f06b2c9"
+                  },
+                  "type": "If"
+                }
+              },
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "f47536c6-4cd5-4a2c-9189-0ea78c24a73f"
+              },
+              "type": "Foreach"
+            }
+          },
+          "runAfter": {
+            "List_Related_Draft_Active_Quotes": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "greater": [
+              "@length(outputs('List_Related_Draft_Active_Quotes')?['body/value'])",
+              0
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "91c256ff-d5e9-4d2e-87de-c441f8659470"
+          },
+          "type": "If"
+        },
+        "Get_Opportunity": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "561cb4dd-b74c-44d0-a372-eeba38ece03c"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "GetItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "opportunities",
+              "recordId": "@triggerOutputs()?['body/opportunityid']"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

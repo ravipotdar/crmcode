@@ -1,0 +1,123 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_commondataserviceforapps_1": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "OnUpdateOfPolicy": {
+          "metadata": {
+            "operationMetadataId": "4971d75e-a19f-4448-bfb7-58dffe3391f6"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "hsl_policy",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "er_departmentid_update,er_commissioncarrierid_update,er_insurancecarrierid_update,er_eligibleemployees_update,er_numenrolled_update,er_policynumberupdate,er_carrier_customer_id_update,er_effectivedate_update,er_renewaldate_update, er_paymentfrequencyid_update,er_associationid_update",
+              "subscriptionRequest/filterexpression": "(er_case_cov_id ne null and (_er_departmentid_update_value ne null or _er_commissioncarrierid_update_value ne null or _er_insurancecarrierid_update_value ne null or er_eligibleemployees_update ne null or er_numenrolled_update ne null or er_policynumberupdate ne null or er_carrier_customer_id_update ne null or er_effectivedate_update ne null or er_renewaldate_update ne null or _er_paymentfrequencyid_update_value ne null or _er_associationid_update_value ne null))"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Parse_JSON": {
+          "runAfter": {
+            "Run_a_Child_Flow": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "947c3fdc-691d-42f7-953d-5ee109f7c74a"
+          },
+          "type": "ParseJson",
+          "inputs": {
+            "content": {},
+            "schema": {}
+          }
+        },
+        "GetDomainName": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "96f024ec-e662-456c-ae97-4a05838708c5"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "GetItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "systemusers",
+              "recordId": "@triggerOutputs()?['body/_modifiedby_value']",
+              "$select": "domainname"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Run_a_Child_Flow": {
+          "runAfter": {
+            "GetDomainName": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "0c0b994e-9ce9-4be6-ac73-99be2a446444"
+          },
+          "type": "Workflow",
+          "inputs": {
+            "host": {
+              "workflowReferenceName": "af655b8f-27d4-f011-8543-000d3a1101de"
+            },
+            "body": {
+              "text": "@triggerOutputs()?['body/hsl_policyid']",
+              "text_1": "@outputs('GetDomainName')?['body/domainname']"
+            },
+            "retryPolicy": {
+              "type": "none"
+            }
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

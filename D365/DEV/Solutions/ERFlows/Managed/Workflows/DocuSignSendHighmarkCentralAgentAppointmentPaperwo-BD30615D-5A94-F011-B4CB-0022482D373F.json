@@ -1,0 +1,225 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps_1": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_docusigndemo": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_shareddocusigndemo_57b33"
+        },
+        "api": {
+          "name": "shared_docusigndemo"
+        }
+      },
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "new_sharedcommondataserviceforapps_4922d"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_a_row_is_added,_modified_or_deleted": {
+          "metadata": {
+            "operationMetadataId": "867e15d3-3f5f-4fd7-a867-47da5568cabb"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "incident",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "er_issendcarrierappointmentdocusigndocuments",
+              "subscriptionRequest/filterexpression": "er_issendcarrierappointmentdocusigndocuments eq true and er_isincludehighmarkcentralagentapptpaperwork eq true"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Get_Case_Owner": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "75c7821f-9253-4811-8517-edb86443c7c0"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "GetItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "systemusers",
+              "recordId": "@triggerOutputs()?['body/_ownerid_value']"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Get_CaseContact": {
+          "runAfter": {
+            "Get_Case_Owner": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "9f71b65c-3046-4e61-8b0c-453ac1944117"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "GetItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "contacts",
+              "recordId": "@triggerOutputs()?['body/_er_customercontactid_value']"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Create_envelope_using_template_with_recipients_and_tabs": {
+          "runAfter": {
+            "Get_CaseContact": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "a52998f4-a0bf-4a62-bbd5-8b7ea4e2875f"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_docusigndemo",
+              "operationId": "SendEnvelopeWithRecipientFields",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_docusigndemo"
+            },
+            "parameters": {
+              "accountId": "3b2ef79a-5e7a-49a2-bd64-d5bd1e89daee",
+              "templateId": "291d4811-f663-4676-9666-149c0363d8d4",
+              "emailSubject": "Highmark Central Agent Appointment Paperwork",
+              "recipients/emailBlurb": "Dear @{outputs('Get_CaseContact')?['body/fullname']},\n\nOn behalf of your account executive, @{outputs('Get_CaseContact')?['body/fullname']}, we would like to extend a warm welcome to you! Here are the Highmark Central Agent Appointment Paperwork, you were advised to fill the document and sign.",
+              "recipients/Agent:::Name": "@outputs('Get_CaseContact')?['body/fullname']",
+              "recipients/Agent:::Email": "@outputs('Get_CaseContact')?['body/emailaddress1']"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Send_envelope": {
+          "runAfter": {
+            "Create_envelope_using_template_with_recipients_and_tabs": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "19eb561e-7797-4def-9ef2-a789836fee3b"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_docusigndemo",
+              "operationId": "SendDraftEnvelope",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_docusigndemo"
+            },
+            "parameters": {
+              "accountId": "3b2ef79a-5e7a-49a2-bd64-d5bd1e89daee",
+              "envelopeId": "@outputs('Create_envelope_using_template_with_recipients_and_tabs')?['body/envelopeId']"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Create_DocuSign_Transaction": {
+          "runAfter": {
+            "Send_envelope": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "ec0c8880-3ca6-47b0-a87a-f347ef69d14f"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "CreateRecord",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "docusign_statuses",
+              "item/docusign_name": "@{outputs('Get_CaseContact')?['body/fullname']}_Highmark Central Agent Appointment Paperwork",
+              "item/docusign_transactionaction": 506100002,
+              "item/docusign_parent_contactid@odata.bind": "contacts(@{outputs('Get_CaseContact')?['body/contactid']})",
+              "item/docusign_entitytype": "incident",
+              "item/docusign_entityid": "@triggerOutputs()?['body/incidentid']",
+              "item/docusign_envelopeid": "@outputs('Create_envelope_using_template_with_recipients_and_tabs')?['body/envelopeId']",
+              "item/docusign_envelopestatus": "Sent",
+              "item/docusign_parent_incidentid@odata.bind": "/incidents(@{triggerOutputs()?['body/incidentid']})",
+              "item/ownerid@odata.bind": "/systemusers/@{triggerOutputs()?['body/_ownerid_value']}",
+              "item/docusign_returnurlbase": "https://www.docusign.com"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Update_Case_Status": {
+          "runAfter": {
+            "Create_DocuSign_Transaction": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "888bbc85-71ff-4fab-bb91-3a88dc441c7e"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "UpdateOnlyRecord",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "incidents",
+              "recordId": "@triggerOutputs()?['body/incidentid']",
+              "item/er_isincludehighmarkcentralagentapptpaperwork": false,
+              "item/er_issendcarrierappointmentdocusigndocuments": false,
+              "item/statecode": 0,
+              "item/statuscode": 122210008
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

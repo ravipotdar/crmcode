@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{278295d0-f7ed-4e77-bbf0-2a5768fad10c}</savedqueryid>
+    <layoutxml>
+      <grid name="er_brokeroffices" jump="er_name" select="1" icon="1" preview="0">
+        <row name="er_brokeroffice" id="er_brokerofficeid">
+          <cell name="er_name" width="300" />
+          <cell name="er_brokerid" width="299" />
+          <cell name="er_officeid" width="287" />
+          <cell name="createdon" width="125" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>64</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="er_brokeroffice">
+          <attribute name="er_brokerofficeid" />
+          <attribute name="er_name" />
+          <attribute name="createdon" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <attribute name="er_brokerid" />
+          <attribute name="er_officeid" />
+          <order attribute="er_name" descending="false" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Agent ER Office Lookup View" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

@@ -1,0 +1,61 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{6fffa3eb-5042-f011-b4cb-6045bd08b91f}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="hsl_name" select="1" icon="1" preview="1">
+        <row name="result" id="hsl_policyid">
+          <cell name="hsl_policynumber" width="151" />
+          <cell name="er_agencyid" width="186" />
+          <cell name="hsl_groupid" width="216" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
+          <cell name="hsl_lineofbusinessid" width="197" />
+          <cell name="er_est_prem" width="182" />
+          <cell name="er_est_comm" width="213" />
+          <cell name="hsl_effectivedate" width="220" />
+          <cell name="er_newbusinesseffectivedate" width="229" />
+          <cell name="er_renewaldate" width="158" />
+          <cell name="er_dayssincelastpaid" width="174" />
+          <cell name="er_paidinpast90dayscode" width="171" />
+          <cell name="er_terminationreason" width="219" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical" distinct="false">
+        <entity name="hsl_policy">
+          <attribute name="hsl_policynumber" />
+          <attribute name="hsl_effectivedate" />
+          <attribute name="hsl_groupid" />
+          <attribute name="er_renewaldate" />
+          <attribute name="er_newbusinesseffectivedate" />
+          <attribute name="hsl_lineofbusinessid" />
+          <attribute name="er_est_prem" />
+          <attribute name="er_est_comm" />
+          <attribute name="er_paidinpast90dayscode" />
+          <attribute name="er_terminationreason" />
+          <order attribute="er_renewaldate" descending="true" />
+          <order attribute="er_est_comm" descending="true" />
+          <filter type="and">
+            <condition attribute="er_branch" operator="eq" value="52" />
+            <condition attribute="er_canceledon" operator="not-null" />
+            <condition attribute="er_terminationreason" operator="null" />
+            <condition attribute="er_status" operator="not-like" value="A%" />
+          </filter>
+          <attribute name="hsl_policyid" />
+          <attribute name="er_dayssincelastpaid" />
+          <attribute name="er_agencyid" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.20250605.80946</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="MBA Canceled Policies Awaiting Term Reason" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

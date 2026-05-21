@@ -1,0 +1,145 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps_1": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "Recurrence": {
+          "recurrence": {
+            "frequency": "Hour",
+            "interval": 24,
+            "timeZone": "Eastern Standard Time",
+            "startTime": "2026-04-20T09:30:00Z"
+          },
+          "evaluatedRecurrence": {
+            "frequency": "Hour",
+            "interval": 24,
+            "timeZone": "Eastern Standard Time",
+            "startTime": "2026-04-20T09:30:00Z"
+          },
+          "metadata": {
+            "operationMetadataId": "6d3380de-8055-4220-b993-9eb35d2e3504"
+          },
+          "type": "Recurrence"
+        }
+      },
+      "actions": {
+        "List_Policies_where_Create_Renewal_Case_is_still_Yes": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "df1489ff-fa68-4c9b-85e5-7ef69f06edcf"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "hsl_policies",
+              "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"false\">\n<entity name=\"hsl_policy\">\n<attribute name=\"statecode\"/>\n<attribute name=\"hsl_groupid\"/>\n<attribute name=\"er_renewaldate\"/>\n<attribute name=\"hsl_policyid\"/>\n<attribute name=\"er_renewalcaseid\"/>\n<attribute name=\"hsl_lineofbusinessid\"/>\n<attribute name=\"er_iscreaterenewalcase\"/>\n<attribute name=\"er_insurancecarrierid\"/>\n<order attribute=\"hsl_name\" descending=\"false\"/>\n<filter type=\"and\">\n<condition attribute=\"statecode\" operator=\"eq\" value=\"0\"/>\n<condition attribute=\"hsl_groupid\" operator=\"not-null\"/>\n<condition attribute=\"er_insurancecarrierid\" operator=\"not-null\"/>\n<condition attribute=\"hsl_lineofbusinessid\" operator=\"not-null\"/>\n<condition attribute=\"er_iscreaterenewalcase\" operator=\"eq\" value=\"1\"/>\n</filter>\n</entity>\n</fetch>"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "List_Returns_Policy_record(s)": {
+          "actions": {
+            "Apply_to_each": {
+              "foreach": "@outputs('List_Policies_where_Create_Renewal_Case_is_still_Yes')?['body/value']",
+              "actions": {
+                "Update_Policy_set_Create_Renewal_Policy_to_No": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "9276b3f6-16d6-4659-8879-403e363b721d"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps_1",
+                      "operationId": "UpdateOnlyRecord",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "hsl_policies",
+                      "recordId": "@items('Apply_to_each')?['hsl_policyid']",
+                      "item/er_iscreaterenewalcase": false
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                },
+                "Update_Policy_set_Create_Renewal_Policy_to_Yes": {
+                  "runAfter": {
+                    "Update_Policy_set_Create_Renewal_Policy_to_No": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "9276b3f6-16d6-4659-8879-403e363b721d"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps_1",
+                      "operationId": "UpdateOnlyRecord",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "hsl_policies",
+                      "recordId": "@items('Apply_to_each')?['hsl_policyid']",
+                      "item/er_iscreaterenewalcase": true
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              },
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "32992624-500a-49d7-bb40-d62a148a14f1"
+              },
+              "type": "Foreach"
+            }
+          },
+          "runAfter": {
+            "List_Policies_where_Create_Renewal_Case_is_still_Yes": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "greater": [
+              "@length(outputs('List_Policies_where_Create_Renewal_Case_is_still_Yes')?['body/value'])",
+              0
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "15b1ccb6-7a54-4cfb-bdbd-46cfb30d5268"
+          },
+          "type": "If"
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

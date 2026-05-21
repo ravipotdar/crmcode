@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{dee3c3ed-9449-49d0-92f3-343e29250152}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="er_name" select="1" icon="1" preview="1">
+        <row name="result" id="er_commissionsid">
+          <cell name="er_name" width="200" />
+          <cell name="er_agentid" width="200" />
+          <cell name="er_agentrole" width="170" />
+          <cell name="er_effectivedate" width="150" />
+          <cell name="er_expirationdate" width="150" />
+          <cell name="er_commissiontype" width="170" />
+          <cell name="er_nonpay" width="107" />
+          <cell name="er_payablepct_yr1" width="180" />
+          <cell name="er_payablepepm_yr1" width="180" />
+          <cell name="er_payablepct_yr2" width="180" />
+          <cell name="er_payablepepm_yr2" width="180" />
+          <cell name="statecode" width="100" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical" distinct="true">
+        <entity name="er_commissions">
+          <attribute name="er_commissionsid" />
+          <attribute name="er_name" />
+          <order attribute="er_name" descending="false" />
+          <attribute name="er_effectivedate" />
+          <attribute name="er_agentid" />
+          <attribute name="er_expirationdate" />
+          <attribute name="er_commissiontype" />
+          <attribute name="er_nonpay" />
+          <attribute name="er_payablepct_yr1" />
+          <attribute name="er_payablepepm_yr1" />
+          <attribute name="er_payablepct_yr2" />
+          <attribute name="er_payablepepm_yr2" />
+          <attribute name="er_agentrole" />
+          <attribute name="statecode" />
+          <filter type="and">
+            <condition attribute="er_expirationdate" operator="not-null" />
+          </filter>
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Inactive Commissions" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

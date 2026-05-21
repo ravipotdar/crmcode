@@ -1,0 +1,354 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "envCaseSubject_ Collections (er_envCaseSubject_Collections)": {
+          "defaultValue": "394e9f42-c89d-f011-b41c-6045bded4dba",
+          "type": "String",
+          "metadata": {
+            "schemaName": "er_envCaseSubject_Collections"
+          }
+        },
+        "envJosephineParatore-CalamelaER(Wholesale) (er_envJosephineParatoreCalamelaERWholesale)": {
+          "defaultValue": "0b7fafb4-9540-f011-b4cb-6045bd08b326",
+          "type": "String",
+          "metadata": {
+            "schemaName": "er_envJosephineParatoreCalamelaERWholesale"
+          }
+        },
+        "envElaineParrishMBA(Retail) (er_envElaineParrishMBARetail)": {
+          "defaultValue": "3ec18ea8-9540-f011-b4cb-6045bd08b326",
+          "type": "String",
+          "metadata": {
+            "schemaName": "er_envElaineParrishMBARetail"
+          }
+        }
+      },
+      "triggers": {
+        "When_a_row_is_added,_modified_or_deleted": {
+          "metadata": {
+            "operationMetadataId": "251a6664-33fd-4fd7-ac75-7e63905fd515"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "hsl_policy",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "er_paymentstatuscode",
+              "subscriptionRequest/filterexpression": "er_paymentstatuscode eq 122210003 and _er_parentpolicyid_value eq null"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Condition": {
+          "actions": {
+            "List_Collections_Cases": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "c1979cbe-d54b-409c-bdc4-b65a6ed5fb83"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "incidents",
+                  "$filter": "statecode eq 0 and _er_policyid_value eq @{triggerOutputs()?['body/hsl_policyid']} and _subjectid_value eq @{parameters('envCaseSubject_ Collections (er_envCaseSubject_Collections)')}"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Check_Length_of_List_Rows": {
+              "actions": {
+                "Check_Branch_as_MBA": {
+                  "actions": {
+                    "Add_MBA_Collections_Cases": {
+                      "runAfter": {},
+                      "metadata": {
+                        "operationMetadataId": "1f869789-9011-44f0-a1ee-4ab05b72702e"
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "connectionName": "shared_commondataserviceforapps",
+                          "operationId": "CreateRecord",
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                        },
+                        "parameters": {
+                          "entityName": "incidents",
+                          "item/title": "Collections Case for Policy # @{triggerOutputs()?['body/hsl_policynumber']}",
+                          "item/subjectid@odata.bind": "/subjects(@{parameters('envCaseSubject_ Collections (er_envCaseSubject_Collections)')})",
+                          "item/er_branchcode": 52,
+                          "item/er_AgencyId@odata.bind": "@if(\r\n    empty(triggerOutputs()?['body/_er_agencyid_value']),\r\n    null,\r\n    concat('/accounts(', triggerOutputs()?['body/_er_agencyid_value'], ')')\r\n)",
+                          "item/er_AgentId@odata.bind": "@if(\r\n    empty(triggerOutputs()?['body/_er_brokerid_value']),\r\n    null,\r\n    concat('/accounts(', triggerOutputs()?['body/_er_brokerid_value'], ')')\r\n)",
+                          "item/er_Associationid@odata.bind": "@if(\r\n    empty(triggerOutputs()?['body/_er_associationid_value']),\r\n    null,\r\n    concat('/accounts(', triggerOutputs()?['body/_er_associationid_value'], ')')\r\n)",
+                          "item/er_CoBrokerid@odata.bind": "@if(\r\n    empty(triggerOutputs()?['body/_er_cobrokerid_value']),\r\n    null,\r\n    concat('/accounts(', triggerOutputs()?['body/_er_cobrokerid_value'], ')')\r\n)",
+                          "item/customerid_account@odata.bind": "@if(\r\n    empty(triggerOutputs()?['body/_hsl_groupid_value']),\r\n    null,\r\n    concat('/accounts(', triggerOutputs()?['body/_hsl_groupid_value'], ')')\r\n)",
+                          "item/er_CustomerContactid@odata.bind": "@if(\r\n    empty(triggerOutputs()?['body/_er_customercontactid_value']),\r\n    null,\r\n    concat('/accounts(', triggerOutputs()?['body/_er_customercontactid_value'], ')')\r\n)",
+                          "item/er_OfficeId@odata.bind": "@if(\r\n    empty(triggerOutputs()?['body/_er_officeid_value']),\r\n    null,\r\n    concat('/accounts(', triggerOutputs()?['body/_er_officeid_value'], ')')\r\n)",
+                          "item/er_GroupIndividualid@odata.bind": "@if(\r\n    empty(triggerOutputs()?['body/_hsl_groupid_value']),\r\n    null,\r\n    concat('/accounts(', triggerOutputs()?['body/_hsl_groupid_value'], ')')\r\n)",
+                          "item/er_insurancecarrierid@odata.bind": "@if(\r\n    empty(triggerOutputs()?['body/_er_insurancecarrierid_value']),\r\n    null,\r\n    concat('/accounts(', triggerOutputs()?['body/_er_insurancecarrierid_value'], ')')\r\n)",
+                          "item/ownerid@odata.bind": "systemusers(@{parameters('envElaineParrishMBA(Retail) (er_envElaineParrishMBARetail)')})",
+                          "item/er_policyid@odata.bind": "/hsl_policies(@{triggerOutputs()?['body/hsl_policyid']})",
+                          "item/er_state@odata.bind": "@if(\r\n    empty(triggerOutputs()?['body/_er_stateid_value']),\r\n    null,\r\n    concat('/accounts(', triggerOutputs()?['body/_er_stateid_value'], ')')\r\n)",
+                          "item/er_statecode": "@triggerOutputs()?['body/er_statecode']"
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      }
+                    },
+                    "List_Case_BPF_1": {
+                      "runAfter": {
+                        "Add_MBA_Collections_Cases": [
+                          "Succeeded"
+                        ]
+                      },
+                      "metadata": {
+                        "operationMetadataId": "b9bfa284-16a1-4649-8875-9e2572d00d26"
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "connectionName": "shared_commondataserviceforapps",
+                          "operationId": "ListRecords",
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                        },
+                        "parameters": {
+                          "entityName": "er_ercaseprocesses",
+                          "$top": 1
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      }
+                    },
+                    "Apply_to_each": {
+                      "foreach": "@outputs('List_Case_BPF_1')?['body/value']",
+                      "actions": {
+                        "Perform_an_unbound_action": {
+                          "runAfter": {},
+                          "metadata": {
+                            "operationMetadataId": "4914e25b-a37c-482f-8765-cb0cbe4e59b1"
+                          },
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "host": {
+                              "connectionName": "shared_commondataserviceforapps",
+                              "operationId": "PerformUnboundAction",
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                            },
+                            "parameters": {
+                              "actionName": "SetProcess",
+                              "item/Target": "incidents(@{outputs('Add_MBA_Collections_Cases')?['body/incidentid']})",
+                              "item/NewProcess": "workflows(@{items('Apply_to_each')?['_processid_value']})"
+                            },
+                            "authentication": "@parameters('$authentication')"
+                          }
+                        }
+                      },
+                      "runAfter": {
+                        "List_Case_BPF_1": [
+                          "Succeeded"
+                        ]
+                      },
+                      "metadata": {
+                        "operationMetadataId": "d449efb2-96fd-4cf9-8bc0-0485cc4fae89"
+                      },
+                      "type": "Foreach"
+                    }
+                  },
+                  "runAfter": {},
+                  "else": {
+                    "actions": {
+                      "Check_Branch_as_ER": {
+                        "actions": {
+                          "Add_Emerson_Rogers_Collections_Case": {
+                            "runAfter": {},
+                            "metadata": {
+                              "operationMetadataId": "1f869789-9011-44f0-a1ee-4ab05b72702e"
+                            },
+                            "type": "OpenApiConnection",
+                            "inputs": {
+                              "host": {
+                                "connectionName": "shared_commondataserviceforapps",
+                                "operationId": "CreateRecord",
+                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                              },
+                              "parameters": {
+                                "entityName": "incidents",
+                                "item/title": "Collections Case for Policy # @{triggerOutputs()?['body/hsl_policynumber']}",
+                                "item/subjectid@odata.bind": "/subjects(@{parameters('envCaseSubject_ Collections (er_envCaseSubject_Collections)')})",
+                                "item/er_branchcode": 51,
+                                "item/er_AgencyId@odata.bind": "@if(\r\n    empty(triggerOutputs()?['body/_er_agencyid_value']),\r\n    null,\r\n    concat('/accounts(', triggerOutputs()?['body/_er_agencyid_value'], ')')\r\n)",
+                                "item/er_AgentId@odata.bind": "@if(\r\n    empty(triggerOutputs()?['body/_er_brokerid_value']),\r\n    null,\r\n    concat('/accounts(', triggerOutputs()?['body/_er_brokerid_value'], ')')\r\n)",
+                                "item/customerid_account@odata.bind": "@if(\r\n    empty(triggerOutputs()?['body/_er_agencyid_value']),\r\n    null,\r\n    concat('/accounts(', triggerOutputs()?['body/_er_agencyid_value'], ')')\r\n)",
+                                "item/er_CustomerContactid@odata.bind": "@if(\r\n    empty(triggerOutputs()?['body/_er_customercontactid_value']),\r\n    null,\r\n    concat('/accounts(', triggerOutputs()?['body/_er_customercontactid_value'], ')')\r\n)",
+                                "item/er_OfficeId@odata.bind": "@if(\r\n    empty(triggerOutputs()?['body/_er_officeid_value']),\r\n    null,\r\n    concat('/accounts(', triggerOutputs()?['body/_er_officeid_value'], ')')\r\n)",
+                                "item/er_GroupIndividualid@odata.bind": "@if(\r\n    empty(triggerOutputs()?['body/_hsl_groupid_value']),\r\n    null,\r\n    concat('/accounts(', triggerOutputs()?['body/_hsl_groupid_value'], ')')\r\n)",
+                                "item/er_insurancecarrierid@odata.bind": "@if(\r\n    empty(triggerOutputs()?['body/_er_insurancecarrierid_value']),\r\n    null,\r\n    concat('/accounts(', triggerOutputs()?['body/_er_insurancecarrierid_value'], ')')\r\n)",
+                                "item/ownerid@odata.bind": "systemusers(@{parameters('envJosephineParatore-CalamelaER(Wholesale) (er_envJosephineParatoreCalamelaERWholesale)')})",
+                                "item/er_policyid@odata.bind": "/hsl_policies(@{triggerOutputs()?['body/hsl_policyid']})",
+                                "item/er_state@odata.bind": "@if(\r\n    empty(triggerOutputs()?['body/_er_stateid_value']),\r\n    null,\r\n    concat('/accounts(', triggerOutputs()?['body/_er_stateid_value'], ')')\r\n)",
+                                "item/er_statecode": "@triggerOutputs()?['body/er_statecode']"
+                              },
+                              "authentication": "@parameters('$authentication')"
+                            }
+                          },
+                          "List_Case_BPF_2": {
+                            "runAfter": {
+                              "Add_Emerson_Rogers_Collections_Case": [
+                                "Succeeded"
+                              ]
+                            },
+                            "metadata": {
+                              "operationMetadataId": "b9bfa284-16a1-4649-8875-9e2572d00d26"
+                            },
+                            "type": "OpenApiConnection",
+                            "inputs": {
+                              "host": {
+                                "connectionName": "shared_commondataserviceforapps",
+                                "operationId": "ListRecords",
+                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                              },
+                              "parameters": {
+                                "entityName": "er_ercaseprocesses",
+                                "$top": 1
+                              },
+                              "authentication": "@parameters('$authentication')"
+                            }
+                          },
+                          "Apply_to_each_2": {
+                            "foreach": "@outputs('List_Case_BPF_2')?['body/value']",
+                            "actions": {
+                              "Perform_an_unbound_action_2": {
+                                "runAfter": {},
+                                "metadata": {
+                                  "operationMetadataId": "528e5b64-5675-4cbe-88b8-83ff345e4838"
+                                },
+                                "type": "OpenApiConnection",
+                                "inputs": {
+                                  "host": {
+                                    "connectionName": "shared_commondataserviceforapps",
+                                    "operationId": "PerformUnboundAction",
+                                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                  },
+                                  "parameters": {
+                                    "actionName": "SetProcess",
+                                    "item/Target": "incidents(@{outputs('Add_Emerson_Rogers_Collections_Case')?['body/incidentid']})",
+                                    "item/NewProcess": "workflows(@{items('Apply_to_each_2')?['_processid_value']})"
+                                  },
+                                  "authentication": "@parameters('$authentication')"
+                                }
+                              }
+                            },
+                            "runAfter": {
+                              "List_Case_BPF_2": [
+                                "Succeeded"
+                              ]
+                            },
+                            "metadata": {
+                              "operationMetadataId": "928f1b66-b5a3-48f4-a0a8-d30f030d961e"
+                            },
+                            "type": "Foreach"
+                          }
+                        },
+                        "runAfter": {},
+                        "expression": {
+                          "or": [
+                            {
+                              "equals": [
+                                "@triggerOutputs()?['body/er_branch']",
+                                51
+                              ]
+                            },
+                            {
+                              "equals": [
+                                "@triggerOutputs()?['body/er_branch']",
+                                "@null"
+                              ]
+                            }
+                          ]
+                        },
+                        "metadata": {
+                          "operationMetadataId": "3ac57f53-254a-4ad1-9a6c-8a6335383b28"
+                        },
+                        "type": "If"
+                      }
+                    }
+                  },
+                  "expression": {
+                    "equals": [
+                      "@triggerOutputs()?['body/er_branch']",
+                      52
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "64b512c1-32b3-4ccc-9384-392e99eb0384"
+                  },
+                  "type": "If"
+                }
+              },
+              "runAfter": {
+                "List_Collections_Cases": [
+                  "Succeeded"
+                ]
+              },
+              "expression": {
+                "equals": [
+                  "@length(outputs('List_Collections_Cases')?['body/value'])",
+                  0
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "61926e6e-6598-4b35-9aca-bc3e18f017f3"
+              },
+              "type": "If"
+            }
+          },
+          "runAfter": {},
+          "expression": {
+            "equals": [
+              "@triggerOutputs()?['body/_er_parentpolicyid_value']",
+              "@null"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "915bac6f-6bd2-47e9-95e6-1d90cbffa5f1"
+          },
+          "type": "If"
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

@@ -1,0 +1,89 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{83e946d9-867a-4e2e-b596-1c2245de5fd9}</formid>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab verticallayout="true" id="{49f3d5f4-c9f6-4a84-8d31-b2d54f725ca7}" name="StageStep3" locklevel="0" expanded="true" visible="false" labelid="{f40eb89e-8e2d-45e2-8c3d-f426162e92c0}">
+          <labels>
+            <label description="New Stage" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showbar="false" columns="1" id="{009ca672-2574-53fd-edc6-6badfc9402d9}" name="StageStep3_section1" labelid="{dcec073b-e7ec-422d-ac9b-23d9cfb0fcd4}">
+                  <labels>
+                    <label description="New Stage" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{b31b9263-9e6b-478d-9f0d-1d99bc9635f1}" showlabel="true" visible="true" labelid="{27659411-7653-4049-8849-26e23e834fbb}">
+                        <labels>
+                          <label description="Case Type" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_incident_er_ercaseprocess:subjectid" classid="{270bd3db-d9af-4782-9025-509e298dec0a}" datafieldname="subjectid" disabled="false" relationship="bpf_incident_er_ercaseprocess" isrequired="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{4257fe15-c8f0-4fdb-84d1-a9e3384092b8}" showlabel="true" visible="true" labelid="{20027f5f-4c6c-4f26-b598-1a9f359c3ebd}">
+                        <labels>
+                          <label description="Division" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_incident_er_ercaseprocess:er_branchcode" classid="{3ef39988-22bb-4f0b-bbbe-64b5a3748aee}" datafieldname="er_branchcode" disabled="false" relationship="bpf_incident_er_ercaseprocess" isrequired="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{2c49f2f6-38c8-407d-9a51-a26e1e17bf46}" showlabel="true" visible="true" labelid="{94e61dbd-ea08-418e-9c04-6746e31ec2bc}">
+                        <labels>
+                          <label description="Priority" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_incident_er_ercaseprocess:prioritycode" classid="{3ef39988-22bb-4f0b-bbbe-64b5a3748aee}" datafieldname="prioritycode" disabled="false" relationship="bpf_incident_er_ercaseprocess" isrequired="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab verticallayout="true" id="{2ae4b7c6-0b70-4522-9f7f-f0f6e7faa004}" name="StageStep11" locklevel="0" expanded="true" visible="false" labelid="{75c5f059-0a00-4ec8-b14e-efde0e8c00b3}">
+          <labels>
+            <label description="Resolve" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showbar="false" columns="1" id="{bd0e2d8d-d855-b6a7-c4e6-fb70f8e6394b}" name="StageStep11_section1" labelid="{53f4cdc1-3995-47cc-a508-49fa3078928e}">
+                  <labels>
+                    <label description="Resolve" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{5433bc61-4eef-49df-aa5b-e6c2dcbb7afe}" showlabel="true" visible="true" labelid="{03dd493a-25d7-498d-9a38-0cd7798ebf42}">
+                        <labels>
+                          <label description="Division" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_incident_er_ercaseprocess:er_branchcode" classid="{3ef39988-22bb-4f0b-bbbe-64b5a3748aee}" datafieldname="er_branchcode" disabled="false" relationship="bpf_incident_er_ercaseprocess" isrequired="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Information" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

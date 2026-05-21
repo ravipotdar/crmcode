@@ -1,0 +1,207 @@
+{
+  "entityName": "er_regedprofile",
+  "hasUnpublishedChanges": false,
+  "lastPublished": "2025-05-06T14:29:11.7010129Z",
+  "rules": [
+    {
+      "actions": [
+        {
+          "type": "SetLabel",
+          "comment": null,
+          "elements": {
+            "attributes": [],
+            "errorIfNotFound": false,
+            "formData": {
+              "9ed87d68-f558-4748-9ccd-f5ce345cdb1b": {
+                "attributes": [
+                  "er_tin"
+                ],
+                "controls": [],
+                "sections": [],
+                "tabs": []
+              }
+            }
+          },
+          "enabled": true,
+          "id": "2a90c846-dbfd-2846-bda3-e4b9b14f5ca5",
+          "invertRule": false,
+          "label": {
+            "type": "ConstantString",
+            "value": "EIN"
+          },
+          "priority": 1
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "In",
+        "left": {
+          "type": "AttributeValue",
+          "attributeName": "er_profiletypechoice"
+        },
+        "notIn": false,
+        "rightValues": [
+          {
+            "type": "ConstantOption",
+            "optionSetAttribute": "er_profiletypechoice",
+            "optionSetEntity": "er_regedprofile",
+            "value": 122210001
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "4c75d7d6-3b32-154c-2c88-369d4c54176b",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "9ed87d68-f558-4748-9ccd-f5ce345cdb1b"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "RegEd | Set Label of field TIN if Profile type = Firm",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "createdOn": "2025-04-02T14:33:36.039Z",
+        "modifiedBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "modifiedOn": "2025-04-02T14:35:05.4808322Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "SetLabel",
+          "comment": null,
+          "elements": {
+            "attributes": [],
+            "errorIfNotFound": false,
+            "formData": {
+              "9ed87d68-f558-4748-9ccd-f5ce345cdb1b": {
+                "attributes": [
+                  "er_tin"
+                ],
+                "controls": [],
+                "sections": [],
+                "tabs": []
+              }
+            }
+          },
+          "enabled": true,
+          "id": "ecc0c1a4-3695-ac4f-c8a0-3ed94864662f",
+          "invertRule": false,
+          "label": {
+            "type": "ConstantString",
+            "value": "SSN"
+          },
+          "priority": 1
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "In",
+        "left": {
+          "type": "AttributeValue",
+          "attributeName": "er_profiletypechoice"
+        },
+        "notIn": false,
+        "rightValues": [
+          {
+            "type": "ConstantOption",
+            "optionSetAttribute": "er_profiletypechoice",
+            "optionSetEntity": "er_regedprofile",
+            "value": 122210000
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "ff17c8c2-cbfc-604d-4aa1-02ead96c6a57",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "9ed87d68-f558-4748-9ccd-f5ce345cdb1b"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "RegEd | Set Label of field TIN if Profile type = Individual",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "createdOn": "2025-04-02T14:35:12.267Z",
+        "modifiedBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "modifiedOn": "2025-04-02T14:37:11.5693508Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "DisableForm",
+          "comment": null,
+          "enabled": true,
+          "except": {
+            "attributes": [],
+            "errorIfNotFound": true,
+            "formData": {}
+          },
+          "id": "852b1f80-fd65-f84c-e09b-7c60f1287251",
+          "invertRule": false
+        }
+      ],
+      "alwaysExecute": true,
+      "childRules": [],
+      "comment": null,
+      "condition": null,
+      "enabled": true,
+      "id": "6bfe3e3e-62e2-6b4c-deb1-d0aec5db7dc2",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "9ed87d68-f558-4748-9ccd-f5ce345cdb1b"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "RegEd - Set Form readOnly",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "createdOn": "2025-05-06T14:27:45.187Z",
+        "modifiedBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "modifiedOn": "2025-05-06T14:29:04.2898507Z"
+      }
+    }
+  ],
+  "rulesEnabledFormIds": [
+    "9ed87d68-f558-4748-9ccd-f5ce345cdb1b"
+  ],
+  "serializationFormat": 0,
+  "showClearBooleansToNull": false,
+  "variables": [],
+  "versionNumber": 6
+}

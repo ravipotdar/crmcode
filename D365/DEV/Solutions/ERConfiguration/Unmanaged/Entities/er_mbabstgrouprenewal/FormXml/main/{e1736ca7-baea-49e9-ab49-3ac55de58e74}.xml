@@ -1,0 +1,207 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{e1736ca7-baea-49e9-ab49-3ac55de58e74}</formid>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab verticallayout="true" id="{2ea7f8c9-88ba-475a-8b04-e38909294d24}" name="StageStep3" locklevel="0" expanded="true" visible="false" labelid="{7b25c383-6d5d-4340-a364-bb383ba49787}">
+          <labels>
+            <label description="Renewal Approaching" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showbar="false" columns="1" id="{eb58e30e-3da4-bc6d-8afc-d96dea2aa91f}" name="StageStep3_section1" labelid="{585b3fdc-8ca9-4c99-a6ca-23c42e621c83}">
+                  <labels>
+                    <label description="Renewal Approaching" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{afc3555e-acef-43d2-bf0c-b5bd83e77c98}" showlabel="true" visible="true" labelid="{be8a1af8-59b6-4fca-981f-4adf892d6cb4}">
+                        <labels>
+                          <label description="90 Days" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_incident_er_mbabstgrouprenewal:er_isninetydays" classid="{67fac785-cd58-4f9f-abb3-4b7ddc6ed5ed}" datafieldname="er_isninetydays" disabled="false" relationship="bpf_incident_er_mbabstgrouprenewal" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{f45f7de6-19a3-4f98-b668-b7647fa75064}" showlabel="true" visible="true" labelid="{1bfa8d0f-938f-4d58-ad3f-007f6dfa7092}">
+                        <labels>
+                          <label description="Case Type" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_incident_er_mbabstgrouprenewal:subjectid" classid="{270bd3db-d9af-4782-9025-509e298dec0a}" datafieldname="subjectid" disabled="false" relationship="bpf_incident_er_mbabstgrouprenewal" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{f14d8352-37e8-4cbd-b12d-8b240817c21a}" showlabel="true" visible="true" labelid="{cb40d252-ea78-4f44-aed4-61bc09dcdc80}">
+                        <labels>
+                          <label description="Division" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_incident_er_mbabstgrouprenewal:er_branchcode" classid="{3ef39988-22bb-4f0b-bbbe-64b5a3748aee}" datafieldname="er_branchcode" disabled="false" relationship="bpf_incident_er_mbabstgrouprenewal" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{7c019617-6cbc-47dc-96d2-2841e940bac5}" showlabel="true" visible="true" labelid="{5f90e641-3757-4d8c-8406-f698d67998c9}">
+                        <labels>
+                          <label description="Priority" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_incident_er_mbabstgrouprenewal:prioritycode" classid="{3ef39988-22bb-4f0b-bbbe-64b5a3748aee}" datafieldname="prioritycode" disabled="false" relationship="bpf_incident_er_mbabstgrouprenewal" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{1f87f541-2f6d-4fd3-a963-3d43d8309694}" showlabel="true" visible="true" labelid="{6ee8c296-9ff7-437c-b460-7611565880fc}">
+                        <labels>
+                          <label description="Discussions with Client" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_incident_er_mbabstgrouprenewal:er_discussionswithclient_yn" classid="{67fac785-cd58-4f9f-abb3-4b7ddc6ed5ed}" datafieldname="er_discussionswithclient_yn" disabled="false" relationship="bpf_incident_er_mbabstgrouprenewal" isrequired="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab verticallayout="true" id="{95a8cd7a-dd14-4670-a1fc-c14b730b3239}" name="StageStep15" locklevel="0" expanded="true" visible="false" labelid="{d86e61ae-e5b8-41f0-90f4-e4ec9af2e3f0}">
+          <labels>
+            <label description="Broker Transparency" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showbar="false" columns="1" id="{f9eaf674-807c-8493-4662-4f5e858f2e03}" name="StageStep15_section1" labelid="{e0555098-67f5-4e44-adf2-bfe1a3c094a5}">
+                  <labels>
+                    <label description="Broker Transparency" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{8eed6f07-c85d-4f08-ae50-447872d0383a}" showlabel="true" visible="true" labelid="{63c8cdbd-ae0e-45be-ab90-2079d622bde0}">
+                        <labels>
+                          <label description="75 Days" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_incident_er_mbabstgrouprenewal:er_isseventyfivedays" classid="{3ef39988-22bb-4f0b-bbbe-64b5a3748aee}" datafieldname="er_isseventyfivedays" disabled="false" relationship="bpf_incident_er_mbabstgrouprenewal" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{3656ba53-d955-4bc1-a684-71dea0a339ad}" showlabel="true" visible="true" labelid="{764a88db-8989-4220-b78c-40e02d13c591}">
+                        <labels>
+                          <label description="Attach Broker Transparency" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_incident_er_mbabstgrouprenewal:er_attachbrokertransparency_yn" classid="{67fac785-cd58-4f9f-abb3-4b7ddc6ed5ed}" datafieldname="er_attachbrokertransparency_yn" disabled="false" relationship="bpf_incident_er_mbabstgrouprenewal" isrequired="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab verticallayout="true" id="{1ebf50ff-fd62-4aed-a085-14f7cba49fcd}" name="StageStep21" locklevel="0" expanded="true" visible="false" labelid="{2990830d-c24d-4481-aa44-7d94bcffddba}">
+          <labels>
+            <label description="Send Renewal" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showbar="false" columns="1" id="{de977b5a-ca99-a69a-b7fd-1a6a284da043}" name="StageStep21_section1" labelid="{cb6f8bb9-ac77-4afb-a616-a6f16838f22a}">
+                  <labels>
+                    <label description="Send Renewal" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{cb739800-b405-460a-88ca-daad3ed7c9f3}" showlabel="true" visible="true" labelid="{e304a986-6c95-49d2-bd8e-e48ac7917743}">
+                        <labels>
+                          <label description="60 Days" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_incident_er_mbabstgrouprenewal:er_issixtydays" classid="{67fac785-cd58-4f9f-abb3-4b7ddc6ed5ed}" datafieldname="er_issixtydays" disabled="false" relationship="bpf_incident_er_mbabstgrouprenewal" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{0a4cd7e4-1e5b-42da-a642-6b77ed95d66c}" showlabel="true" visible="true" labelid="{6c9cafb7-b49a-4b3e-809a-32615e03ee55}">
+                        <labels>
+                          <label description="Send Email to Client" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_incident_er_mbabstgrouprenewal:er_sendemailtoclient_yn" classid="{67fac785-cd58-4f9f-abb3-4b7ddc6ed5ed}" datafieldname="er_sendemailtoclient_yn" disabled="false" relationship="bpf_incident_er_mbabstgrouprenewal" isrequired="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab verticallayout="true" id="{d2cd863a-4440-4f45-8b20-b58dc308c65b}" name="StageStep27" locklevel="0" expanded="true" visible="false" labelid="{d911a0e3-6467-4bb6-9e27-c1d7d5ea4d45}">
+          <labels>
+            <label description="Decision" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showbar="false" columns="1" id="{9321b4d1-0dbe-4737-22c6-0ad1a3c2cdda}" name="StageStep27_section1" labelid="{82c08ec3-3259-4d23-b744-07b70657d0ac}">
+                  <labels>
+                    <label description="Decision" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{ffc23bfe-2550-450d-ac9b-7eb3d2289362}" showlabel="true" visible="true" labelid="{891242f3-c0e9-4800-93b3-cb79175532b0}">
+                        <labels>
+                          <label description="30 Days" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_incident_er_mbabstgrouprenewal:er_isthirtydays" classid="{67fac785-cd58-4f9f-abb3-4b7ddc6ed5ed}" datafieldname="er_isthirtydays" disabled="false" relationship="bpf_incident_er_mbabstgrouprenewal" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{479f9fd1-33f6-4bf3-a5b3-36625ab75423}" showlabel="true" visible="true" labelid="{4b4dd32a-c25f-497f-b842-c29b6028ce3d}">
+                        <labels>
+                          <label description="Final Email Sent On" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_incident_er_mbabstgrouprenewal:er_bstrenewalfinalemailsenton" classid="{270bd3db-d9af-4782-9025-509e298dec0a}" datafieldname="er_bstrenewalfinalemailsenton" disabled="false" relationship="bpf_incident_er_mbabstgrouprenewal" isrequired="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab verticallayout="true" id="{4260cfaa-80cd-475f-8d21-29a968aa0492}" name="StageStep33" locklevel="0" expanded="true" visible="false" labelid="{d5da032c-9927-45ea-b098-490d18b030a0}">
+          <labels>
+            <label description="Complete Renewal" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showbar="false" columns="1" id="{4a73cbc9-41c2-9964-2887-df26bcb140d3}" name="StageStep33_section1" labelid="{5dcefd8b-6f48-4146-ac34-df9163525623}">
+                  <labels>
+                    <label description="Complete Renewal" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{fb23655b-77d0-4c1e-9fbf-5365f28553cf}" showlabel="true" visible="true" labelid="{2ad80db7-e8e1-415f-93f4-d6eeff269efa}">
+                        <labels>
+                          <label description="Update Policy" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_incident_er_mbabstgrouprenewal:er_updatepolicy_yn" classid="{3ef39988-22bb-4f0b-bbbe-64b5a3748aee}" datafieldname="er_updatepolicy_yn" disabled="false" relationship="bpf_incident_er_mbabstgrouprenewal" isrequired="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Information" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

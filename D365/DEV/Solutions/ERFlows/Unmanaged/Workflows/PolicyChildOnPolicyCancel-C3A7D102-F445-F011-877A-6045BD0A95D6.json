@@ -1,0 +1,234 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "impersonation": {},
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_sql_1": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_SQLOnPremiseDataGatewayERCDirect"
+        },
+        "api": {
+          "name": "shared_sql"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "ERCDirect Database (er_envNCSCometERCDirectSQLDatabaseName)": {
+          "defaultValue": "ERCDirect",
+          "type": "String",
+          "metadata": {
+            "schemaName": "er_envNCSCometERCDirectSQLDatabaseName"
+          }
+        },
+        "ERCDirect Server (er_envNCSCometERCDirectSQLServerName)": {
+          "defaultValue": "DC111209dSQ101:11427",
+          "type": "String",
+          "metadata": {
+            "schemaName": "er_envNCSCometERCDirectSQLServerName",
+            "description": "If there is a Port# you can append to the server name with a comma  (eg DC111209dSQ101, 11427)"
+          }
+        }
+      },
+      "triggers": {
+        "manual": {
+          "metadata": {
+            "operationMetadataId": "2e398f84-0ca4-4a89-bca5-d9f7edb96b28"
+          },
+          "type": "Request",
+          "kind": "Button",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "title": "PolicyId",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "Please enter your input",
+                  "x-ms-content-hint": "TEXT"
+                },
+                "date": {
+                  "title": "CancelledOn",
+                  "type": "string",
+                  "format": "date",
+                  "x-ms-dynamically-added": true,
+                  "description": "Please enter or select a date (YYYY-MM-DD)",
+                  "x-ms-content-hint": "DATE"
+                },
+                "text_1": {
+                  "title": "CancelledBy",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "Please enter your input",
+                  "x-ms-content-hint": "TEXT"
+                }
+              },
+              "required": [
+                "text",
+                "date",
+                "text_1"
+              ]
+            }
+          }
+        }
+      },
+      "actions": {
+        "Get_Policy": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "18e0e048-a8c5-43ac-a5f0-bd6fa20546e8"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "GetItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "hsl_policies",
+              "recordId": "@triggerBody()['text']",
+              "$select": "_er_cancellationreasonid_value,er_case_cov_id,er_cancellationoption,hsl_policyid,modifiedon,hsl_policynumber",
+              "$expand": "er_CancellationReasonId($select=er_code)"
+            },
+            "authentication": {
+              "type": "Raw",
+              "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+            }
+          }
+        },
+        "Parse_JSON_Result": {
+          "runAfter": {
+            "Call_Stored_Proc_to_Cancel_Policy": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "dbcc4a0b-f78e-4916-bff1-47b560a478c1"
+          },
+          "type": "ParseJson",
+          "inputs": {
+            "content": "@outputs('Call_Stored_Proc_to_Cancel_Policy')?['body/resultsets']",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "Table1": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "Request_Id": {
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "Request_Id"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "Update_Policy": {
+          "runAfter": {
+            "Parse_JSON_Result": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "6bef67d6-4552-441c-93cc-302d64a53dfc"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "UpdateOnlyRecord",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "hsl_policies",
+              "recordId": "@triggerBody()['text']",
+              "item/er_ncsrequestid": "@first(body('Parse_JSON_Result')?['Table1'])?['Request_Id']"
+            },
+            "authentication": {
+              "type": "Raw",
+              "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+            }
+          }
+        },
+        "Response": {
+          "runAfter": {
+            "Update_Policy": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "d997aeb2-266f-4ee8-9895-0f9f3b322330"
+          },
+          "type": "Response",
+          "kind": "Http",
+          "inputs": {
+            "statusCode": 200
+          }
+        },
+        "Call_Stored_Proc_to_Cancel_Policy": {
+          "runAfter": {
+            "Get_Policy": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "35446a91-66f9-4ac7-adec-eed036e062d9"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_sql_1",
+              "operationId": "ExecuteProcedure_V2",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sql"
+            },
+            "parameters": {
+              "server": "@parameters('ERCDirect Server (er_envNCSCometERCDirectSQLServerName)')",
+              "database": "@parameters('ERCDirect Database (er_envNCSCometERCDirectSQLDatabaseName)')",
+              "procedure": "[Crm].[usp_Set_Cncl_NCS_Policy]",
+              "parameters/p_case_cov_id": "@outputs('Get_Policy')?['body/er_case_cov_id']",
+              "parameters/p_reason_code": "@outputs('Get_Policy')?['body/er_cancellationreasonid/er_code']",
+              "parameters/p_cancel_date": "@outputs('Get_Policy')?['body/modifiedon']",
+              "parameters/p_cancelled_on_date": "@triggerBody()['date']",
+              "parameters/p_ad_user_name": "@triggerBody()['text_1']",
+              "parameters/p_option": "@outputs('Get_Policy')?['body/er_cancellationoption']"
+            },
+            "authentication": {
+              "type": "Raw",
+              "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+            }
+          }
+        }
+      },
+      "outputs": {}
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

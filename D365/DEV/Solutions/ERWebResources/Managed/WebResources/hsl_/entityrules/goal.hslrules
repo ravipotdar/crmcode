@@ -1,0 +1,775 @@
+{
+  "entityName": "goal",
+  "hasUnpublishedChanges": false,
+  "lastPublished": "2026-02-27T12:14:56.4751277Z",
+  "rules": [
+    {
+      "actions": [
+        {
+          "type": "SetHidden",
+          "booleanClearMode": 1,
+          "clear": false,
+          "comment": null,
+          "enabled": false,
+          "fieldSet": {
+            "attributes": [],
+            "errorIfNotFound": false,
+            "formData": {
+              "a091897e-d685-4487-b61c-98158391015e": {
+                "attributes": [],
+                "controls": [],
+                "sections": [],
+                "tabs": [
+                  "{1cba7647-7798-dde1-0c80-6aee039ac428}",
+                  "{e0001cc7-e263-a671-bdd1-d2a14430568c}",
+                  "{242FCD83-2A50-478E-922A-F4641920DDE0}"
+                ]
+              },
+              "5307479c-3d03-f011-bae2-6045bd08b91f": {
+                "attributes": [],
+                "controls": [],
+                "sections": [],
+                "tabs": []
+              }
+            }
+          },
+          "id": "d9010ecf-1970-b440-f6a3-6b20e6217591",
+          "invertRule": false,
+          "priority": 0
+        }
+      ],
+      "alwaysExecute": true,
+      "childRules": [],
+      "comment": null,
+      "condition": null,
+      "enabled": true,
+      "id": "07898bb5-302a-9345-118d-383ad6bab22c",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "5307479c-3d03-f011-bae2-6045bd08b91f"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Goal | Hide Tabs",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "createdOn": "2025-03-17T13:03:11.377Z",
+        "modifiedBy": {
+          "Id": "80b54485-d7b6-ef11-b8e9-6045bd08d329",
+          "LogicalName": "systemuser",
+          "Name": "Pavani Kandanuru"
+        },
+        "modifiedOn": "2026-02-10T15:30:01.176698Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "AttachEvent",
+          "actions": [
+            {
+              "type": "SetValue",
+              "attribute": "metricid",
+              "value": {
+                "type": "ConstantEntityReference",
+                "value": {
+                  "Id": "9241f883-ceb1-4600-9c32-7cb1d9ecf6a3",
+                  "LogicalName": "metric",
+                  "Name": "Revenue"
+                }
+              }
+            }
+          ],
+          "comment": null,
+          "enabled": true,
+          "id": "b143db8b-3637-6344-4198-4e6f54c980da",
+          "invertRule": false,
+          "triggers": [
+            {
+              "type": "OnLoad",
+              "alwaysExecute": true,
+              "condition": null,
+              "loadType": 3
+            }
+          ]
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "FormMode",
+        "formModes": [
+          1
+        ]
+      },
+      "enabled": true,
+      "id": "e1ad2c6b-3ef4-3c45-b086-f9f779cf96ac",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "5307479c-3d03-f011-bae2-6045bd08b91f"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Goal | Set default Goal Metric = Revenue ",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "createdOn": "2025-03-17T13:10:35.738Z",
+        "modifiedBy": {
+          "Id": "80b54485-d7b6-ef11-b8e9-6045bd08d329",
+          "LogicalName": "systemuser",
+          "Name": "Pavani Kandanuru"
+        },
+        "modifiedOn": "2026-02-10T14:34:33.2741332Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "AttachEvent",
+          "actions": [
+            {
+              "type": "SetValue",
+              "attribute": "title",
+              "value": {
+                "type": "RelatedValue",
+                "attributeName": "name",
+                "lookupFields": [
+                  "er_agencylocation"
+                ]
+              }
+            }
+          ],
+          "comment": null,
+          "enabled": true,
+          "id": "ffe4a9a4-d886-834c-7d99-1c46bf01f812",
+          "invertRule": false,
+          "triggers": [
+            {
+              "type": "ValueChanged",
+              "alwaysExecute": true,
+              "attributeName": "er_agencylocation",
+              "clientSideChangesOnly": true,
+              "condition": null
+            }
+          ]
+        }
+      ],
+      "alwaysExecute": true,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "NullCheck",
+        "left": {
+          "type": "AttributeValue",
+          "attributeName": "er_agencylocation"
+        },
+        "notNull": true
+      },
+      "enabled": true,
+      "id": "6b6cd9b1-8b75-4b40-0195-a7c99846eefd",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "5307479c-3d03-f011-bae2-6045bd08b91f"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Goal | OnChange Agency Location | Set Name",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "createdOn": "2025-03-17T13:21:43.532Z",
+        "modifiedBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "modifiedOn": "2025-03-17T15:05:08.5494738Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "SetFieldValue",
+          "attribute": "er_startingagencystage",
+          "autoTruncate": true,
+          "comment": null,
+          "deployment": 1,
+          "enabled": true,
+          "evaluateOnExistingRecordLoad": true,
+          "evaluateOnServerWhenAlreadySet": false,
+          "filterConditions": [],
+          "hideField": false,
+          "id": "ca25e1d6-7d3e-5b48-edb8-f6ec00599d5e",
+          "invertRule": false,
+          "priority": 1,
+          "value": {
+            "type": "RelatedValue",
+            "attributeName": "er_agencystage",
+            "lookupFields": [
+              "er_agencylocation"
+            ]
+          },
+          "valueType": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "And",
+        "conditions": [
+          {
+            "type": "NullCheck",
+            "left": {
+              "type": "AttributeValue",
+              "attributeName": "er_agencylocation"
+            },
+            "notNull": true
+          },
+          {
+            "type": "FormMode",
+            "formModes": [
+              1
+            ]
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "714e810b-0938-e44c-bfb2-551b43d0c6f2",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "5307479c-3d03-f011-bae2-6045bd08b91f"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Goal | OnCreate | Set Starting Agency Stage",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "createdOn": "2025-03-17T15:04:33.03Z",
+        "modifiedBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "modifiedOn": "2025-03-17T15:10:59.5343561Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "AttachEvent",
+          "actions": [
+            {
+              "type": "SetValue",
+              "attribute": "er_appointments",
+              "value": {
+                "type": "ConstantNumber",
+                "value": 0.0
+              }
+            }
+          ],
+          "comment": null,
+          "enabled": true,
+          "id": "f824149a-e694-aa4e-eba3-490e477407db",
+          "invertRule": false,
+          "triggers": [
+            {
+              "type": "OnLoad",
+              "alwaysExecute": true,
+              "condition": null,
+              "loadType": 1
+            }
+          ]
+        },
+        {
+          "type": "AttachEvent",
+          "actions": [
+            {
+              "type": "SetValue",
+              "attribute": "er_phonecalls",
+              "value": {
+                "type": "ConstantNumber",
+                "value": 0.0
+              }
+            }
+          ],
+          "comment": null,
+          "enabled": true,
+          "id": "ec7ac582-bcab-4948-fc85-538631180163",
+          "invertRule": false,
+          "triggers": [
+            {
+              "type": "OnLoad",
+              "alwaysExecute": true,
+              "condition": null,
+              "loadType": 1
+            }
+          ]
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "FormMode",
+        "formModes": [
+          1
+        ]
+      },
+      "enabled": true,
+      "id": "7afd2969-2563-8743-d589-10224837989f",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "5307479c-3d03-f011-bae2-6045bd08b91f"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Goal | On Create | Set PhoneCall and Appointment as 0",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "80b54485-d7b6-ef11-b8e9-6045bd08d329",
+          "LogicalName": "systemuser",
+          "Name": "Pavani Kandanuru"
+        },
+        "createdOn": "2025-11-17T14:13:33.6620364Z",
+        "modifiedBy": {
+          "Id": "80b54485-d7b6-ef11-b8e9-6045bd08d329",
+          "LogicalName": "systemuser",
+          "Name": "Pavani Kandanuru"
+        },
+        "modifiedOn": "2025-11-17T14:13:33.6620364Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "AttachEvent",
+          "actions": [
+            {
+              "type": "SetValue",
+              "attribute": "goalownerid:systemuser",
+              "value": {
+                "type": "User"
+              }
+            }
+          ],
+          "comment": null,
+          "enabled": true,
+          "id": "3842a40c-6836-3b4d-ba8f-461e7a223101",
+          "invertRule": false,
+          "triggers": [
+            {
+              "type": "OnLoad",
+              "alwaysExecute": true,
+              "condition": null,
+              "loadType": 1
+            }
+          ]
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "FormMode",
+        "formModes": [
+          1
+        ]
+      },
+      "enabled": true,
+      "id": "0cb134ee-6588-9547-39b4-a1b04eb08697",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "5307479c-3d03-f011-bae2-6045bd08b91f"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Goal | On Create | Set Goal Owner",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "80b54485-d7b6-ef11-b8e9-6045bd08d329",
+          "LogicalName": "systemuser",
+          "Name": "Pavani Kandanuru"
+        },
+        "createdOn": "2026-02-06T15:26:13.1856724Z",
+        "modifiedBy": {
+          "Id": "80b54485-d7b6-ef11-b8e9-6045bd08d329",
+          "LogicalName": "systemuser",
+          "Name": "Pavani Kandanuru"
+        },
+        "modifiedOn": "2026-02-06T15:26:13.1856724Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "ShowValidationError",
+          "attributeName": "goalstartdate",
+          "comment": null,
+          "deployment": 1,
+          "enabled": true,
+          "id": "6fa2ece4-93a8-4c41-3999-0ddc8ff2616f",
+          "invertRule": false,
+          "message": {
+            "type": "ConstantString",
+            "value": "Start Date can not be Older than Today"
+          },
+          "notificationType": 1
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "And",
+        "conditions": [
+          {
+            "type": "Compare",
+            "comparisonType": 2,
+            "left": {
+              "type": "AttributeValue",
+              "attributeName": "goalstartdate"
+            },
+            "right": {
+              "type": "DateAdd",
+              "amount": {
+                "type": "ConstantNumber",
+                "value": -1.0
+              },
+              "date": {
+                "type": "Now"
+              },
+              "unit": 3
+            }
+          },
+          {
+            "type": "FormMode",
+            "formModes": [
+              1
+            ]
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "22c0189f-fa4d-244a-b6a9-915df4298ac8",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "5307479c-3d03-f011-bae2-6045bd08b91f"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Goal | Prevent Start Date back dating - Create Form",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "createdOn": "2026-02-24T19:44:28.332Z",
+        "modifiedBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "modifiedOn": "2026-02-26T13:51:47.5764825Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "ShowValidationError",
+          "attributeName": "goalenddate",
+          "comment": null,
+          "deployment": 1,
+          "enabled": true,
+          "id": "bb9f5c12-08db-2b4e-2e8a-b2c7cd04db06",
+          "invertRule": false,
+          "message": {
+            "type": "ConstantString",
+            "value": "End Date Should be Greater than Start Date"
+          },
+          "notificationType": 1
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "And",
+        "conditions": [
+          {
+            "type": "Or",
+            "conditions": [
+              {
+                "type": "Compare",
+                "comparisonType": 2,
+                "left": {
+                  "type": "AttributeValue",
+                  "attributeName": "goalenddate"
+                },
+                "right": {
+                  "type": "AttributeValue",
+                  "attributeName": "goalstartdate"
+                }
+              },
+              {
+                "type": "Compare",
+                "comparisonType": 2,
+                "left": {
+                  "type": "AttributeValue",
+                  "attributeName": "goalenddate"
+                },
+                "right": {
+                  "type": "DateAdd",
+                  "amount": {
+                    "type": "ConstantNumber",
+                    "value": -1.0
+                  },
+                  "date": {
+                    "type": "Now"
+                  },
+                  "unit": 3
+                }
+              }
+            ]
+          },
+          {
+            "type": "FormMode",
+            "formModes": [
+              1
+            ]
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "dcb51303-520d-954c-6da5-512cf3f1fb68",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "5307479c-3d03-f011-bae2-6045bd08b91f"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Goal | End Date Validation - Create Form",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "createdOn": "2026-02-25T13:00:24.538Z",
+        "modifiedBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "modifiedOn": "2026-02-26T13:46:12.457837Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "ShowValidationError",
+          "attributeName": "goalstartdate",
+          "comment": null,
+          "deployment": 1,
+          "enabled": true,
+          "id": "a6899c10-64d2-a043-f5a5-0ecc3ab4564c",
+          "invertRule": false,
+          "message": {
+            "type": "ConstantString",
+            "value": "Start Date can not be Older than Today"
+          },
+          "notificationType": 1
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "And",
+        "conditions": [
+          {
+            "type": "Compare",
+            "comparisonType": 2,
+            "left": {
+              "type": "AttributeValue",
+              "attributeName": "goalstartdate"
+            },
+            "right": {
+              "type": "DateAdd",
+              "amount": {
+                "type": "ConstantNumber",
+                "value": -1.0
+              },
+              "date": {
+                "type": "AttributeValue",
+                "attributeName": "createdon"
+              },
+              "unit": 3
+            }
+          },
+          {
+            "type": "FormMode",
+            "formModes": [
+              2,
+              3
+            ]
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "d173fe96-f1ea-614a-6fa8-ceea63f78321",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "5307479c-3d03-f011-bae2-6045bd08b91f"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Goal | Prevent Start Date back dating - Edit Form",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "createdOn": "2026-02-25T17:12:11.417Z",
+        "modifiedBy": {
+          "Id": "2e54fb62-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Marshal Stanes"
+        },
+        "modifiedOn": "2026-02-27T12:14:48.6781408Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "ShowValidationError",
+          "attributeName": "goalenddate",
+          "comment": null,
+          "deployment": 1,
+          "enabled": true,
+          "id": "b252da16-c073-a64a-be85-6f449d851232",
+          "invertRule": false,
+          "message": {
+            "type": "ConstantString",
+            "value": "End Date Should be Greater than Start Date"
+          },
+          "notificationType": 1
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "And",
+        "conditions": [
+          {
+            "type": "Or",
+            "conditions": [
+              {
+                "type": "Compare",
+                "comparisonType": 2,
+                "left": {
+                  "type": "AttributeValue",
+                  "attributeName": "goalenddate"
+                },
+                "right": {
+                  "type": "AttributeValue",
+                  "attributeName": "goalstartdate"
+                }
+              },
+              {
+                "type": "Compare",
+                "comparisonType": 2,
+                "left": {
+                  "type": "AttributeValue",
+                  "attributeName": "goalenddate"
+                },
+                "right": {
+                  "type": "AttributeValue",
+                  "attributeName": "createdon"
+                }
+              }
+            ]
+          },
+          {
+            "type": "FormMode",
+            "formModes": [
+              2,
+              3,
+              4
+            ]
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "67fb6cf2-c7b7-b941-109b-3bfc6474b986",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "5307479c-3d03-f011-bae2-6045bd08b91f"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Goal | End Date Validation - Edit Form",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "createdOn": "2026-02-25T17:15:32.592Z",
+        "modifiedBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "modifiedOn": "2026-02-25T17:23:21.4899482Z"
+      }
+    }
+  ],
+  "rulesEnabledFormIds": [
+    "a091897e-d685-4487-b61c-98158391015e",
+    "5307479c-3d03-f011-bae2-6045bd08b91f"
+  ],
+  "serializationFormat": 0,
+  "showClearBooleansToNull": false,
+  "variables": [],
+  "versionNumber": 6
+}

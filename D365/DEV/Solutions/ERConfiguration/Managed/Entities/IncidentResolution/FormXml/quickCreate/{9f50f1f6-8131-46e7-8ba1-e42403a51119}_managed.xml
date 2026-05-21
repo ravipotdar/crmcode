@@ -1,0 +1,61 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{9f50f1f6-8131-46e7-8ba1-e42403a51119}</formid>
+    <IntroducedVersion>5.0.0.0</IntroducedVersion>
+    <FormPresentation>0</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab name="general" verticallayout="true" id="{7888d08c-bbd0-448c-873f-12e49a67fbe2}" IsUserDefined="0" ordinalvalue="0">
+          <columns>
+            <column width="100%" id="0">
+              <sections>
+                <section name="information" showlabel="false" showbar="false" locklevel="0" id="{1545688b-63ec-4f33-b2c6-2022059e12d9}" IsUserDefined="0" layout="varwidth" columns="1" ordinalvalue="0">
+                  <rows>
+                    <row>
+                      <cell id="{5fcd374a-735f-4500-9a35-ec131e7c8574}" showlabel="true" locklevel="0" rowspan="1" colspan="1" ordinalvalue="10000" solutionaction="Modified">
+                        <control id="resolutiontypecode" classid="{3ef39988-22bb-4f0b-bbbe-64b5a3748aee}" datafieldname="resolutiontypecode" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell auto="false" showlabel="true" locklevel="0" rowspan="1" colspan="1" id="{ac5eb818-5917-4afc-9ac5-003ef5ab12d1}" ordinalvalue="10001" solutionaction="Modified" />
+                    </row>
+                    <row>
+                      <cell id="{8991cb11-32c5-42e9-b09a-b9c3c5eae93e}" locklevel="0" colspan="1" rowspan="1" visible="false" ordinalvalue="10002" solutionaction="Added">
+                        <labels>
+                          <label description="Subject" languagecode="1033" />
+                        </labels>
+                        <control id="er_subjectid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="er_subjectid" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <events>
+        <event name="onload" application="false" active="false">
+          <Handlers>
+            <Handler functionName="rulesEngineOnLoad$incidentresolution$9f50f1f6813146e78ba1e42403a51119" libraryName="hsl_/entityrules/incidentresolution_9f50f1f6813146e78ba1e42403a51119.js" handlerUniqueId="{883be043-ff4f-5568-a228-2d882c212eb9}" enabled="true" parameters="" passExecutionContext="true" ordinalvalue="1" solutionaction="Added" />
+          </Handlers>
+        </event>
+      </events>
+      <controlDescriptions solutionaction="Added" />
+      <DisplayConditions Order="0" FallbackForm="true" solutionaction="Added">
+        <Everyone />
+      </DisplayConditions>
+      <formLibraries solutionaction="Added">
+        <Library name="hsl_/entityrules/incidentresolution_9f50f1f6813146e78ba1e42403a51119.js" libraryUniqueId="{90dc2395-121f-52c0-863e-415d742816b3}" />
+      </formLibraries>
+    </form>
+    <LocalizedNames>
+      <LocalizedName description="Case Resolution Quick Create Form" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A Quick Create Form for Incident Resolution entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

@@ -1,0 +1,23 @@
+<duplicaterule uniquename="dr06713fd874afb67b3bd54c3298bd72db376f41a6578328882c8083e52a083e71">
+  <baseentityname>account</baseentityname>
+  <description>Accounts with same Company Name, Agency and Office</description>
+  <excludeinactiverecords>0</excludeinactiverecords>
+  <iscasesensitive>0</iscasesensitive>
+  <iscustomizable>1</iscustomizable>
+  <matchingentityname>account</matchingentityname>
+  <name>Accounts - Employer Group</name>
+  <duplicateruleconditions>
+    <duplicaterulecondition baseattributename="er_currentbroker" matchingattributename="er_currentbroker" operatorcode="0" uniquerulename="dr06713fd874afb67b3bd54c3298bd72db376f41a6578328882c8083e52a083e71">
+      <ignoreblankvalues>0</ignoreblankvalues>
+      <iscustomizable>1</iscustomizable>
+    </duplicaterulecondition>
+    <duplicaterulecondition baseattributename="er_employergroupname" matchingattributename="er_employergroupname" operatorcode="0" uniquerulename="dr06713fd874afb67b3bd54c3298bd72db376f41a6578328882c8083e52a083e71">
+      <ignoreblankvalues>0</ignoreblankvalues>
+      <iscustomizable>1</iscustomizable>
+    </duplicaterulecondition>
+    <duplicaterulecondition baseattributename="er_officeid" matchingattributename="er_officeid" operatorcode="0" uniquerulename="dr06713fd874afb67b3bd54c3298bd72db376f41a6578328882c8083e52a083e71">
+      <ignoreblankvalues>0</ignoreblankvalues>
+      <iscustomizable>1</iscustomizable>
+    </duplicaterulecondition>
+  </duplicateruleconditions>
+</duplicaterule>

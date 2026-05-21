@@ -1,0 +1,133 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps_2": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_commondataserviceforapps_1": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_a_Lead_is_Created_from_Marketing_Form": {
+          "metadata": {
+            "operationMetadataId": "3936ce38-5830-46c9-b5d0-683d11231adb"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 1,
+              "subscriptionRequest/entityname": "lead",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filterexpression": "_msdynmkt_marketingformid_value eq 40967ba6-ecdf-ef11-8eea-000d3a35d4d3"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "List_BPF_-_Lead_to_Opportunity_Sales_Process": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "963ddaa8-ba3d-46eb-b0fa-b0071a105648"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_2",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "leadtoopportunitysalesprocesses",
+              "$select": "businessprocessflowinstanceid, _processid_value",
+              "$filter": "_leadid_value eq '@{triggerOutputs()?['body/leadid']}'",
+              "$top": 1
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Get_Process_Stage": {
+          "runAfter": {
+            "List_BPF_-_Lead_to_Opportunity_Sales_Process": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "e938d5fe-b20e-4104-8bee-02c6fcedbca1"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_2",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "processstages",
+              "$filter": "_processid_value eq @{first(outputs('List_BPF_-_Lead_to_Opportunity_Sales_Process')?['body/value'])?['_processid_value']} and stagename eq 'Discovery'",
+              "$top": 1
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Update_BPF_stage_to_Inprogress": {
+          "runAfter": {
+            "Get_Process_Stage": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "b71163d0-ec27-4667-b89b-76666f3fd550"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_2",
+              "operationId": "UpdateOnlyRecord",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "leadtoopportunitysalesprocesses",
+              "recordId": "@first(outputs('List_BPF_-_Lead_to_Opportunity_Sales_Process')?['body/value'])?['businessprocessflowinstanceid']",
+              "item/activestageid@odata.bind": "/processstages(@{first(outputs('Get_Process_Stage')?['body/value'])?['processstageid']})"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{6c2d889b-00b9-f011-bbd3-6045bded4dba}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="hsl_name" select="1" icon="1" preview="1">
+        <row name="result" id="hsl_planid">
+          <cell name="hsl_name" width="300" />
+          <cell name="hsl_plantypecode" width="142" />
+          <cell name="hsl_plannumber" width="136" />
+          <cell name="modifiedon" width="139" />
+          <cell name="modifiedby" width="136" />
+          <cell name="statuscode" width="119" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="hsl_plan">
+          <attribute name="hsl_planid" />
+          <attribute name="hsl_name" />
+          <order attribute="hsl_name" descending="false" />
+          <attribute name="modifiedon" />
+          <attribute name="modifiedby" />
+          <attribute name="hsl_plantypecode" />
+          <attribute name="hsl_plannumber" />
+          <attribute name="statuscode" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.20251101.109727</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="All Plans" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="SQL Staging"
+  DTS:DTSID="{BECF54C1-EAC4-475C-A46C-BF3AB67E991E}"
+  DTS:CreationName="OLEDB">
+  <DTS:PropertyExpression
+    DTS:Name="InitialCatalog">@[$Project::SQLStaging_DBName]</DTS:PropertyExpression>
+  <DTS:PropertyExpression
+    DTS:Name="ServerName">@[$Project::SQLStaging_ServerName]</DTS:PropertyExpression>
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectRetryCount="1"
+      DTS:ConnectRetryInterval="5"
+      DTS:ConnectionString="Data Source=DC1-SQDW-D01,11427;Initial Catalog=USI_CRM_Staging_ER_Int;Provider=MSOLEDBSQL19.1;Integrated Security=SSPI;Application Name=SSIS-{BECF54C1-EAC4-475C-A46C-BF3AB67E991E}SQL Staging;Use Encryption for Data=False;Trust Server Certificate=True;" />
+  </DTS:ObjectData>
+</DTS:ConnectionManager>

@@ -1,0 +1,361 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps_1": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_sharepointonline": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedsharepointonline_67b3e"
+        },
+        "api": {
+          "name": "shared_sharepointonline"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "SharePointSite (er_SharePointSite)": {
+          "defaultValue": "https://usii.sharepoint.com/teams/ERCRM-DEV",
+          "type": "String",
+          "metadata": {
+            "schemaName": "er_SharePointSite"
+          }
+        },
+        "SPListContactSheets (er_SPListContactSheets)": {
+          "defaultValue": "7aed807c-f1da-4924-8b95-1396d4db2e3a",
+          "type": "String",
+          "metadata": {
+            "schemaName": "er_SPListContactSheets"
+          }
+        }
+      },
+      "triggers": {
+        "When_Account_is_Create_for_MBA_BU_when_AT_is_Employer": {
+          "metadata": {
+            "operationMetadataId": "4332cd83-5b62-4e97-ab96-1801200d3307"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 1,
+              "subscriptionRequest/entityname": "account",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filterexpression": "\ner_accounttypechoice eq 4"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "When_Name_of_BU_is_MBA": {
+          "actions": {
+            "Get_Account": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "60417cba-5c90-4f84-a29e-4d25c01670c6"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps_1",
+                  "operationId": "GetItem",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "accounts",
+                  "recordId": "@triggerOutputs()?['body/accountid']"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Get_Contact": {
+              "runAfter": {
+                "Get_Account": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "dfbcb478-f01c-424b-a7ca-ce607ac0350d"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps_1",
+                  "operationId": "GetItem",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "contacts",
+                  "recordId": "@triggerOutputs()?['body/_primarycontactid_value']"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Add_a_new_row": {
+              "runAfter": {
+                "Get_Contact": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "cacb0193-1c7b-43f7-8a76-a423970e7edf"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps_1",
+                  "operationId": "CreateRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "emails",
+                  "item/activitypointer_activity_parties": [
+                    {
+                      "participationtypemask": 1,
+                      "partyid@odata.bind": "systemusers(@{outputs('Get_Account')?['body/_ownerid_value']})"
+                    },
+                    {
+                      "participationtypemask": 2,
+                      "partyid@odata.bind": "contacts(@{outputs('Get_Contact')?['body/contactid']})"
+                    }
+                  ],
+                  "item/description": "Hi @{outputs('Get_Contact')?['body/firstname']} @{outputs('Get_Contact')?['body/lastname']},\n<br><br>\nI hope this message finds you well.\n<br><br>\nI wanted to introduce you to your service team in my back office at My Benefit Advisor. Our dedicated Member Services Team is here to assist you with your day-to-day needs, including enrollments, terminations, claim issues, renewals, and more.\n They will be reaching out to you shortly to introduce themselves, and answer any questions you may have about the \"Insert Carrier\" coverage, etc.\"\n<br><br>\nThank you for choosing My Benefit Advisor. We look forward to serving you!\n\n<br><br>\nBest regards,\n<br><br>\nEMERSON ROGERS.\n\n",
+                  "item/regardingobjectid_contact_email@odata.bind": "contacts(@{outputs('Get_Contact')?['body/contactid']})",
+                  "item/subject": "Introduction to Your Member Services Team."
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Terminate": {
+              "runAfter": {
+                "Send_Email_Action": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "57a4c6ec-b88d-49f9-abba-0caa8c411b1a"
+              },
+              "type": "Terminate",
+              "inputs": {
+                "runStatus": "Succeeded"
+              }
+            },
+            "CreateAttachment": {
+              "runAfter": {
+                "Add_a_new_row": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "1a9a9b4d-3ec1-4bd9-918e-df3c02caa595"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps_1",
+                  "operationId": "CreateRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "activitymimeattachments",
+                  "item/attachmentid@odata.bind": "@null",
+                  "item/objecttypecode": "email",
+                  "item/objectid_email@odata.bind": "emails(@{outputs('Add_a_new_row')?['body/activityid']})",
+                  "item/body": "@base64(outputs('Get_file_content')?['body'])",
+                  "item/filename": "Attachment.pdf"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Send_Email_Action": {
+              "runAfter": {
+                "CreateAttachment": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "3e551a9e-63f2-41e5-b783-1a8c61da86b3"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps_1",
+                  "operationId": "PerformBoundAction",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "emails",
+                  "actionName": "Microsoft.Dynamics.CRM.SendEmail",
+                  "recordId": "@outputs('Add_a_new_row')?['body/activityid']",
+                  "item/IssueSend": true
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            }
+          },
+          "runAfter": {
+            "Get_file_content": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "equals": [
+              "@outputs('Get_MBA_BU')?['body/name']",
+              "MBA"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "e9b12eb4-8716-4a6a-a708-1254ad8e4631"
+          },
+          "type": "If"
+        },
+        "Get_MBA_BU": {
+          "runAfter": {
+            "Initialize_variable": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "6ad5451f-8f93-407a-81fb-b7e66461d365"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "GetItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "businessunits",
+              "recordId": "@triggerOutputs()?['body/_owningbusinessunit_value']"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Initialize_Folder_Name": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "1f219888-048b-4ebe-aad2-a13b7a2bcd43"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Folder Name",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "Initialize_variable": {
+          "runAfter": {
+            "Initialize_Folder_Name": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "073b76ec-4f66-4218-8fa2-c85ab5880f8b"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Initialize Atachment Array",
+                "type": "array"
+              }
+            ]
+          }
+        },
+        "Get_files_(properties_only)": {
+          "runAfter": {
+            "Get_MBA_BU": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "5d2033fc-95cc-4340-90bc-9864a669edd4"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_sharepointonline",
+              "operationId": "GetFileItems",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+            },
+            "parameters": {
+              "dataset": "@parameters('SharePointSite (er_SharePointSite)')",
+              "table": "@parameters('SPListContactSheets (er_SPListContactSheets)')",
+              "folderPath": "/Contact Sheets",
+              "viewScopeOption": "Default"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Filter_array": {
+          "runAfter": {
+            "Get_files_(properties_only)": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "9fc00e20-b8f7-47c2-a3fa-41c034f69bf3"
+          },
+          "type": "Query",
+          "inputs": {
+            "from": "@outputs('Get_files_(properties_only)')?['body/value']",
+            "where": "@equals(item()?['{FilenameWithExtension}'], '200680_benefits-contact-sheet--bsc-wpa-cpa-nepa.pdf')"
+          }
+        },
+        "Get_file_content": {
+          "runAfter": {
+            "Filter_array": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "4a5fd667-5ed6-4a6d-bdd9-90de4d700a2e"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_sharepointonline",
+              "operationId": "GetFileContent",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+            },
+            "parameters": {
+              "dataset": "@parameters('SharePointSite (er_SharePointSite)')",
+              "id": "@first(body('Filter_array'))?['{Identifier}']",
+              "inferContentType": true
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

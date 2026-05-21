@@ -1,0 +1,70 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{adab88df-c121-f011-998a-6045bd01068f}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="hsl_name" select="1" icon="1" preview="1">
+        <row name="result" id="hsl_policyid">
+          <cell name="hsl_name" width="260" />
+          <cell name="er_agencyid" width="168" />
+          <cell name="hsl_groupid" width="150" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
+          <cell name="hsl_policynumber" width="126" />
+          <cell name="hsl_originaleffectivedate" width="172" />
+          <cell name="hsl_effectivedate" width="121" />
+          <cell name="er_renewaldate" width="119" />
+          <cell name="hsl_terminationdate" width="139" />
+          <cell name="hsl_totalpolicypremium" width="163" />
+          <cell name="er_dayssincelastpaid" width="160" />
+          <cell name="ownerid" width="100" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical" distinct="false">
+        <entity name="hsl_policy">
+          <attribute name="hsl_name" />
+          <attribute name="ownerid" />
+          <attribute name="hsl_effectivedate" />
+          <attribute name="hsl_policynumber" />
+          <attribute name="hsl_originaleffectivedate" />
+          <attribute name="hsl_terminationdate" />
+          <attribute name="hsl_groupid" />
+          <attribute name="er_renewaldate" />
+          <attribute name="hsl_totalpolicypremium" />
+          <order attribute="hsl_name" descending="false" />
+          <filter type="and">
+            <condition attribute="er_originationdate" operator="olderthan-x-days" value="365" />
+            <filter type="or">
+              <condition attribute="er_status" operator="null" />
+              <condition attribute="er_status" operator="like" value="A%" />
+            </filter>
+            <condition attribute="er_insurancecarrierid" operator="not-null" />
+          </filter>
+          <link-entity name="account" from="accountid" to="er_insurancecarrierid" link-type="inner" alias="aa">
+            <filter type="and">
+              <condition attribute="er_accounttypechoice" operator="eq" value="7" />
+            </filter>
+          </link-entity>
+          <link-entity name="account" from="accountid" to="hsl_agentoragencyid" alias="ab">
+            <filter type="and">
+              <condition attribute="er_accounttypechoice" operator="eq" value="4" />
+            </filter>
+          </link-entity>
+          <attribute name="hsl_policyid" />
+          <attribute name="er_dayssincelastpaid" />
+          <attribute name="er_agencyid" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.20250425.72671</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active Employer Group  Policies - Insurance Carrier" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

@@ -1,0 +1,114 @@
+{
+  "entityName": "customeraddress",
+  "hasUnpublishedChanges": false,
+  "lastPublished": "2025-06-10T14:48:44.0858023Z",
+  "rules": [
+    {
+      "actions": [
+        {
+          "type": "AttachEvent",
+          "actions": [
+            {
+              "type": "SetValue",
+              "attribute": "stateorprovince",
+              "value": {
+                "type": "RelatedValue",
+                "attributeName": "hsl_abbreviation",
+                "lookupFields": [
+                  "parentid:account",
+                  "hsl_stateid"
+                ]
+              }
+            },
+            {
+              "type": "SetValue",
+              "attribute": "stateorprovince",
+              "value": {
+                "type": "RelatedValue",
+                "attributeName": "hsl_abbreviation",
+                "lookupFields": [
+                  "parentid:contact",
+                  "hsl_stateid"
+                ]
+              }
+            }
+          ],
+          "comment": null,
+          "enabled": true,
+          "id": "bc3536b8-c9e8-b649-2bbc-d582ac24f035",
+          "invertRule": false,
+          "triggers": [
+            {
+              "type": "OnLoad",
+              "alwaysExecute": true,
+              "condition": null,
+              "loadType": 3
+            }
+          ]
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "Or",
+        "conditions": [
+          {
+            "type": "NullCheck",
+            "left": {
+              "type": "RelatedValue",
+              "attributeName": "hsl_stateid",
+              "lookupFields": [
+                "parentid:account"
+              ]
+            },
+            "notNull": true
+          },
+          {
+            "type": "NullCheck",
+            "left": {
+              "type": "RelatedValue",
+              "attributeName": "hsl_stateid",
+              "lookupFields": [
+                "parentid:contact"
+              ]
+            },
+            "notNull": true
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "a8f2e8bd-dd0a-c34d-1788-80400ba8f374",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "e223ca4e-5ded-48e3-9db2-f51b233d9701"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Set State ",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "1fab3346-3f03-f011-bae2-6045bd08b91f",
+          "LogicalName": "systemuser",
+          "Name": "Lisa Raper"
+        },
+        "createdOn": "2025-06-10T13:58:58.836Z",
+        "modifiedBy": {
+          "Id": "1fab3346-3f03-f011-bae2-6045bd08b91f",
+          "LogicalName": "systemuser",
+          "Name": "Lisa Raper"
+        },
+        "modifiedOn": "2025-06-10T14:48:30.9469235Z"
+      }
+    }
+  ],
+  "rulesEnabledFormIds": [
+    "e223ca4e-5ded-48e3-9db2-f51b233d9701"
+  ],
+  "serializationFormat": 0,
+  "showClearBooleansToNull": false,
+  "variables": [],
+  "versionNumber": 6
+}

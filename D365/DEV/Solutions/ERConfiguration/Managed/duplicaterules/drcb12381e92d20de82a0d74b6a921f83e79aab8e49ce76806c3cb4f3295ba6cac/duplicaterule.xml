@@ -1,0 +1,26 @@
+<duplicaterule uniquename="drcb12381e92d20de82a0d74b6a921f83e79aab8e49ce76806c3cb4f3295ba6cac">
+  <baseentityname>lead</baseentityname>
+  <excludeinactiverecords>0</excludeinactiverecords>
+  <iscasesensitive>0</iscasesensitive>
+  <iscustomizable>0</iscustomizable>
+  <matchingentityname>lead</matchingentityname>
+  <name>Leads with same Name|Zipcode|Lead type</name>
+  <duplicateruleconditions>
+    <duplicaterulecondition baseattributename="address1_postalcode" matchingattributename="address1_postalcode" operatorcode="0" uniquerulename="drcb12381e92d20de82a0d74b6a921f83e79aab8e49ce76806c3cb4f3295ba6cac">
+      <ignoreblankvalues>1</ignoreblankvalues>
+      <iscustomizable>1</iscustomizable>
+    </duplicaterulecondition>
+    <duplicaterulecondition baseattributename="er_leadtypecode" matchingattributename="er_leadtypecode" operatorcode="0" uniquerulename="drcb12381e92d20de82a0d74b6a921f83e79aab8e49ce76806c3cb4f3295ba6cac">
+      <ignoreblankvalues>1</ignoreblankvalues>
+      <iscustomizable>1</iscustomizable>
+    </duplicaterulecondition>
+    <duplicaterulecondition baseattributename="firstname" matchingattributename="firstname" operatorcode="0" uniquerulename="drcb12381e92d20de82a0d74b6a921f83e79aab8e49ce76806c3cb4f3295ba6cac">
+      <ignoreblankvalues>1</ignoreblankvalues>
+      <iscustomizable>1</iscustomizable>
+    </duplicaterulecondition>
+    <duplicaterulecondition baseattributename="lastname" matchingattributename="lastname" operatorcode="0" uniquerulename="drcb12381e92d20de82a0d74b6a921f83e79aab8e49ce76806c3cb4f3295ba6cac">
+      <ignoreblankvalues>1</ignoreblankvalues>
+      <iscustomizable>1</iscustomizable>
+    </duplicaterulecondition>
+  </duplicateruleconditions>
+</duplicaterule>

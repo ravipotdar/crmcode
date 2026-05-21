@@ -1,0 +1,431 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{9aef8832-bc21-45b0-bcc8-96042f50bc77}</formid>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab verticallayout="true" id="{f609809e-5acd-4b25-beeb-ef3ce4fe03eb}" name="StageStep3" locklevel="0" expanded="true" visible="false" labelid="{401bb5db-6995-498d-bdf2-9ca6d5d1bfa3}">
+          <labels>
+            <label description="New" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showbar="false" columns="1" id="{b77ecc49-fa97-3fea-80d0-7ce716398d58}" name="StageStep3_section1" labelid="{b5730e3a-74c3-4f79-a711-09d2a727b0bc}">
+                  <labels>
+                    <label description="New" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{bf9c3f13-5b09-4073-8b88-cefdae82d950}" showlabel="true" visible="true" labelid="{92550231-fb32-4eeb-a86a-041925c8d58d}">
+                        <labels>
+                          <label description="Date Application Received" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_incident_er_casecaseinstallation:er_dateapplicationreceived" classid="{5b773807-9fb2-42db-97c3-7a91eff8adff}" datafieldname="er_dateapplicationreceived" disabled="false" relationship="bpf_incident_er_casecaseinstallation" isrequired="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab verticallayout="true" id="{b251c451-7094-4d37-b75f-1f8ceac4dd64}" name="StageStep7" locklevel="0" expanded="true" visible="false" labelid="{7ca2af8f-db9d-4a29-9b16-b08836e6d30d}">
+          <labels>
+            <label description="Initial Review" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showbar="false" columns="1" id="{dac91886-d770-6f1e-5d58-81ad0bb6e2c3}" name="StageStep7_section1" labelid="{8c4eedde-1584-448f-ad44-c74ce014b8b5}">
+                  <labels>
+                    <label description="Initial Review" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{33c4cf85-0273-4763-8372-e402fbd6c4ed}" showlabel="true" visible="true" labelid="{02f2e558-3e4f-4c79-8093-7be54db046dc}">
+                        <labels>
+                          <label description="Account Executive" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_incident_er_casecaseinstallation:er_accountexecutiveid" classid="{270bd3db-d9af-4782-9025-509e298dec0a}" datafieldname="er_accountexecutiveid" disabled="false" relationship="bpf_incident_er_casecaseinstallation" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{b9c03edd-3afa-46d1-99b2-778ad7d9cc47}" showlabel="true" visible="true" labelid="{5b5f5fac-ef6a-4709-8eee-a3af1313ecea}">
+                        <labels>
+                          <label description="Effective Date" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_incident_er_casecaseinstallation:er_requestedeffectivedate" classid="{5b773807-9fb2-42db-97c3-7a91eff8adff}" datafieldname="er_requestedeffectivedate" disabled="false" relationship="bpf_incident_er_casecaseinstallation" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{c728db22-6bb3-4fad-adff-c27c79c62ab5}" showlabel="true" visible="true" labelid="{dac27a1e-8cad-40d8-b6cc-8bb5bc926e5d}">
+                        <labels>
+                          <label description="Insurance Carrier" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_incident_er_casecaseinstallation:er_insurancecarrierid" classid="{270bd3db-d9af-4782-9025-509e298dec0a}" datafieldname="er_insurancecarrierid" disabled="false" relationship="bpf_incident_er_casecaseinstallation" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{52cc5e16-e837-4184-b117-3f935cd9de82}" showlabel="true" visible="true" labelid="{073d4341-995c-4bfd-a1cf-ee0862b57eca}">
+                        <labels>
+                          <label description="Missing Major Items?" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_incident_er_casecaseinstallation:er_missingmajoritems" classid="{67fac785-cd58-4f9f-abb3-4b7ddc6ed5ed}" datafieldname="er_missingmajoritems" disabled="false" relationship="bpf_incident_er_casecaseinstallation" isrequired="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab verticallayout="true" id="{da13403b-7455-4e2a-8206-931490b8fb4c}" name="StageStep17" locklevel="0" expanded="true" visible="false" labelid="{a1296b01-8308-4ecd-a3c8-c0cc9f8a7fd3}">
+          <labels>
+            <label description="Missing Major Items" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showbar="false" columns="1" id="{b057faa1-2656-3926-cf3b-4a02c9e9339b}" name="StageStep17_section1" labelid="{34b35703-bab6-47b7-855b-1fcc0e22f650}">
+                  <labels>
+                    <label description="Missing Major Items" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{fcbef78c-af07-47bc-bab1-52d7f461f026}" showlabel="true" visible="true" labelid="{f21016c8-9933-47e1-9c6a-71e4304f14f6}">
+                        <labels>
+                          <label description="Account Executive" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_incident_er_casecaseinstallation:er_accountexecutiveid" classid="{270bd3db-d9af-4782-9025-509e298dec0a}" datafieldname="er_accountexecutiveid" disabled="false" relationship="bpf_incident_er_casecaseinstallation" isrequired="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab verticallayout="true" id="{79c8297e-0687-425f-a143-8acc07873215}" name="StageStep21" locklevel="0" expanded="true" visible="false" labelid="{18b2bf2b-69b1-48e4-b21a-bd83eb1858a2}">
+          <labels>
+            <label description="Scrubbing" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showbar="false" columns="1" id="{759f01ae-cee6-e041-8b2f-64ba8e1e89a0}" name="StageStep21_section1" labelid="{70a9bb93-d768-4ed0-8c99-193d9bf175d3}">
+                  <labels>
+                    <label description="Scrubbing" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{e9d66d27-68ef-494a-829c-107c7bef566b}" showlabel="true" visible="true" labelid="{d7065806-a134-46c5-8956-31b6ce7d6171}">
+                        <labels>
+                          <label description="Missing Items? " languagecode="1033" />
+                        </labels>
+                        <control id="bpf_incident_er_casecaseinstallation:er_missingitems" classid="{67fac785-cd58-4f9f-abb3-4b7ddc6ed5ed}" datafieldname="er_missingitems" disabled="false" relationship="bpf_incident_er_casecaseinstallation" isrequired="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab verticallayout="true" id="{9012f359-140a-4beb-8566-90b8dacde896}" name="StageStep25" locklevel="0" expanded="true" visible="false" labelid="{afa7388d-3797-4550-ae4d-ddb7b9e6f354}">
+          <labels>
+            <label description="Pending Missing Info" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showbar="false" columns="1" id="{405f5459-cb88-5e3e-7916-8f7b9be7341a}" name="StageStep25_section1" labelid="{a4f5d990-0242-4177-b84b-460d02f03d80}">
+                  <labels>
+                    <label description="Pending Missing Info" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{5a4f0f28-3cf3-484d-969a-88ace2197cf0}" showlabel="true" visible="true" labelid="{1e994409-2e4e-4199-b966-63febdc6b213}">
+                        <labels>
+                          <label description="Account Executive" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_incident_er_casecaseinstallation:er_accountexecutiveid" classid="{270bd3db-d9af-4782-9025-509e298dec0a}" datafieldname="er_accountexecutiveid" disabled="false" relationship="bpf_incident_er_casecaseinstallation" isrequired="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab verticallayout="true" id="{9c3e0d2a-547e-4af8-bfb5-05e8a0be3a13}" name="StageStep29" locklevel="0" expanded="true" visible="false" labelid="{9ef1757d-3146-4cdb-ab3e-a0bc0a36c189}">
+          <labels>
+            <label description="Submitted" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showbar="false" columns="1" id="{0c7474c1-87e7-4c68-bc60-29d8efb622d3}" name="StageStep29_section1" labelid="{a0b33c9b-6475-4e8e-aabb-dd307cfd4f00}">
+                  <labels>
+                    <label description="Submitted" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{834b5745-fb11-46c7-aeea-40c347ee7ee4}" showlabel="true" visible="true" labelid="{51c6647d-9d38-4a22-89ad-134611c14662}">
+                        <labels>
+                          <label description="Carrier Info Needed?" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_incident_er_casecaseinstallation:er_carrierinfoneeded" classid="{67fac785-cd58-4f9f-abb3-4b7ddc6ed5ed}" datafieldname="er_carrierinfoneeded" disabled="false" relationship="bpf_incident_er_casecaseinstallation" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{a176b719-1a0f-46ec-90c2-1433912c143d}" showlabel="true" visible="true" labelid="{e0eee110-672a-43d8-bd1e-0c17b36feaa7}">
+                        <labels>
+                          <label description="Final Decision" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_incident_er_casecaseinstallation:er_finaldecision" classid="{3ef39988-22bb-4f0b-bbbe-64b5a3748aee}" datafieldname="er_finaldecision" disabled="false" relationship="bpf_incident_er_casecaseinstallation" isrequired="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab verticallayout="true" id="{fddd24d6-d45e-48d6-adc0-71cc39be85b2}" name="StageStep35" locklevel="0" expanded="true" visible="false" labelid="{458d64d3-5521-49bc-9390-c86847c52e22}">
+          <labels>
+            <label description="Carrier Info Needed" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showbar="false" columns="1" id="{46d50085-2e3a-f52b-4c39-22ca3d3f0a20}" name="StageStep35_section1" labelid="{7802d96d-8ce2-4af2-b7de-3ceaa5e51d33}">
+                  <labels>
+                    <label description="Carrier Info Needed" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{6b5a52ed-4fbd-4a94-b92e-c3eac3465733}" showlabel="true" visible="true" labelid="{1bd9948e-23a1-4bc7-b168-4df79344076f}">
+                        <labels>
+                          <label description="Carrier Info Needed Text" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_incident_er_casecaseinstallation:er_carrierinfoneededtxt" classid="{e0dece4b-6fc8-4a8f-a065-082708572369}" datafieldname="er_carrierinfoneededtxt" disabled="false" relationship="bpf_incident_er_casecaseinstallation" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{65595702-62d1-4e06-bc1f-fa6d61eadd2e}" showlabel="true" visible="true" labelid="{e174c4ca-0eb3-48a6-b252-0fa809261e29}">
+                        <labels>
+                          <label description="Final Decision" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_incident_er_casecaseinstallation:er_finaldecision" classid="{3ef39988-22bb-4f0b-bbbe-64b5a3748aee}" datafieldname="er_finaldecision" disabled="false" relationship="bpf_incident_er_casecaseinstallation" isrequired="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab verticallayout="true" id="{02b41c44-358d-4133-9c0e-b27724a892a2}" name="StageStep41" locklevel="0" expanded="true" visible="false" labelid="{c100985f-b41b-4c5b-8eb2-08c1ad1735b8}">
+          <labels>
+            <label description="Approved" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showbar="false" columns="1" id="{2d056e3c-e86e-b296-54ee-8ec4e7f4a496}" name="StageStep41_section1" labelid="{d98a6111-bb33-48fa-9dc6-f42942845171}">
+                  <labels>
+                    <label description="Approved" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{9a107fed-3db9-4602-ba08-861884a423cf}" showlabel="true" visible="true" labelid="{087cb89d-831b-47e7-9549-55f3efc5e987}">
+                        <labels>
+                          <label description="Date Welcome Letter Received" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_incident_er_casecaseinstallation:er_datewelcomeletterreceived" classid="{4273edbd-ac1d-40d3-9fb2-095c621b552d}" datafieldname="er_datewelcomeletterreceived" disabled="false" relationship="bpf_incident_er_casecaseinstallation" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{d16eb028-7793-4dba-ac03-19b4be3efce0}" showlabel="true" visible="true" labelid="{b102e516-93fe-474f-8aa3-dcb426228b36}">
+                        <labels>
+                          <label description="Policy Status Updated" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_incident_er_casecaseinstallation:er_policystatusupdated" classid="{67fac785-cd58-4f9f-abb3-4b7ddc6ed5ed}" datafieldname="er_policystatusupdated" disabled="false" relationship="bpf_incident_er_casecaseinstallation" isrequired="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab verticallayout="true" id="{90a70f27-6a54-40f3-97d7-5d5573052d0c}" name="StageStep47" locklevel="0" expanded="true" visible="false" labelid="{d7859634-ed7f-4f8e-87f8-74121fbfa7b2}">
+          <labels>
+            <label description="Declined" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showbar="false" columns="1" id="{cebd46c7-230c-7c31-037f-4c4d1b9b1b27}" name="StageStep47_section1" labelid="{e74cda87-e958-4dfd-bb2d-a42d53cb26c8}">
+                  <labels>
+                    <label description="Declined" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{be2e1d2d-8ef7-4560-b4cf-ad8379fcab2a}" showlabel="true" visible="true" labelid="{0891c3ae-abd7-446a-a015-3dede72ee524}">
+                        <labels>
+                          <label description="Reason Declined" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_incident_er_casecaseinstallation:er_reasondeclined" classid="{5b773807-9fb2-42db-97c3-7a91eff8adff}" datafieldname="er_reasondeclined" disabled="false" relationship="bpf_incident_er_casecaseinstallation" isrequired="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab verticallayout="true" id="{8bbafbd5-c037-4689-81ca-7d768a96024c}" name="StageStep51" locklevel="0" expanded="true" visible="false" labelid="{b738c5a7-6f79-4954-9c7b-8ab63525b6ee}">
+          <labels>
+            <label description="Withdrawn" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showbar="false" columns="1" id="{9d2d8213-7dcb-c159-e13f-bb46cb6417bf}" name="StageStep51_section1" labelid="{3e3262ef-2b36-4e71-b14a-15f5e7f8f81d}">
+                  <labels>
+                    <label description="Withdrawn" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{194fb58f-f98b-4b9b-aa1d-786d500f1bec}" showlabel="true" visible="true" labelid="{78a8b08d-412d-41c3-9f1e-c835bcf01545}">
+                        <labels>
+                          <label description="Date Withdrawn" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_incident_er_casecaseinstallation:er_datewithdrawn" classid="{5b773807-9fb2-42db-97c3-7a91eff8adff}" datafieldname="er_datewithdrawn" disabled="false" relationship="bpf_incident_er_casecaseinstallation" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{b8573960-b5ec-41fc-82d3-463b9734cdc2}" showlabel="true" visible="true" labelid="{177cb73d-09ab-49cb-b69a-2cc914d2b87a}">
+                        <labels>
+                          <label description="Reason Withdrawn" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_incident_er_casecaseinstallation:er_reasonwithdrawn" classid="{e0dece4b-6fc8-4a8f-a065-082708572369}" datafieldname="er_reasonwithdrawn" disabled="false" relationship="bpf_incident_er_casecaseinstallation" isrequired="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab verticallayout="true" id="{49de8d63-8cbd-448e-8d2c-8d1a23de75e7}" name="StageStep57" locklevel="0" expanded="true" visible="false" labelid="{4b1209dc-ef79-46f4-a536-2dd759b8529d}">
+          <labels>
+            <label description="Approved" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showbar="false" columns="1" id="{351be196-8b3c-3576-4dab-aa773bb4e326}" name="StageStep57_section1" labelid="{a8536b9b-37ae-492b-a0af-1fa91ec4a123}">
+                  <labels>
+                    <label description="Approved" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{a939afac-08eb-48ed-a964-88736212be38}" showlabel="true" visible="true" labelid="{5090b8e6-34ca-49da-932e-de22cc86ca10}">
+                        <labels>
+                          <label description="Date Welcome Letter Received" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_incident_er_casecaseinstallation:er_datewelcomeletterreceived" classid="{5b773807-9fb2-42db-97c3-7a91eff8adff}" datafieldname="er_datewelcomeletterreceived" disabled="false" relationship="bpf_incident_er_casecaseinstallation" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{5fc00dcd-a399-4263-966e-5df3e1937de7}" showlabel="true" visible="true" labelid="{cf48a65a-e794-4ad0-a4a4-3fd70763af91}">
+                        <labels>
+                          <label description="Policy Status Updated" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_incident_er_casecaseinstallation:er_policystatusupdated" classid="{67fac785-cd58-4f9f-abb3-4b7ddc6ed5ed}" datafieldname="er_policystatusupdated" disabled="false" relationship="bpf_incident_er_casecaseinstallation" isrequired="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab verticallayout="true" id="{c3464c19-5ba6-40a2-9774-1b1c624263dd}" name="StageStep63" locklevel="0" expanded="true" visible="false" labelid="{91640d58-aedf-4017-bbe9-94e1d9de9bf7}">
+          <labels>
+            <label description="Declined" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showbar="false" columns="1" id="{533c353b-8af5-d0c2-3957-130320f44af4}" name="StageStep63_section1" labelid="{d2d69461-d4f1-4da7-b23c-7b6ffdf986d4}">
+                  <labels>
+                    <label description="Declined" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{8382a952-fcc6-4a68-b41a-1a79671b7ec1}" showlabel="true" visible="true" labelid="{c51ff149-2389-4156-acee-ebd4a761b607}">
+                        <labels>
+                          <label description="Reason Declined" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_incident_er_casecaseinstallation:er_reasondeclined" classid="{4273edbd-ac1d-40d3-9fb2-095c621b552d}" datafieldname="er_reasondeclined" disabled="false" relationship="bpf_incident_er_casecaseinstallation" isrequired="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab verticallayout="true" id="{1bd9481a-250f-419c-9c45-f29c9c269061}" name="StageStep67" locklevel="0" expanded="true" visible="false" labelid="{28c3d024-51a9-40de-85c6-16d92d0e32ab}">
+          <labels>
+            <label description="Withdrawn" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showbar="false" columns="1" id="{6432d6dd-969a-135e-3ae7-bd50cd2fcb44}" name="StageStep67_section1" labelid="{5a9ce649-5b73-45bd-a02a-32f919428880}">
+                  <labels>
+                    <label description="Withdrawn" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{ccbcc3e1-f22c-41c9-a55b-918709c06ed9}" showlabel="true" visible="true" labelid="{0716a65e-71eb-44e8-a416-8345a8c0f7c7}">
+                        <labels>
+                          <label description="Date Withdrawn" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_incident_er_casecaseinstallation:er_datewithdrawn" classid="{5b773807-9fb2-42db-97c3-7a91eff8adff}" datafieldname="er_datewithdrawn" disabled="false" relationship="bpf_incident_er_casecaseinstallation" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{cf1f7315-7787-4961-b8a1-b5b608065230}" showlabel="true" visible="true" labelid="{0b810456-84ba-4156-a5d1-6eb0d13aa44d}">
+                        <labels>
+                          <label description="Reason Withdrawn" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_incident_er_casecaseinstallation:er_reasonwithdrawn" classid="{e0dece4b-6fc8-4a8f-a065-082708572369}" datafieldname="er_reasonwithdrawn" disabled="false" relationship="bpf_incident_er_casecaseinstallation" isrequired="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Information" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

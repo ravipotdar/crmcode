@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{d39afc7d-2d4d-f111-bec7-7c1e520b100a}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="fullname" select="1" icon="1" preview="1">
+        <row name="result" id="contactid">
+          <cell name="a_e310f583368f41048cc64582519e893f.er_accounttypechoice" width="179" />
+          <cell name="parentcustomerid" width="300" />
+          <cell name="fullname" width="300" />
+          <cell name="telephone1" width="114" />
+          <cell name="emailaddress1" width="243" />
+          <cell name="ownerid" width="262" />
+          <cell name="a_37c77a016c1a4c0f9fe336a4c48db1d9.er_officeid" width="260" />
+          <cell name="statecode" width="100" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical" distinct="true">
+        <entity name="contact">
+          <attribute name="fullname" />
+          <attribute name="contactid" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <link-entity alias="a_e310f583368f41048cc64582519e893f" name="account" to="parentcustomerid" from="accountid" link-type="inner">
+            <attribute name="er_accounttypechoice" />
+            <filter type="and">
+              <condition attribute="ownerid" operator="eq-userid" />
+            </filter>
+          </link-entity>
+          <attribute name="parentcustomerid" />
+          <attribute name="telephone1" />
+          <attribute name="emailaddress1" />
+          <attribute name="ownerid" />
+          <attribute name="statecode" />
+          <link-entity alias="a_37c77a016c1a4c0f9fe336a4c48db1d9" name="account" to="parentcustomerid" from="accountid" link-type="outer" visible="false">
+            <attribute name="er_officeid" />
+          </link-entity>
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.20260509.150923</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Contacts - Related to Accounts Where I am the Owner" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

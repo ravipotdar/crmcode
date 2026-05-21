@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{9bee7ca3-b068-df11-ae90-00155d2e3002}</savedqueryid>
+    <queryapi></queryapi>
+    <layoutxml>
+      <grid name="resultset" jump="name" select="1" icon="1" preview="1">
+        <row name="result" id="opportunityid">
+          <cell name="name" width="250" />
+          <cell name="customerid" width="250" />
+          <cell name="hsl_plannedeffectivedate" width="183" />
+          <cell name="hsl_annualincome" width="147" />
+          <cell name="actualclosedate" width="188" />
+          <cell name="statecode" width="138" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical" distinct="false">
+        <entity name="opportunity">
+          <attribute name="name" />
+          <attribute name="statecode" />
+          <attribute name="actualclosedate" />
+          <attribute name="customerid" />
+          <filter type="and">
+            <filter type="or">
+              <condition attribute="statecode" operator="eq" value="1" />
+              <condition attribute="statecode" operator="eq" value="2" />
+            </filter>
+            <condition attribute="actualclosedate" operator="this-fiscal-year" />
+          </filter>
+          <attribute name="opportunityid" />
+          <attribute name="hsl_annualincome" />
+          <attribute name="hsl_plannedeffectivedate" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>5.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Closed Opportunities in Current Fiscal Year" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Shows opportunities that are closed for the current fiscal year." languagecode="1033" />
+    </Descriptions>
+  </savedquery>
+</savedqueries>

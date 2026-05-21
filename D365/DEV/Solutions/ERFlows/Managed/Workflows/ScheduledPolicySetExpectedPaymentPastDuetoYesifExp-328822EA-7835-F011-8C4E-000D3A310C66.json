@@ -1,0 +1,101 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "impersonation": {},
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "Run_Daily_and_Update_Expected_payment_past_due": {
+          "recurrence": {
+            "frequency": "Day",
+            "interval": 1,
+            "timeZone": "Eastern Standard Time",
+            "startTime": "2025-05-19T23:30:00Z"
+          },
+          "metadata": {
+            "operationMetadataId": "241afeeb-49ae-44d3-8950-9434145d27af"
+          },
+          "type": "Recurrence"
+        }
+      },
+      "actions": {
+        "List_Policies_Expected_Payment_Date_is_older_than_Today": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "8c0d4a6b-92b1-4dd8-ba91-a06201e9f4e9"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "hsl_policies",
+              "$filter": "er_expectedpaymentdate lt @{utcNow()} and er_isexpectedpaymentpastdue ne true"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Apply_to_each": {
+          "foreach": "@outputs('List_Policies_Expected_Payment_Date_is_older_than_Today')?['body/value']",
+          "actions": {
+            "Update_Expected_Payment_Past_Due_as_True": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "422d8594-1cce-404f-897e-6e1e6f882ba0"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "UpdateOnlyRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "hsl_policies",
+                  "recordId": "@items('Apply_to_each')?['hsl_policyid']",
+                  "item/er_isexpectedpaymentpastdue": true
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            }
+          },
+          "runAfter": {
+            "List_Policies_Expected_Payment_Date_is_older_than_Today": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "902e5108-9d78-47e7-9ba6-9d7450fc1875"
+          },
+          "type": "Foreach"
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

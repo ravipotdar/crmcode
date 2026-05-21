@@ -1,0 +1,106 @@
+# VERSION: 1.1.0
+
+# setup a schedule for nightly deployments to QA
+# 0000 UTC
+# 7 PM EST/8 PM EDT
+# 4 PM PST/5 PM PDT
+# Tues-Sat
+# NOTE The offset schedule from the core-extract-crm.yml - this is done to give the
+# core pipeline enough time to copmlete before this one triggers, but also to give this
+# pipeline enough time to complete before ET work begins
+schedules:
+- cron: 0 0 * * 2,3,4,5,6
+  branches:
+    include:
+    - refs/heads/develop
+  always: true
+
+# Disable continuous integration (CI) triggers
+trigger: none
+
+# Disable pull request (PR) triggers
+pr: none
+
+parameters:
+  # Whether to perform solution exports or not
+  # ex: 
+  # ExportSolutions: true
+  - name: ExportSolutions
+    displayName: Export, Extract & Check-in Solutions?
+    type: boolean
+    default: true
+
+  # Whether to perform data exports or not
+  # ex: 
+  # ExportData: false
+  - name: ExportData
+    displayName: Export, Extract & Check-in Data?
+    type: boolean
+    default: false
+
+  # The major version to use
+  # ex: 
+  # MajorVersion: '1'
+  - name: MajorVersion
+    displayName: Major Version
+    type: string
+    default: '1'
+
+  # The minor version to use
+  # ex: 
+  # MinorVersion: '0'
+  - name: MinorVersion
+    displayName: Minor Version
+    type: string
+    default: '0'
+
+  # The Work Item Number to associate to the PR.
+  # ex: 
+  # WorkItemNumbers: '12345,65789'
+  - name: WorkItemNumbers
+    displayName: Work Item Numbers (Comma Separated)
+    type: string
+    default: ' '
+
+stages:
+  - stage: Validation
+    jobs: 
+    - job: ValidateNotMain
+      steps:
+      - checkout: none
+      - script: |
+          if [ "$(Build.SourceBranchName)" == "main" ]; then
+            echo "This pipeline should not be run on the main branch"
+            exit 1
+          fi
+        displayName: "Validate Not Main Branch"
+
+  - template: "Templates/extract-crm-stages-template.yml"
+    parameters:
+      PowerPlatformSPN: >-
+        PowerPlatformServicePrincipal-DEV
+      EnvironmentName: DEV
+      Solutions:
+        - ERVariables
+        - ERWebResources
+        - ERCustomConnectors
+        - ERConfiguration
+        - ERFlows
+        - ERPlugins
+        - ERRoutingRules   
+        - ERApplications
+      SolutionFolder: 'D365/DEV/Solutions'
+      DataFolder: 'D365/DEV/Data'
+      VersionFolder: 'D365/DEV'
+      # SchemaFolder: 'D365/DEV'
+      # SchemaFileName: 'schema.xml'
+      GitUserName: 'alm-service@hitachisolutions.com'
+      GitUserEmail: 'ALM Service'
+      MajorVersion: '${{ parameters.MajorVersion }}'
+      MinorVersion: '${{ parameters.MinorVersion }}'
+      WorkItemNumbers: '${{ parameters.WorkItemNumbers }}'
+      ExportSolutions: ${{ parameters.ExportSolutions }}
+      ExportData: ${{ parameters.ExportData }}
+      PRCompletionType: 'completeBypassPolicy'
+      RunPowerAppsChecker: true
+      PowerAppsCheckerErrorLevel: HighIssueCount

@@ -1,0 +1,625 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RibbonDiffXml xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <CustomActions>
+    <CustomAction Id="er.lead.Button.CallnAppointment.CustomAction" Location="Mscrm.Form.lead.MainTab.Save.Controls._children" Sequence="48">
+      <CommandUIDefinition>
+        <Button Alt="$LocLabels:er.lead.Button.CallnAppointment.Alt" Command="er.lead.CallAndAppointment.Command" Id="er.lead.Button.CallnAppointment" LabelText="$LocLabels:er.lead.Button.CallnAppointment.LabelText" Sequence="48" TemplateAlias="o1" ToolTipTitle="$LocLabels:er.lead.Button.CallnAppointment.ToolTipTitle" ToolTipDescription="$LocLabels:er.lead.Button.CallnAppointment.ToolTipDescription" ModernImage="$webresource:er_/image/Call_Appt_Select.svg" />
+      </CommandUIDefinition>
+    </CustomAction>
+    <CustomAction Id="er.lead.Button.ContactNoAppt.CustomAction" Location="Mscrm.Form.lead.MainTab.Save.Controls._children" Sequence="47">
+      <CommandUIDefinition>
+        <Button Alt="$LocLabels:er.lead.Button.ContactNoAppt.Alt" Command="er.lead.ContactNoAppt.Command" Id="er.lead.Button.ContactNoAppt" LabelText="$LocLabels:er.lead.Button.ContactNoAppt.LabelText" Sequence="47" TemplateAlias="o1" ToolTipTitle="$LocLabels:er.lead.Button.ContactNoAppt.ToolTipTitle" ToolTipDescription="$LocLabels:er.lead.Button.ContactNoAppt.ToolTipDescription" ModernImage="$webresource:er_/image/Contact_No_Appt_Select.svg" />
+      </CommandUIDefinition>
+    </CustomAction>
+    <CustomAction Id="er.lead.Button.Form.ClickToCallOpenFlyout.CustomAction" Location="Mscrm.Form.lead.MainTab.Save.Controls._children" Sequence="49">
+      <CommandUIDefinition>
+        <FlyoutAnchor Alt="$LocLabels:er.lead.Button.Form.ClickToCallOpenFlyout.Alt" Command="er.lead.NoPhoneAvailable.Command" Id="er.lead.Button.Form.ClickToCallOpenFlyout" LabelText="$LocLabels:er.lead.Button.Form.ClickToCallOpenFlyout.LabelText" PopulateDynamically="true" PopulateQueryCommand="er.lead.Command.Form.PopulateClickToCallFlyout" Sequence="49" TemplateAlias="o1" ToolTipTitle="$LocLabels:er.lead.Button.Form.ClickToCallOpenFlyout.ToolTipTitle" ToolTipDescription="$LocLabels:er.lead.Button.Form.ClickToCallOpenFlyout.ToolTipDescription" ModernImage="$webresource:er_/image/ClickToCall_Select.svg" />
+      </CommandUIDefinition>
+    </CustomAction>
+    <CustomAction Id="er.lead.Button.Form.HiddenFlyout.CustomAction" Location="Mscrm.Form.lead.MainTab.Save.Controls._children" Sequence="47">
+      <CommandUIDefinition>
+        <FlyoutAnchor Command="Mscrm.Disabled" Id="er.lead.Button.Form.HiddenFlyout" LabelText="$LocLabels:er.lead.Button.Form.HiddenFlyout.LabelText" PopulateOnlyOnce="true" Sequence="47" TemplateAlias="o1">
+          <Menu Id="er.lead.Button.Form.HiddenFlyout.Menu">
+            <MenuSection Id="er.lead.Section7.Section" Sequence="5" DisplayMode="Menu16">
+              <Controls Id="er.lead.Section7.Section.Controls">
+                <Button Command="er.lead.Command.ClickToCall" Id="er.lead.Button.Form.FlyoutHiddenButton" LabelText="$LocLabels:er.lead.Button.Form.FlyoutHiddenButton.LabelText" Sequence="10" />
+              </Controls>
+            </MenuSection>
+          </Menu>
+        </FlyoutAnchor>
+      </CommandUIDefinition>
+    </CustomAction>
+    <CustomAction Id="er.lead.Button.NoContact.CustomAction" Location="Mscrm.Form.lead.MainTab.Save.Controls._children" Sequence="46">
+      <CommandUIDefinition>
+        <Button Alt="$LocLabels:er.lead.Button.NoContact.Alt" Command="er.lead.NoContact.Command" Id="er.lead.Button.NoContact" LabelText="$LocLabels:er.lead.Button.NoContact.LabelText" Sequence="46" TemplateAlias="o1" ToolTipTitle="$LocLabels:er.lead.Button.NoContact.ToolTipTitle" ToolTipDescription="$LocLabels:er.lead.Button.NoContact.ToolTipDescription" ModernImage="$webresource:er_/image/No_Contact_Select.svg" />
+      </CommandUIDefinition>
+    </CustomAction>
+    <CustomAction Id="er.lead.Button4.Button.Mscrm.Form.lead.ConvertLeadQuick.CustomAction" Location="Mscrm.Form.lead.MainTab.Actions.Controls._children" Sequence="0">
+      <CommandUIDefinition>
+        <Button Alt="$LocLabels:er.lead.Button4.Button.Mscrm.Form.lead.ConvertLeadQuick.Alt" Command="Mscrm.Form.lead.ConvertQuick" Id="er.lead.Button4.Button.Mscrm.Form.lead.ConvertLeadQuick" Image32by32="$webresource:MarketingSales/_imgs/ribbon/ConvertLead_32.png" Image16by16="$webresource:MarketingSales/_imgs/ribbon/ConvertLead_16.png" LabelText="$LocLabels:er.lead.Button4.Button.Mscrm.Form.lead.ConvertLeadQuick.LabelText" Sequence="0" TemplateAlias="o1" ToolTipTitle="$LocLabels:er.lead.Button4.Button.Mscrm.Form.lead.ConvertLeadQuick.ToolTipTitle" ToolTipDescription="$LocLabels:er.lead.Button4.Button.Mscrm.Form.lead.ConvertLeadQuick.ToolTipDescription" ModernImage="Qualify" />
+      </CommandUIDefinition>
+    </CustomAction>
+    <CustomAction Id="er.lead.HomeButton.CallnAppointment.CustomAction" Location="Mscrm.HomepageGrid.lead.MainTab.Management.Controls._children" Sequence="32">
+      <CommandUIDefinition>
+        <Button Alt="$LocLabels:er.lead.HomeButton.CallnAppointment.Alt" Command="er.lead.HomeCallAndAppointment.Command" Id="er.lead.HomeButton.CallnAppointment" LabelText="$LocLabels:er.lead.HomeButton.CallnAppointment.LabelText" Sequence="32" TemplateAlias="o1" ToolTipTitle="$LocLabels:er.lead.HomeButton.CallnAppointment.ToolTipTitle" ToolTipDescription="$LocLabels:er.lead.HomeButton.CallnAppointment.ToolTipDescription" ModernImage="$webresource:er_/image/Call_Appt_Select.svg" />
+      </CommandUIDefinition>
+    </CustomAction>
+    <CustomAction Id="er.lead.HomeButton.CallnAppointment1.CustomAction" Location="Mscrm.HomepageGrid.lead.MainTab.Management.Controls._children" Sequence="33">
+      <CommandUIDefinition>
+        <Button Alt="$LocLabels:er.lead.HomeButton.CallnAppointment1.Alt" Command="er.lead.HomeCallAndAppointment.Command1" Id="er.lead.HomeButton.CallnAppointment1" LabelText="$LocLabels:er.lead.HomeButton.CallnAppointment1.LabelText" Sequence="33" TemplateAlias="o1" ToolTipTitle="$LocLabels:er.lead.HomeButton.CallnAppointment1.ToolTipTitle" ToolTipDescription="$LocLabels:er.lead.HomeButton.CallnAppointment1.ToolTipDescription" ModernImage="$webresource:er_/image/Call_Appt_Select.svg" />
+      </CommandUIDefinition>
+    </CustomAction>
+    <CustomAction Id="er.lead.HomeButton.ContactNoAppt.CustomAction" Location="Mscrm.HomepageGrid.lead.MainTab.Management.Controls._children" Sequence="29">
+      <CommandUIDefinition>
+        <Button Alt="$LocLabels:er.lead.HomeButton.ContactNoAppt.Alt" Command="er.lead.HomeContactNoAppt.Command" Id="er.lead.HomeButton.ContactNoAppt" LabelText="$LocLabels:er.lead.HomeButton.ContactNoAppt.LabelText" Sequence="29" TemplateAlias="o1" ToolTipTitle="$LocLabels:er.lead.HomeButton.ContactNoAppt.ToolTipTitle" ToolTipDescription="$LocLabels:er.lead.HomeButton.ContactNoAppt.ToolTipDescription" ModernImage="$webresource:er_/image/Contact_No_Appt_Select.svg" />
+      </CommandUIDefinition>
+    </CustomAction>
+    <CustomAction Id="er.lead.HomeButton.ContactNoAppt1.CustomAction" Location="Mscrm.HomepageGrid.lead.MainTab.Management.Controls._children" Sequence="31">
+      <CommandUIDefinition>
+        <Button Alt="$LocLabels:er.lead.HomeButton.ContactNoAppt1.Alt" Command="er.lead.HomeContactNoAppt.Command1" Id="er.lead.HomeButton.ContactNoAppt1" LabelText="$LocLabels:er.lead.HomeButton.ContactNoAppt1.LabelText" Sequence="31" TemplateAlias="o1" ToolTipTitle="$LocLabels:er.lead.HomeButton.ContactNoAppt1.ToolTipTitle" ToolTipDescription="$LocLabels:er.lead.HomeButton.ContactNoAppt1.ToolTipDescription" ModernImage="$webresource:er_/image/Contact_No_Appt_Select.svg" />
+      </CommandUIDefinition>
+    </CustomAction>
+    <CustomAction Id="er.lead.HomeButton.NoContact.CustomAction" Location="Mscrm.HomepageGrid.lead.MainTab.Management.Controls._children" Sequence="27">
+      <CommandUIDefinition>
+        <Button Alt="$LocLabels:er.lead.HomeButton.NoContact.Alt" Command="er.lead.HomeNoContact.Command" Id="er.lead.HomeButton.NoContact" LabelText="$LocLabels:er.lead.HomeButton.NoContact.LabelText" Sequence="27" TemplateAlias="o1" ToolTipTitle="$LocLabels:er.lead.HomeButton.NoContact.ToolTipTitle" ToolTipDescription="$LocLabels:er.lead.HomeButton.NoContact.ToolTipDescription" ModernImage="$webresource:er_/image/No_Contact_Select.svg" />
+      </CommandUIDefinition>
+    </CustomAction>
+    <CustomAction Id="er.lead.HomeButton.NoContact1.CustomAction" Location="Mscrm.HomepageGrid.lead.MainTab.Management.Controls._children" Sequence="28">
+      <CommandUIDefinition>
+        <Button Alt="$LocLabels:er.lead.HomeButton.NoContact1.Alt" Command="er.lead.HomeNoContact.Command1" Id="er.lead.HomeButton.NoContact1" LabelText="$LocLabels:er.lead.HomeButton.NoContact1.LabelText" Sequence="28" TemplateAlias="o1" ToolTipTitle="$LocLabels:er.lead.HomeButton.NoContact1.ToolTipTitle" ToolTipDescription="$LocLabels:er.lead.HomeButton.NoContact1.ToolTipDescription" ModernImage="$webresource:er_/image/No_Contact_Select.svg" />
+      </CommandUIDefinition>
+    </CustomAction>
+    <CustomAction Id="er.lead.SendForApproval.Button.CustomAction" Location="Mscrm.Form.lead.MainTab.Management.Controls._children" Sequence="5">
+      <CommandUIDefinition>
+        <Button Alt="$LocLabels:er.lead.SendForApproval.Button.Alt" Command="er.form.lead.ApprovalCommand" Id="er.lead.SendForApproval.Button" LabelText="$LocLabels:er.lead.SendForApproval.Button.LabelText" Sequence="5" TemplateAlias="isv" ToolTipTitle="$LocLabels:er.lead.SendForApproval.Button.ToolTipTitle" ToolTipDescription="$LocLabels:er.lead.SendForApproval.Button.ToolTipDescription" />
+      </CommandUIDefinition>
+    </CustomAction>
+    <HideCustomAction HideActionId="er.Mscrm.Form.lead.ConvertLeadDisqualifyQuick.Hide" Location="Mscrm.Form.lead.ConvertLeadDisqualifyQuick" />
+    <HideCustomAction HideActionId="er.Mscrm.Form.lead.ConvertLeadQuick.Hide" Location="Mscrm.Form.lead.ConvertLeadQuick" />
+    <HideCustomAction HideActionId="er.Mscrm.Form.lead.DisqualifyLeadAs.Hide" Location="Mscrm.Form.lead.DisqualifyLeadAs" />
+    <HideCustomAction HideActionId="er.Mscrm.Form.lead.DisqualifyLeadAs.UCI.Hide" Location="Mscrm.Form.lead.DisqualifyLeadAs.UCI" />
+  </CustomActions>
+  <Templates>
+    <RibbonTemplates Id="Mscrm.Templates"></RibbonTemplates>
+  </Templates>
+  <CommandDefinitions>
+    <CommandDefinition Id="er.form.lead.ApprovalCommand">
+      <EnableRules>
+        <EnableRule Id="er.lead.SendForApproval.ApproveButtonCheck" />
+      </EnableRules>
+      <DisplayRules />
+      <Actions>
+        <JavaScriptFunction FunctionName="er.ribbon_lead.ClickApproveButton" Library="$webresource:er_/scripts/ribbon_lead.js">
+          <CrmParameter Value="PrimaryControl" />
+        </JavaScriptFunction>
+      </Actions>
+    </CommandDefinition>
+    <CommandDefinition Id="er.lead.CallAndAppointment.Command">
+      <EnableRules>
+        <EnableRule Id="er.lead.EnableRule.Existing" />
+      </EnableRules>
+      <DisplayRules />
+      <Actions>
+        <JavaScriptFunction FunctionName="er.ribbon_lead.callAndAppointment" Library="$webresource:er_/scripts/ribbon_lead.js">
+          <CrmParameter Value="PrimaryControl" />
+        </JavaScriptFunction>
+      </Actions>
+    </CommandDefinition>
+    <CommandDefinition Id="er.lead.Command.ClickToCall">
+      <EnableRules />
+      <DisplayRules />
+      <Actions>
+        <JavaScriptFunction FunctionName="er.ribbon_lead.clickToCall" Library="$webresource:er_/scripts/ribbon_lead.js">
+          <CrmParameter Value="CommandProperties" />
+          <CrmParameter Value="PrimaryControl" />
+          <CrmParameter Value="SelectedControlSelectedItemIds" />
+        </JavaScriptFunction>
+      </Actions>
+    </CommandDefinition>
+    <CommandDefinition Id="er.lead.Command.ClickToCallExisting">
+      <EnableRules>
+        <EnableRule Id="er.lead.EnableRule.Existing" />
+      </EnableRules>
+      <DisplayRules />
+      <Actions />
+    </CommandDefinition>
+    <CommandDefinition Id="er.lead.Command.FluoutTest">
+      <EnableRules>
+        <EnableRule Id="er.lead.EnableRule.SingleSelection" />
+      </EnableRules>
+      <DisplayRules />
+      <Actions />
+    </CommandDefinition>
+    <CommandDefinition Id="er.lead.Command.Form.PopulateClickToCallFlyout">
+      <EnableRules />
+      <DisplayRules />
+      <Actions>
+        <JavaScriptFunction FunctionName="er.ribbon_lead.OpenClickToCallFlyout" Library="$webresource:er_/scripts/ribbon_lead.js">
+          <CrmParameter Value="CommandProperties" />
+          <CrmParameter Value="PrimaryControl" />
+          <CrmParameter Value="SelectedControlSelectedItemIds" />
+        </JavaScriptFunction>
+      </Actions>
+    </CommandDefinition>
+    <CommandDefinition Id="er.lead.Command.Grid.PopulateClickToCallFlyout">
+      <EnableRules>
+        <EnableRule Id="er.lead.EnableRule.ClickToCallSelection" />
+      </EnableRules>
+      <DisplayRules />
+      <Actions>
+        <JavaScriptFunction FunctionName="er.ribbon_lead.OpenClickToCallFlyout" Library="$webresource:er_/scripts/ribbon_lead.js">
+          <CrmParameter Value="CommandProperties" />
+          <CrmParameter Value="SelectedControl" />
+          <CrmParameter Value="SelectedControlSelectedItemIds" />
+        </JavaScriptFunction>
+      </Actions>
+    </CommandDefinition>
+    <CommandDefinition Id="er.lead.Command.HomeHideHiddenFlyOut">
+      <EnableRules>
+        <EnableRule Id="er.lead.EnableRule.HomeHideFlyOut" />
+      </EnableRules>
+      <DisplayRules />
+      <Actions />
+    </CommandDefinition>
+    <CommandDefinition Id="er.lead.Command.TEST">
+      <EnableRules>
+        <EnableRule Id="er.lead.EnableRule.TEST" />
+      </EnableRules>
+      <DisplayRules />
+      <Actions />
+    </CommandDefinition>
+    <CommandDefinition Id="er.lead.ContactNoAppt.Command">
+      <EnableRules>
+        <EnableRule Id="er.lead.EnableRule.Existing" />
+      </EnableRules>
+      <DisplayRules />
+      <Actions>
+        <JavaScriptFunction FunctionName="er.ribbon_lead.contactNoAppt" Library="$webresource:er_/scripts/ribbon_lead.js">
+          <CrmParameter Value="PrimaryControl" />
+        </JavaScriptFunction>
+      </Actions>
+    </CommandDefinition>
+    <CommandDefinition Id="er.lead.HomeCallAndAppointment.Command">
+      <EnableRules>
+        <EnableRule Id="er.lead.EnableRule.ClickToCallSelection" />
+      </EnableRules>
+      <DisplayRules />
+      <Actions>
+        <JavaScriptFunction FunctionName="er.ribbon_lead.callAndAppointment" Library="$webresource:er_/scripts/ribbon_lead.js">
+          <CrmParameter Value="PrimaryControl" />
+          <CrmParameter Value="SelectedControlSelectedItemIds" />
+        </JavaScriptFunction>
+      </Actions>
+    </CommandDefinition>
+    <CommandDefinition Id="er.lead.HomeCallAndAppointment.Command1">
+      <EnableRules>
+        <EnableRule Id="er.lead.EnableRule.HomeNoContactDummy" />
+      </EnableRules>
+      <DisplayRules />
+      <Actions>
+        <JavaScriptFunction FunctionName="er.ribbon_lead.callAndAppointment" Library="$webresource:er_/scripts/ribbon_lead.js">
+          <CrmParameter Value="PrimaryControl" />
+          <CrmParameter Value="SelectedControlSelectedItemIds" />
+        </JavaScriptFunction>
+      </Actions>
+    </CommandDefinition>
+    <CommandDefinition Id="er.lead.HomeContactNoAppt.Command">
+      <EnableRules>
+        <EnableRule Id="er.lead.EnableRule.ClickToCallSelection" />
+      </EnableRules>
+      <DisplayRules />
+      <Actions>
+        <JavaScriptFunction FunctionName="er.ribbon_lead.contactNoAppt" Library="$webresource:er_/scripts/ribbon_lead.js">
+          <CrmParameter Value="PrimaryControl" />
+          <CrmParameter Value="SelectedControlSelectedItemIds" />
+        </JavaScriptFunction>
+      </Actions>
+    </CommandDefinition>
+    <CommandDefinition Id="er.lead.HomeContactNoAppt.Command1">
+      <EnableRules>
+        <EnableRule Id="er.lead.EnableRule.HomeNoContactDummy" />
+      </EnableRules>
+      <DisplayRules />
+      <Actions>
+        <JavaScriptFunction FunctionName="er.ribbon_lead.contactNoAppt" Library="$webresource:er_/scripts/ribbon_lead.js">
+          <CrmParameter Value="PrimaryControl" />
+          <CrmParameter Value="SelectedControlSelectedItemIds" />
+        </JavaScriptFunction>
+      </Actions>
+    </CommandDefinition>
+    <CommandDefinition Id="er.lead.HomeNoContact.Command">
+      <EnableRules>
+        <EnableRule Id="er.lead.EnableRule.ClickToCallSelection" />
+      </EnableRules>
+      <DisplayRules />
+      <Actions>
+        <JavaScriptFunction FunctionName="er.ribbon_lead.noContact" Library="$webresource:er_/scripts/ribbon_lead.js">
+          <CrmParameter Value="PrimaryControl" />
+          <CrmParameter Value="SelectedControlSelectedItemIds" />
+        </JavaScriptFunction>
+      </Actions>
+    </CommandDefinition>
+    <CommandDefinition Id="er.lead.HomeNoContact.Command1">
+      <EnableRules>
+        <EnableRule Id="er.lead.EnableRule.HomeNoContactDummy" />
+      </EnableRules>
+      <DisplayRules />
+      <Actions>
+        <JavaScriptFunction FunctionName="er.ribbon_lead.noContact" Library="$webresource:er_/scripts/ribbon_lead.js">
+          <CrmParameter Value="PrimaryControl" />
+        </JavaScriptFunction>
+      </Actions>
+    </CommandDefinition>
+    <CommandDefinition Id="er.lead.NoContact.Command">
+      <EnableRules>
+        <EnableRule Id="er.lead.EnableRule.Existing" />
+      </EnableRules>
+      <DisplayRules />
+      <Actions>
+        <JavaScriptFunction FunctionName="er.ribbon_lead.noContact" Library="$webresource:er_/scripts/ribbon_lead.js">
+          <CrmParameter Value="PrimaryControl" />
+        </JavaScriptFunction>
+      </Actions>
+    </CommandDefinition>
+    <CommandDefinition Id="er.lead.NoPhoneAvailable.Command">
+      <EnableRules>
+        <EnableRule Id="er.lead.EnableRule.Existing" />
+      </EnableRules>
+      <DisplayRules />
+      <Actions />
+    </CommandDefinition>
+    <CommandDefinition Id="Mscrm.Form.lead.ConvertQuick">
+      <EnableRules>
+        <EnableRule Id="Mscrm.LeadIsOpen" />
+        <EnableRule Id="Mscrm.Form.lead.IsUCI" />
+        <EnableRule Id="Mscrm.IsEntityAvailableForUserInMocaOffline" />
+        <EnableRule Id="Mscrm.IsAccountAvailableInMocaOffline" />
+        <EnableRule Id="Mscrm.IsContactAvailableInMocaOffline" />
+        <EnableRule Id="Mscrm.IsOpportunityAvailableInMocaOffline" />
+        <EnableRule Id="er.lead.QualifyLeadEnableRule.QualifyButtonCheck" />
+      </EnableRules>
+      <DisplayRules>
+        <DisplayRule Id="Mscrm.SingleQualifyStatusCode" />
+        <DisplayRule Id="Mscrm.DynamicMenu.NewRecord.opportunity" />
+        <DisplayRule Id="Mscrm.HideOnOutlookClient" />
+      </DisplayRules>
+      <Actions>
+        <JavaScriptFunction FunctionName="Mscrm.LeadCommandActions.qualifyLeadQuick" Library="$webresource:MarketingSales/Lead/Lead_main_system_library.js" />
+      </Actions>
+    </CommandDefinition>
+  </CommandDefinitions>
+  <RuleDefinitions>
+    <TabDisplayRules />
+    <DisplayRules>
+      <DisplayRule Id="Mscrm.DynamicMenu.NewRecord.opportunity">
+        <EntityPrivilegeRule PrivilegeType="Create" PrivilegeDepth="Basic" EntityName="opportunity" />
+        <EntityPrivilegeRule PrivilegeType="Append" PrivilegeDepth="Basic" EntityName="opportunity" />
+        <OrRule>
+          <Or>
+            <EntityPrivilegeRule PrivilegeType="AppendTo" PrivilegeDepth="Basic" EntityName="account" />
+          </Or>
+          <Or>
+            <EntityPrivilegeRule PrivilegeType="AppendTo" PrivilegeDepth="Basic" EntityName="contact" />
+          </Or>
+        </OrRule>
+      </DisplayRule>
+      <DisplayRule Id="Mscrm.HideOnOutlookClient">
+        <CrmClientTypeRule Type="Outlook" InvertResult="true" />
+      </DisplayRule>
+      <DisplayRule Id="Mscrm.SingleQualifyStatusCode">
+        <OptionSetRule OptionSet="lead_statuscode" StateCode="1" ObjectTypeCode="4" />
+      </DisplayRule>
+    </DisplayRules>
+    <EnableRules>
+      <EnableRule Id="er.lead.EnableRule.ClickToCallSelection">
+        <SelectionCountRule AppliesTo="SelectedEntity" Minimum="1" Maximum="1" Default="true" />
+      </EnableRule>
+      <EnableRule Id="er.lead.EnableRule.Existing">
+        <FormStateRule State="Existing" />
+      </EnableRule>
+      <EnableRule Id="er.lead.EnableRule.HomeHideFlyOut">
+        <FormStateRule State="Create" Default="false" />
+      </EnableRule>
+      <EnableRule Id="er.lead.EnableRule.HomeNoContactDummy">
+        <FormStateRule State="Create" Default="false" />
+      </EnableRule>
+      <EnableRule Id="er.lead.EnableRule.SingleSelection">
+        <CustomRule FunctionName="er.ribbon_lead.singleSelect" Library="$webresource:er_/scripts/ribbon_lead.js" Default="true">
+          <CrmParameter Value="PrimaryControl" />
+          <CrmParameter Value="SelectedControlSelectedItemIds" />
+        </CustomRule>
+      </EnableRule>
+      <EnableRule Id="er.lead.EnableRule.TEST">
+        <SelectionCountRule AppliesTo="PrimaryEntity" Minimum="0" Maximum="9999" Default="true" />
+      </EnableRule>
+      <EnableRule Id="er.lead.QualifyLeadEnableRule.QualifyButtonCheck">
+        <CustomRule FunctionName="er.ribbon_lead.leadQualifyButtonCheck" Library="$webresource:er_/scripts/ribbon_lead.js">
+          <CrmParameter Value="PrimaryControl" />
+        </CustomRule>
+      </EnableRule>
+      <EnableRule Id="er.lead.SendForApproval.ApproveButtonCheck">
+        <CustomRule FunctionName="er.ribbon_lead.leadApprovebuttonCheck" Library="$webresource:er_/scripts/ribbon_lead.js">
+          <CrmParameter Value="PrimaryControl" />
+        </CustomRule>
+      </EnableRule>
+      <EnableRule Id="Mscrm.Form.lead.IsUCI">
+        <CustomRule FunctionName="ClientUtility.ClientUtil.isUCI" Library="$webresource:MarketingSales/Lead/Lead_main_system_library.js" />
+      </EnableRule>
+      <EnableRule Id="Mscrm.IsAccountAvailableInMocaOffline">
+        <CustomRule FunctionName="XrmCore.Rules.Online.IsEntityAvailableForUserInMocaOffline" Library="$webresource:Main_system_library.js">
+          <StringParameter Value="account" />
+        </CustomRule>
+      </EnableRule>
+      <EnableRule Id="Mscrm.IsContactAvailableInMocaOffline">
+        <CustomRule FunctionName="XrmCore.Rules.Online.IsEntityAvailableForUserInMocaOffline" Library="$webresource:Main_system_library.js">
+          <StringParameter Value="contact" />
+        </CustomRule>
+      </EnableRule>
+      <EnableRule Id="Mscrm.IsEntityAvailableForUserInMocaOffline">
+        <CustomRule FunctionName="XrmCore.Rules.Online.IsEntityAvailableForUserInMocaOffline" Library="$webresource:Main_system_library.js">
+          <CrmParameter Value="SelectedEntityTypeName" />
+        </CustomRule>
+      </EnableRule>
+      <EnableRule Id="Mscrm.IsOpportunityAvailableInMocaOffline">
+        <CustomRule FunctionName="XrmCore.Rules.Online.IsEntityAvailableForUserInMocaOffline" Library="$webresource:Main_system_library.js">
+          <StringParameter Value="opportunity" />
+        </CustomRule>
+      </EnableRule>
+      <EnableRule Id="Mscrm.LeadIsOpen">
+        <FormStateRule State="Existing" />
+      </EnableRule>
+    </EnableRules>
+  </RuleDefinitions>
+  <LocLabels>
+    <LocLabel Id="er.lead.Button.CallnAppointment.Alt">
+      <Titles>
+        <Title description="Call &amp; Appointment" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.lead.Button.CallnAppointment.LabelText">
+      <Titles>
+        <Title description="Call &amp; Appointment" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.lead.Button.CallnAppointment.ToolTipDescription">
+      <Titles>
+        <Title description="Call &amp; Appointment" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.lead.Button.CallnAppointment.ToolTipTitle">
+      <Titles>
+        <Title description="Call &amp; Appointment" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.lead.Button.ContactNoAppt.Alt">
+      <Titles>
+        <Title description="Contact No-Appt" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.lead.Button.ContactNoAppt.LabelText">
+      <Titles>
+        <Title description="Contact No-Appt" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.lead.Button.ContactNoAppt.ToolTipDescription">
+      <Titles>
+        <Title description="Contact No-Appt" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.lead.Button.ContactNoAppt.ToolTipTitle">
+      <Titles>
+        <Title description="Contact No-Appt" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.lead.Button.Form.ClickToCallOpenFlyout.Alt">
+      <Titles>
+        <Title description="Click To Call" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.lead.Button.Form.ClickToCallOpenFlyout.LabelText">
+      <Titles>
+        <Title description="Click To Call" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.lead.Button.Form.ClickToCallOpenFlyout.ToolTipDescription">
+      <Titles>
+        <Title description="Click To Call" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.lead.Button.Form.ClickToCallOpenFlyout.ToolTipTitle">
+      <Titles>
+        <Title description="Click To Call" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.lead.Button.Form.FlyoutHiddenButton.LabelText">
+      <Titles>
+        <Title description="FormFyoutHiddenButton" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.lead.Button.Form.HiddenFlyout.LabelText">
+      <Titles>
+        <Title description="FlyoutHidden" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.lead.Button.NoContact.Alt">
+      <Titles>
+        <Title description="No Contact" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.lead.Button.NoContact.LabelText">
+      <Titles>
+        <Title description="No Contact" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.lead.Button.NoContact.ToolTipDescription">
+      <Titles>
+        <Title description="No Contact" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.lead.Button.NoContact.ToolTipTitle">
+      <Titles>
+        <Title description="No Contact" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.lead.Button4.Button.Mscrm.Form.lead.ConvertLeadQuick.Alt">
+      <Titles>
+        <Title description="Qualify" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.lead.Button4.Button.Mscrm.Form.lead.ConvertLeadQuick.LabelText">
+      <Titles>
+        <Title description="Qualify" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.lead.Button4.Button.Mscrm.Form.lead.ConvertLeadQuick.ToolTipDescription">
+      <Titles>
+        <Title description="Create a new opportunity with an account or a contact using information from this lead. &lt;br&gt;&lt;br&gt;When the lead is converted, it is saved as qualified in the Closed Leads view." languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.lead.Button4.Button.Mscrm.Form.lead.ConvertLeadQuick.ToolTipTitle">
+      <Titles>
+        <Title description="Qualify" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.lead.HomeButton.CallnAppointment.Alt">
+      <Titles>
+        <Title description="Call &amp; Appointment" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.lead.HomeButton.CallnAppointment.LabelText">
+      <Titles>
+        <Title description="Call &amp; Appointment" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.lead.HomeButton.CallnAppointment.ToolTipDescription">
+      <Titles>
+        <Title description="Call &amp; Appointment" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.lead.HomeButton.CallnAppointment.ToolTipTitle">
+      <Titles>
+        <Title description="Call &amp; Appointment" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.lead.HomeButton.CallnAppointment1.Alt">
+      <Titles>
+        <Title description="Call &amp; Appointment1" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.lead.HomeButton.CallnAppointment1.LabelText">
+      <Titles>
+        <Title description="Call &amp; Appointment1" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.lead.HomeButton.CallnAppointment1.ToolTipDescription">
+      <Titles>
+        <Title description="Call &amp; Appointment1" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.lead.HomeButton.CallnAppointment1.ToolTipTitle">
+      <Titles>
+        <Title description="Call &amp; Appointment1" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.lead.HomeButton.ContactNoAppt.Alt">
+      <Titles>
+        <Title description="Contact No-Appt" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.lead.HomeButton.ContactNoAppt.LabelText">
+      <Titles>
+        <Title description="Contact No-Appt" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.lead.HomeButton.ContactNoAppt.ToolTipDescription">
+      <Titles>
+        <Title description="Contact No-Appt" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.lead.HomeButton.ContactNoAppt.ToolTipTitle">
+      <Titles>
+        <Title description="Contact No-Appt" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.lead.HomeButton.ContactNoAppt1.Alt">
+      <Titles>
+        <Title description="Contact No-Appt1" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.lead.HomeButton.ContactNoAppt1.LabelText">
+      <Titles>
+        <Title description="Contact No-Appt1" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.lead.HomeButton.ContactNoAppt1.ToolTipDescription">
+      <Titles>
+        <Title description="Contact No-Appt1" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.lead.HomeButton.ContactNoAppt1.ToolTipTitle">
+      <Titles>
+        <Title description="Contact No-Appt1" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.lead.HomeButton.NoContact.Alt">
+      <Titles>
+        <Title description="No Contact" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.lead.HomeButton.NoContact.LabelText">
+      <Titles>
+        <Title description="No Contact" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.lead.HomeButton.NoContact.ToolTipDescription">
+      <Titles>
+        <Title description="No Contact" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.lead.HomeButton.NoContact.ToolTipTitle">
+      <Titles>
+        <Title description="No Contact" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.lead.HomeButton.NoContact1.Alt">
+      <Titles>
+        <Title description="No Contact1" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.lead.HomeButton.NoContact1.LabelText">
+      <Titles>
+        <Title description="No Contact1" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.lead.HomeButton.NoContact1.ToolTipDescription">
+      <Titles>
+        <Title description="No Contact1" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.lead.HomeButton.NoContact1.ToolTipTitle">
+      <Titles>
+        <Title description="No Contact1" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.lead.SendForApproval.Button.Alt">
+      <Titles>
+        <Title description="Send for Approval" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.lead.SendForApproval.Button.LabelText">
+      <Titles>
+        <Title description="Send for Approval" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.lead.SendForApproval.Button.ToolTipDescription">
+      <Titles>
+        <Title description="Send for Approval" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="er.lead.SendForApproval.Button.ToolTipTitle">
+      <Titles>
+        <Title description="Send for Approval" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+  </LocLabels>
+</RibbonDiffXml>

@@ -1,0 +1,82 @@
+# VERSION: 1.2.0
+
+# Trigger on PR for automatic DEV & QA deployment
+trigger:
+  branches:
+    include:
+    - refs/heads/develop
+  paths:
+    include:
+    - D365/CORE/version.txt
+
+# Disable pull request (PR) triggers
+pr: none
+
+parameters:
+  # Whether to perform solution imports or not
+  # ex: 
+  # ImportSolutions: true
+  - name: ImportSolutions
+    displayName: Import Solutions?
+    type: boolean
+    default: true
+
+  # Whether to perform data import or not
+  # ex: 
+  # ImportData: false
+  - name: ImportData
+    displayName: Import Data?
+    type: boolean
+    default: false
+
+  # The solution import type https://learn.microsoft.com/en-us/power-platform/alm/solution-concepts-alm#solution-lifecycle
+  - name: Mode
+    displayName: Import Mode
+    type: string
+    default: 'update'
+    values:
+    - update
+    - upgrade
+    - Stage for upgrade
+
+stages:
+  - template: "Templates/deploy-crm-stages-template.yml"
+    parameters:
+      Solutions:
+        - CoreSchema
+      # CodeFolder: 'Code/CORE'
+      # CodeBuildTemplate: '/Pipelines/core-build-crm-code-steps-template.yml'
+      SolutionFolder: 'D365/CORE/Solutions'
+      DataFolder: 'D365/CORE/Data'
+      VersionFolder: 'D365/CORE'
+      # MappingXmlFolder: 'D365/CORE'
+      # MappingXmlFileName: 'mapping.xml'
+      # ApplicationListFolder: 'D365/CORE'
+      # ApplicationListFileName: 'applications.json'
+      TargetEnvironments:
+        - name: DEV
+          PowerPlatformSPN: >-
+            PowerPlatformServicePrincipal-DEV
+          ManualValidation: false
+        - name: QA
+          PowerPlatformSPN: >-
+            PowerPlatformServicePrincipal-QA
+          ManualValidation: false
+        - name: SEED
+          PowerPlatformSPN: >-
+            PowerPlatformServicePrincipal-SEED
+          ManualValidation: false
+        - name: DEVDM
+          PowerPlatformSPN: >-
+            PowerPlatformServicePrincipal-DEVDM
+          ManualValidation: false
+        - name: QADM
+          PowerPlatformSPN: >-
+            PowerPlatformServicePrincipal-QADM
+          ManualValidation: false
+      Mode: '${{ parameters.Mode }}'
+      ImportSolutions: ${{ parameters.ImportSolutions }}
+      ImportData: ${{ parameters.ImportData }}
+      SolutionVersionOverride: ''
+      DeployInParallel: true
+

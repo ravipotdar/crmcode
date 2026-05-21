@@ -1,0 +1,156 @@
+# VERSION: 1.0.0
+
+# DESCRIPTION:
+# A STAGES template used to tag main when an environment's version.txt file is updated on main
+
+# USAGE:
+# Create a new yml file and call this template by:
+    # trigger:
+    #   branches:
+    #     include:
+    #     - refs/heads/main
+    #   paths:
+    #     include:
+    #     - D365/DEMODEV/version.txt
+    # parameters:
+    #   ...
+    # stages:
+    #   - template: "Templates/tag-crm-stages-template.yml"
+    #     parameters:
+    #       ...
+
+parameters:
+  # A short name for the environment 
+  # (only use alpha-numeric characters)
+  # ex: 
+  # EnvironmentName: 'DEV'
+  - name: EnvironmentName
+    displayName: Environment Name
+    type: string
+
+  # A short name for all the solutions 
+  # (only use alpha-numeric characters)
+  # ex: 
+  # EnvironmentName: 'Sales'
+  - name: SolutionName
+    displayName: Solution Name
+    type: string
+    default: ''
+
+  # The path in the repo where the version.txt file should be placed
+  # ex: 
+  # VersionFolder: 'D365/DEV'
+  - name: VersionFolder
+    displayName: Version Folder
+    type: string
+    default: ''
+
+  # The git user name (friendly name)
+  # NOTE: this does NOT have to be a real account
+  # ex: 
+  # GitUserName: 'ALM Pipeline Service'
+  - name: GitUserName
+    displayName: Git User Name
+    type: string
+    default: 'ALM Pipeline Service'
+
+  # The git user email
+  # NOTE: this does NOT have to be a real account
+  # ex: 
+  # GitUserEmail: 'alm@hitachisolutions.com'
+  - name: GitUserEmail
+    displayName: Git User Email Address
+    type: string
+    default: 'alm@hitachisolutions.com'
+
+  # Use Data Timestamp In Tag Name
+  # ex: 
+  # UseDataTimestampInTagName: false
+  - name: UseDataTimestampInTagName
+    displayName: Use Data Timestamp In Tag Name?
+    type: boolean
+    default: false
+stages:
+  - stage: Tag
+    displayName: 'Create Tag'
+    jobs:
+      - job: Tag
+        displayName: 'Create Tag'
+        pool:
+          vmImage: windows-latest
+        steps:
+          - checkout: self
+            persistCredentials: True
+
+          # READ SOLUTION VERSION
+          - ${{ if eq(parameters.UseDataTimestampInTagName, true) }}:
+            - task: PowerShell@2
+              displayName: 'Read Timestamp'
+              inputs:
+                targetType: inline
+                script: |
+                  $filePath = "${{ parameters.VersionFolder }}/Data/data.xml"
+                  [xml]$data = Get-Content -Path $filePath -Raw
+                  $timestamp = $data.SelectSingleNode('/entities').GetAttribute('timestamp')
+                  $timestamp = $timestamp -replace "-", "."
+                  $timestamp = $timestamp -replace ":", "."
+                  Write-Output "TIMESTAMP: $timestamp"
+                  Write-Output "##vso[task.setvariable variable=SolutionVersion]$timestamp"
+          - ${{ else }}:
+            - task: PowerShell@2
+              displayName: 'Read Solution Version'
+              inputs:
+                targetType: inline
+                script: |
+                  $filePath = "${{ parameters.VersionFolder }}/version.txt"
+                  $version = Get-Content -Path $filePath -Raw
+                  Write-Output "VERSION: $version"
+                  Write-Output "##vso[task.setvariable variable=SolutionVersion]$version"
+
+          # CREATE NEW TAG NAME (env-name-version)
+          - task: PowerShell@2
+            displayName: 'Generate New Tag Name'
+            inputs:
+              targetType: inline
+              script: |
+                $envName = "${{ parameters.EnvironmentName }}"
+                $env = $envName.ToLower()
+                Write-Host "Environment Name: $env"
+                $solName = "${{ parameters.SolutionName }}"
+                $sol = "";
+                if (![string]::IsNullOrWhiteSpace($solName)) {
+                  $sol = $solName.ToLower() + "-"
+                }
+                Write-Host "Solution Name: $sol"
+                $version = "$(SolutionVersion)"
+                $ntn = "crm-$env-$sol$version"
+                Write-Host "New Tag Name: $ntn"
+                Write-Host "##vso[task.setvariable variable=NewTagName;]$ntn"
+
+          # GET LATEST COMMIT MESSAGE
+          - task: CmdLine@2
+            displayName: 'Get Latest Commit Message'
+            inputs:
+              script: |
+                git log -1 "--pretty=format:%%B" > output.txt
+
+          # PUT COMMIT MESSAGE INTO VARIABLE
+          - task: PowerShell@2
+            displayName: 'Read Latest Commit Message'
+            inputs:
+              targetType: inline
+              script: |
+                $output = Get-Content -Path output.txt -Raw
+                $clean = $output.Trim()
+                Write-Host "MESSAGE: $clean"
+                Write-Host "##vso[task.setvariable variable=TagMessage]$clean"
+
+          # CREATE TAG
+          - task: CmdLine@2
+            displayName: 'Create Tag'
+            inputs:
+              script: |
+                git config --global user.email "${{ parameters.GitUserEmail }}"
+                git config --global user.name "${{ parameters.GitUserName }}"
+                git tag -a $(NewTagName) -m "Tagging $(SolutionVersion)"
+                git push origin $(NewTagName)

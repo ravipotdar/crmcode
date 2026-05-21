@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{9c3f7ee8-eca7-e211-9fb6-00155dd0ea05}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="name" select="1" preview="1" icon="1">
+        <row name="result" id="opportunityid">
+          <cell name="name" width="281" />
+          <cell name="customerid" width="278" />
+          <cell name="parentcontactid" width="160" />
+          <cell name="hsl_plannedeffectivedate" width="183" />
+          <cell name="hsl_annualincome" width="134" />
+          <cell name="actualclosedate" width="186" />
+          <cell name="statecode" width="100" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical" distinct="false">
+        <entity name="opportunity">
+          <filter type="and">
+            <filter type="or">
+              <condition attribute="statecode" operator="eq" value="0" />
+              <filter type="and">
+                <condition attribute="actualclosedate" operator="last-x-months" value="12" />
+                <condition attribute="statecode" operator="eq" value="1" />
+              </filter>
+            </filter>
+          </filter>
+          <attribute name="statecode" />
+          <attribute name="actualclosedate" />
+          <attribute name="name" />
+          <attribute name="opportunityid" />
+          <attribute name="parentcontactid" />
+          <attribute name="modifiedon" />
+          <order attribute="statecode" descending="false" />
+          <attribute name="hsl_annualincome" />
+          <attribute name="hsl_plannedeffectivedate" />
+          <attribute name="customerid" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>6.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Recent Opportunities" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Recent Opportunities" languagecode="1033" />
+    </Descriptions>
+  </savedquery>
+</savedqueries>

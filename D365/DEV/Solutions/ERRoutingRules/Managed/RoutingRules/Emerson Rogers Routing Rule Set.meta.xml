@@ -1,0 +1,449 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RoutingRule RoutingRuleId="1ebaab02-85ab-f011-bbd3-0022482d373f" Name="Emerson Rogers Routing Rule Set" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+  <Name>Emerson Rogers Routing Rule Set</Name>
+  <Description>Routing rules for Emerson Rogers cases.</Description>
+  <RoutingRuleItems>
+    <RoutingRuleItem RoutingRuleItemId="66991515-85ab-f011-bbd3-0022482d373f" Name="Subject = License Verification">
+      <Name>Subject = License Verification</Name>
+      <Description>Route 'License Verification' Cases to the 'Compliance' Queue</Description>
+      <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+      <ConditionXml>&lt;and&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="subjectid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;License and Carrier Appointment Verification&amp;quot; uitype = &amp;quot;subject&amp;quot; &amp;gt;{f8fa5103-f545-f011-877a-6045bd08b91f}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;  &lt;or&gt;    &lt;condition&gt;      &lt;column id="colEntity" value="incident" /&gt;      &lt;column id="colAttribute" value="er_branchcode" /&gt;      &lt;column id="colOperator" value="eq" /&gt;      &lt;column id="colStaticValue" value="51" dataslugs="" /&gt;    &lt;/condition&gt;    &lt;condition&gt;      &lt;column id="colEntity" value="incident" /&gt;      &lt;column id="colAttribute" value="er_branchcode" /&gt;      &lt;column id="colOperator" value="null" /&gt;    &lt;/condition&gt;  &lt;/or&gt;&lt;/and&gt;</ConditionXml>
+    </RoutingRuleItem>
+    <RoutingRuleItem RoutingRuleItemId="b887801e-87ab-f011-bbd3-0022482d373f" Name="Subject = Add Vendor Code to COMET">
+      <Name>Subject = Add Vendor Code to COMET</Name>
+      <Description>Route 'Add Vendor Code to COMET' Cases to the 'Commissions' Queue</Description>
+      <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+      <ConditionXml>&lt;and&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="subjectid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;Add Vendor Code to COMET&amp;quot; uitype = &amp;quot;subject&amp;quot; &amp;gt;{5d802ff3-3b47-f011-8779-002248086525}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;  &lt;or&gt;    &lt;condition&gt;      &lt;column id="colEntity" value="incident" /&gt;      &lt;column id="colAttribute" value="er_branchcode" /&gt;      &lt;column id="colOperator" value="eq" /&gt;      &lt;column id="colStaticValue" value="51" dataslugs="" /&gt;    &lt;/condition&gt;    &lt;condition&gt;      &lt;column id="colEntity" value="incident" /&gt;      &lt;column id="colAttribute" value="er_branchcode" /&gt;      &lt;column id="colOperator" value="null" /&gt;    &lt;/condition&gt;  &lt;/or&gt;&lt;/and&gt;</ConditionXml>
+    </RoutingRuleItem>
+    <RoutingRuleItem RoutingRuleItemId="effe1f35-87ab-f011-bbd3-6045bded4dba" Name="Subject = Set the Agency up in SAP">
+      <Name>Subject = Set the Agency up in SAP</Name>
+      <Description>Route 'Set the Agency up in SAP' Cases to the 'Finance' Queue</Description>
+      <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+      <ConditionXml>&lt;and&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="subjectid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;Set the Agency up in SAP&amp;quot; uitype = &amp;quot;subject&amp;quot; &amp;gt;{2fb1651a-7a6c-f011-bec2-7ced8d21b8eb}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;  &lt;or&gt;    &lt;condition&gt;      &lt;column id="colEntity" value="incident" /&gt;      &lt;column id="colAttribute" value="er_branchcode" /&gt;      &lt;column id="colOperator" value="eq" /&gt;      &lt;column id="colStaticValue" value="51" dataslugs="" /&gt;    &lt;/condition&gt;    &lt;condition&gt;      &lt;column id="colEntity" value="incident" /&gt;      &lt;column id="colAttribute" value="er_branchcode" /&gt;      &lt;column id="colOperator" value="null" /&gt;    &lt;/condition&gt;  &lt;/or&gt;&lt;/and&gt;</ConditionXml>
+    </RoutingRuleItem>
+    <RoutingRuleItem RoutingRuleItemId="b535d147-87ab-f011-bbd3-6045bded4dba" Name="Subject = Case Installation">
+      <Name>Subject = Case Installation</Name>
+      <Description>Route 'Case Installation' Cases to the 'Case Installation' Queue</Description>
+      <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+      <ConditionXml>&lt;and&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="subjectid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;Case Installation&amp;quot; uitype = &amp;quot;subject&amp;quot; &amp;gt;{4f1d118b-f36d-f011-bec2-6045bded4dba}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;&lt;/and&gt;</ConditionXml>
+    </RoutingRuleItem>
+    <RoutingRuleItem RoutingRuleItemId="e74e335b-87ab-f011-bbd3-6045bded4dba" Name="Subject = Block Transfer">
+      <Name>Subject = Block Transfer</Name>
+      <Description>Route 'Block Transfer' cases to the 'Case Installation' queue</Description>
+      <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+      <ConditionXml>&lt;and&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="subjectid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;Block Transfer&amp;quot; uitype = &amp;quot;subject&amp;quot; &amp;gt;{6ab9d191-f36d-f011-bec2-6045bded4dba}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;&lt;/and&gt;</ConditionXml>
+    </RoutingRuleItem>
+    <RoutingRuleItem RoutingRuleItemId="1477f67f-87ab-f011-bbd3-6045bded4dba" Name="Subject = Group Medical - Admin | Territory = Northeast">
+      <Name>Subject = Group Medical - Admin | Territory = Northeast</Name>
+      <Description>Route 'Group Medical - Admin' Cases to the 'Group Medical Northeast - Admin' queue</Description>
+      <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+      <ConditionXml>&lt;and&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="subjectid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;Group Medical - Admin&amp;quot; uitype = &amp;quot;subject&amp;quot; &amp;gt;{20c26ccf-85ab-f011-bbd3-0022482d373f}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="er_territoryid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;Northeast&amp;quot; uitype = &amp;quot;territory&amp;quot; &amp;gt;{9d61416a-46d7-ef11-8eea-000d3a5986ef}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;&lt;/and&gt;</ConditionXml>
+    </RoutingRuleItem>
+    <RoutingRuleItem RoutingRuleItemId="1acf9f9e-87ab-f011-bbd3-6045bded4dba" Name="Subject = Group Medical - RFP | Territory = Northeast">
+      <Name>Subject = Group Medical - RFP | Territory = Northeast</Name>
+      <Description>Route 'Group Medical - RFP' Northeast cases to the 'Group Medical Northeast - RFP' queue</Description>
+      <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+      <ConditionXml>&lt;and&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="subjectid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;Group Medical - RFP&amp;quot; uitype = &amp;quot;subject&amp;quot; &amp;gt;{5dc26ccf-85ab-f011-bbd3-0022482d373f}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="er_territoryid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;Northeast&amp;quot; uitype = &amp;quot;territory&amp;quot; &amp;gt;{9d61416a-46d7-ef11-8eea-000d3a5986ef}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;&lt;/and&gt;</ConditionXml>
+    </RoutingRuleItem>
+    <RoutingRuleItem RoutingRuleItemId="c67e19c0-87ab-f011-bbd3-6045bded4dba" Name="Subject = Group Medical - Sales | Territory = Northeast">
+      <Name>Subject = Group Medical - Sales | Territory = Northeast</Name>
+      <Description>Route 'Group Medical - Sales' Northeast cases to the 'Group Medical Northeast - Sales' queue</Description>
+      <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+      <ConditionXml>&lt;and&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="subjectid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;Group Medical - Sales&amp;quot; uitype = &amp;quot;subject&amp;quot; &amp;gt;{fb6c73d5-85ab-f011-bbd3-0022482d373f}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="er_territoryid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;Northeast&amp;quot; uitype = &amp;quot;territory&amp;quot; &amp;gt;{9d61416a-46d7-ef11-8eea-000d3a5986ef}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;&lt;/and&gt;</ConditionXml>
+    </RoutingRuleItem>
+    <RoutingRuleItem RoutingRuleItemId="ac1e0bec-87ab-f011-bbd3-6045bded4dba" Name="Subject = Group Medical - Service | Territory = Northeast">
+      <Name>Subject = Group Medical - Service | Territory = Northeast</Name>
+      <Description>Route 'Group Medical - Service' Northeast cases to the 'Group Medical Northeast - Service' queue</Description>
+      <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+      <ConditionXml>&lt;and&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="subjectid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;Group Medical - Service&amp;quot; uitype = &amp;quot;subject&amp;quot; &amp;gt;{0a66bfdb-85ab-f011-bbd3-0022482d373f}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="er_territoryid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;Northeast&amp;quot; uitype = &amp;quot;territory&amp;quot; &amp;gt;{9d61416a-46d7-ef11-8eea-000d3a5986ef}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;&lt;/and&gt;</ConditionXml>
+    </RoutingRuleItem>
+    <RoutingRuleItem RoutingRuleItemId="77f3221a-35af-f011-bbd3-6045bded4dba" Name="Subject = Medicare - Admin">
+      <Name>Subject = Medicare - Admin</Name>
+      <Description>Route 'Medicare - Admin' cases to the 'Medicare - Admin' queue</Description>
+      <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+      <ConditionXml>&lt;and&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="subjectid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;Medicare - Admin&amp;quot; uitype = &amp;quot;subject&amp;quot; &amp;gt;{cce6f515-86ab-f011-bbd3-0022482d373f}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;&lt;/and&gt;</ConditionXml>
+    </RoutingRuleItem>
+    <RoutingRuleItem RoutingRuleItemId="f770a6ab-35af-f011-bbd3-6045bded4dba" Name="Subject = Medicare - RFP">
+      <Name>Subject = Medicare - RFP</Name>
+      <Description>Route 'Medicare - RFP' cases to the 'Medicare - RFP' queue</Description>
+      <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+      <ConditionXml>&lt;and&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="subjectid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;Medicare - RFP&amp;quot; uitype = &amp;quot;subject&amp;quot; &amp;gt;{914d081c-86ab-f011-bbd3-0022482d373f}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;&lt;/and&gt;</ConditionXml>
+    </RoutingRuleItem>
+    <RoutingRuleItem RoutingRuleItemId="6ca5d3b5-36af-f011-bbd3-6045bded4dba" Name="Subject = Medicare - Sales">
+      <Name>Subject = Medicare - Sales</Name>
+      <Description>Route 'Medicare - Sales' cases to the 'Medicare - Sales' queue</Description>
+      <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+      <ConditionXml>&lt;and&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="subjectid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;Medicare - Sales&amp;quot; uitype = &amp;quot;subject&amp;quot; &amp;gt;{bc2d4122-86ab-f011-bbd3-0022482d373f}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;&lt;/and&gt;</ConditionXml>
+    </RoutingRuleItem>
+    <RoutingRuleItem RoutingRuleItemId="5e7fa102-37af-f011-bbd3-6045bded4dba" Name="Subject = Medicare - Service">
+      <Name>Subject = Medicare - Service</Name>
+      <Description>Route 'Medicare - Service' cases to the 'Medicare - Service' queue</Description>
+      <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+      <ConditionXml>&lt;and&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="subjectid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;Medicare - Service&amp;quot; uitype = &amp;quot;subject&amp;quot; &amp;gt;{f82d4122-86ab-f011-bbd3-0022482d373f}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;&lt;/and&gt;</ConditionXml>
+    </RoutingRuleItem>
+    <RoutingRuleItem RoutingRuleItemId="63e4b324-5baf-f011-bbd3-6045bded4dba" Name="Subject = Group Medical - Admin | Territory = South">
+      <Name>Subject = Group Medical - Admin | Territory = South</Name>
+      <Description>Route 'Group Medical - Admin' South cases to the 'Group Medical South - Admin' queue</Description>
+      <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+      <ConditionXml>&lt;and&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="subjectid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;Group Medical - Admin&amp;quot; uitype = &amp;quot;subject&amp;quot; &amp;gt;{20c26ccf-85ab-f011-bbd3-0022482d373f}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="er_territoryid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;South Central&amp;quot; uitype = &amp;quot;territory&amp;quot; &amp;gt;{e5f2da81-48d7-ef11-8eea-6045bd08cd52}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;&lt;/and&gt;</ConditionXml>
+    </RoutingRuleItem>
+    <RoutingRuleItem RoutingRuleItemId="bbb16b8a-5baf-f011-bbd3-6045bded4dba" Name="Subject = Group Medical - RFP | Territory = South">
+      <Name>Subject = Group Medical - RFP | Territory = South</Name>
+      <Description>Route 'Group Medical - RFP' South cases to the 'Group Medical South - RFP' queue</Description>
+      <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+      <ConditionXml>&lt;and&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="subjectid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;Group Medical - RFP&amp;quot; uitype = &amp;quot;subject&amp;quot; &amp;gt;{5dc26ccf-85ab-f011-bbd3-0022482d373f}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="er_territoryid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;South Central&amp;quot; uitype = &amp;quot;territory&amp;quot; &amp;gt;{e5f2da81-48d7-ef11-8eea-6045bd08cd52}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;&lt;/and&gt;</ConditionXml>
+    </RoutingRuleItem>
+    <RoutingRuleItem RoutingRuleItemId="a72bc9aa-5baf-f011-bbd3-6045bded4dba" Name="Subject = Group Medical - Sales | Territory = South">
+      <Name>Subject = Group Medical - Sales | Territory = South</Name>
+      <Description>Route 'Group Medical - Sales' South cases to the 'Group Medical South - Sales' queue</Description>
+      <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+      <ConditionXml>&lt;and&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="subjectid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;Group Medical - Sales&amp;quot; uitype = &amp;quot;subject&amp;quot; &amp;gt;{fb6c73d5-85ab-f011-bbd3-0022482d373f}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="er_territoryid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;South Central&amp;quot; uitype = &amp;quot;territory&amp;quot; &amp;gt;{e5f2da81-48d7-ef11-8eea-6045bd08cd52}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;&lt;/and&gt;</ConditionXml>
+    </RoutingRuleItem>
+    <RoutingRuleItem RoutingRuleItemId="4fcd2af6-5baf-f011-bbd3-6045bded4dba" Name="Subject = Group Medical - Service | Territory = South">
+      <Name>Subject = Group Medical - Service | Territory = South</Name>
+      <Description>Route 'Group Medical - Service' South cases to the 'Group Medical South - Service' queue</Description>
+      <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+      <ConditionXml>&lt;and&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="subjectid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;Group Medical - Service&amp;quot; uitype = &amp;quot;subject&amp;quot; &amp;gt;{0a66bfdb-85ab-f011-bbd3-0022482d373f}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="er_territoryid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;South Central&amp;quot; uitype = &amp;quot;territory&amp;quot; &amp;gt;{e5f2da81-48d7-ef11-8eea-6045bd08cd52}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;&lt;/and&gt;</ConditionXml>
+    </RoutingRuleItem>
+    <RoutingRuleItem RoutingRuleItemId="4adaf014-5caf-f011-bbd3-6045bded4dba" Name="Subject = Group Medical - Admin | Territory = West">
+      <Name>Subject = Group Medical - Admin | Territory = West</Name>
+      <Description>Route 'Group Medical - Admin' West cases to the 'Group Medical West - Admin' queue</Description>
+      <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+      <ConditionXml>&lt;and&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="subjectid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;Group Medical - Admin&amp;quot; uitype = &amp;quot;subject&amp;quot; &amp;gt;{20c26ccf-85ab-f011-bbd3-0022482d373f}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="er_territoryid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;West&amp;quot; uitype = &amp;quot;territory&amp;quot; &amp;gt;{3991f68d-48d7-ef11-8eea-6045bd08cd52}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;&lt;/and&gt;</ConditionXml>
+    </RoutingRuleItem>
+    <RoutingRuleItem RoutingRuleItemId="4a701533-5caf-f011-bbd3-6045bded4dba" Name="Subject = Group Medical - RFP | Territory = West">
+      <Name>Subject = Group Medical - RFP | Territory = West</Name>
+      <Description>Route 'Group Medical - RFP' West cases to the 'Group Medical West - RFP' queue</Description>
+      <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+      <ConditionXml>&lt;and&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="subjectid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;Group Medical - RFP&amp;quot; uitype = &amp;quot;subject&amp;quot; &amp;gt;{5dc26ccf-85ab-f011-bbd3-0022482d373f}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="er_territoryid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;West&amp;quot; uitype = &amp;quot;territory&amp;quot; &amp;gt;{3991f68d-48d7-ef11-8eea-6045bd08cd52}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;&lt;/and&gt;</ConditionXml>
+    </RoutingRuleItem>
+    <RoutingRuleItem RoutingRuleItemId="71c2e454-5caf-f011-bbd3-6045bded4dba" Name="Subject = Group Medical - Sales | Territory = West">
+      <Name>Subject = Group Medical - Sales | Territory = West</Name>
+      <Description>Route 'Group Medical - Sales' West cases to the 'Group Medical West - Sales' queue</Description>
+      <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+      <ConditionXml>&lt;and&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="subjectid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;Group Medical - Sales&amp;quot; uitype = &amp;quot;subject&amp;quot; &amp;gt;{fb6c73d5-85ab-f011-bbd3-0022482d373f}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="er_territoryid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;West&amp;quot; uitype = &amp;quot;territory&amp;quot; &amp;gt;{3991f68d-48d7-ef11-8eea-6045bd08cd52}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;&lt;/and&gt;</ConditionXml>
+    </RoutingRuleItem>
+    <RoutingRuleItem RoutingRuleItemId="1de8fc6c-5caf-f011-bbd3-6045bded4dba" Name="Subject = Group Medical - Service | Territory = West">
+      <Name>Subject = Group Medical - Service | Territory = West</Name>
+      <Description>Route 'Group Medical - Service' West cases to the 'Group Medical Northeast - Service' queue</Description>
+      <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+      <ConditionXml>&lt;and&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="subjectid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;Group Medical - Service&amp;quot; uitype = &amp;quot;subject&amp;quot; &amp;gt;{0a66bfdb-85ab-f011-bbd3-0022482d373f}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="er_territoryid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;West&amp;quot; uitype = &amp;quot;territory&amp;quot; &amp;gt;{3991f68d-48d7-ef11-8eea-6045bd08cd52}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;&lt;/and&gt;</ConditionXml>
+    </RoutingRuleItem>
+    <RoutingRuleItem RoutingRuleItemId="ba5adbae-5caf-f011-bbd3-6045bded4dba" Name="Subject = Ancillary - Admin">
+      <Name>Subject = Ancillary - Admin</Name>
+      <Description>Route 'Ancillary - Admin' cases to the 'Ancillary - Admin' queue</Description>
+      <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+      <ConditionXml>&lt;and&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="subjectid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;Ancillary - Admin&amp;quot; uitype = &amp;quot;subject&amp;quot; &amp;gt;{7dffc0a8-85ab-f011-bbd3-0022482d373f}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;&lt;/and&gt;</ConditionXml>
+    </RoutingRuleItem>
+    <RoutingRuleItem RoutingRuleItemId="305b38c2-5caf-f011-bbd3-6045bded4dba" Name="Subject = Ancillary - RFP">
+      <Name>Subject = Ancillary - RFP</Name>
+      <Description>Route 'Ancillary - RFP' cases to the 'Ancillary - RFP' queue</Description>
+      <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+      <ConditionXml>&lt;and&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="subjectid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;Ancillary - RFP&amp;quot; uitype = &amp;quot;subject&amp;quot; &amp;gt;{9fabc7ae-85ab-f011-bbd3-0022482d373f}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;&lt;/and&gt;</ConditionXml>
+    </RoutingRuleItem>
+    <RoutingRuleItem RoutingRuleItemId="58979edb-5caf-f011-bbd3-6045bded4dba" Name="Subject = Ancillary - Sales">
+      <Name>Subject = Ancillary - Sales</Name>
+      <Description>Route 'Ancillary - Sales' cases to the 'Ancillary - Sales' queue</Description>
+      <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+      <ConditionXml>&lt;and&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="subjectid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;Ancillary - Sales&amp;quot; uitype = &amp;quot;subject&amp;quot; &amp;gt;{666817b6-85ab-f011-bbd3-0022482d373f}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;&lt;/and&gt;</ConditionXml>
+    </RoutingRuleItem>
+    <RoutingRuleItem RoutingRuleItemId="0e4a38f6-5caf-f011-bbd3-6045bded4dba" Name="Subject = Ancillary - Service">
+      <Name>Subject = Ancillary - Service</Name>
+      <Description>Route 'Ancillary - Service' cases to the 'Ancillary - Service' queue</Description>
+      <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+      <ConditionXml>&lt;and&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="subjectid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;Ancillary - Service&amp;quot; uitype = &amp;quot;subject&amp;quot; &amp;gt;{926817b6-85ab-f011-bbd3-0022482d373f}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;&lt;/and&gt;</ConditionXml>
+    </RoutingRuleItem>
+    <RoutingRuleItem RoutingRuleItemId="f73f767c-01b0-f011-bbd3-6045bded4dba" Name="Subject = Group Medical - Admin | Territory = Midwest">
+      <Name>Subject = Group Medical - Admin | Territory = Midwest</Name>
+      <Description>Route 'Group Medical - Admin' Midwest cases to the 'Group Medical Midwest - Admin' queue</Description>
+      <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+      <ConditionXml>&lt;and&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="subjectid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;Group Medical - Admin&amp;quot; uitype = &amp;quot;subject&amp;quot; &amp;gt;{20c26ccf-85ab-f011-bbd3-0022482d373f}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="er_territoryid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;Midwest&amp;quot; uitype = &amp;quot;territory&amp;quot; &amp;gt;{4e95117a-48d7-ef11-8eea-6045bd08cd52}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;&lt;/and&gt;</ConditionXml>
+    </RoutingRuleItem>
+    <RoutingRuleItem RoutingRuleItemId="863cb41b-02b0-f011-bbd3-6045bded4dba" Name="Subject = Group Medical - RFP | Territory = Midwest">
+      <Name>Subject = Group Medical - RFP | Territory = Midwest</Name>
+      <Description>Route Case to Group Medical Midwest - RFP</Description>
+      <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+      <ConditionXml>&lt;and&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="subjectid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;Group Medical - RFP&amp;quot; uitype = &amp;quot;subject&amp;quot; &amp;gt;{5dc26ccf-85ab-f011-bbd3-0022482d373f}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="er_territoryid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;Midwest&amp;quot; uitype = &amp;quot;territory&amp;quot; &amp;gt;{4e95117a-48d7-ef11-8eea-6045bd08cd52}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;&lt;/and&gt;</ConditionXml>
+    </RoutingRuleItem>
+    <RoutingRuleItem RoutingRuleItemId="c271fb73-02b0-f011-bbd3-6045bded4dba" Name="Subject = Group Medical - Sales | Territory = Midwest">
+      <Name>Subject = Group Medical - Sales | Territory = Midwest</Name>
+      <Description>Route 'Group Medical - Sales' Midwest cases to the 'Group Medical Midwest - Sales' queue</Description>
+      <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+      <ConditionXml>&lt;and&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="subjectid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;Group Medical - Sales&amp;quot; uitype = &amp;quot;subject&amp;quot; &amp;gt;{fb6c73d5-85ab-f011-bbd3-0022482d373f}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="er_territoryid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;Midwest&amp;quot; uitype = &amp;quot;territory&amp;quot; &amp;gt;{4e95117a-48d7-ef11-8eea-6045bd08cd52}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;&lt;/and&gt;</ConditionXml>
+    </RoutingRuleItem>
+    <RoutingRuleItem RoutingRuleItemId="e79872c9-02b0-f011-bbd3-6045bded4dba" Name="Subject = Group Medical - Service | Territory = Midwest">
+      <Name>Subject = Group Medical - Service | Territory = Midwest</Name>
+      <Description>Route 'Group Medical - Service' Midwest cases to the 'Group Medical Midwest- Service' queue</Description>
+      <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+      <ConditionXml>&lt;and&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="subjectid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;Group Medical - Service&amp;quot; uitype = &amp;quot;subject&amp;quot; &amp;gt;{0a66bfdb-85ab-f011-bbd3-0022482d373f}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="er_territoryid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;Midwest&amp;quot; uitype = &amp;quot;territory&amp;quot; &amp;gt;{4e95117a-48d7-ef11-8eea-6045bd08cd52}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;&lt;/and&gt;</ConditionXml>
+    </RoutingRuleItem>
+    <RoutingRuleItem RoutingRuleItemId="1222f1ef-0ab0-f011-bbd3-6045bded4dba" Name="Subject = Group Medical - Admin | Territory = Southeast">
+      <Name>Subject = Group Medical - Admin | Territory = Southeast</Name>
+      <Description>Route 'Group Medical - Admin' Southeast cases to the 'Group Medical Southeast - Admin' queue</Description>
+      <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+      <ConditionXml>&lt;and&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="subjectid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;Group Medical - Admin&amp;quot; uitype = &amp;quot;subject&amp;quot; &amp;gt;{20c26ccf-85ab-f011-bbd3-0022482d373f}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="er_territoryid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;Southeast&amp;quot; uitype = &amp;quot;territory&amp;quot; &amp;gt;{9c49e687-48d7-ef11-8eea-6045bd08cd52}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;&lt;/and&gt;</ConditionXml>
+    </RoutingRuleItem>
+    <RoutingRuleItem RoutingRuleItemId="e00f3e39-0bb0-f011-bbd3-6045bded4dba" Name="Subject = Group Medical - RFP | Territory = Southeast">
+      <Name>Subject = Group Medical - RFP | Territory = Southeast</Name>
+      <Description>Route 'Group Medical - RFP' Southeast cases to the 'Group Medical Southeast - RFP' queue</Description>
+      <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+      <ConditionXml>&lt;and&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="subjectid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;Group Medical - RFP&amp;quot; uitype = &amp;quot;subject&amp;quot; &amp;gt;{5dc26ccf-85ab-f011-bbd3-0022482d373f}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="er_territoryid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;Southeast&amp;quot; uitype = &amp;quot;territory&amp;quot; &amp;gt;{9c49e687-48d7-ef11-8eea-6045bd08cd52}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;&lt;/and&gt;</ConditionXml>
+    </RoutingRuleItem>
+    <RoutingRuleItem RoutingRuleItemId="71f05f83-0bb0-f011-bbd3-6045bded4dba" Name="Subject = Group Medical - Sales | Territory = Southeast">
+      <Name>Subject = Group Medical - Sales | Territory = Southeast</Name>
+      <Description>Route 'Group Medical - Sales' Southeast cases to the 'Group Medical Southeast - Sales' queue</Description>
+      <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+      <ConditionXml>&lt;and&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="subjectid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;Group Medical - Sales&amp;quot; uitype = &amp;quot;subject&amp;quot; &amp;gt;{fb6c73d5-85ab-f011-bbd3-0022482d373f}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="er_territoryid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;Southeast&amp;quot; uitype = &amp;quot;territory&amp;quot; &amp;gt;{9c49e687-48d7-ef11-8eea-6045bd08cd52}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;&lt;/and&gt;</ConditionXml>
+    </RoutingRuleItem>
+    <RoutingRuleItem RoutingRuleItemId="97318ecf-0bb0-f011-bbd3-6045bded4dba" Name="Subject = Group Medical - Service | Territory = Southeast">
+      <Name>Subject = Group Medical - Service | Territory = Southeast</Name>
+      <Description>Route 'Group Medical - Service' Southeast cases to the 'Group Medical Southeast - Service' queue</Description>
+      <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+      <ConditionXml>&lt;and&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="subjectid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;Group Medical - Service&amp;quot; uitype = &amp;quot;subject&amp;quot; &amp;gt;{0a66bfdb-85ab-f011-bbd3-0022482d373f}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="er_territoryid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;Southeast&amp;quot; uitype = &amp;quot;territory&amp;quot; &amp;gt;{9c49e687-48d7-ef11-8eea-6045bd08cd52}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;&lt;/and&gt;</ConditionXml>
+    </RoutingRuleItem>
+    <RoutingRuleItem RoutingRuleItemId="1793a1fe-0cb0-f011-bbd3-6045bded4dba" Name="Subject = Individual - Admin">
+      <Name>Subject = Individual - Admin</Name>
+      <Description>Route 'Individual - Admin' cases to the 'Individual - Admin' queue</Description>
+      <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+      <ConditionXml>&lt;and&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="subjectid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;Individual - Admin&amp;quot; uitype = &amp;quot;subject&amp;quot; &amp;gt;{2b76abef-85ab-f011-bbd3-0022482d373f}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;&lt;/and&gt;</ConditionXml>
+    </RoutingRuleItem>
+    <RoutingRuleItem RoutingRuleItemId="5e980a28-0db0-f011-bbd3-6045bded4dba" Name="Subject = Individual - RFP">
+      <Name>Subject = Individual - RFP</Name>
+      <Description>Route 'Individual - RFP' cases to the 'Individual - RFP' queue</Description>
+      <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+      <ConditionXml>&lt;and&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="subjectid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;Individual - RFP&amp;quot; uitype = &amp;quot;subject&amp;quot; &amp;gt;{b8b762f6-85ab-f011-bbd3-0022482d373f}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;&lt;/and&gt;</ConditionXml>
+    </RoutingRuleItem>
+    <RoutingRuleItem RoutingRuleItemId="a658a590-0db0-f011-bbd3-6045bded4dba" Name="Subject = Individual - Sales">
+      <Name>Subject = Individual - Sales</Name>
+      <Description>Route 'Individual - Sales' cases to the 'Individual - Sales' queue</Description>
+      <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+      <ConditionXml>&lt;and&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="subjectid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;Individual - Sales&amp;quot; uitype = &amp;quot;subject&amp;quot; &amp;gt;{04588cfd-85ab-f011-bbd3-0022482d373f}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;&lt;/and&gt;</ConditionXml>
+    </RoutingRuleItem>
+    <RoutingRuleItem RoutingRuleItemId="4e93210e-0eb0-f011-bbd3-6045bded4dba" Name="Subject = Individual - Service">
+      <Name>Subject = Individual - Service</Name>
+      <Description>Route 'Individual - Service' cases to the 'Individual - Service' queue</Description>
+      <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+      <ConditionXml>&lt;and&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="subjectid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;Individual - Service&amp;quot; uitype = &amp;quot;subject&amp;quot; &amp;gt;{d4168c03-86ab-f011-bbd3-0022482d373f}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;&lt;/and&gt;</ConditionXml>
+    </RoutingRuleItem>
+    <RoutingRuleItem RoutingRuleItemId="f21abe31-9dcb-f011-bbd3-6045bded4dba" Name="Subject = Policy Renewal | Territory = Northeast | Division = Emerson Rogers">
+      <Name>Subject = Policy Renewal | Territory = Northeast | Division = Emerson Rogers</Name>
+      <Description>Route 'Policy Renewal' West cases to the 'Policy Renewals Northeast' queue</Description>
+      <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+      <ConditionXml>&lt;and&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="subjectid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;Policy Renewal&amp;quot; uitype = &amp;quot;subject&amp;quot; &amp;gt;{750636e5-ae76-f011-b4cc-6045bded4dba}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="er_territoryid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;Northeast&amp;quot; uitype = &amp;quot;territory&amp;quot; &amp;gt;{9d61416a-46d7-ef11-8eea-000d3a5986ef}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="er_branchcode" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="51" dataslugs="" /&gt;  &lt;/condition&gt;&lt;/and&gt;</ConditionXml>
+    </RoutingRuleItem>
+    <RoutingRuleItem RoutingRuleItemId="d73fc969-9dcb-f011-bbd3-6045bded4dba" Name="Subject = Policy Renewal | Territory = West | Division = Emerson Rogers">
+      <Name>Subject = Policy Renewal | Territory = West | Division = Emerson Rogers</Name>
+      <Description>Route 'Policy Renewal' West cases to the 'Policy Renewals West' queue</Description>
+      <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+      <ConditionXml>&lt;and&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="subjectid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;Policy Renewal&amp;quot; uitype = &amp;quot;subject&amp;quot; &amp;gt;{750636e5-ae76-f011-b4cc-6045bded4dba}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="er_territoryid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;West&amp;quot; uitype = &amp;quot;territory&amp;quot; &amp;gt;{3991f68d-48d7-ef11-8eea-6045bd08cd52}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="er_branchcode" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="51" dataslugs="" /&gt;  &lt;/condition&gt;&lt;/and&gt;</ConditionXml>
+    </RoutingRuleItem>
+    <RoutingRuleItem RoutingRuleItemId="c51337bd-16d2-f011-bbd3-6045bded4dba" Name="Subject = Policy Renewal Underwriting">
+      <Name>Subject = Policy Renewal Underwriting</Name>
+      <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+      <ConditionXml>&lt;and&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="subjectid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;Policy Renewal Underwriting&amp;quot; uitype = &amp;quot;subject&amp;quot; &amp;gt;{7c7562e4-9777-f011-b4cc-7ced8d21b8eb}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;&lt;/and&gt;</ConditionXml>
+    </RoutingRuleItem>
+    <RoutingRuleItem RoutingRuleItemId="3947bd21-1fd2-f011-bbd3-6045bded4dba" Name="Subject = MBA VIP Processing">
+      <Name>Subject = MBA VIP Processing</Name>
+      <Description>Route 'MBA VIP Processing' cases to the 'MBA - Blue Bell Processing' queue.</Description>
+      <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+      <ConditionXml>&lt;and&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="subjectid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;MBA VIP Processing&amp;quot; uitype = &amp;quot;subject&amp;quot; &amp;gt;{3250686e-ffd0-f011-bbd3-7ced8d21b8eb}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;&lt;/and&gt;</ConditionXml>
+    </RoutingRuleItem>
+    <RoutingRuleItem RoutingRuleItemId="b314c641-1fd2-f011-bbd3-6045bded4dba" Name="Subject = Member Services Processing">
+      <Name>Subject = Member Services Processing</Name>
+      <Description>Route 'Member Services Processing' cases to the 'MBA - Blue Bell Processing' queue.</Description>
+      <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+      <ConditionXml>&lt;and&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="subjectid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot; Member Services Processing&amp;quot; uitype = &amp;quot;subject&amp;quot; &amp;gt;{8cc447a9-ffd0-f011-bbd3-7ced8d21b8eb}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;&lt;/and&gt;</ConditionXml>
+    </RoutingRuleItem>
+    <RoutingRuleItem RoutingRuleItemId="dd26c967-1fd2-f011-bbd3-6045bded4dba" Name="Subject = MBB Billed Groups &amp; SG Processing">
+      <Name>Subject = MBB Billed Groups &amp; SG Processing</Name>
+      <Description>Route 'MBB Billed Groups &amp; SG Processing' cases to the 'MBA - Blue Bell Processing' queue.</Description>
+      <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+      <ConditionXml>&lt;and&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="subjectid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot; MBB Billed Groups &amp;amp;#38; SG Processing&amp;quot; uitype = &amp;quot;subject&amp;quot; &amp;gt;{ebb065d7-ffd0-f011-bbd3-7ced8d21b8eb}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;&lt;/and&gt;</ConditionXml>
+    </RoutingRuleItem>
+    <RoutingRuleItem RoutingRuleItemId="13772f87-1fd2-f011-bbd3-6045bded4dba" Name="Subject = Therese &amp; Service Processing">
+      <Name>Subject = Therese &amp; Service Processing</Name>
+      <Description>Route 'Therese &amp; Service Processing' cases to the 'MBA - Blue Bell Processing' queue.</Description>
+      <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+      <ConditionXml>&lt;and&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="subjectid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;Therese &amp;amp;#38; Service Processing&amp;quot; uitype = &amp;quot;subject&amp;quot; &amp;gt;{9cdb74f0-ffd0-f011-bbd3-7ced8d21b8eb}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;&lt;/and&gt;</ConditionXml>
+    </RoutingRuleItem>
+    <RoutingRuleItem RoutingRuleItemId="849e72a8-1fd2-f011-bbd3-6045bded4dba" Name="Subject = Dergalis Processing">
+      <Name>Subject = Dergalis Processing</Name>
+      <Description>Route 'Dergalis Processing' cases to the 'MBA - Blue Bell Processing' queue.</Description>
+      <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+      <ConditionXml>&lt;and&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="subjectid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;Dergalis Processing&amp;quot; uitype = &amp;quot;subject&amp;quot; &amp;gt;{0e74a917-00d1-f011-bbd3-7ced8d21b8eb}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;&lt;/and&gt;</ConditionXml>
+    </RoutingRuleItem>
+    <RoutingRuleItem RoutingRuleItemId="ce55cac2-1fd2-f011-bbd3-6045bded4dba" Name="Subject = Rebecca Glover (EBS)">
+      <Name>Subject = Rebecca Glover (EBS)</Name>
+      <Description>Route 'Rebecca Glover (EBS)' cases to the 'MBA - Rebecca Glover (EBS)' queue.</Description>
+      <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+      <ConditionXml>&lt;and&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="subjectid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;Rebecca Glover (EBS)&amp;quot; uitype = &amp;quot;subject&amp;quot; &amp;gt;{93e3e82c-00d1-f011-bbd3-7ced8d21b8eb}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;&lt;/and&gt;</ConditionXml>
+    </RoutingRuleItem>
+    <RoutingRuleItem RoutingRuleItemId="3c1f63e2-1fd2-f011-bbd3-6045bded4dba" Name="Subject = Exton">
+      <Name>Subject = Exton</Name>
+      <Description>Route 'Exton' cases to the 'MBA - Exton' queue.</Description>
+      <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+      <ConditionXml>&lt;and&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="subjectid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;Exton&amp;quot; uitype = &amp;quot;subject&amp;quot; &amp;gt;{ba69a848-00d1-f011-bbd3-7ced8d21b8eb}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;&lt;/and&gt;</ConditionXml>
+    </RoutingRuleItem>
+    <RoutingRuleItem RoutingRuleItemId="80901903-20d2-f011-bbd3-6045bded4dba" Name="Subject = NY/NJ Processing">
+      <Name>Subject = NY/NJ Processing</Name>
+      <Description>Route 'NY/NJ Processing' cases to the 'MBA - NY / NJ' queue.</Description>
+      <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+      <ConditionXml>&lt;and&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="subjectid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot; NY/NJ Processing&amp;quot; uitype = &amp;quot;subject&amp;quot; &amp;gt;{44b9b79b-00d1-f011-bbd3-7ced8d21b8eb}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;&lt;/and&gt;</ConditionXml>
+    </RoutingRuleItem>
+    <RoutingRuleItem RoutingRuleItemId="6e5828cd-28d2-f011-bbd3-6045bded4dba" Name="Subject = NY/NJ Service and Renewals">
+      <Name>Subject = NY/NJ Service and Renewals</Name>
+      <Description>Route 'NY/NJ Service and Renewals' cases to the 'MBA - NY / NJ' queue.</Description>
+      <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+      <ConditionXml>&lt;and&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="subjectid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot; NY/NJ Service and Renewals&amp;quot; uitype = &amp;quot;subject&amp;quot; &amp;gt;{457c07b4-00d1-f011-bbd3-7ced8d21b8eb}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;&lt;/and&gt;</ConditionXml>
+    </RoutingRuleItem>
+    <RoutingRuleItem RoutingRuleItemId="93c2dae7-28d2-f011-bbd3-6045bded4dba" Name="Subject = Patra Processing">
+      <Name>Subject = Patra Processing</Name>
+      <Description>Route 'Patra Processing' cases to the 'MBA - Patra' queue.</Description>
+      <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+      <ConditionXml>&lt;and&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="subjectid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot; Patra Processing&amp;quot; uitype = &amp;quot;subject&amp;quot; &amp;gt;{879004c6-00d1-f011-bbd3-7ced8d21b8eb}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;&lt;/and&gt;</ConditionXml>
+    </RoutingRuleItem>
+    <RoutingRuleItem RoutingRuleItemId="4c0a4802-29d2-f011-bbd3-6045bded4dba" Name="Subject = Warrendale Enrollment Updates Processing">
+      <Name>Subject = Warrendale Enrollment Updates Processing</Name>
+      <Description>Route 'Warrendale Enrollment Updates Processing' cases to the 'MBA - Warrendale' queue.</Description>
+      <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+      <ConditionXml>&lt;and&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="subjectid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;Warrendale Enrollment Updates Processing&amp;quot; uitype = &amp;quot;subject&amp;quot; &amp;gt;{bcfa45d8-00d1-f011-bbd3-7ced8d21b8eb}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;&lt;/and&gt;</ConditionXml>
+    </RoutingRuleItem>
+    <RoutingRuleItem RoutingRuleItemId="8285be1a-29d2-f011-bbd3-6045bded4dba" Name="Subject = Warrendale PTC Processing">
+      <Name>Subject = Warrendale PTC Processing</Name>
+      <Description>Route 'Warrendale PTC Processing' cases to the 'MBA - Warrendale' queue.</Description>
+      <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+      <ConditionXml>&lt;and&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="subjectid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;Warrendale PTC Processing&amp;quot; uitype = &amp;quot;subject&amp;quot; &amp;gt;{a99c4bf0-00d1-f011-bbd3-7ced8d21b8eb}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;&lt;/and&gt;</ConditionXml>
+    </RoutingRuleItem>
+    <RoutingRuleItem RoutingRuleItemId="d976bb42-29d2-f011-bbd3-6045bded4dba" Name="Subject = Warrendale Renewals">
+      <Name>Subject = Warrendale Renewals</Name>
+      <Description>Route 'Warrendale Renewals' cases to the 'MBA - Warrendale' queue.</Description>
+      <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+      <ConditionXml>&lt;and&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="subjectid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot; Warrendale Renewals&amp;quot; uitype = &amp;quot;subject&amp;quot; &amp;gt;{4a4e7302-01d1-f011-bbd3-7ced8d21b8eb}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;&lt;/and&gt;</ConditionXml>
+    </RoutingRuleItem>
+    <RoutingRuleItem RoutingRuleItemId="3847365d-29d2-f011-bbd3-6045bded4dba" Name="Subject = Warrendale Service">
+      <Name>Subject = Warrendale Service</Name>
+      <Description>Route 'Warrendale Service' cases to the 'MBA - Warrendale' queue.</Description>
+      <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+      <ConditionXml>&lt;and&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="subjectid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;Warrendale Service&amp;quot; uitype = &amp;quot;subject&amp;quot; &amp;gt;{ff907b14-01d1-f011-bbd3-7ced8d21b8eb}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;&lt;/and&gt;</ConditionXml>
+    </RoutingRuleItem>
+    <RoutingRuleItem RoutingRuleItemId="f1d3ce71-29d2-f011-bbd3-6045bded4dba" Name="AMCA Billed Clients (Wigs)">
+      <Name>AMCA Billed Clients (Wigs)</Name>
+      <Description>Route 'AMCA Billed Clients (Wigs)' cases to the 'MBA - Warrendale' queue.</Description>
+      <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+      <ConditionXml>&lt;and&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="subjectid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;AMCA Billed Clients (Wigs)&amp;quot; uitype = &amp;quot;subject&amp;quot; &amp;gt;{e0e10533-01d1-f011-bbd3-7ced8d21b8eb}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;&lt;/and&gt;</ConditionXml>
+    </RoutingRuleItem>
+    <RoutingRuleItem RoutingRuleItemId="0843388b-29d2-f011-bbd3-6045bded4dba" Name="Subject = Jewish Community Health Plan (JCHP)">
+      <Name>Subject = Jewish Community Health Plan (JCHP)</Name>
+      <Description>Route 'Jewish Community Health Plan (JCHP)' cases to the 'MBA - Warrendale' queue.</Description>
+      <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+      <ConditionXml>&lt;and&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="subjectid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;Jewish Community Health Plan (JCHP)&amp;quot; uitype = &amp;quot;subject&amp;quot; &amp;gt;{c4521c45-01d1-f011-bbd3-7ced8d21b8eb}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;&lt;/and&gt;</ConditionXml>
+    </RoutingRuleItem>
+    <RoutingRuleItem RoutingRuleItemId="fea19fa4-29d2-f011-bbd3-6045bded4dba" Name="Subject = Employee Navigator">
+      <Name>Subject = Employee Navigator</Name>
+      <Description>Route 'Employee Navigator' cases to the 'MBA - Employee Navigator' queue.</Description>
+      <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+      <ConditionXml>&lt;and&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="subjectid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot; Employee Navigator&amp;quot; uitype = &amp;quot;subject&amp;quot; &amp;gt;{16ac4863-01d1-f011-bbd3-7ced8d21b8eb}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;&lt;/and&gt;</ConditionXml>
+    </RoutingRuleItem>
+    <RoutingRuleItem RoutingRuleItemId="ee7086e1-98d6-f011-8544-0022480a85d8" Name="Subject = Carrier Appointment Request">
+      <Name>Subject = Carrier Appointment Request</Name>
+      <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+      <ConditionXml>&lt;and&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="subjectid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;Carrier Appointment Request&amp;quot; uitype = &amp;quot;subject&amp;quot; &amp;gt;{3ab7f807-906b-f011-bec2-000d3a1101de}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;  &lt;or&gt;    &lt;condition&gt;      &lt;column id="colEntity" value="incident" /&gt;      &lt;column id="colAttribute" value="er_branchcode" /&gt;      &lt;column id="colOperator" value="eq" /&gt;      &lt;column id="colStaticValue" value="51" dataslugs="" /&gt;    &lt;/condition&gt;    &lt;condition&gt;      &lt;column id="colEntity" value="incident" /&gt;      &lt;column id="colAttribute" value="er_branchcode" /&gt;      &lt;column id="colOperator" value="null" /&gt;    &lt;/condition&gt;  &lt;/or&gt;&lt;/and&gt;</ConditionXml>
+    </RoutingRuleItem>
+    <RoutingRuleItem RoutingRuleItemId="523b5302-99d6-f011-8544-0022480a85d8" Name="Subject = Quote Request - Underwriting">
+      <Name>Subject = Quote Request - Underwriting</Name>
+      <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+      <ConditionXml>&lt;and&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="subjectid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;Quote Request - Underwriting&amp;quot; uitype = &amp;quot;subject&amp;quot; &amp;gt;{e367f12d-c47d-f011-b4cc-7ced8d21b8eb}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;&lt;/and&gt;</ConditionXml>
+    </RoutingRuleItem>
+    <RoutingRuleItem RoutingRuleItemId="22d9ba0d-9ed6-f011-8544-0022480a85d8" Name="Subject = Case Installation - MBA">
+      <Name>Subject = Case Installation - MBA</Name>
+      <Description>Route 'Case Installation MBA' Cases to the 'Case Installation' Queue</Description>
+      <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+      <ConditionXml>&lt;and&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="subjectid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;Case Installation&amp;quot; uitype = &amp;quot;subject&amp;quot; &amp;gt;{4f1d118b-f36d-f011-bec2-6045bded4dba}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="er_branchcode" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="52" dataslugs="" /&gt;  &lt;/condition&gt;&lt;/and&gt;</ConditionXml>
+    </RoutingRuleItem>
+    <RoutingRuleItem RoutingRuleItemId="b66b4b21-26dc-f011-8544-0022480a85d8" Name="Subject = License Verification | Division = MBA">
+      <Name>Subject = License Verification | Division = MBA</Name>
+      <Description>Route MBA 'License Verification' Cases to the 'MBA Compliance' Queue.</Description>
+      <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+      <ConditionXml>&lt;and&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="subjectid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;License and Carrier Appointment Verification&amp;quot; uitype = &amp;quot;subject&amp;quot; &amp;gt;{f8fa5103-f545-f011-877a-6045bd08b91f}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="er_branchcode" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="52" dataslugs="" /&gt;  &lt;/condition&gt;&lt;/and&gt;</ConditionXml>
+    </RoutingRuleItem>
+    <RoutingRuleItem RoutingRuleItemId="7c8cd055-26dc-f011-8544-0022480a85d8" Name="Subject = Carrier Appointment Request | Division = MBA">
+      <Name>Subject = Carrier Appointment Request | Division = MBA</Name>
+      <Description>Route MBA 'Carrier Appointment Request' Cases to the 'MBA Operations' Queue.</Description>
+      <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+      <ConditionXml>&lt;and&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="subjectid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;Carrier Appointment Request&amp;quot; uitype = &amp;quot;subject&amp;quot; &amp;gt;{3ab7f807-906b-f011-bec2-000d3a1101de}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="er_branchcode" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="52" dataslugs="" /&gt;  &lt;/condition&gt;&lt;/and&gt;</ConditionXml>
+    </RoutingRuleItem>
+    <RoutingRuleItem RoutingRuleItemId="ed3b2b76-26dc-f011-8544-0022480a85d8" Name="Subject = Set the Agency up in the SAP | Division = MBA">
+      <Name>Subject = Set the Agency up in the SAP | Division = MBA</Name>
+      <Description>Route MBA 'Set the Agency up in the SAP' Cases to the 'MBA Finance' Queue.</Description>
+      <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+      <ConditionXml>&lt;and&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="subjectid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;Set the Agency up in the SAP&amp;quot; uitype = &amp;quot;subject&amp;quot; &amp;gt;{2fb1651a-7a6c-f011-bec2-7ced8d21b8eb}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="er_branchcode" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="52" dataslugs="" /&gt;  &lt;/condition&gt;&lt;/and&gt;</ConditionXml>
+    </RoutingRuleItem>
+    <RoutingRuleItem RoutingRuleItemId="84fc2244-27dc-f011-8544-6045bd04db11" Name="Subject = Add Vendor Code to COMET | Division = MBA">
+      <Name>Subject = Add Vendor Code to COMET | Division = MBA</Name>
+      <Description>Route MBA Add Vendor Code to COMET' Cases to the 'MBA Commissions' Queue.</Description>
+      <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+      <ConditionXml>&lt;and&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="subjectid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;Add Vendor Code to COMET&amp;quot; uitype = &amp;quot;subject&amp;quot; &amp;gt;{5d802ff3-3b47-f011-8779-002248086525}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="er_branchcode" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="52" dataslugs="" /&gt;  &lt;/condition&gt;&lt;/and&gt;</ConditionXml>
+    </RoutingRuleItem>
+    <RoutingRuleItem RoutingRuleItemId="c656d4c2-1b0c-f111-8406-7ced8d1e51eb" Name="Subject = Set Agency Vendor Code in COMET &gt; Commissions">
+      <Name>Subject = Set Agency Vendor Code in COMET &gt; Commissions</Name>
+      <Description>Set Agency Vendor Code in COMET' Cases to the 'Commissions' Queue</Description>
+      <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+      <ConditionXml>&lt;and&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="subjectid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;Add Vendor Code to COMET&amp;quot; uitype = &amp;quot;subject&amp;quot; &amp;gt;{5d802ff3-3b47-f011-8779-002248086525}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;&lt;/and&gt;</ConditionXml>
+    </RoutingRuleItem>
+    <RoutingRuleItem RoutingRuleItemId="bb432bdd-bf1e-f111-8341-7c1e520b100a" Name="Subject = Policy Renewal | Division = MBA">
+      <Name>Subject = Policy Renewal | Division = MBA</Name>
+      <Description>Route 'Policy Renewal' Cases for MBA to the 'MBA - Policy Renewal' queue.</Description>
+      <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+      <ConditionXml>&lt;and&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="subjectid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;Policy Renewal&amp;quot; uitype = &amp;quot;subject&amp;quot; &amp;gt;{750636e5-ae76-f011-b4cc-6045bded4dba}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="er_branchcode" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="52" dataslugs="" /&gt;  &lt;/condition&gt;&lt;/and&gt;</ConditionXml>
+    </RoutingRuleItem>
+    <RoutingRuleItem RoutingRuleItemId="3a40284d-cf3c-f111-88b5-0022482dc935" Name="Case Type = BOR - Existing Customer and Division = Emerson Rogers">
+      <Name>Case Type = BOR - Existing Customer and Division = Emerson Rogers</Name>
+      <Description>Route Cases with the Case Type of BOR - Existing Customer and Division = Emerson Rogers to the Case Installation - ER queue</Description>
+      <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+      <ConditionXml>&lt;and&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="subjectid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;BOR - Existing Customer&amp;quot; uitype = &amp;quot;subject&amp;quot; &amp;gt;{52cc3102-7b3a-f111-88b4-00224802f389}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="er_branchcode" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="51" dataslugs="" /&gt;  &lt;/condition&gt;&lt;/and&gt;</ConditionXml>
+    </RoutingRuleItem>
+    <RoutingRuleItem RoutingRuleItemId="2e594266-cf3c-f111-88b5-0022482dc935" Name="Case Type = BOR - New Customer and Division = Emerson Rogers">
+      <Name>Case Type = BOR - New Customer and Division = Emerson Rogers</Name>
+      <Description>Route Cases with the Case Type of BOR - New Customer and Division = Emerson Rogers to the Case Installation - ER queue</Description>
+      <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+      <ConditionXml>&lt;and&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="subjectid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;BOR - New Customer&amp;quot; uitype = &amp;quot;subject&amp;quot; &amp;gt;{af79ccee-7a3a-f111-88b4-00224802f389}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="er_branchcode" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="51" dataslugs="" /&gt;  &lt;/condition&gt;&lt;/and&gt;</ConditionXml>
+    </RoutingRuleItem>
+    <RoutingRuleItem RoutingRuleItemId="d5bdcd7e-cf3c-f111-88b5-0022482dc935" Name="Case Type = BOR - Existing Customer and Division = MBA">
+      <Name>Case Type = BOR - Existing Customer and Division = MBA</Name>
+      <Description>Route Cases with the Case Type of BOR - Existing Customer and Division = MBA to the Case Installation - MBA queue</Description>
+      <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+      <ConditionXml>&lt;and&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="subjectid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;BOR - Existing Customer&amp;quot; uitype = &amp;quot;subject&amp;quot; &amp;gt;{52cc3102-7b3a-f111-88b4-00224802f389}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="er_branchcode" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="52" dataslugs="" /&gt;  &lt;/condition&gt;&lt;/and&gt;</ConditionXml>
+    </RoutingRuleItem>
+    <RoutingRuleItem RoutingRuleItemId="e8079797-cf3c-f111-88b5-0022482dc935" Name="Case Type = BOR - New Customer and Division = MBA">
+      <Name>Case Type = BOR - New Customer and Division = MBA</Name>
+      <Description>Route Cases with the Case Type of BOR - New Customer and Division = MBA to the Case Installation - MBA queue</Description>
+      <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+      <ConditionXml>&lt;and&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="subjectid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;BOR - New Customer&amp;quot; uitype = &amp;quot;subject&amp;quot; &amp;gt;{af79ccee-7a3a-f111-88b4-00224802f389}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="er_branchcode" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="52" dataslugs="" /&gt;  &lt;/condition&gt;&lt;/and&gt;</ConditionXml>
+    </RoutingRuleItem>
+    <RoutingRuleItem RoutingRuleItemId="81aa6af6-2543-f111-88b5-6045bda74998" Name="Subject = Policy Renewal | Territory = Midwest | Division = Emerson Rogers">
+      <Name>Subject = Policy Renewal | Territory = Midwest | Division = Emerson Rogers</Name>
+      <Description>Subject = Policy Renewal | Territory = Midwest | Division = Emerson Rogers</Description>
+      <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+      <ConditionXml>&lt;and&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="subjectid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;Policy Renewal&amp;quot; uitype = &amp;quot;subject&amp;quot; &amp;gt;{750636e5-ae76-f011-b4cc-6045bded4dba}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="er_territoryid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;Midwest&amp;quot; uitype = &amp;quot;territory&amp;quot; &amp;gt;{4e95117a-48d7-ef11-8eea-6045bd08cd52}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="er_branchcode" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="51" dataslugs="" /&gt;  &lt;/condition&gt;&lt;/and&gt;</ConditionXml>
+    </RoutingRuleItem>
+    <RoutingRuleItem RoutingRuleItemId="a058fe1b-2643-f111-88b5-6045bda74998" Name="Subject = Policy Renewal | Territory = South | Division = Emerson Rogers">
+      <Name>Subject = Policy Renewal | Territory = South | Division = Emerson Rogers</Name>
+      <Description>Subject = Policy Renewal | Territory = South | Division = Emerson Rogers</Description>
+      <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+      <ConditionXml>&lt;and&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="subjectid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;Policy Renewal&amp;quot; uitype = &amp;quot;subject&amp;quot; &amp;gt;{750636e5-ae76-f011-b4cc-6045bded4dba}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="er_territoryid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;South&amp;quot; uitype = &amp;quot;territory&amp;quot; &amp;gt;{e5f2da81-48d7-ef11-8eea-6045bd08cd52}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="er_branchcode" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="51" dataslugs="" /&gt;  &lt;/condition&gt;&lt;/and&gt;</ConditionXml>
+    </RoutingRuleItem>
+    <RoutingRuleItem RoutingRuleItemId="ff6c2940-2643-f111-88b5-6045bda74998" Name="Subject = Policy Renewal | Territory = Southeast | Division = Emerson Rogers">
+      <Name>Subject = Policy Renewal | Territory = Southeast | Division = Emerson Rogers</Name>
+      <Description>Subject = Policy Renewal | Territory = Southeast | Division = Emerson Rogers</Description>
+      <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+      <ConditionXml>&lt;and&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="subjectid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;Policy Renewal&amp;quot; uitype = &amp;quot;subject&amp;quot; &amp;gt;{750636e5-ae76-f011-b4cc-6045bded4dba}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="er_territoryid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;Southeast&amp;quot; uitype = &amp;quot;territory&amp;quot; &amp;gt;{9c49e687-48d7-ef11-8eea-6045bd08cd52}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="er_branchcode" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="51" dataslugs="" /&gt;  &lt;/condition&gt;&lt;/and&gt;</ConditionXml>
+    </RoutingRuleItem>
+    <RoutingRuleItem RoutingRuleItemId="979070db-2e44-f111-88b5-0022482dc935" Name="Case Type = Policy Renewal Division = Emerson Rogers Region = National">
+      <Name>Case Type = Policy Renewal Division = Emerson Rogers Region = National</Name>
+      <Description>Case Type = Policy Renewal Division = Emerson Rogers Region = National</Description>
+      <RoutingRuleId>{1ebaab02-85ab-f011-bbd3-0022482d373f}</RoutingRuleId>
+      <ConditionXml>&lt;and&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="subjectid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;Policy Renewal&amp;quot; uitype = &amp;quot;subject&amp;quot; &amp;gt;{750636e5-ae76-f011-b4cc-6045bded4dba}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="er_branchcode" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="51" dataslugs="" /&gt;  &lt;/condition&gt;  &lt;condition&gt;    &lt;column id="colEntity" value="incident" /&gt;    &lt;column id="colAttribute" value="er_territoryid" /&gt;    &lt;column id="colOperator" value="eq" /&gt;    &lt;column id="colStaticValue" value="&amp;lt;lookup&amp;gt;&amp;lt;value uiname = &amp;quot;National&amp;quot; uitype = &amp;quot;territory&amp;quot; &amp;gt;{cd90fcf3-a1aa-f011-bbd3-000d3a332b4b}&amp;lt;/value&amp;gt;&amp;lt;/lookup&amp;gt;" dataslugs="" /&gt;  &lt;/condition&gt;&lt;/and&gt;</ConditionXml>
+    </RoutingRuleItem>
+  </RoutingRuleItems>
+</RoutingRule>

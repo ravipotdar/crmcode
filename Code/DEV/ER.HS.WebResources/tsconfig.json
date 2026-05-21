@@ -1,0 +1,19 @@
+{
+  "compileOnSave": true,
+  "compilerOptions": {
+    "allowJs": true,
+    "module": "es6",
+    "outDir": "./er_/scripts",
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "allowSyntheticDefaultImports": true,
+    "moduleResolution": "node",
+    "resolveJsonModule": true,
+    "noImplicitAny": false,
+    "noEmitOnError": true,
+    "removeComments": false,
+    "sourceMap": true,
+    "target": "ES2017"  // You can upgrade to a later version if all devices in your implementation support the targeted ECMAScript version. A listing of supported devices by Microsoft can be found here -> https://learn.microsoft.com/en-us/power-apps/limits-and-config 
+  },
+  "include": ["./src/code/**/*"]
+}

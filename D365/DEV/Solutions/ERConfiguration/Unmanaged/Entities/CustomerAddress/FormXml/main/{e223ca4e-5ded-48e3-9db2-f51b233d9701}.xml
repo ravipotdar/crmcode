@@ -1,0 +1,264 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{e223ca4e-5ded-48e3-9db2-f51b233d9701}</formid>
+    <IntroducedVersion>1.0.0.28</IntroducedVersion>
+    <FormPresentation>0</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form headerdensity="HighWithControls" solutionaction="Modified">
+      <tabs>
+        <tab name="general" verticallayout="true" id="{7a1719bc-52d2-415f-add9-c47470e362c2}" IsUserDefined="0" labelid="{a1ab8fe3-c091-4b34-a5bb-87927614c2c8}" ordinalvalue="0">
+          <columns>
+            <column width="100%" id="0">
+              <sections>
+                <section name="customer address information" showlabel="false" showbar="false" id="{e94c2d90-e386-47a5-bc0e-23659c114b80}" IsUserDefined="0" labelid="{fdd41d46-8d8f-48f3-bbaa-6b8387dca480}" ordinalvalue="0">
+                  <rows>
+                    <row>
+                      <cell id="{fb53851a-8ffc-4c1e-97ce-d5e64b605254}" labelid="{6b8544a6-a1bd-47cb-8718-addc70549a6a}" ordinalvalue="20003" solutionaction="Modified" />
+                    </row>
+                    <row>
+                      <cell id="{c33b51e8-1050-2596-ce10-50ac9b2412cd}" showlabel="true" locklevel="0" ordinalvalue="10002">
+                        <labels>
+                          <label description="Address Type" languagecode="1033" solutionaction="Added" />
+                        </labels>
+                      </cell>
+                      <cell id="{8f23fa12-5b1c-4e2b-a293-2057f43a17fd}" labelid="{d25c197d-a639-42ec-9232-363a1312605c}" ordinalvalue="20005" solutionaction="Modified" />
+                    </row>
+                    <row>
+                      <cell id="{46e94ba2-595e-40a7-18d1-7a7905c8a52c}" showlabel="true" locklevel="0" ordinalvalue="10004">
+                        <labels>
+                          <label description="Address Start Date" languagecode="1033" solutionaction="Added" />
+                        </labels>
+                      </cell>
+                      <cell id="{7d000d48-788c-41a2-8bcf-7e214de02e29}" labelid="{03ed4cb9-7fe0-4d42-9584-a8d07d5972a5}" ordinalvalue="20007" solutionaction="Modified" />
+                    </row>
+                    <row>
+                      <cell id="{e8dd542e-9b56-729a-7d81-31c797ea1eb4}" showlabel="true" locklevel="0" ordinalvalue="10006">
+                        <labels>
+                          <label description="Address End Date" languagecode="1033" solutionaction="Added" />
+                        </labels>
+                      </cell>
+                      <cell id="{701889c5-da1f-409a-af48-4fd46c7b4045}" labelid="{a29a4de5-9f54-424d-b2e6-3ac35dfec0b1}" ordinalvalue="20009" solutionaction="Modified" />
+                    </row>
+                    <row>
+                      <cell id="{d69357e8-beb9-8e06-490a-328077457528}" showlabel="false" ordinalvalue="10008" solutionaction="Removed" />
+                      <cell id="{384843ec-9348-4ddd-902d-0a658402ed7b}" labelid="{defeff32-1bde-4ce6-b92d-32ecd9f6325b}" ordinalvalue="20011" solutionaction="Modified">
+                        <labels>
+                          <label description="State" languagecode="1033" solutionaction="Modified" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{5c910bec-c2c1-46d3-95b2-99d66479f773}" labelid="{16db5c63-43e1-4a82-b9a9-d4299952c958}" ordinalvalue="20013" solutionaction="Modified">
+                        <labels>
+                          <label description="ZIP Code" languagecode="1033" solutionaction="Modified" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{2894e481-8da5-4145-a845-36f2f1df23fa}" labelid="{0a1fdf00-bc47-435b-b9ba-f4f604bb1545}" ordinalvalue="20015" solutionaction="Modified">
+                        <labels>
+                          <label description="Country" languagecode="1033" solutionaction="Modified" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{46b65bef-98c4-4c97-a519-751b3a8357b2}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="20001" solutionaction="Added">
+                        <labels>
+                          <label description="Address Search" languagecode="1033" />
+                        </labels>
+                        <control id="er_addresssearch" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" datafieldname="er_addresssearch" disabled="false" uniqueid="{7EE60A77-79BC-488F-9BA8-F15EA2004F89}" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell locklevel="0" id="{651ca264-e8cc-4feb-80a2-1e16b467901d}" ordinalvalue="10008" solutionaction="Added">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell locklevel="0" id="{520254e0-4891-45f0-b938-c61f18fd895f}" ordinalvalue="10014" solutionaction="Added">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab name="tab_RecordInformation" id="16ecb57e-03fe-46e5-803e-ff7c7c259e69" IsUserDefined="0" locklevel="0" showlabel="true" ordinalvalue="1" solutionaction="Added">
+          <labels>
+            <label description="Record Information" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="50%" id="0">
+              <sections>
+                <section name="tab_2_section_1" id="ba34b23e-14a8-4722-b4e2-341b663282a9" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="0">
+                  <labels>
+                    <label description="New Section" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{cfed6f76-f0b9-4996-be59-155c570cfbd5}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10000">
+                        <labels>
+                          <label description="Owner" languagecode="1033" />
+                        </labels>
+                        <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{aaf92267-5fd1-4e41-bf2a-07accdd5ff4e}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10001">
+                        <labels>
+                          <label description="Created By" languagecode="1033" />
+                        </labels>
+                        <control id="createdby" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="createdby" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{87ac4540-edd3-40e7-a047-0c5a757e8312}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10002">
+                        <labels>
+                          <label description="Created On" languagecode="1033" />
+                        </labels>
+                        <control id="createdon" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="createdon" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+            <column width="50%" id="1">
+              <sections>
+                <section name="tab_2_section_2" id="1242102d-6429-405b-91f6-92a2ab02dc60" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="0">
+                  <labels>
+                    <label description="New Section" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{295cb825-426f-40fc-a641-fdfe9c503ea4}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10000">
+                        <labels>
+                          <label description="Modified By" languagecode="1033" />
+                        </labels>
+                        <control id="modifiedby" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="modifiedby" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{9bfc6ccb-0383-42b0-a908-0dca8bbbf1d9}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10001">
+                        <labels>
+                          <label description="Modified On" languagecode="1033" />
+                        </labels>
+                        <control id="modifiedon" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="modifiedon" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <Navigation>
+        <NavBar />
+      </Navigation>
+      <DisplayConditions FallbackForm="true" Order="1" solutionaction="Modified">
+        <Role Id="{627090ff-40a3-4053-8790-584edc5be201}" solutionaction="Removed" />
+        <Role Id="{119f245c-3cc8-4b62-b31c-d1a046ced15d}" solutionaction="Removed" />
+        <Everyone solutionaction="Added" />
+      </DisplayConditions>
+      <formLibraries solutionaction="Added">
+        <Library name="hsl_/entityrules/customeraddress_e223ca4e5ded48e39db2f51b233d9701.js" libraryUniqueId="{0c092711-50ff-5c7a-8249-548f6535ecdc}" />
+      </formLibraries>
+      <events solutionaction="Added">
+        <event name="onload" application="false" active="false">
+          <Handlers>
+            <Handler functionName="rulesEngineOnLoad$customeraddress$e223ca4e5ded48e39db2f51b233d9701" libraryName="hsl_/entityrules/customeraddress_e223ca4e5ded48e39db2f51b233d9701.js" handlerUniqueId="{9dc77468-2729-5a91-ade9-f728424e9a0d}" enabled="true" parameters="" passExecutionContext="true" ordinalvalue="0" />
+          </Handlers>
+        </event>
+      </events>
+      <header id="{c99ec2e8-2ca9-4d6e-a149-db1f5c14c4fb}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left" solutionaction="Added">
+        <rows></rows>
+      </header>
+      <footer id="{0874a72c-e505-4da0-b6ba-061fa8494609}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left" solutionaction="Added">
+        <rows></rows>
+      </footer>
+      <controlDescriptions solutionaction="Added">
+        <controlDescription forControl="{7EE60A77-79BC-488F-9BA8-F15EA2004F89}">
+          <customControl id="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}">
+            <parameters>
+              <datafieldname>er_addresssearch</datafieldname>
+            </parameters>
+          </customControl>
+          <customControl formFactor="0" name="hsl_HSL.AddressAutocomplete">
+            <parameters>
+              <value type="SingleLine.Text">er_addresssearch</value>
+              <configurationSource type="Enum" static="true">environmentVariableConfigurationSource</configurationSource>
+              <selectedapi type="Enum" static="true">azureMapsAPI</selectedapi>
+              <apikey type="SingleLine.Text" static="true">Hsl.AddressAutoComplete.Config</apikey>
+              <preferredCountries type="SingleLine.Text" static="true">US</preferredCountries>
+              <marketcode type="Enum" static="true">en-US</marketcode>
+              <configurationRecordName type="SingleLine.Text" static="true">Hsl.AddressAutoComplete.Config</configurationRecordName>
+              <street type="SingleLine.Text">line1</street>
+              <city type="SingleLine.Text">city</city>
+              <county type="SingleLine.Text">county</county>
+              <state type="SingleLine.Text">stateorprovince</state>
+              <zipcode type="SingleLine.Text">postalcode</zipcode>
+              <extendPostalCode type="TwoOptions" static="true">false</extendPostalCode>
+              <country type="SingleLine.Text">country</country>
+              <latitude type="FP">latitude</latitude>
+              <longitude type="FP">longitude</longitude>
+            </parameters>
+          </customControl>
+          <customControl formFactor="2" name="hsl_HSL.AddressAutocomplete">
+            <parameters>
+              <value type="SingleLine.Text">er_addresssearch</value>
+              <configurationSource type="Enum" static="true">environmentVariableConfigurationSource</configurationSource>
+              <selectedapi type="Enum" static="true">azureMapsAPI</selectedapi>
+              <apikey type="SingleLine.Text" static="true">Hsl.AddressAutoComplete.Config</apikey>
+              <preferredCountries type="SingleLine.Text" static="true">US</preferredCountries>
+              <marketcode type="Enum" static="true">en-US</marketcode>
+              <configurationRecordName type="SingleLine.Text" static="true">Hsl.AddressAutoComplete.Config</configurationRecordName>
+              <street type="SingleLine.Text">line1</street>
+              <city type="SingleLine.Text">city</city>
+              <county type="SingleLine.Text">county</county>
+              <state type="SingleLine.Text">stateorprovince</state>
+              <zipcode type="SingleLine.Text">postalcode</zipcode>
+              <extendPostalCode type="TwoOptions" static="true">false</extendPostalCode>
+              <country type="SingleLine.Text">country</country>
+              <latitude type="FP">latitude</latitude>
+              <longitude type="FP">longitude</longitude>
+            </parameters>
+          </customControl>
+          <customControl formFactor="1" name="hsl_HSL.AddressAutocomplete">
+            <parameters>
+              <value type="SingleLine.Text">er_addresssearch</value>
+              <configurationSource type="Enum" static="true">environmentVariableConfigurationSource</configurationSource>
+              <selectedapi type="Enum" static="true">azureMapsAPI</selectedapi>
+              <apikey type="SingleLine.Text" static="true">Hsl.AddressAutoComplete.Config</apikey>
+              <preferredCountries type="SingleLine.Text" static="true">US</preferredCountries>
+              <marketcode type="Enum" static="true">en-US</marketcode>
+              <configurationRecordName type="SingleLine.Text" static="true">Hsl.AddressAutoComplete.Config</configurationRecordName>
+              <street type="SingleLine.Text">line1</street>
+              <city type="SingleLine.Text">city</city>
+              <county type="SingleLine.Text">county</county>
+              <state type="SingleLine.Text">stateorprovince</state>
+              <zipcode type="SingleLine.Text">postalcode</zipcode>
+              <extendPostalCode type="TwoOptions" static="true">false</extendPostalCode>
+              <country type="SingleLine.Text">country</country>
+              <latitude type="FP">latitude</latitude>
+              <longitude type="FP">longitude</longitude>
+            </parameters>
+          </customControl>
+        </controlDescription>
+      </controlDescriptions>
+    </form>
+    <LocalizedNames>
+      <LocalizedName description="EHP - Address" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

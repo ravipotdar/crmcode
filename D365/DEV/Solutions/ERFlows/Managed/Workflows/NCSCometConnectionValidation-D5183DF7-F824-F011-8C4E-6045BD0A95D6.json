@@ -1,0 +1,91 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_sql": {
+        "runtimeSource": "invoker",
+        "connection": {
+          "connectionReferenceLogicalName": "er_SQLOnPremiseDataGatewayERCDirect"
+        },
+        "api": {
+          "name": "shared_sql"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "envNCSCometERCDirectSQLDatabaseName (er_envNCSCometERCDirectSQLDatabaseName)": {
+          "defaultValue": "ERCDirect",
+          "type": "String",
+          "metadata": {
+            "schemaName": "er_envNCSCometERCDirectSQLDatabaseName"
+          }
+        },
+        "envNCSCometERCDirectSQLServerName (er_envNCSCometERCDirectSQLServerName)": {
+          "defaultValue": "DC111209dSQ101:11427",
+          "type": "String",
+          "metadata": {
+            "schemaName": "er_envNCSCometERCDirectSQLServerName",
+            "description": "If there is a Port# you can append to the server name with a comma  (eg DC111209dSQ101, 11427)"
+          }
+        }
+      },
+      "triggers": {
+        "manual": {
+          "metadata": {
+            "operationMetadataId": "c05c1fdd-bf19-48f3-8017-4a86e4ec7ec5"
+          },
+          "type": "Request",
+          "kind": "Button",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {},
+              "required": []
+            }
+          }
+        }
+      },
+      "actions": {
+        "Execute_Comet-ERCDirect_Test_Proc": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "48d2bae3-b0cb-41fc-b5c4-e7a017b96410"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_sql",
+              "operationId": "ExecuteProcedure_V2",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sql"
+            },
+            "parameters": {
+              "server": "@parameters('envNCSCometERCDirectSQLServerName (er_envNCSCometERCDirectSQLServerName)')",
+              "database": "@parameters('envNCSCometERCDirectSQLDatabaseName (er_envNCSCometERCDirectSQLDatabaseName)')",
+              "procedure": "[Crm].[usp_Get_Server_Info_With_Params_Test]",
+              "parameters/InputString": "my_test_string",
+              "parameters/InputNumber": 123456,
+              "parameters/InputDecimal": 11.12,
+              "parameters/InputDate": "@utcNow()"
+            },
+            "authentication": {
+              "type": "Raw",
+              "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+            }
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

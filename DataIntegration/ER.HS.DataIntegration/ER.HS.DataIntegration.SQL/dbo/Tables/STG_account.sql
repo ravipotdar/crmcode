@@ -1,0 +1,26 @@
+﻿CREATE TABLE [dbo].[STG_account] (
+    [HeaderId]                 UNIQUEIDENTIFIER NULL,
+    [LogId]                    UNIQUEIDENTIFIER NULL,
+    [RowId]                    UNIQUEIDENTIFIER DEFAULT (newsequentialid()) NULL,
+    [accountid]                UNIQUEIDENTIFIER NULL,
+    [Address1_City]            NVARCHAR (80)    NULL,
+    [Address1_Line1]           NVARCHAR (250)   NULL,
+    [Address1_Line2]           NVARCHAR (250)   NULL,
+    [Address1_PostalCode]      NVARCHAR (20)    NULL,
+    [Address1_StateOrProvince] NVARCHAR (50)    NULL,
+    [er_AccountTypeChoice]     INT              NULL,
+    [er_agent_carr_id]         NVARCHAR (100)   NULL,
+    [er_CometName]             NVARCHAR (200)   NULL,
+    [er_CommissionCarrierYN]   BIT              NULL,
+    [er_InsuranceCarrierYN]    BIT              NULL,
+    [hsl_stateid]              UNIQUEIDENTIFIER NULL,
+    [name]                     NVARCHAR (160)   NULL,
+    [StateCode]                INT              NULL,
+    [StatusCode]               INT              NULL,
+    [RunDate]                  DATETIME         NULL,
+    [RowAction]                NVARCHAR (255)   NULL,
+    [Error]                    NVARCHAR (MAX)   NULL,
+    [SourceId]                 NVARCHAR (255)   NULL,
+    [SourceName]               NVARCHAR (255)   NULL
+);
+

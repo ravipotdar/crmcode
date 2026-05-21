@@ -1,0 +1,241 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_a_Quote_is_created_or_Due_Date_from_Vendor_is_updated": {
+          "metadata": {
+            "operationMetadataId": "a6c8d865-2658-42cf-91f1-043a4bc31250"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 4,
+              "subscriptionRequest/entityname": "quote",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "er_duedatefromvendor"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Get_Opportunity": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "6e6cb727-0dfb-4939-baad-c8dd1ca165e1"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "GetItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "opportunities",
+              "recordId": "@triggerOutputs()?['body/_opportunityid_value']"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "List_Quotes": {
+          "runAfter": {
+            "Get_Opportunity": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "39baf059-76c7-4055-8ede-05c9ee8f7b74"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "quotes",
+              "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"false\">\n  <entity name=\"quote\">\n    <attribute name=\"name\" />\n    <attribute name=\"customerid\" />\n    <attribute name=\"statecode\" />\n    <attribute name=\"totalamount\" />\n    <attribute name=\"quoteid\" />\n    <attribute name=\"createdon\" />\n    <attribute name=\"er_duedatefromvendor\" />\n    <order attribute=\"er_duedatefromvendor\" descending=\"false\" />\n    <filter type=\"and\">\n      <condition attribute=\"statuscode\" operator=\"in\">\n        <value>1</value>\n        <value>122210005</value>\n        <value>122210006</value>\n        <value>122210009</value>\n        <value>122210010</value>\n        <value>122210011</value>\n        <value>122210012</value>\n        <value>122210014</value>\n      </condition>\n      <condition attribute=\"er_duedatefromvendor\" operator=\"not-null\" />\n      <condition attribute=\"opportunityid\" operator=\"eq\"  value=\"@{outputs('Get_Opportunity')?['body/opportunityid']}\"/>    </filter>\n  </entity>\n</fetch>\n\n",
+              "$top": 1
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Condition_2": {
+          "actions": {
+            "Get_Quotes": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "6937f974-8482-46bb-9fce-9986f95b389a"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "GetItem",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "quotes",
+                  "recordId": "@first(outputs('List_quotes')?['body/value'])?['quoteid']"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Condition": {
+              "actions": {
+                "Update_Opportunity_with_Due_Date_from_Vendor_2": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "549b5345-a874-4900-ba33-b710eb5da22c"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "UpdateOnlyRecord",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "opportunities",
+                      "recordId": "@outputs('Get_Opportunity')?['body/opportunityid']",
+                      "item/er_duedatefromvendor": "@triggerOutputs()?['body/er_duedatefromvendor']"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              },
+              "runAfter": {
+                "Get_Quotes": [
+                  "Succeeded"
+                ]
+              },
+              "else": {
+                "actions": {
+                  "Compare_Due_Date_from_Vendor_and_Due_Date_from_Vendor_2": {
+                    "actions": {},
+                    "runAfter": {},
+                    "else": {
+                      "actions": {
+                        "Update_Opportunity_with_Due_Date_from_Vendor_3": {
+                          "runAfter": {},
+                          "metadata": {
+                            "operationMetadataId": "549b5345-a874-4900-ba33-b710eb5da22c"
+                          },
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "host": {
+                              "connectionName": "shared_commondataserviceforapps",
+                              "operationId": "UpdateOnlyRecord",
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                            },
+                            "parameters": {
+                              "entityName": "opportunities",
+                              "recordId": "@outputs('Get_Opportunity')?['body/opportunityid']",
+                              "item/er_duedatefromvendor": "@triggerOutputs()?['body/er_duedatefromvendor']"
+                            },
+                            "authentication": "@parameters('$authentication')"
+                          }
+                        }
+                      }
+                    },
+                    "expression": {
+                      "equals": [
+                        "@formatDateTime(outputs('Get_Quotes')?['body/er_duedatefromvendor'],'yyyy-MM-dd')",
+                        "@formatDateTime(outputs('Get_Opportunity')?['body/er_duedatefromvendor'], 'yyyy-MM-dd')"
+                      ]
+                    },
+                    "metadata": {
+                      "operationMetadataId": "587b3e43-0caa-491b-9826-a1dd13e10626"
+                    },
+                    "type": "If"
+                  }
+                }
+              },
+              "expression": {
+                "equals": [
+                  "@outputs('Get_Opportunity')?['body/er_duedatefromvendor']",
+                  "@null"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "b7d54a95-e2ab-4ae6-ae56-36ebaf6fdb8c"
+              },
+              "type": "If"
+            }
+          },
+          "runAfter": {
+            "List_Quotes": [
+              "Succeeded"
+            ]
+          },
+          "else": {
+            "actions": {
+              "Update_Opportunity_with_Due_Date_from_Vendor": {
+                "runAfter": {},
+                "metadata": {
+                  "operationMetadataId": "549b5345-a874-4900-ba33-b710eb5da22c"
+                },
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "host": {
+                    "connectionName": "shared_commondataserviceforapps",
+                    "operationId": "UpdateOnlyRecord",
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                  },
+                  "parameters": {
+                    "entityName": "opportunities",
+                    "recordId": "@outputs('Get_Opportunity')?['body/opportunityid']",
+                    "item/er_duedatefromvendor": "@null"
+                  },
+                  "authentication": "@parameters('$authentication')"
+                }
+              }
+            }
+          },
+          "expression": {
+            "greater": [
+              "@length(outputs('List_Quotes')?['body/value'])",
+              0
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "39d11d97-02e6-4f66-8d6f-1eeeb7cd472b"
+          },
+          "type": "If"
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

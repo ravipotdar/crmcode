@@ -1,0 +1,26 @@
+<duplicaterule uniquename="dr44a63a773900a0810130122553ee1e8b49b5d8e3d6ba3e0e8a49958df3cb25c2">
+  <baseentityname>er_unassignedbusiness</baseentityname>
+  <excludeinactiverecords>0</excludeinactiverecords>
+  <iscasesensitive>0</iscasesensitive>
+  <iscustomizable>0</iscustomizable>
+  <matchingentityname>er_unassignedbusiness</matchingentityname>
+  <name>Unapplied Business where Carrier, Insured, Agency, Policy Number</name>
+  <duplicateruleconditions>
+    <duplicaterulecondition baseattributename="er_brokeronstatement" matchingattributename="er_brokeronstatement" operatorcode="0" uniquerulename="dr44a63a773900a0810130122553ee1e8b49b5d8e3d6ba3e0e8a49958df3cb25c2">
+      <ignoreblankvalues>0</ignoreblankvalues>
+      <iscustomizable>1</iscustomizable>
+    </duplicaterulecondition>
+    <duplicaterulecondition baseattributename="er_carrier" matchingattributename="er_carrier" operatorcode="0" uniquerulename="dr44a63a773900a0810130122553ee1e8b49b5d8e3d6ba3e0e8a49958df3cb25c2">
+      <ignoreblankvalues>0</ignoreblankvalues>
+      <iscustomizable>1</iscustomizable>
+    </duplicaterulecondition>
+    <duplicaterulecondition baseattributename="er_insured" matchingattributename="er_insured" operatorcode="0" uniquerulename="dr44a63a773900a0810130122553ee1e8b49b5d8e3d6ba3e0e8a49958df3cb25c2">
+      <ignoreblankvalues>0</ignoreblankvalues>
+      <iscustomizable>1</iscustomizable>
+    </duplicaterulecondition>
+    <duplicaterulecondition baseattributename="er_policynumber" matchingattributename="er_policynumber" operatorcode="0" uniquerulename="dr44a63a773900a0810130122553ee1e8b49b5d8e3d6ba3e0e8a49958df3cb25c2">
+      <ignoreblankvalues>0</ignoreblankvalues>
+      <iscustomizable>1</iscustomizable>
+    </duplicaterulecondition>
+  </duplicateruleconditions>
+</duplicaterule>

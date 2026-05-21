@@ -1,0 +1,16 @@
+﻿<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="Bedrock Staging"
+  DTS:DTSID="{49038368-B021-48E1-A9A3-37E0790C82C8}"
+  DTS:CreationName="OLEDB">
+  <DTS:PropertyExpression
+    DTS:Name="InitialCatalog">@[$Project::BedrockStaging_DBName]</DTS:PropertyExpression>
+  <DTS:PropertyExpression
+    DTS:Name="ServerName">@[$Project::BedrockStaging_ServerName]</DTS:PropertyExpression>
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectRetryCount="1"
+      DTS:ConnectRetryInterval="5"
+      DTS:ConnectionString="Data Source=SQDWd001,11427;Initial Catalog=Bedrock_PROD;Provider=SQLNCLI11.1;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-ER.HS.DataIntegration.SSIS-{49038368-B021-48E1-A9A3-37E0790C82C8}SQDWd001,11427.Bedrock_PROD;Application Intent=ReadOnly;" />
+  </DTS:ObjectData>
+</DTS:ConnectionManager>

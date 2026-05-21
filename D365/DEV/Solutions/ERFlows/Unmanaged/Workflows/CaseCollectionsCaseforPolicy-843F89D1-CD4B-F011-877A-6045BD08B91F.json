@@ -1,0 +1,359 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "envCaseSubject_ Collections (er_envCaseSubject_Collections)": {
+          "defaultValue": "394e9f42-c89d-f011-b41c-6045bded4dba",
+          "type": "String",
+          "metadata": {
+            "schemaName": "er_envCaseSubject_Collections"
+          }
+        }
+      },
+      "triggers": {
+        "When_a_Case_is_added_or_modified": {
+          "metadata": {
+            "operationMetadataId": "b2bfafba-7544-4ee1-ace2-01524ed5ee2d"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 4,
+              "subscriptionRequest/entityname": "incident",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "er_policyid, subjectid",
+              "subscriptionRequest/filterexpression": "_er_policyid_value ne null"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Get_related_Policy": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "c39b86ee-0416-444f-9ed8-f1076b890e9f"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "GetItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "hsl_policies",
+              "recordId": "@triggerOutputs()?['body/_er_policyid_value']",
+              "$select": "er_paymentstatuscode,er_lastpaidto,hsl_policynumber,hsl_policyid,hsl_effectivedate"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "UpdateCase": {
+          "runAfter": {
+            "Initialize_varUpdatePolicyStatus": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "431374b0-cb0f-4d74-afda-6fc65456bb30"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "UpdateOnlyRecord",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "incidents",
+              "recordId": "@triggerOutputs()?['body/incidentid']",
+              "item/er_lastpaidto": "@outputs('Get_related_Policy')?['body/er_lastpaidto']",
+              "item/er_policynumber": "@outputs('Get_related_Policy')?['body/hsl_policynumber']"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Case_Type_is_Collections": {
+          "actions": {
+            "Check_Last_Paid_to": {
+              "actions": {
+                "Check_Commissions_Effective_date": {
+                  "actions": {
+                    "Set_varUpdatePolicyStatus": {
+                      "runAfter": {},
+                      "metadata": {
+                        "operationMetadataId": "f91e2b4b-5a91-4e84-b686-4e697885bf8c"
+                      },
+                      "type": "SetVariable",
+                      "inputs": {
+                        "name": "varUpdatePolicyStatus",
+                        "value": "@true"
+                      }
+                    }
+                  },
+                  "runAfter": {},
+                  "expression": {
+                    "less": [
+                      "@outputs('Get_related_Policy')?['body/hsl_effectivedate']",
+                      "@addDays(utcNow(),-120)"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "ddabd661-07ac-49e4-afff-6df1c0e2912c"
+                  },
+                  "type": "If"
+                }
+              },
+              "runAfter": {},
+              "else": {
+                "actions": {
+                  "Check_Last_Paid_to_date": {
+                    "actions": {
+                      "Set_varUpdatePolicyStatus_2": {
+                        "runAfter": {},
+                        "metadata": {
+                          "operationMetadataId": "090d6ef9-885c-49bb-829e-f349a10326d1"
+                        },
+                        "type": "SetVariable",
+                        "inputs": {
+                          "name": "varUpdatePolicyStatus",
+                          "value": "@true"
+                        }
+                      }
+                    },
+                    "runAfter": {},
+                    "expression": {
+                      "less": [
+                        "@outputs('Get_related_Policy')?['body/er_lastpaidto']",
+                        "@addDays(utcNow(),-120)"
+                      ]
+                    },
+                    "metadata": {
+                      "operationMetadataId": "b7e8fbf5-154f-4a22-afaf-63cdf787e3e5"
+                    },
+                    "type": "If"
+                  }
+                }
+              },
+              "expression": {
+                "equals": [
+                  "@outputs('Get_related_Policy')?['body/er_lastpaidto']",
+                  "@null"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "056bb9ae-95c8-465f-93aa-fc082a8a6e98"
+              },
+              "type": "If"
+            },
+            "Check_varUpdatePolicyStatus": {
+              "actions": {
+                "Update_related_Policy_Payment_Status_=_Collections": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "4d7bdf5c-2562-458e-a034-e29c33336f75"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "UpdateOnlyRecord",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "hsl_policies",
+                      "recordId": "@outputs('Get_related_Policy')?['body/hsl_policyid']",
+                      "item/er_paymentstatuscode": 122210004
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              },
+              "runAfter": {
+                "Check_Last_Paid_to": [
+                  "Succeeded"
+                ]
+              },
+              "expression": {
+                "equals": [
+                  "@variables('varUpdatePolicyStatus')",
+                  "@true"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "7053a824-52ee-44c9-ade0-48bf8e246f81"
+              },
+              "type": "If"
+            }
+          },
+          "runAfter": {
+            "UpdateCase": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "and": [
+              {
+                "not": {
+                  "equals": [
+                    "@outputs('Get_related_Policy')?['body/er_paymentstatuscode']",
+                    122210004
+                  ]
+                }
+              },
+              {
+                "equals": [
+                  "@triggerOutputs()?['body/_subjectid_value']",
+                  "@parameters('envCaseSubject_ Collections (er_envCaseSubject_Collections)')"
+                ]
+              }
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "e0069232-8cde-4aa7-a883-0098893d9cf0"
+          },
+          "type": "If"
+        },
+        "Case_Type_is_not_Collections": {
+          "actions": {
+            "List_Cases": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "9fe0933e-0e26-4d5d-8ea7-f7f88224f4a8"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "incidents",
+                  "$filter": "_er_policyid_value eq @{outputs('Get_related_Policy')?['body/hsl_policyid']} and _subjectid_value ne @{parameters('envCaseSubject_ Collections (er_envCaseSubject_Collections)')}"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Condition": {
+              "actions": {
+                "Update_related_Policy_Payment_Status_=_Active": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "4d7bdf5c-2562-458e-a034-e29c33336f75"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "UpdateOnlyRecord",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "hsl_policies",
+                      "recordId": "@outputs('Get_related_Policy')?['body/hsl_policyid']",
+                      "item/er_paymentstatuscode": 122210001
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              },
+              "runAfter": {
+                "List_Cases": [
+                  "Succeeded"
+                ]
+              },
+              "expression": {
+                "greater": [
+                  "@length(outputs('List_Cases')?['body/value'])",
+                  0
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "a20698ad-4e2c-4666-9ba0-08e2fe53ad5d"
+              },
+              "type": "If"
+            }
+          },
+          "runAfter": {
+            "UpdateCase": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "and": [
+              {
+                "equals": [
+                  "@outputs('Get_related_Policy')?['body/er_paymentstatuscode']",
+                  122210004
+                ]
+              },
+              {
+                "not": {
+                  "equals": [
+                    "@triggerOutputs()?['body/_subjectid_value']",
+                    "@parameters('envCaseSubject_ Collections (er_envCaseSubject_Collections)')"
+                  ]
+                }
+              }
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "e0069232-8cde-4aa7-a883-0098893d9cf0"
+          },
+          "type": "If"
+        },
+        "Initialize_varUpdatePolicyStatus": {
+          "runAfter": {
+            "Get_related_Policy": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "f7b28cd4-898c-4467-b893-f6c11deaf811"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "varUpdatePolicyStatus",
+                "type": "boolean",
+                "value": "@false"
+              }
+            ]
+          }
+        }
+      },
+      "outputs": {}
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

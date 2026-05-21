@@ -1,0 +1,351 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps_1": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "envCaseSubject_Commission (er_envCaseSubject_Commission)": {
+          "defaultValue": "14e4119f-c66c-f011-bec2-7ced8d21b8eb",
+          "type": "String",
+          "metadata": {
+            "schemaName": "er_envCaseSubject_Commission",
+            "description": "Case Subject Commissions"
+          }
+        },
+        "envEmersonRogersServiceTeam (er_envEmersonRogersServiceTeam)": {
+          "defaultValue": "316c7ecb-07ec-f011-8544-000d3a311731",
+          "type": "String",
+          "metadata": {
+            "schemaName": "er_envEmersonRogersServiceTeam"
+          }
+        },
+        "envMBAServiceTeam (er_envMBAServiceTeam)": {
+          "defaultValue": "3c9aa632-07ec-f011-8544-0022480c2e81",
+          "type": "String",
+          "metadata": {
+            "schemaName": "er_envMBAServiceTeam"
+          }
+        }
+      },
+      "triggers": {
+        "manual": {
+          "metadata": {
+            "operationMetadataId": "3499d00d-9e59-4697-bdd6-ff5fd6773667"
+          },
+          "type": "Request",
+          "kind": "Button",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "title": "policyid",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "Please enter your input",
+                  "x-ms-content-hint": "TEXT"
+                },
+                "text_1": {
+                  "title": "userid",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "Please enter your input",
+                  "x-ms-content-hint": "TEXT"
+                },
+                "text_2": {
+                  "title": "ncsrequestid",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "Please enter your input",
+                  "x-ms-content-hint": "TEXT"
+                }
+              },
+              "required": [
+                "text",
+                "text_1",
+                "text_2"
+              ]
+            }
+          }
+        }
+      },
+      "actions": {
+        "Get_Policy_By_ID": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "6276b264-ca9f-40e7-9579-40b2983b272c"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "entityName": "hsl_policies",
+              "recordId": "@triggerBody()['text']",
+              "$select": "er_lastpaidto,_er_agencyid_value,_er_associationid_value,er_branch,_er_brokerid_value,_er_commissioncarrierid_value,_er_insurancecarrierid_value,_er_officeid_value,_er_stateid_value,_hsl_groupid_value,hsl_policyid",
+              "$expand": "er_OfficeId($select=_er_territory_value)"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "operationId": "GetItem",
+              "connectionName": "shared_commondataserviceforapps_1"
+            }
+          }
+        },
+        "Respond_to_a_Power_App_or_flow": {
+          "runAfter": {
+            "Is_MBA": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "fc37f394-8889-4735-a96d-cc2482d4f9de"
+          },
+          "type": "Response",
+          "kind": "PowerApp",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "response": {
+                  "title": "response",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                }
+              },
+              "additionalProperties": {}
+            },
+            "statusCode": 200,
+            "body": {
+              "response": "200"
+            }
+          }
+        },
+        "Is_MBA": {
+          "actions": {
+            "Create_MBA_Case": {
+              "metadata": {
+                "operationMetadataId": "b2fe9e6c-77ee-4c0f-b5f6-71fb4a1160e7"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "entityName": "incidents",
+                  "item/title": "BOR Effective Date Prior to Last Paid To",
+                  "item/subjectid@odata.bind": "subjects(@{parameters('envCaseSubject_Commission (er_envCaseSubject_Commission)')})",
+                  "item/er_branchcode": "@outputs('Get_Policy_By_ID')?['body/er_branch']",
+                  "item/er_AgencyId@odata.bind": "@if(\r\n\tempty(body('Get_Policy_By_ID')?['_er_agencyid_value']), \r\n\tnull, \r\n\tconcat('accounts(', body('Get_Policy_By_ID')?['_er_agencyid_value'], ')')\r\n)",
+                  "item/er_AgentId@odata.bind": "@if(empty(body('Get_Policy_By_ID')?['_er_brokerid_value']), null, concat('contacts(', body('Get_Policy_By_ID')?['_er_brokerid_value'], ')'))",
+                  "item/er_Associationid@odata.bind": "@if(empty(body('Get_Policy_By_ID')?['_er_associationid_value']), null, concat('accounts(', body('Get_Policy_By_ID')?['_er_associationid_value'], ')'))",
+                  "item/customerid_account@odata.bind": "@if(\r\n\tempty(body('Get_Policy_By_ID')?['_er_agencyid_value']), \r\n\tnull, \r\n\tconcat('accounts(', body('Get_Policy_By_ID')?['_er_agencyid_value'], ')')\r\n)",
+                  "item/er_CustomerContactid@odata.bind": "@if(empty(body('Get_Policy_By_ID')?['_er_customercontactid_value']), null, concat('contacts(', body('Get_Policy_By_ID')?['_er_customercontactid_value'], ')'))",
+                  "item/description": "BOR Request @{triggerBody()['text_2']} has been submitted with an Effective Date that is prior to the Last Paid To date.",
+                  "item/er_OfficeId@odata.bind": "@if(empty(body('Get_Policy_By_ID')?['_er_officeid_value']), null, concat('er_offices(', body('Get_Policy_By_ID')?['_er_officeid_value'], ')'))",
+                  "item/er_GroupIndividualid@odata.bind": "@if(empty(body('Get_Policy_By_ID')?['_hsl_groupid_value']), null, concat('accounts(', body('Get_Policy_By_ID')?['_hsl_groupid_value'], ')'))",
+                  "item/er_insurancecarrierid@odata.bind": "@if(empty(body('Get_Policy_By_ID')?['_er_insurancecarrierid_value']), null, concat('accounts(', body('Get_Policy_By_ID')?['_er_insurancecarrierid_value'], ')'))",
+                  "item/ownerid@odata.bind": "teams(@{parameters('envMBAServiceTeam (er_envMBAServiceTeam)')})",
+                  "item/er_policyid@odata.bind": "hsl_policies(@{outputs('Get_Policy_By_ID')?['body/hsl_policyid']})",
+                  "item/er_TerritoryId@odata.bind": "@if(empty(body('Get_Policy_By_ID')?['er_OfficeId']?['_er_territory_value']), null, concat('territories(', body('Get_Policy_By_ID')?['er_OfficeId']?['_er_territory_value'], ')'))",
+                  "item/er_state@odata.bind": "@if(empty(body('Get_Policy_By_ID')?['_er_stateid_value']), null, concat('hsl_states(', body('Get_Policy_By_ID')?['_er_stateid_value'], ')'))",
+                  "item/er_CreatedOnBehalfOf@odata.bind": "systemusers(@{triggerBody()['text_1']})",
+                  "item/er_commissionscarrier_policy": "@if(empty(body('Get_Policy_By_ID')?['_er_commissioncarrierid_value']), null, concat('accounts(', body('Get_Policy_By_ID')?['_er_commissioncarrierid_value'], ')'))",
+                  "item/er_commissionissuetypecode": 122210008,
+                  "item/er_OriginatingEmailQueue@odata.bind": "queues(@{if(equals(body('Get_Policy_By_ID')?['er_branch'], 52), '15e5bcb5-25dc-f011-8544-0022480a85d8', 'e5fec212-4747-f011-877a-6045bd08b91f')})"
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "operationId": "CreateRecord",
+                  "connectionName": "shared_commondataserviceforapps_1"
+                }
+              }
+            },
+            "List_ER_-_Case_Process_2": {
+              "runAfter": {
+                "Create_MBA_Case": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "788bfbed-abdd-4330-b80f-d7c7ff5e51bd"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "entityName": "er_ercaseprocesses",
+                  "$top": 1
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "operationId": "ListRecords",
+                  "connectionName": "shared_commondataserviceforapps_1"
+                }
+              }
+            },
+            "Apply_to_each_2": {
+              "foreach": "@outputs('List_ER_-_Case_Process_2')?['body/value']",
+              "actions": {
+                "Perform_an_unbound_action_2": {
+                  "metadata": {
+                    "operationMetadataId": "69f0c8cb-4d74-46b7-bc4b-ac0864cfb2fe"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "parameters": {
+                      "actionName": "SetProcess",
+                      "item/Target": "incidents(@{outputs('Create_MBA_Case')?['body/incidentid']})",
+                      "item/NewProcess": "workflows(@{items('Apply_to_each_2')?['_processid_value']})"
+                    },
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                      "operationId": "PerformUnboundAction",
+                      "connectionName": "shared_commondataserviceforapps_1"
+                    }
+                  }
+                }
+              },
+              "runAfter": {
+                "List_ER_-_Case_Process_2": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "1c115989-fdda-4fcb-83e5-7f56570de626"
+              },
+              "type": "Foreach"
+            }
+          },
+          "runAfter": {
+            "Get_Policy_By_ID": [
+              "Succeeded"
+            ]
+          },
+          "else": {
+            "actions": {
+              "Create_Emerson_Rogers_Case": {
+                "metadata": {
+                  "operationMetadataId": "b2fe9e6c-77ee-4c0f-b5f6-71fb4a1160e7"
+                },
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "parameters": {
+                    "entityName": "incidents",
+                    "item/title": "BOR Effective Date Prior to Last Paid To",
+                    "item/subjectid@odata.bind": "subjects(@{parameters('envCaseSubject_Commission (er_envCaseSubject_Commission)')})",
+                    "item/er_branchcode": "@outputs('Get_Policy_By_ID')?['body/er_branch']",
+                    "item/er_AgencyId@odata.bind": "@if(\r\n\tempty(body('Get_Policy_By_ID')?['_er_agencyid_value']), \r\n\tnull, \r\n\tconcat('accounts(', body('Get_Policy_By_ID')?['_er_agencyid_value'], ')')\r\n)",
+                    "item/er_AgentId@odata.bind": "@if(\r\n\tempty(body('Get_Policy_By_ID')?['_er_brokerid_value']), \r\n\tnull, \r\n\tconcat('contacts(', body('Get_Policy_By_ID')?['_er_brokerid_value'], ')')\r\n)",
+                    "item/er_Associationid@odata.bind": "@if(\n\tempty(body('Get_Policy_By_ID')?['_er_associationid_value']), \n\tnull, \n\tconcat('accounts(', body('Get_Policy_By_ID')?['_er_associationid_value'], ')')\n)",
+                    "item/customerid_account@odata.bind": "@if(\r\n\tempty(body('Get_Policy_By_ID')?['_er_agencyid_value']), \r\n\tnull, \r\n\tconcat('accounts(', body('Get_Policy_By_ID')?['_er_agencyid_value'], ')')\r\n)",
+                    "item/er_CustomerContactid@odata.bind": "@if(empty(body('Get_Policy_By_ID')?['_er_customercontactid_value']), null, concat('contacts(', body('Get_Policy_By_ID')?['_er_customercontactid_value'], ')'))",
+                    "item/description": "BOR Request @{triggerBody()['text_2']} has been submitted with an Effective Date that is prior to the Last Paid To date.",
+                    "item/er_OfficeId@odata.bind": "@if(empty(body('Get_Policy_By_ID')?['_er_officeid_value']), null, concat('er_offices(', body('Get_Policy_By_ID')?['_er_officeid_value'], ')'))",
+                    "item/er_GroupIndividualid@odata.bind": "@if(empty(body('Get_Policy_By_ID')?['_hsl_groupid_value']), null, concat('accounts(', body('Get_Policy_By_ID')?['_hsl_groupid_value'], ')'))",
+                    "item/er_insurancecarrierid@odata.bind": "@if(\r\n\tempty(body('Get_Policy_By_ID')?['_er_insurancecarrierid_value']), \r\n\tnull, \r\n\tconcat('accounts(', body('Get_Policy_By_ID')?['_er_insurancecarrierid_value'], ')')\r\n)",
+                    "item/ownerid@odata.bind": "teams(@{parameters('envEmersonRogersServiceTeam (er_envEmersonRogersServiceTeam)')})",
+                    "item/er_policyid@odata.bind": "hsl_policies(@{outputs('Get_Policy_By_ID')?['body/hsl_policyid']})",
+                    "item/er_TerritoryId@odata.bind": "@if(empty(body('Get_Policy_By_ID')?['er_OfficeId']?['_er_territory_value']), null, concat('territories(', body('Get_Policy_By_ID')?['er_OfficeId']?['_er_territory_value'], ')'))",
+                    "item/er_state@odata.bind": "@if(\r\n\tempty(body('Get_Policy_By_ID')?['_er_stateid_value']), \r\n\tnull, \r\n\tconcat('hsl_states(', body('Get_Policy_By_ID')?['_er_stateid_value'], ')')\r\n)",
+                    "item/er_CreatedOnBehalfOf@odata.bind": "systemusers(@{triggerBody()['text_1']})",
+                    "item/er_commissionscarrier_policy": "@if(\r\n\tempty(body('Get_Policy_By_ID')?['_er_commissioncarrierid_value']), \r\n\tnull, \r\n\tconcat('accounts(', body('Get_Policy_By_ID')?['_er_commissioncarrierid_value'], ')')\r\n)",
+                    "item/er_commissionissuetypecode": 122210008,
+                    "item/er_OriginatingEmailQueue@odata.bind": "queues(@{if(\r\n\tequals(body('Get_Policy_By_ID')?['er_branch'],52)\r\n\t,'15e5bcb5-25dc-f011-8544-0022480a85d8'\r\n\t,'e5fec212-4747-f011-877a-6045bd08b91f'\r\n)})"
+                  },
+                  "host": {
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                    "operationId": "CreateRecord",
+                    "connectionName": "shared_commondataserviceforapps_1"
+                  }
+                }
+              },
+              "List_ER_-_Case_Process_1": {
+                "runAfter": {
+                  "Create_Emerson_Rogers_Case": [
+                    "Succeeded"
+                  ]
+                },
+                "metadata": {
+                  "operationMetadataId": "36146477-447b-4ff4-b544-226975fd421f"
+                },
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "parameters": {
+                    "entityName": "er_ercaseprocesses",
+                    "$top": 1
+                  },
+                  "host": {
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                    "operationId": "ListRecords",
+                    "connectionName": "shared_commondataserviceforapps_1"
+                  }
+                }
+              },
+              "Apply_to_each": {
+                "foreach": "@outputs('List_ER_-_Case_Process_1')?['body/value']",
+                "actions": {
+                  "Perform_an_unbound_action": {
+                    "metadata": {
+                      "operationMetadataId": "2d524f35-0c3e-4678-8494-26eb69f1ecd9"
+                    },
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "parameters": {
+                        "actionName": "SetProcess",
+                        "item/Target": "incidents(@{outputs('Create_Emerson_Rogers_Case')?['body/incidentid']})",
+                        "item/NewProcess": "workflows(@{items('Apply_to_each')?['_processid_value']})"
+                      },
+                      "host": {
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                        "operationId": "PerformUnboundAction",
+                        "connectionName": "shared_commondataserviceforapps_1"
+                      }
+                    }
+                  }
+                },
+                "runAfter": {
+                  "List_ER_-_Case_Process_1": [
+                    "Succeeded"
+                  ]
+                },
+                "metadata": {
+                  "operationMetadataId": "9b35b6be-9af6-445d-9742-80ef0c6bca45"
+                },
+                "type": "Foreach"
+              }
+            }
+          },
+          "expression": {
+            "and": [
+              {
+                "equals": [
+                  "@outputs('Get_Policy_By_ID')?['body/er_branch']",
+                  52
+                ]
+              }
+            ]
+          },
+          "type": "If"
+        }
+      },
+      "outputs": {}
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

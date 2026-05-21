@@ -1,0 +1,131 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "envCaseSubject_ Collections (er_envCaseSubject_Collections)": {
+          "defaultValue": "394e9f42-c89d-f011-b41c-6045bded4dba",
+          "type": "String",
+          "metadata": {
+            "schemaName": "er_envCaseSubject_Collections"
+          }
+        }
+      },
+      "triggers": {
+        "When_a_row_is_modified": {
+          "metadata": {
+            "operationMetadataId": "910137fc-3e14-4585-b099-104bc93c9f98"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "hsl_policy",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "er_status"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Condition": {
+          "actions": {
+            "List_Active_Collections_Cases": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "f8ffd98d-7d34-40e1-857b-f39f1cb8c749"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "incidents",
+                  "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"true\">\n<entity name=\"incident\">\n<attribute name=\"title\"/>\n<attribute name=\"incidentid\"/>\n<attribute name=\"statecode\"/>\n<attribute name=\"createdon\"/>\n<attribute name=\"ticketnumber\"/>\n<attribute name=\"subjectid\"/>\n<attribute name=\"er_agencyid\"/>\n<attribute name=\"ownerid\"/>\n<attribute name=\"er_officeid\"/>\n<attribute name=\"er_officeid\"/>\n<attribute name=\"er_policyid\"/>\n<attribute name=\"er_groupindividualid\"/>\n<filter type=\"and\">\n<condition attribute=\"statecode\" operator=\"eq\" value=\"0\"/>\n<condition attribute=\"er_policyid\" operator=\"eq\" value=\"@{triggerOutputs()?['body/hsl_policyid']}\" uitype=\"hsl_policy\"/>\n<condition attribute=\"subjectid\" operator=\"eq\" value=\"@{parameters('envCaseSubject_ Collections (er_envCaseSubject_Collections)')}\" uitype=\"subject\"/>\n</filter>\n</entity>\n</fetch>"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Apply_to_each": {
+              "foreach": "@outputs('List_Active_Collections_Cases')?['body/value']",
+              "actions": {
+                "Resolve_Case": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "a6b98b23-b5cd-4273-b544-a22cae8d1fe4"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "CreateRecord",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "incidentresolutions",
+                      "item/subject": " Policy Cancelled in NCS",
+                      "item/resolutiontypecode": 5,
+                      "item/incidentid@odata.bind": "incidents(@{items('Apply_to_each')?['incidentid']})"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              },
+              "runAfter": {
+                "List_Active_Collections_Cases": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "5d8f9f36-ca71-4967-be1a-8a4beed314c4"
+              },
+              "type": "Foreach"
+            }
+          },
+          "runAfter": {},
+          "expression": {
+            "contains": [
+              "@triggerOutputs()?['body/er_status']",
+              "C"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "8f47aa90-4ba2-4541-9f1b-e91bea6fee19"
+          },
+          "type": "If"
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

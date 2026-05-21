@@ -1,0 +1,37 @@
+# VERSION: 1.0.0
+
+# DESCRIPTION:
+# A STEPS template placeholder for code building since yml requires resolution of all
+# tasks/steps at compile time.  This is just a SAMPLE template used when you don't
+# need to do code building.
+
+# USAGE:
+# You shouldn't need to use this at all.  Instead, create your own yml template
+# that matches the format of this file and then pass the template name to the
+# CodeBuildTemplate parameter in the STAGES template(s).
+
+parameters:
+  # The path in the repo where all code is stored for a source environment
+  # ex: 
+  # DataFolder: 'Code/DEV'
+  - name: CodeFolder
+    type: string
+
+steps:
+  - script: echo "No build steps provided - skipping.  Use the BuildTemplate parameter to specify your custom build steps."
+    displayName: SUPPLY YOUR OWN BUILD YML
+
+  # BUILD VISUAL STUDIO PROJECTS
+  # - task: NuGetCommand@2
+  #   displayName: 'Restore VS Solutions'
+  #   inputs:
+  #     restoreSolution: '${{ parameters.CodeFolder }}/**/*.sln'
+  #     feedsToUse: config
+  #     nugetConfigPath: '${{ parameters.CodeFolder }}/NuGet.config'
+
+  # - task: VSBuild@1
+  #   displayName: 'Build VS Solutions'
+  #   inputs:
+  #     solution: '${{ parameters.CodeFolder }}/**/*.sln'
+  #     # 16.0=vs2019  17.0=vs2022
+  #     vsVersion: "17.0" 

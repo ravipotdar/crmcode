@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{2929e499-91e8-ef11-8eea-6045bd0511ab}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="er_name" select="1" preview="1" icon="1">
+        <row name="result" id="er_carrierappointmentid">
+          <cell name="er_carrierid" width="100" />
+          <cell name="er_regedcarrieraccountid" width="245" />
+          <cell name="er_lineofauthority" width="223" />
+          <cell name="er_stateid" width="91" />
+          <cell name="er_effectivedate" width="121" />
+          <cell name="er_requestdate" width="116" />
+          <cell name="er_renewaldate" width="119" />
+          <cell name="er_terminationdate" width="139" />
+          <cell name="er_status" width="152" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical" distinct="false">
+        <entity name="er_carrierappointment">
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <attribute name="er_carrierappointmentid" />
+          <attribute name="er_carrierid" />
+          <attribute name="er_stateid" />
+          <attribute name="er_effectivedate" />
+          <attribute name="er_requestdate" />
+          <attribute name="er_renewaldate" />
+          <attribute name="er_terminationdate" />
+          <attribute name="er_status" />
+          <attribute name="er_lineofauthority" />
+          <attribute name="er_regedcarrieraccountid" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.20250211.59953</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Related Carrier Appointments" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

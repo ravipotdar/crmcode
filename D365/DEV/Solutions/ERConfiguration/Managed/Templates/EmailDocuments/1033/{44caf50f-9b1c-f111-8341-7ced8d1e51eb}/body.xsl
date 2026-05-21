@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" ?><xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" version="1.0"><xsl:output method="text" indent="no"/><xsl:template match="/data"><![CDATA[<div data-wrapper="true" dir="ltr" style="font-family:&quot;Segoe UI&quot;; font-size:9pt">
+<p style="line-height:107%; margin:0in 0in 8pt"><span style="font-family:&quot;Calibri&quot;,sans-serif; font-size:11pt">RE: Group Medical Renewal Approaching with
+</span><span>]]><xsl:choose><xsl:when test="incident/er_insurancecarrierid/@name"><xsl:value-of select="incident/er_insurancecarrierid/@name" /></xsl:when><xsl:otherwise></xsl:otherwise></xsl:choose><![CDATA[</span>﻿
+<span style="font-family:&quot;Calibri&quot;,sans-serif; font-size:11pt">for&nbsp;</span><span>]]><xsl:choose><xsl:when test="incident/er_renewaldate2"><xsl:value-of select="incident/er_renewaldate2" /></xsl:when><xsl:otherwise></xsl:otherwise></xsl:choose><![CDATA[</span></p>
+<p style="line-height:107%; margin:0in 0in 8pt"><span style="font-family:&quot;Calibri&quot;,sans-serif; font-size:11pt">Thank you for being a valued My Benefit Advisor client!</span></p>
+<p style="line-height:107%; margin:0in 0in 8pt"><span style="font-family:&quot;Calibri&quot;,sans-serif; font-size:11pt">In the next few weeks, you will receive information from me regarding your options for renewing coverage(s).&nbsp; This will include your new monthly premium
+ amount, any changes to your current plan or benefits and additional available plan options.&nbsp; Please note that your monthly premium, deductible, or maximum out-of-pocket amounts you pay are likely to increase or decrease, depending on the coverage or plan type.</span></p>
+<p style="line-height:107%; margin:0in 0in 8pt"><span style="font-family:&quot;Calibri&quot;,sans-serif; font-size:11pt">We would like to take this opportunity to strategize with you and your team to ensure that your benefits package meets the needs of your company and
+ its employees. To that end, I will be contacting you in the coming days to schedule a time to discuss further. As your trusted benefits consultant, I look forward to discussing and reviewing your upcoming renewal options in greater detail.</span></p>
+<p style="line-height:107%; margin:0in 0in 8pt"><span style="color:black; font-family:&quot;Calibri&quot;,sans-serif; font-size:11pt">Thank you for trusting us with your business. We value your continued partnership and are dedicated to providing you with the best possible
+ experience.</span></p>
+</div>]]></xsl:template></xsl:stylesheet>

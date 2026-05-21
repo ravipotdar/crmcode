@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>  
+<Mapping>  
+       <!-- Match specific named files to an alternate folder -->  
+       <!-- IMPORTANT: had to include the double wildcard subfolder to prevent the dll from also being placed in the root of the solution zip https://dev.azure.com/usii/Hitachi/_workitems/edit/172463 --> 
+       <FileToFile map="PluginAssemblies/**/ERHSPlugins.dll" to="../../../../../Code/DEV/ER.HS.Plugins/bin/Debug/net462/merged/ER.HS.Plugins.dll" /> 
+
+       <!-- Match any files&folder in and under WebResources to an alternate set of sub-folders -->  
+       <!-- IMPORTANT: there is stranage behavoir that will cause all files in the "TO" folder to be include in the solution zip when the solution dopesn't contain any WebResources  https://dev.azure.com/usii/Hitachi/_workitems/edit/172463 --> 
+       <Folder map="WebResources/er_/scripts" to="../../../../../Code/DEV/ER.HS.WebResources/er_/scripts" />
+</Mapping>  

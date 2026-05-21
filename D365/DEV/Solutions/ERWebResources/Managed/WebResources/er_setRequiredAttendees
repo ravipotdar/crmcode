@@ -1,0 +1,39 @@
+async function setRequiredAttendeesToPrimaryContact(executionContext) {
+    try {
+        var formContext = executionContext.getFormContext();
+
+        // Get the regarding object (Account) lookup value
+        var regardingObject = formContext.getAttribute("regardingobjectid").getValue();
+
+        if (regardingObject && regardingObject.length > 0) {
+            var accountId = regardingObject[0].id.replace('{', '').replace('}', '');
+
+            // Retrieve the Account record to get the Primary Contact ID
+            let account = await Xrm.WebApi.retrieveRecord("account", accountId, "?$select=_primarycontactid_value");
+            var primaryContactId = account._primarycontactid_value;
+
+            if (primaryContactId) {
+                // Retrieve the Contact record to get the Name
+                let contact = await Xrm.WebApi.retrieveRecord("contact", primaryContactId, "?$select=fullname");
+                var primaryContactName = contact.fullname;
+                
+                // Create a lookup value for the Primary Contact
+                var lookupValue = [{
+                    id: primaryContactId,
+                    entityType: "contact",
+                    name: primaryContactName // Using the retrieved contact name
+                }];
+
+                // Set the requiredattendees field to the Primary Contact
+                formContext.getAttribute("requiredattendees").setValue(lookupValue);
+                console.log("Required Attendees set to the Primary Contact.");
+            } else {
+                console.warn("No Primary Contact found for the Account.");
+            }
+        } else {
+            console.warn("No regarding object found.");
+        }
+    } catch (error) {
+        console.error("An error occurred:", error);
+    }
+}

@@ -1,0 +1,71 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Workflow WorkflowId="{ec0de195-a4dc-f011-8544-6045bdef42fa}" Name="Eligibility Service Process" Description="Process for Eligibility Service cases." xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <XamlFileName>/Workflows/EligibilityServiceProcess-EC0DE195-A4DC-F011-8544-6045BDEF42FA.xaml</XamlFileName>
+  <Type>1</Type>
+  <Subprocess>0</Subprocess>
+  <Category>4</Category>
+  <Mode>0</Mode>
+  <Scope>4</Scope>
+  <OnDemand>0</OnDemand>
+  <TriggerOnCreate>1</TriggerOnCreate>
+  <TriggerOnDelete>0</TriggerOnDelete>
+  <AsyncAutodelete>0</AsyncAutodelete>
+  <SyncWorkflowLogOnFailure>0</SyncWorkflowLogOnFailure>
+  <StateCode>1</StateCode>
+  <StatusCode>2</StatusCode>
+  <processorder>2</processorder>
+  <RunAs>1</RunAs>
+  <UniqueName>er_eligibilityserviceprocess</UniqueName>
+  <IsTransacted>1</IsTransacted>
+  <IntroducedVersion>1.0.20251219.119439</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <BusinessProcessType>0</BusinessProcessType>
+  <IsCustomProcessingStepAllowedForOtherPublishers>1</IsCustomProcessingStepAllowedForOtherPublishers>
+  <ProcessTriggerScope>1</ProcessTriggerScope>
+  <ModernFlowType>0</ModernFlowType>
+  <PrimaryEntity>Incident</PrimaryEntity>
+  <LocalizedNames>
+    <LocalizedName languagecode="1033" description="Eligibility Service Process" />
+  </LocalizedNames>
+  <Descriptions>
+    <Description languagecode="1033" description="Process for Eligibility Service cases." />
+  </Descriptions>
+  <labels>
+    <steplabels id="{3e11dbad-1647-436b-acce-7d6c817cef5b}">
+      <label languagecode="1033" description="New" />
+    </steplabels>
+    <steplabels id="{a49500d3-2b4a-47d9-8c29-49500b0d3383}">
+      <label languagecode="1033" description="Division" />
+    </steplabels>
+    <steplabels id="{294144eb-5483-4d81-a772-52d71e9f4f05}">
+      <label languagecode="1033" description="Pending Elections" />
+    </steplabels>
+    <steplabels id="{842af3e9-afe3-4613-9e7f-b9d9ba2c5f06}">
+      <label languagecode="1033" description="Division" />
+    </steplabels>
+    <steplabels id="{c755b095-d199-4777-b38f-21c64f28614d}">
+      <label languagecode="1033" description="Initial Review" />
+    </steplabels>
+    <steplabels id="{e2c0d712-8db8-4f1f-a812-ded9f45f0045}">
+      <label languagecode="1033" description="Division" />
+    </steplabels>
+    <steplabels id="{da0f0fae-4b23-42fe-8bdd-7658b310a3d2}">
+      <label languagecode="1033" description="Pending Missing Info" />
+    </steplabels>
+    <steplabels id="{b77b0fa3-75c5-4444-8cc8-e659e1f10a84}">
+      <label languagecode="1033" description="Division" />
+    </steplabels>
+    <steplabels id="{d4c2e985-580e-4330-856d-b5c498a7f726}">
+      <label languagecode="1033" description="Waiting" />
+    </steplabels>
+    <steplabels id="{e4b27061-75d1-4ae6-b3e8-061365db455f}">
+      <label languagecode="1033" description="Division" />
+    </steplabels>
+    <steplabels id="{89eeeb26-4972-470d-b3ae-1433e2c75a3c}">
+      <label languagecode="1033" description="Resolve" />
+    </steplabels>
+    <steplabels id="{a756c046-51e7-4cdc-8771-3c7f80799ab5}">
+      <label languagecode="1033" description="Division" />
+    </steplabels>
+  </labels>
+</Workflow>

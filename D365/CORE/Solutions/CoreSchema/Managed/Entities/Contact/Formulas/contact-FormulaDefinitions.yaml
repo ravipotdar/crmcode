@@ -1,0 +1,3 @@
+er_ageinmonths: =DateDiff(birthdate,UTCToday(),TimeUnit.Months)
+er_isturning65: =DateDiff(birthdate,UTCToday(),TimeUnit.Years)=64 And DateDiff(UTCToday(),DateAdd(birthdate,780,TimeUnit.Months))<=6 And DateDiff(UTCToday(),DateAdd(birthdate,780,TimeUnit.Months))>0
+hsl_age: =(DateDiff(birthdate, UTCToday(), TimeUnit.Months)-Mod(DateDiff(birthdate, UTCToday(), TimeUnit.Months),12))/12

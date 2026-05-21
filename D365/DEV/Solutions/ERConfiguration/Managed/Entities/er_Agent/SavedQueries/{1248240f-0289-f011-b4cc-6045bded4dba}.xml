@@ -1,0 +1,37 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{1248240f-0289-f011-b4cc-6045bded4dba}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="er_name" select="1" icon="1" preview="1">
+        <row name="result" id="er_agentid">
+          <cell name="er_cometid" width="80" />
+          <cell name="er_branchchoice" width="87" />
+          <cell name="er_name" width="207" />
+          <cell name="er_description" width="257" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical">
+        <entity name="er_agent">
+          <attribute name="er_agentid" />
+          <attribute name="er_cometid" />
+          <attribute name="er_description" />
+          <attribute name="er_branchchoice" />
+          <attribute name="er_name" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.20250903.97515</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Comet Agent ID for Systemuser" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

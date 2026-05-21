@@ -1,0 +1,139 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_Case_Stage_Durations_Added": {
+          "metadata": {
+            "operationMetadataId": "840138c7-b061-4653-bf47-33a7b14bac01"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 1,
+              "subscriptionRequest/entityname": "er_casestagedurations",
+              "subscriptionRequest/scope": 4
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "List_Case_Stage_Durations": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "1a2190a5-5dcd-45af-bba3-adcc664c11c0"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "er_casestagedurationses",
+              "$filter": "er_stageentrydate le '@{triggerOutputs()?['body/modifiedon']}' and _er_case_value eq '@{triggerOutputs()?['body/_er_case_value']}' and er_casestagedurationsid ne '@{triggerOutputs()?['body/er_casestagedurationsid']}'",
+              "$orderby": "createdon desc",
+              "$top": 1
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Condition": {
+          "actions": {
+            "Get_Case_Stage_Durations": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "46381e72-4f52-48c3-86ac-7b5c2c121a28"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "GetItem",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "er_casestagedurationses",
+                  "recordId": "@first(body('List_case_Stage_Durations')?['value'])?['er_casestagedurationsid']"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Update_Exitdate_of_Opportunity_Stage_DUration": {
+              "runAfter": {
+                "Get_Case_Stage_Durations": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "249d0069-b278-4555-bdeb-9f3375e85bc9"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "UpdateOnlyRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "er_casestagedurationses",
+                  "recordId": "@outputs('Get_Case_Stage_Durations')?['body/er_casestagedurationsid']",
+                  "item/er_stageexitdate": "@triggerOutputs()?['body/modifiedon']"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            }
+          },
+          "runAfter": {
+            "List_Case_Stage_Durations": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "not": {
+              "equals": [
+                "@length(outputs('List_Case_Stage_Durations')?['body/value'])",
+                0
+              ]
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "d490aad8-e56b-4c47-82fc-3c2bbe45d45a"
+          },
+          "type": "If"
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

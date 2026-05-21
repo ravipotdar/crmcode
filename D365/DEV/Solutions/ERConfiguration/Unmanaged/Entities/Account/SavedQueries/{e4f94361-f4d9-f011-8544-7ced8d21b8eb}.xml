@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{e4f94361-f4d9-f011-8544-7ced8d21b8eb}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="name" select="1" icon="1" preview="1">
+        <row name="result" id="accountid">
+          <cell name="name" width="300" />
+          <cell name="er_accounttypechoice" width="138" />
+          <cell name="er_acct_num" width="172" />
+          <cell name="er_marketsegmentsizecode" width="112" />
+          <cell name="er_policystatuscode" width="139" />
+          <cell name="ownerid" width="150" />
+          <cell name="er_officeid" width="151" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical" distinct="true">
+        <entity name="account">
+          <attribute name="name" />
+          <attribute name="accountid" />
+          <attribute name="ownerid" />
+          <attribute name="er_policystatuscode" />
+          <attribute name="er_accounttypechoice" />
+          <attribute name="er_acct_num" />
+          <attribute name="er_marketsegmentsizecode" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <order attribute="name" descending="false" />
+          <attribute name="er_officeid" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.20251215.118455</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active Clients" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Active Clients used for subgrid view on Agency and Agency Location Accounts" languagecode="1033" />
+    </Descriptions>
+  </savedquery>
+</savedqueries>

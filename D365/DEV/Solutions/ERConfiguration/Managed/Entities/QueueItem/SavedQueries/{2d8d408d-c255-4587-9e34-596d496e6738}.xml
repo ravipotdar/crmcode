@@ -1,0 +1,66 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{2d8d408d-c255-4587-9e34-596d496e6738}</savedqueryid>
+    <queryapi></queryapi>
+    <layoutxml>
+      <grid name="queueitems" jump="title" select="1" icon="1" preview="1">
+        <row name="queueitem" id="objectid" multiobjectidfield="objecttypecode">
+          <cell name="a_93a4cf83d71e49a3a4cac668d5820acb.er_branchcode" width="139" />
+          <cell name="a_93a4cf83d71e49a3a4cac668d5820acb.er_territoryid" width="131" />
+          <cell name="a_93a4cf83d71e49a3a4cac668d5820acb.er_officeid" width="148" />
+          <cell name="a_93a4cf83d71e49a3a4cac668d5820acb.er_agencyid" width="300" />
+          <cell name="queueid" width="284" />
+          <cell name="a_93a4cf83d71e49a3a4cac668d5820acb.subjectid" width="213" />
+          <cell name="title" width="300" />
+          <cell name="enteredon" width="140" />
+          <cell name="workerid" width="194" />
+          <cell name="a_93a4cf83d71e49a3a4cac668d5820acb.ticketnumber" width="205" />
+          <cell name="a_93a4cf83d71e49a3a4cac668d5820acb.er_accountexecutiveid" width="198" />
+          <cell name="queueitemid" ishidden="1" width="100" />
+          <cell name="a_93a4cf83d71e49a3a4cac668d5820acb.er_insurancecarrierid" width="188" />
+          <cell name="a_93a4cf83d71e49a3a4cac668d5820acb.er_requestedeffectivedate" width="172" />
+          <cell name="a_93a4cf83d71e49a3a4cac668d5820acb.modifiedon" width="163" />
+          <cell name="a_93a4cf83d71e49a3a4cac668d5820acb.er_linesofcoveragecode" width="203" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch distinct="false" mapping="logical">
+        <entity name="queueitem">
+          <attribute name="title" />
+          <attribute name="enteredon" />
+          <attribute name="objectid" />
+          <attribute name="queueid" />
+          <attribute name="workerid" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <order attribute="enteredon" descending="true" />
+          <attribute name="queueitemid" />
+          <link-entity alias="a_93a4cf83d71e49a3a4cac668d5820acb" name="incident" to="objectid" from="incidentid" link-type="outer" visible="false">
+            <attribute name="ticketnumber" />
+            <attribute name="subjectid" />
+            <attribute name="er_territoryid" />
+            <attribute name="er_officeid" />
+            <attribute name="er_branchcode" />
+            <attribute name="er_accountexecutiveid" />
+            <attribute name="er_insurancecarrierid" />
+            <attribute name="er_requestedeffectivedate" />
+            <attribute name="er_linesofcoveragecode" />
+            <attribute name="modifiedon" />
+            <attribute name="er_agencyid" />
+          </link-entity>
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>5.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Queues - All Items" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

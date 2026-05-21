@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{82bb04bd-293e-4292-ba08-99a5326edbaf}</savedqueryid>
+    <layoutxml>
+      <grid name="er_agencystagedurations" jump="er_name" select="1" icon="1" preview="1">
+        <row name="er_agencystageduration" id="er_agencystagedurationid">
+          <cell name="er_name" width="150" />
+          <cell name="er_duration_calc" width="125" />
+          <cell name="er_stageentrydate" width="150" />
+          <cell name="er_stageexitdate" width="150" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>2</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="er_agencystageduration">
+          <attribute name="er_agencystagedurationid" />
+          <attribute name="er_name" />
+          <order attribute="er_name" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <attribute name="er_stageentrydate" />
+          <attribute name="er_stageexitdate" />
+          <attribute name="er_duration_calc" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Agency Stage Duration Associated View" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

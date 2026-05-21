@@ -1,0 +1,109 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps_1": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "On_Create_Or_Update_of_RegEd_Carrier": {
+          "metadata": {
+            "operationMetadataId": "ea79c14a-b3b5-4ea0-bd2a-b5d8732942a9"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 4,
+              "subscriptionRequest/entityname": "er_regedcarrieraccount",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "er_carrier_acct_id",
+              "subscriptionRequest/filterexpression": "er_carrier_acct_id ne null"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "List_Carrier_Appointments": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "2c725dce-89e7-466d-8c95-7c779c93c876"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "er_carrierappointments",
+              "$filter": "(er_regedcarrierid eq '@{triggerOutputs()?['body/er_carrier_acct_id']}' and _er_regedcarrieraccountid_value eq null)"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Iterate_Each_Carrier_Appointments": {
+          "foreach": "@outputs('List_Carrier_Appointments')?['body/value']",
+          "actions": {
+            "Update_Carrier_To_Carrier_Appointment": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "0b615a7e-e9e4-4bd5-a487-a4b2d6691d58"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps_1",
+                  "operationId": "UpdateOnlyRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "er_carrierappointments",
+                  "recordId": "@items('Iterate_Each_Carrier_Appointments')['er_carrierappointmentid']",
+                  "item/er_RegEdCarrierAccountId@odata.bind": "/er_regedcarrieraccounts(@{triggerOutputs()?['body/er_regedcarrieraccountid']})"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            }
+          },
+          "runAfter": {
+            "List_Carrier_Appointments": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "1c4570d1-a248-43e2-bcd9-6cd753016505"
+          },
+          "type": "Foreach"
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

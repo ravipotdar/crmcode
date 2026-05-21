@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{92b6f102-035c-f011-bec1-6045bded4dba}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="name" select="1" preview="1" icon="1">
+        <row name="result" id="quoteid">
+          <cell name="quotenumber" width="131" />
+          <cell name="name" width="200" />
+          <cell name="statuscode" width="119" />
+          <cell name="er_linesofcoveragecode" width="200" />
+          <cell name="er_senttoagentclienton" width="207" />
+          <cell name="er_senttocarrieron" width="174" />
+          <cell name="er_responsefromcarrieron" width="204" />
+          <cell name="er_carrierresponseindays" width="217" />
+          <cell name="createdon" width="150" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical" distinct="true">
+        <entity name="quote">
+          <attribute name="createdon" />
+          <attribute name="name" />
+          <attribute name="quoteid" />
+          <attribute name="quotenumber" />
+          <attribute name="er_senttoagentclienton" />
+          <attribute name="er_senttocarrieron" />
+          <attribute name="er_carrierresponseindays" />
+          <attribute name="statuscode" />
+          <attribute name="er_linesofcoveragecode" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="1" />
+          </filter>
+          <attribute name="er_responsefromcarrieron" />
+          <order attribute="createdon" descending="true" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.20250708.86402</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active Carrier Quotes" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

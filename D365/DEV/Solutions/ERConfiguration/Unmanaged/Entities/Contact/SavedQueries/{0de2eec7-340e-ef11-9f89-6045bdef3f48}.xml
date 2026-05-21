@@ -1,0 +1,46 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{0de2eec7-340e-ef11-9f89-6045bdef3f48}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="fullname" select="1" icon="1" preview="1">
+        <row name="result" id="contactid">
+          <cell name="fullname" width="300" />
+          <cell name="emailaddress1" width="150" />
+          <cell name="mobilephone" width="119" />
+          <cell name="telephone1" width="125" />
+          <cell name="parentcustomerid" width="150" />
+          <cell name="hsl_stateid" width="100" />
+          <cell name="address1_postalcode" width="100" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical" distinct="true">
+        <entity name="contact">
+          <attribute name="fullname" />
+          <order attribute="fullname" descending="false" />
+          <attribute name="parentcustomerid" />
+          <attribute name="telephone1" />
+          <attribute name="emailaddress1" />
+          <attribute name="contactid" />
+          <attribute name="mobilephone" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+            <condition attribute="accountrolecode" operator="eq" value="864630002" />
+          </filter>
+          <attribute name="hsl_stateid" />
+          <attribute name="address1_postalcode" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Broker Active Contacts" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

@@ -1,0 +1,131 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "OnCreateUpdateAgencyOffice": {
+          "metadata": {
+            "operationMetadataId": "b4c72db2-c2ec-4a82-935e-23b438cda8a6"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 7,
+              "subscriptionRequest/entityname": "er_agencyoffice",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "er_agencyid,er_officeid,statecode,statuscode"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "SetBU": {
+          "runAfter": {
+            "GetAgencyBU": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "bd5cba64-cbc6-4764-b960-93f450d95f14"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "BUArray",
+                "type": "array",
+                "value": "@if(empty(outputs('GetAgencyBU')?['body/er_divisioncode']), null, split(outputs('GetAgencyBU')?['body/er_divisioncode'], ','))"
+              }
+            ]
+          }
+        },
+        "CheckIfBUIsEmersonRogers": {
+          "actions": {
+            "RunChild-UpdateAgency": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "c782e081-c533-4edd-8a73-dc1f678d0150"
+              },
+              "type": "Workflow",
+              "inputs": {
+                "host": {
+                  "workflowReferenceName": "e792f1d9-14be-f011-bbd3-000d3a1101de"
+                },
+                "body": {
+                  "text": "@triggerOutputs()?['body/_er_agencyid_value']"
+                }
+              }
+            }
+          },
+          "runAfter": {
+            "SetBU": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "equals": [
+              "@contains(variables('BUArray'), '51')",
+              true
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "add8e826-01b5-4b01-a2cc-bc72bfd0d296"
+          },
+          "type": "If"
+        },
+        "GetAgencyBU": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "58b40dfd-ec9b-4e41-8948-dc919f8db244"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "GetItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "accounts",
+              "recordId": "@triggerOutputs()?['body/_er_agencyid_value']",
+              "$select": "accountid,er_divisioncode",
+              "$expand": "owningbusinessunit($select=name)"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "outputs": {}
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

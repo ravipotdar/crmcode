@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery unmodified="1">
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{b2e7c089-6aa6-4223-a80d-908f5fe85ede}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="er_name" select="1" icon="1" preview="1">
+        <row name="result" id="er_accountrelationshipid">
+          <cell name="er_primaryaccountid" width="100" />
+          <cell name="er_releatedaccountid" width="100" />
+          <cell name="er_accountrelationshiptypecode" width="100" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>1</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="er_accountrelationship">
+          <order attribute="er_primaryaccountid" descending="false" />
+          <attribute name="er_accountrelationshiptypecode" />
+          <attribute name="er_releatedaccountid" />
+          <attribute name="er_primaryaccountid" />
+          <attribute name="er_accountrelationshipid" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.20251127.115132</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Account Relationship Advanced Find View" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

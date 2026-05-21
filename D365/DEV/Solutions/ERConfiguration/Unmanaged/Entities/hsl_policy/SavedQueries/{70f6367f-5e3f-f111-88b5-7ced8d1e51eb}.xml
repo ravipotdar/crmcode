@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{70f6367f-5e3f-f111-88b5-7ced8d1e51eb}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="hsl_name" select="1" icon="1" preview="1">
+        <row name="result" id="hsl_policyid">
+          <cell name="hsl_policynumber" width="164" />
+          <cell name="hsl_lineofbusinessid" width="202" />
+          <cell name="er_lineofcoveragecode" width="193" />
+          <cell name="er_renewaldate" width="119" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical">
+        <entity name="hsl_policy">
+          <attribute name="hsl_policyid" />
+          <attribute name="hsl_policynumber" />
+          <attribute name="hsl_lineofbusinessid" />
+          <attribute name="er_lineofcoveragecode" />
+          <attribute name="er_renewaldate" />
+          <order attribute="hsl_policynumber" descending="false" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.20260423.146418</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Matching Policies for Renewal Cases View" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

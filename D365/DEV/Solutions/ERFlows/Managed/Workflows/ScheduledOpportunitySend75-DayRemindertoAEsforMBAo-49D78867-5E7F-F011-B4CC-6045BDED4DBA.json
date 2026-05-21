@@ -1,0 +1,260 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps_1": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "Recurrence": {
+          "recurrence": {
+            "frequency": "Day",
+            "interval": 1,
+            "timeZone": "Eastern Standard Time",
+            "startTime": "2025-08-22T04:30:00Z",
+            "schedule": {
+              "hours": [
+                "2"
+              ]
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "10567923-a03a-41c8-ad86-feed6e679b9f"
+          },
+          "type": "Recurrence"
+        }
+      },
+      "actions": {
+        "ListOpportunities": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "61b2888c-b284-4a32-9be5-ad4cd4c49d2c"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "opportunities",
+              "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"false\">\n<entity name=\"opportunity\">\n<attribute name=\"name\"/>\n<attribute name=\"customerid\"/>\n<attribute name=\"estimatedvalue\"/>\n<attribute name=\"statuscode\"/>\n<attribute name=\"opportunityid\"/>\n<attribute name=\"ownerid\"/>\n<order attribute=\"name\" descending=\"false\"/>\n<filter type=\"and\">\n<condition attribute=\"statecode\" operator=\"eq\" value=\"0\"/>\n<condition attribute=\"er_branchcode\" operator=\"eq\" value=\"52\"/>\n<condition attribute=\"hsl_annualincome\" operator=\"ge\" value=\"1000\" />\n<condition attribute=\"hsl_opportunitytypecode\" operator=\"eq\" value=\"122210001\" />\n<condition attribute=\"hsl_plannedeffectivedate\" operator=\"olderthan-x-days\" value=\"75\"/>\n<condition attribute=\"er_issent75daypastdueemail\" operator=\"ne\" value=\"1\"/>\n<condition attribute=\"er_salesstagecode\" operator=\"not-in\">\n<value>122210011</value>\n<value>122210010</value>\n</condition>\n</filter>\n</entity>\n</fetch>"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Apply_to_each": {
+          "foreach": "@outputs('ListOpportunities')?['body/value']",
+          "actions": {
+            "GetAE": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "35e2047e-a323-406e-bfa9-c075c816c3ba"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps_1",
+                  "operationId": "GetItem",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "systemusers",
+                  "recordId": "@items('Apply_to_each')?['_ownerid_value']"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "CreateEmailMessage": {
+              "runAfter": {
+                "RecordURL": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "63ebdccb-fcd5-4375-9d06-8764fc677c72"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps_1",
+                  "operationId": "CreateRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "emails",
+                  "item/activitypointer_activity_parties": [
+                    {
+                      "participationtypemask": 2,
+                      "partyid@odata.bind": "systemusers(@{outputs('GetAE')?['body/systemuserid']})"
+                    },
+                    {
+                      "participationtypemask": 1,
+                      "partyid@odata.bind": "systemusers(@{first(outputs('GetServiceAccount')?['body/value'])?['systemuserid']})"
+                    }
+                  ],
+                  "item/description": "@{outputs('GetAE')?['body/fullname']},\n<br><br>\n<b>@{items('Apply_to_each')?['name']}</b> is 75 days past the Requested Effective Date.  The Opportunity will be auto closed by the system at 90 days past the Requested Effective Date.  Click on the link to the Opportunity and update the Requested Effective Date in order to prevent the Opportunity from being closed.\n<br><br>\n<html><p>To Access Opportunity: <a href= '@{outputs('RecordURL')}' ><b>Click Here</b>\n",
+                  "item/regardingobjectid_opportunity_email@odata.bind": "opportunities(@{items('Apply_to_each')?['opportunityid']})",
+                  "item/subject": "Opportunity: @{items('Apply_to_each')?['name']} is 75 days past the Requested Effective Date"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "RecordURL": {
+              "runAfter": {
+                "GetAE": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "8a1e93e2-1f55-463f-9b91-0f3b5d03b3ae"
+              },
+              "type": "Compose",
+              "inputs": "https://@{outputs('OrgURL')}/main.aspx?appid=@{first(outputs('GetAppId')?['body/value'])?['appmoduleid']}&pagetype=entityrecord&etn=opportunity&id=@{items('Apply_to_each')?['opportunityid']}"
+            },
+            "Perform_a_bound_action": {
+              "runAfter": {
+                "CreateEmailMessage": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "d32accdb-7b9f-4925-8cae-010c51fb8977"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps_1",
+                  "operationId": "PerformBoundAction",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "emails",
+                  "actionName": "Microsoft.Dynamics.CRM.SendEmail",
+                  "recordId": "@outputs('CreateEmailMessage')?['body/activityid']",
+                  "item/IssueSend": true
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Update_Flag_on_Opportunity": {
+              "runAfter": {
+                "Perform_a_bound_action": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "ceb7a2b4-31c0-43ee-9927-ba4cab5b0e6d"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps_1",
+                  "operationId": "UpdateOnlyRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "opportunities",
+                  "recordId": "@items('Apply_to_each')?['opportunityid']",
+                  "item/er_issent75daypastdueemail": true
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            }
+          },
+          "runAfter": {
+            "OrgURL": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "2af459d8-2385-4f8e-8e2e-41f2ca5656a8"
+          },
+          "type": "Foreach"
+        },
+        "GetServiceAccount": {
+          "runAfter": {
+            "ListOpportunities": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "64591c21-4b2e-4a2d-b4ca-e98dd11fbe32"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "systemusers",
+              "$filter": "internalemailaddress eq 'er-d365.svcaccount@emersonrogers.com'"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "GetAppId": {
+          "runAfter": {
+            "GetServiceAccount": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "d800bdcb-ecff-4d12-a01b-49d4f262e5be"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "appmodules",
+              "$select": "appmoduleid",
+              "$filter": "uniquename eq 'hsl_GroupandIndividualSalesManagement'",
+              "$top": 1
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "OrgURL": {
+          "runAfter": {
+            "GetAppId": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "993fb795-70bc-46d7-9441-41c1fafaf12e"
+          },
+          "type": "Compose",
+          "inputs": "@uriHost(body('GetAppId')?['@odata.context'])"
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

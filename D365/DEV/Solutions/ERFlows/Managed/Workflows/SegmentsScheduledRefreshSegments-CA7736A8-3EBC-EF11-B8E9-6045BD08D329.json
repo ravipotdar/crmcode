@@ -1,0 +1,132 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps_1": {
+        "impersonation": {},
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "Recurrence": {
+          "recurrence": {
+            "frequency": "Day",
+            "interval": 1,
+            "startTime": "2024-12-16T20:30:00Z"
+          },
+          "metadata": {
+            "operationMetadataId": "36580678-efc8-4e12-adda-42e3f120ff9b"
+          },
+          "type": "Recurrence"
+        }
+      },
+      "actions": {
+        "List_Segment_Definitions": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "302640b8-e2b0-469c-9c5d-b78eea4a67bd"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "ListRecords"
+            },
+            "parameters": {
+              "entityName": "msdynmkt_segmentdefinitions",
+              "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"false\">\n  <entity name=\"msdynmkt_segmentdefinition\">\n    <attribute name=\"msdynmkt_segmentdefinitionid\" />\n    <attribute name=\"msdynmkt_name\" />\n    <attribute name=\"createdon\" />\n    <order attribute=\"msdynmkt_name\" descending=\"false\" />\n    <filter type=\"and\">\n      <condition attribute=\"statecode\" operator=\"eq\" value=\"0\" />\n      <condition attribute=\"statuscode\" operator=\"in\">\n        <value>723270000</value>\n        <value>723270004</value>\n      </condition>\n      <condition attribute=\"msdynmkt_computationfinishedon\" operator=\"olderthan-x-hours\" value=\"24\" />\n      <condition attribute=\"msdynmkt_disablesegmentrefresh\" operator=\"ne\" value=\"1\" />\n    </filter>\n  </entity>\n</fetch>"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Apply_to_each_Segment_Definition": {
+          "foreach": "@outputs('List_Segment_Definitions')?['body/value']",
+          "actions": {
+            "List_Segments": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "a5166117-4b41-4101-8543-f2983b3dd92a"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps_1",
+                  "operationId": "ListRecords"
+                },
+                "parameters": {
+                  "entityName": "msdynmkt_segments",
+                  "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"false\">\n  <entity name=\"msdynmkt_segment\">\n    <attribute name=\"msdynmkt_segmentid\" />\n    <attribute name=\"msdynmkt_sourcesegmentuid\" />\n    <attribute name=\"createdon\" />\n    <order attribute=\"msdynmkt_sourcesegmentuid\" descending=\"false\" />\n    <filter type=\"and\">\n      <condition attribute=\"msdynmkt_sourcesegmentuid\" operator=\"eq\" value=\"@{items('Apply_to_each_Segment_Definition')?['msdynmkt_segmentdefinitionid']}\" />\n      <condition attribute=\"statecode\" operator=\"eq\" value=\"0\" />\n      <condition attribute=\"msdynmkt_lastupdatedon\" operator=\"olderthan-x-hours\" value=\"24\" />\n    </filter>\n  </entity>\n</fetch>"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Apply_to_each_Segment": {
+              "foreach": "@outputs('List_Segments')?['body/value']",
+              "actions": {
+                "Perform_an_unbound_action": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "ce926f4d-2bad-4706-aa24-1b0e69fc4f21"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                      "connectionName": "shared_commondataserviceforapps_1",
+                      "operationId": "PerformUnboundAction"
+                    },
+                    "parameters": {
+                      "actionName": "msdynmkt_PublishSegmentDefinition",
+                      "item/SegmentId": "@items('Apply_to_each_Segment')?['msdynmkt_segmentid']"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              },
+              "runAfter": {
+                "List_Segments": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "fc749313-8dcd-4789-a043-6e9b6d4d5aa3"
+              },
+              "type": "Foreach"
+            }
+          },
+          "runAfter": {
+            "List_Segment_Definitions": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "b2be915b-b8dd-4849-a7dd-44e350f86b15"
+          },
+          "type": "Foreach"
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

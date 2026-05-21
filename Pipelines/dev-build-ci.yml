@@ -1,0 +1,34 @@
+trigger:
+   branches:
+     include:
+     - refs/heads/develop
+   paths:
+     include:
+       - CODE/DEV/**
+
+pr:
+  branches:
+    include:
+    - refs/heads/develop
+  paths:
+    include:
+      - CODE/DEV/**
+
+stages:
+  - template: "Templates/deploy-crm-stages-template.yml"
+    parameters:
+      # onlly solutions that need merging
+      Solutions:
+        - ERWebResources
+        - ERPlugins
+      CodeFolder: 'Code/DEV'
+      CodeBuildTemplate: '/Pipelines/dev-build-crm-code-steps-template.yml'
+      SolutionFolder: 'D365/DEV/Solutions'
+      DataFolder: 'D365/DEV/Data'
+      VersionFolder: 'D365/DEV'
+      MappingXmlFolder: 'D365/DEV'
+      MappingXmlFileName: 'mapping.xml'
+      ImportSolutions: false
+      ImportData: false
+      SolutionVersionOverride: ''
+      DeployInParallel: true

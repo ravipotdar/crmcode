@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="D365"
+  DTS:DTSID="{BADB54A8-FCC4-4DAF-9760-26BC1127B173}"
+  DTS:CreationName="DynamicsCRM">
+  <DTS:PropertyExpression
+    DTS:Name="ClientAppId">@[$Project::D365_ClientAppId]</DTS:PropertyExpression>
+  <DTS:PropertyExpression
+    DTS:Name="ClientSecret">@[$Project::D365_ClientSecret]</DTS:PropertyExpression>
+  <DTS:PropertyExpression
+    DTS:Name="ConnectionString">"AuthenticationType=OAuth;ServiceEndpoint=Soap2011;UserName=;Domain=;ServerUrl="+ @[$Project::D365_ServerUrl]  + ";ProxyUsername=;ProxyMode=NoProxy;ProxyServer=;ProxyServerPort=0;BypassProxyOnLocal=False;HomeRealmUri=;ApiVersion=;OAuthType=ClientCredentials;ClientAppId="+ @[$Project::D365_ClientAppId] + ";TokenPath=;CertificateThumbprint=;Tenant=;AuthorizationServerUrl=;ServiceResource=;ServiceTimeout=120;RetryOnIntermittentErrors=True;IgnoreCertificateErrors=False;TimezoneConversionEngine=Auto;HttpCertificateThumbprint=;HttpCustomHeaders={}"</DTS:PropertyExpression>
+  <DTS:PropertyExpression
+    DTS:Name="ServerUrl">@[$Project::D365_ServerUrl]</DTS:PropertyExpression>
+  <DTS:ObjectData>
+    <CrmConnectionManager
+      ConnectionString="AuthenticationType=OAuth;ServiceEndpoint=Soap2011;UserName=;Domain=;ServerUrl=https://emersonrogers-dev.crm.dynamics.com;ProxyUsername=;ProxyMode=NoProxy;ProxyServer=;ProxyServerPort=0;BypassProxyOnLocal=False;HomeRealmUri=;ApiVersion=;OAuthType=ClientCredentials;ClientAppId=cf178118-645e-44c9-9b0e-4d04c89602a2;CertificateThumbprint=;AuthorizationServerUrl=;ServiceResource=;ServiceTimeout=180;RetryOnIntermittentErrors=True;IgnoreCertificateErrors=False"
+      ConnectByProxy="False">
+      <ClientSecret
+        Sensitive="1" xmlns="www.microsoft.com/SqlServer/Dts">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAANqrm64PhiEWbAqbjYHeUqgAAAAACAAAAAAAQZgAAAAEAACAAAAAXCaD6CVXHK1BcmpNGXRUe3aznBs3t/KBXpLvz8NrF6wAAAAAOgAAAAAIAACAAAABEQqxgAsG7f1xukhsQdUOPybJ1a9NpcjD1QCJtkLcB4oAAAADIFpxBmGR0cObPEVe60dTzXFBuIB/vPVnNxnIGTxRFG/hMhYuY7hQVQO93JFym4KX7WHvFD5tPMRDJ5k1nrJ2eHR06k+UlFvYPSfJ0M2v4uIQsOSRebXKcV7rGCjv4ygf8JST1lq0A8+KdBwAFVObaRl+AzYD0VJMWEEBHJKsOdUAAAAA71Y9TpWJ6HhEX9HPZfjJlSXJTNxQkTBNxY27jB5mFZ0IGhYiqwxHCTEQA3BkUwOFhpaRf9b+LJqLznWyEJmIU</ClientSecret>
+    </CrmConnectionManager>
+  </DTS:ObjectData>
+</DTS:ConnectionManager>

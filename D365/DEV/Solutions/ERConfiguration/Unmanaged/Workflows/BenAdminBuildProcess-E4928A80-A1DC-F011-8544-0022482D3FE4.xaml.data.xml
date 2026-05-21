@@ -1,0 +1,83 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Workflow WorkflowId="{e4928a80-a1dc-f011-8544-0022482d3fe4}" Name="BenAdmin Build Process" Description="Process for BenAdmin Build Service cases." xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <XamlFileName>/Workflows/BenAdminBuildProcess-E4928A80-A1DC-F011-8544-0022482D3FE4.xaml</XamlFileName>
+  <Type>1</Type>
+  <Subprocess>0</Subprocess>
+  <Category>4</Category>
+  <Mode>0</Mode>
+  <Scope>4</Scope>
+  <OnDemand>0</OnDemand>
+  <TriggerOnCreate>1</TriggerOnCreate>
+  <TriggerOnDelete>0</TriggerOnDelete>
+  <AsyncAutodelete>0</AsyncAutodelete>
+  <SyncWorkflowLogOnFailure>0</SyncWorkflowLogOnFailure>
+  <StateCode>1</StateCode>
+  <StatusCode>2</StatusCode>
+  <processorder>3</processorder>
+  <RunAs>1</RunAs>
+  <UniqueName>er_onlineenrollmentbuildserviceprocess</UniqueName>
+  <IsTransacted>1</IsTransacted>
+  <IntroducedVersion>1.0.20251219.119439</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <BusinessProcessType>0</BusinessProcessType>
+  <IsCustomProcessingStepAllowedForOtherPublishers>1</IsCustomProcessingStepAllowedForOtherPublishers>
+  <ProcessTriggerScope>1</ProcessTriggerScope>
+  <ModernFlowType>0</ModernFlowType>
+  <PrimaryEntity>Incident</PrimaryEntity>
+  <LocalizedNames>
+    <LocalizedName languagecode="1033" description="BenAdmin Build Process" />
+  </LocalizedNames>
+  <Descriptions>
+    <Description languagecode="1033" description="Process for BenAdmin Build Service cases." />
+  </Descriptions>
+  <labels>
+    <steplabels id="{de0f18da-cec6-4ec3-a7f7-1f67e55ff29e}">
+      <label languagecode="1033" description="New" />
+    </steplabels>
+    <steplabels id="{cd8493c2-aec4-472d-aa04-7ba9506efca4}">
+      <label languagecode="1033" description="Division" />
+    </steplabels>
+    <steplabels id="{7bd9de4a-cf4a-465c-a092-f6f307060182}">
+      <label languagecode="1033" description="Initial Review" />
+    </steplabels>
+    <steplabels id="{6df4da30-0ff3-4763-a8a2-1e8125b9d760}">
+      <label languagecode="1033" description="Division" />
+    </steplabels>
+    <steplabels id="{9f36ca56-1730-4742-a5d5-3082f8cbc96e}">
+      <label languagecode="1033" description="Pending Missing Info" />
+    </steplabels>
+    <steplabels id="{c0b2bb7b-797e-4543-8d29-7e4b74c58c07}">
+      <label languagecode="1033" description="Division" />
+    </steplabels>
+    <steplabels id="{7001a5fe-4d36-4d95-aa27-199559596dac}">
+      <label languagecode="1033" description="Plan Building" />
+    </steplabels>
+    <steplabels id="{b4d0ee03-88c9-4bb3-a9f1-48b96353d8cf}">
+      <label languagecode="1033" description="Division" />
+    </steplabels>
+    <steplabels id="{a51933b6-ec1b-4d03-8c40-ede610a9ee7c}">
+      <label languagecode="1033" description="Quality Check" />
+    </steplabels>
+    <steplabels id="{e5b20647-1091-4340-aed0-265981d1c80c}">
+      <label languagecode="1033" description="Division" />
+    </steplabels>
+    <steplabels id="{84946002-a2b7-4cce-83e7-596f0db23f1c}">
+      <label languagecode="1033" description="Broker Review" />
+    </steplabels>
+    <steplabels id="{5f233afe-5f6a-4359-a0f6-454521f98543}">
+      <label languagecode="1033" description="Division" />
+    </steplabels>
+    <steplabels id="{6131370a-34b6-44dd-b69b-bc8ddc7beae4}">
+      <label languagecode="1033" description="Admin Review" />
+    </steplabels>
+    <steplabels id="{e4b5b642-15bf-4554-847e-502e1b57bc31}">
+      <label languagecode="1033" description="Division" />
+    </steplabels>
+    <steplabels id="{f6286c25-7fee-4dc8-8727-9f88ae624acb}">
+      <label languagecode="1033" description="Resolve" />
+    </steplabels>
+    <steplabels id="{5edeccc4-ec8e-499b-b49d-204066ff9372}">
+      <label languagecode="1033" description="Division" />
+    </steplabels>
+  </labels>
+</Workflow>

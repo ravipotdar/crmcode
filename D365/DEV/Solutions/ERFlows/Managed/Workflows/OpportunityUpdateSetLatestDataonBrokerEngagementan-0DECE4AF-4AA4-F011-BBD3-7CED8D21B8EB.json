@@ -1,0 +1,220 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps-1": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "Opportunity_Won": {
+          "metadata": {
+            "operationMetadataId": "e92cf192-bc11-4f78-8467-b7654eea4825"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps-1",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "opportunity",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "statecode",
+              "subscriptionRequest/filterexpression": "statecode eq 1"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Check_EmployerGroup": {
+          "actions": {
+            "GetEmployerGroup": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "74d5c4a2-5394-412f-aca0-cd7d4f34783b"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps-1",
+                  "operationId": "GetItem",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "accounts",
+                  "recordId": "@triggerOutputs()?['body/_customerid_value']"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Compose-EmployerGroup-SIC": {
+              "runAfter": {
+                "GetEmployerGroup": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "05407ce8-c0e4-48ba-a539-4291769abbcc"
+              },
+              "type": "Compose",
+              "inputs": "@if(and(not(empty(triggerOutputs()?['body/er_siccode'])), not(equals(triggerOutputs()?['body/er_siccode'], '0000'))), triggerOutputs()?['body/er_siccode'],outputs('GetEmployerGroup')?['body/sic'])"
+            },
+            "Compose-EmployerGroup-ZIP": {
+              "runAfter": {
+                "Compose-EmployerGroup-SIC": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "8dec28da-fb57-44bc-b62a-589c4eefd39d"
+              },
+              "type": "Compose",
+              "inputs": "@if(and(not(empty(triggerOutputs()?['body/er_zip'])), not(equals(triggerOutputs()?['body/er_zip'],outputs('GetEmployerGroup')?['body/address2_postalcode']))), triggerOutputs()?['body/er_zip'],outputs('GetEmployerGroup')?['body/address2_postalcode'])"
+            },
+            "Compose-EmployerGroup-County": {
+              "runAfter": {
+                "Compose-EmployerGroup-ZIP": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "d4364e87-9183-4ecc-8c73-e9f037f1edfa"
+              },
+              "type": "Compose",
+              "inputs": "@if(and(not(empty(triggerOutputs()?['body/er_county'])), not(equals(triggerOutputs()?['body/er_county'], outputs('GetEmployerGroup')?['body/address2_county']))), triggerOutputs()?['body/er_county'], outputs('GetEmployerGroup')?['body/address2_county'])"
+            },
+            "Compose-EmployerGroup-State": {
+              "runAfter": {
+                "Compose-EmployerGroup-County": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "d4364e87-9183-4ecc-8c73-e9f037f1edfa"
+              },
+              "type": "Compose",
+              "inputs": "@if(and(not(empty(triggerOutputs()?['body/_er_stateid_value'])), not(equals(triggerOutputs()?['body/_er_stateid_value'],outputs('GetEmployerGroup')?['body/_er_address2_stateid_value']))), triggerOutputs()?['body/_er_stateid_value'],if(empty(outputs('GetEmployerGroup')?['body/_er_address2_stateid_value']),1,outputs('GetEmployerGroup')?['body/_er_address2_stateid_value']))"
+            },
+            "Check_EmployerGroup_State": {
+              "actions": {
+                "Update_EmployerGroup": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "1c0e327d-1f46-40c3-b9ac-0094cc79f3e2"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps-1",
+                      "operationId": "UpdateOnlyRecord",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "accounts",
+                      "recordId": "@triggerOutputs()?['body/_customerid_value']",
+                      "item/address2_county": "@outputs('Compose-EmployerGroup-County')",
+                      "item/address2_postalcode": "@outputs('Compose-EmployerGroup-ZIP')",
+                      "item/sic": "@outputs('Compose-EmployerGroup-SIC')"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              },
+              "runAfter": {
+                "Compose-EmployerGroup-State": [
+                  "Succeeded"
+                ]
+              },
+              "else": {
+                "actions": {
+                  "Update_EmployerGroup_2": {
+                    "runAfter": {},
+                    "metadata": {
+                      "operationMetadataId": "1c0e327d-1f46-40c3-b9ac-0094cc79f3e2"
+                    },
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "host": {
+                        "connectionName": "shared_commondataserviceforapps-1",
+                        "operationId": "UpdateOnlyRecord",
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                      },
+                      "parameters": {
+                        "entityName": "accounts",
+                        "recordId": "@triggerOutputs()?['body/_customerid_value']",
+                        "item/address2_county": "@outputs('Compose-EmployerGroup-County')",
+                        "item/address2_postalcode": "@outputs('Compose-EmployerGroup-ZIP')",
+                        "item/sic": "@outputs('Compose-EmployerGroup-SIC')",
+                        "item/er_Address2_StateId@odata.bind": "/hsl_states(@{outputs('Compose-EmployerGroup-State')})"
+                      },
+                      "authentication": "@parameters('$authentication')"
+                    }
+                  }
+                }
+              },
+              "expression": {
+                "equals": [
+                  "@outputs('Compose-EmployerGroup-State')",
+                  1
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "1a33f054-0c96-4ef1-bf6c-7b08340c86f5"
+              },
+              "type": "If"
+            }
+          },
+          "runAfter": {},
+          "else": {
+            "actions": {
+              "Terminate": {
+                "runAfter": {},
+                "metadata": {
+                  "operationMetadataId": "6cbd49ae-b4e5-45b5-84f5-44375b4ed997"
+                },
+                "type": "Terminate",
+                "inputs": {
+                  "runStatus": "Succeeded"
+                }
+              }
+            }
+          },
+          "expression": {
+            "equals": [
+              "@triggerOutputs()?['body/_customerid_value@Microsoft.Dynamics.CRM.lookuplogicalname']",
+              "accounts"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "25c813e5-0c57-413f-bb37-d51517698884"
+          },
+          "type": "If"
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

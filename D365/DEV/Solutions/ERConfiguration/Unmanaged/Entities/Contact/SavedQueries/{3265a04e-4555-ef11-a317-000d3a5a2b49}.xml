@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{3265a04e-4555-ef11-a317-000d3a5a2b49}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="fullname" select="1" preview="1" icon="1">
+        <row name="result" id="contactid">
+          <cell name="fullname" width="200" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
+          <cell name="mobilephone" width="125" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
+          <cell name="emailaddress1" width="150" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
+          <cell name="hsl_age" width="100" disableSorting="1" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
+          <cell name="hsl_stateid" width="100" />
+          <cell name="address1_postalcode" width="100" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical" distinct="false">
+        <entity name="contact">
+          <attribute name="fullname" />
+          <attribute name="mobilephone" />
+          <attribute name="emailaddress1" />
+          <attribute name="hsl_age" />
+          <order attribute="fullname" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+            <condition attribute="customertypecode" operator="eq" value="864630004" />
+          </filter>
+          <attribute name="contactid" />
+          <attribute name="hsl_stateid" />
+          <attribute name="address1_postalcode" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.29</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Members: All Active Members" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

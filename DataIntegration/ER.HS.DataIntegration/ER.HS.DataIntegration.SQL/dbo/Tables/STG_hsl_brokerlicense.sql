@@ -1,0 +1,26 @@
+﻿CREATE TABLE [dbo].[STG_hsl_brokerlicense] (
+    [HeaderId]            UNIQUEIDENTIFIER NULL,
+    [LogId]               UNIQUEIDENTIFIER NULL,
+    [RowId]               UNIQUEIDENTIFIER DEFAULT (newsequentialid()) NULL,
+    [er_License]          NVARCHAR (250)   NULL,
+    [er_LineOfAuthority]  NVARCHAR (4000)  NULL,
+    [er_ProfileType]      INT              NULL,
+    [er_RegEdLicenseId]   NVARCHAR (100)   NULL,
+    [er_RegEdProfileId]   UNIQUEIDENTIFIER NULL,
+    [er_ResidentYN]       BIT              NULL,
+    [er_Status]           INT              NULL,
+    [er_TerminationDate]  DATETIME         NULL,
+    [hsl_brokerlicenseid] UNIQUEIDENTIFIER NULL,
+    [hsl_effectivedate]   DATETIME         NULL,
+    [hsl_ExpirationDate]  DATETIME         NULL,
+    [hsl_licensenumber]   NVARCHAR (100)   NULL,
+    [hsl_licensestateid]  UNIQUEIDENTIFIER NULL,
+    [hsl_Name]            NVARCHAR (250)   NULL,
+    [enddate]             DATETIME         NULL,
+    [RunDate]             DATETIME         NULL,
+    [RowAction]           NVARCHAR (255)   NULL,
+    [Error]               NVARCHAR (MAX)   NULL,
+    [SourceId]            NVARCHAR (255)   NULL,
+    [SourceName]          NVARCHAR (255)   NULL
+);
+

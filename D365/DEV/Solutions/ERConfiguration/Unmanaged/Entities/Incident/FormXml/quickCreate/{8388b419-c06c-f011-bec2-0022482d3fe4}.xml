@@ -1,0 +1,336 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{8388b419-c06c-f011-bec2-0022482d3fe4}</formid>
+    <IntroducedVersion>1.0.20250729.90472</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form maxWidth="1900">
+      <hiddencontrols>
+        <data id="routecase" datafieldname="routecase" classid="{5546E6CD-394C-4bee-94A8-4425E17EF6C6}" />
+        <data id="masterid" datafieldname="masterid" classid="{5546E6CD-394C-4bee-94A8-4425E17EF6C6}" />
+      </hiddencontrols>
+      <tabs>
+        <tab id="{4f4a616e-1065-492f-a7fa-f391e7351957}" name="tab_1" showlabel="false" IsUserDefined="0" labelid="{1c464ed3-25d7-439a-8675-e9f1d44a52f0}">
+          <labels>
+            <label description="Case" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="33%">
+              <sections>
+                <section id="{4a4dca34-82e7-466e-a629-8fdffd0729c1}" name="tab_1_column_1_section_1" columns="1" showlabel="true" showbar="false" IsUserDefined="0" locklevel="0" labelwidth="115" celllabelposition="Left" labelid="{d0c60db6-458d-4176-862d-4c9e319a53b4}">
+                  <labels>
+                    <label description="CASE DETAILS" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{3fdb70b4-17ef-4136-bde8-35d978788ee5}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Case Type" languagecode="1033" />
+                        </labels>
+                        <control id="subjectid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="subjectid" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{f9470fbc-687a-4789-81ca-537b5bffb179}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Group/Individual" languagecode="1033" />
+                        </labels>
+                        <control id="er_groupindividualid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="er_groupindividualid" disabled="false">
+                          <parameters>
+                            <DisableMru>true</DisableMru>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{59114a02-2c0a-6353-4e2c-1a6727c64ed1}" showlabel="true" locklevel="0" labelid="{4b9c3927-7d25-48f3-9fd2-95604ea3b26a}">
+                        <labels>
+                          <label description="Case Title" languagecode="1033" />
+                        </labels>
+                        <control id="title" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="title" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{80602d1c-44a5-4627-bf9f-021b1cbdae5a}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Division" languagecode="1033" />
+                        </labels>
+                        <control id="er_branchcode" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="er_branchcode" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{76aa29a4-b733-4c44-bc23-1eb5e815b57b}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Customer Contact" languagecode="1033" />
+                        </labels>
+                        <control id="er_customercontactid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="er_customercontactid" disabled="false">
+                          <parameters>
+                            <DisableMru>true</DisableMru>
+                            <DependentAttributeName>incident.er_groupindividualid</DependentAttributeName>
+                            <DependentAttributeType>account</DependentAttributeType>
+                            <FilterRelationshipName>contact_customer_accounts</FilterRelationshipName>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{397cdf82-24d3-4670-b426-5e45355c3d60}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Agency" languagecode="1033" />
+                        </labels>
+                        <control id="er_agencyid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="er_agencyid" disabled="false">
+                          <parameters>
+                            <DisableMru>true</DisableMru>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{1f7c545b-a08d-45c4-9fb9-993fda754759}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Agent" languagecode="1033" />
+                        </labels>
+                        <control id="er_agentid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="er_agentid" disabled="false">
+                          <parameters>
+                            <DisableMru>true</DisableMru>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{2c420996-0635-4151-a541-abcb1b9600d6}" locklevel="0" colspan="1" rowspan="1" visible="false">
+                        <labels>
+                          <label description="Co-Broker" languagecode="1033" />
+                        </labels>
+                        <control id="er_cobrokerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="er_cobrokerid" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{aac6ebf1-8257-400b-a320-7bb8dae134c5}" locklevel="0" colspan="1" rowspan="1" visible="false">
+                        <labels>
+                          <label description="Association" languagecode="1033" />
+                        </labels>
+                        <control id="er_associationid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="er_associationid" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{c9fcd0cf-f78d-4d63-affe-28392c324fda}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Region" languagecode="1033" />
+                        </labels>
+                        <control id="er_territoryid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="er_territoryid" disabled="false">
+                          <parameters>
+                            <DisableMru>true</DisableMru>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{779af303-2aca-47bc-86f7-bfdc11fe4aa2}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="State" languagecode="1033" />
+                        </labels>
+                        <control id="er_state" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="er_state" disabled="false">
+                          <parameters>
+                            <DisableMru>true</DisableMru>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{885ba086-803f-4490-bcb7-0d5e8cf085e4}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="ER Office" languagecode="1033" />
+                        </labels>
+                        <control id="er_officeid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="er_officeid" disabled="false">
+                          <parameters>
+                            <DisableMru>true</DisableMru>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{2486cb2a-f9d4-4327-865f-eb055fd9c9ce}" locklevel="0" colspan="1" rowspan="1" visible="true">
+                        <labels>
+                          <label description="Policy" languagecode="1033" />
+                        </labels>
+                        <control id="er_policyid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="er_policyid" disabled="false">
+                          <parameters>
+                            <DisableMru>true</DisableMru>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{a5e6f306-a13f-434a-9861-77456e6c3b36}" locklevel="0" colspan="1" rowspan="1" visible="true">
+                        <labels>
+                          <label description="Insurance Carrier" languagecode="1033" />
+                        </labels>
+                        <control id="er_insurancecarrierid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="er_insurancecarrierid" disabled="false">
+                          <parameters>
+                            <DisableMru>true</DisableMru>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{ac7aa3eb-be29-a35c-17e1-3ec713ee2cc6}" showlabel="true" locklevel="0" labelid="{b8b37240-fbde-4927-8d9f-841d47c44ef0}" colspan="1" rowspan="1" visible="false">
+                        <labels>
+                          <label description="Customer" languagecode="1033" />
+                        </labels>
+                        <control id="customerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="customerid" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{37FF1494-77A5-462C-B556-737BD015C71F}" showlabel="true" locklevel="0" labelid="{8a958688-f21f-448f-b2a6-c5837604ed44}" visible="false">
+                        <labels>
+                          <label description="Contact" languagecode="1033" />
+                        </labels>
+                        <events>
+                          <event name="onclick" application="true" active="true">
+                            <InternalHandlers>
+                              <Handler functionName="Mscrm.primarycontactid_onclick" libraryName="Service/Incident/Incident_main_system_library.js" handlerUniqueId="1834b3ac-a3ac-4fa8-ad50-25875ff100bb" enabled="true">
+                                <dependencies>
+                                  <dependency id="customerid" />
+                                </dependencies>
+                              </Handler>
+                            </InternalHandlers>
+                          </event>
+                          <event name="setadditionalparams" application="true" active="true">
+                            <InternalHandlers>
+                              <Handler functionName="Mscrm.primarycontactid_setadditionalparams" libraryName="Service/Incident/Incident_main_system_library.js" handlerUniqueId="83d8ffab-20ef-4bc7-9706-62806ac6f36a" enabled="true" passExecutionContext="true">
+                                <dependencies>
+                                  <dependency id="customerid" />
+                                </dependencies>
+                              </Handler>
+                            </InternalHandlers>
+                          </event>
+                        </events>
+                        <control id="primarycontactid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="primarycontactid" disabled="true">
+                          <parameters>
+                            <IsInlineNewEnabled>false</IsInlineNewEnabled>
+                            <AllowFilterOff>true</AllowFilterOff>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{1432B3C0-3FE6-4631-B0D0-5A63F42B1688}" showlabel="true" locklevel="0" labelid="{21b86526-bc31-472f-aada-bc0f069aa6b5}">
+                        <labels>
+                          <label description="Assign to Others" languagecode="1033" />
+                        </labels>
+                        <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{a83156c9-4806-478f-be16-b43a65be5c3a}" showlabel="true" locklevel="0" labelid="{9232b8eb-65d7-4b29-b0fd-58054055e08e}">
+                        <labels>
+                          <label description="Parent Case" languagecode="1033" />
+                        </labels>
+                        <control id="parentcaseid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="parentcaseid" disabled="true">
+                          <parameters>
+                            <IsInlineNewEnabled>false</IsInlineNewEnabled>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+            <column width="33%">
+              <sections>
+                <section id="{f65d6ded-e8d2-45f7-9033-bc2884b9fc23}" name="tab_1_column_2_section_1" columns="1" showlabel="true" showbar="false" IsUserDefined="0" locklevel="0" labelwidth="115" celllabelposition="Left" labelid="{91c56906-eae1-42a1-bc83-1a489e6aab71}" visible="false">
+                  <labels>
+                    <label description="Other Details" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+            <column width="33%">
+              <sections>
+                <section id="{9500078b-c9a0-4472-915f-22682c920ced}" name="tab_1_column_3_section_1" columns="1" showlabel="true" showbar="false" IsUserDefined="0" locklevel="0" labelwidth="115" celllabelposition="Left" labelid="{2936b62d-0b99-4aad-b3db-7e90d9e9e599}">
+                  <labels>
+                    <label description="DESCRIPTION" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{241aadbb-4080-46b6-8e5f-ea028ede7c61}" showlabel="false" locklevel="0" rowspan="4" labelid="{747afc3f-ee86-48ab-829b-033487c1b5dc}">
+                        <labels>
+                          <label description="Description" languagecode="1033" />
+                        </labels>
+                        <control id="description" classid="{E0DECE4B-6FC8-4a8f-A065-082708572369}" datafieldname="description" disabled="false" />
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <DisplayConditions FallbackForm="true" Order="1">
+        <Role Id="{627090ff-40a3-4053-8790-584edc5be201}" />
+        <Role Id="{119f245c-3cc8-4b62-b31c-d1a046ced15d}" />
+        <Role Id="{e5401fb7-91e5-4c96-8436-13b083326da9}" />
+        <Role Id="{2aecafc0-90b8-40c4-b212-72a576bafdd1}" />
+        <Role Id="{93870ab3-670a-4149-a278-d4e262c53a32}" />
+      </DisplayConditions>
+      <events>
+        <event name="onsave" application="true" active="true">
+          <InternalHandlers>
+            <Handler functionName="Mscrm.IncidentMainSystemLibraryWebResource.form_OnSave" libraryName="Service/Incident/Incident_main_system_library.js" handlerUniqueId="ed27ea24-dc09-47be-8af3-52721df36d96" enabled="true" passExecutionContext="true" />
+          </InternalHandlers>
+        </event>
+        <event name="onload" application="true" active="true">
+          <InternalHandlers>
+            <Handler functionName="Mscrm.IncidentMainSystemLibraryWebResource.quickcreate_form_onload" libraryName="Service/Incident/Incident_main_system_library.js" handlerUniqueId="A28BFA55-4E60-422C-BA36-105EAF6C6988" enabled="true" passExecutionContext="true" />
+          </InternalHandlers>
+          <Handlers>
+            <Handler functionName="msdyn.CCS.caseQuickCreate.onLoadQuickCreate" libraryName="msdyn_/ConnectedCustomerService/CaseQuickCreate/CaseQuickCreate.js" handlerUniqueId="{05978cac-3a84-d53e-cb23-68a81341d080}" enabled="true" parameters="" passExecutionContext="true" />
+            <Handler functionName="rulesEngineOnLoad$incident$8388b419c06cf011bec20022482d3fe4" libraryName="hsl_/entityrules/incident_8388b419c06cf011bec20022482d3fe4.js" handlerUniqueId="{b4ba2374-91fe-5f60-821c-52d7c02ab9e3}" enabled="true" parameters="" passExecutionContext="true" />
+            <Handler functionName="er.form_case.onLoad" libraryName="er_/scripts/form_case.js" handlerUniqueId="{69c47de1-edad-484b-b702-b51cd9a17829}" enabled="true" parameters="" passExecutionContext="true" />
+          </Handlers>
+        </event>
+      </events>
+      <clientresources>
+        <internalresources>
+          <clientincludes>
+            <internalcssfile src="/_tree/tree.css.aspx" />
+            <internaljscriptfile src="$webresource:Service/Incident/Incident_main_system_library.js" />
+            <internaljscriptfile src="$webresource:Service/Incident/Ribbon/Incident_ribbon_library.js" />
+            <internaljscriptfile src="$webresource:Service/Incident/Convert/Incident_convert_library.js" />
+          </clientincludes>
+          <clientvariables>
+            <internaljscriptvariable name="LOCID_ERROR_MISSING_CUSTOMER" resourceid="Web.cs.cases.edit.MissingCustomer" />
+          </clientvariables>
+        </internalresources>
+      </clientresources>
+      <formparameters>
+        <querystringparameter name="is_create_child_case" type="Boolean" />
+        <querystringparameter name="CCS_hide_iot_alert" type="Boolean" />
+      </formparameters>
+      <controlDescriptions />
+      <formLibraries>
+        <Library name="hsl_/entityrules/incident_8388b419c06cf011bec20022482d3fe4.js" libraryUniqueId="{6e6cabdb-4cbc-5a99-9019-61582ac8f687}" />
+        <Library name="msdyn_/ConnectedCustomerService/CaseQuickCreate/CaseQuickCreate.js" libraryUniqueId="{117c1049-6097-09a3-2511-8521117b4a8b}" />
+        <Library name="er_/scripts/form_case.js" libraryUniqueId="{8ca9b0bb-079b-47b7-9be0-22ad8d903130}" />
+      </formLibraries>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="ER - Case Quick Create" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Emerson Rogers quick create form for Cases" languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

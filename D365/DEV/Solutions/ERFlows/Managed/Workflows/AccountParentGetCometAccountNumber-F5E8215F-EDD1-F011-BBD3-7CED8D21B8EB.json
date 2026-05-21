@@ -1,0 +1,193 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps_1": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_Flow_Queue_row_is_Added": {
+          "metadata": {
+            "operationMetadataId": "74e5fd81-21ca-411a-9482-773f139ccb2e"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 1,
+              "subscriptionRequest/entityname": "er_flowqueue",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filterexpression": "er_flowsignature eq 'Account | Parent | Get Comet Account Number'"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Get_User": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "d011ebd3-a76e-4333-9b33-af3e2d5a206b"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "GetItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "systemusers",
+              "recordId": "@triggerOutputs()?['body/_createdby_value']"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Update_Flow_Queue": {
+          "runAfter": {
+            "Get_User": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "64d73b11-bfce-4aac-852b-4dedad5be55a"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "UpdateOnlyRecord",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "er_flowqueues",
+              "recordId": "@triggerOutputs()?['body/er_flowqueueid']",
+              "item/er_endtime": "@utcNow()",
+              "item/statecode": 0,
+              "item/statuscode": 2
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Run_a_Child_Flow": {
+          "runAfter": {
+            "Update_Flow_Queue": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "2341b5f6-3849-4607-8f18-1b1354acbafc"
+          },
+          "type": "Workflow",
+          "inputs": {
+            "host": {
+              "workflowReferenceName": "61162e97-cec6-f011-bbd3-7ced8d21b8eb"
+            },
+            "body": {
+              "text": "@outputs('Update_Flow_Queue')?['body/_er_entityid_value']"
+            },
+            "retryPolicy": {
+              "type": "none"
+            }
+          }
+        },
+        "Condition": {
+          "actions": {
+            "Mark_Flow_Queue_As_Complete": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "46ace072-9348-4117-b51a-b387b206a4eb"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps_1",
+                  "operationId": "UpdateOnlyRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "er_flowqueues",
+                  "recordId": "@outputs('Update_Flow_Queue')?['body/er_flowqueueid']",
+                  "item/er_endtime": "@utcNow()",
+                  "item/er_errormeesage": "@body('Run_a_Child_Flow')?['message']",
+                  "item/er_response": "@body('Run_a_Child_Flow')",
+                  "item/statecode": 1,
+                  "item/statuscode": 3
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            }
+          },
+          "runAfter": {
+            "Run_a_Child_Flow": [
+              "Succeeded"
+            ]
+          },
+          "else": {
+            "actions": {
+              "Mark_Flow_Queue_As_Failed": {
+                "runAfter": {},
+                "metadata": {
+                  "operationMetadataId": "ace61937-e107-4691-833c-988020c384a5"
+                },
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "host": {
+                    "connectionName": "shared_commondataserviceforapps_1",
+                    "operationId": "UpdateOnlyRecord",
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                  },
+                  "parameters": {
+                    "entityName": "er_flowqueues",
+                    "recordId": "@outputs('Update_Flow_Queue')?['body/er_flowqueueid']",
+                    "item/er_endtime": "@utcNow()",
+                    "item/er_errormeesage": "@body('Run_a_Child_Flow')?['message']",
+                    "item/er_response": "@body('Run_a_Child_Flow')",
+                    "item/statecode": 1,
+                    "item/statuscode": 4
+                  },
+                  "authentication": "@parameters('$authentication')"
+                }
+              }
+            }
+          },
+          "expression": {
+            "equals": [
+              "@body('Run_a_Child_Flow')?['success']",
+              "@string('True')"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "97de2006-522f-4ef9-a6ab-28c870453aa7"
+          },
+          "type": "If"
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

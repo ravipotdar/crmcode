@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<SdkMessageProcessingStep Name="ER.HS.Plugins.Entities.RegEdProfile.PreUpdateSync: UpdateMultiple of er_regedprofile" SdkMessageProcessingStepId="{4a07c11d-6403-f011-bae2-6045bd08b91f}" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <SdkMessageId>e2ac2e19-aea0-47a3-b024-f7a7015b4d60</SdkMessageId>
+  <PluginTypeName>ER.HS.Plugins.Entities.RegEdProfile.PreUpdateSync, ER.HS.Plugins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=128cd59a8ca0fe54</PluginTypeName>
+  <PluginTypeId>28a67673-d3f0-460b-bf44-48f2fcc72c01</PluginTypeId>
+  <PrimaryEntity>er_regedprofile</PrimaryEntity>
+  <AsyncAutoDelete>0</AsyncAutoDelete>
+  <Configuration>{"TraceConfiguration": {
+  "LogLevel": "Trace", 
+  "Indent": "  ", 
+  "LogContext": false,
+ },
+}</Configuration>
+  <Description>ER.HS.Plugins.Entities.RegEdProfile.PreUpdateSync: UpdateMultiple of er_regedprofile</Description>
+  <FilteringAttributes>er_profiletypechoice,er_tin</FilteringAttributes>
+  <InvocationSource>0</InvocationSource>
+  <Mode>0</Mode>
+  <Rank>1</Rank>
+  <EventHandlerTypeCode>4602</EventHandlerTypeCode>
+  <Stage>10</Stage>
+  <IsCustomizable>1</IsCustomizable>
+  <IsHidden>0</IsHidden>
+  <SupportedDeployment>0</SupportedDeployment>
+  <IntroducedVersion>1.0</IntroducedVersion>
+  <SdkMessageProcessingStepImages>
+    <SdkMessageProcessingStepImage Name="PreImage">
+      <SdkMessageProcessingStepImageId>{a3be0a2c-6403-f011-bae2-000d3a310c66}</SdkMessageProcessingStepImageId>
+      <Attributes></Attributes>
+      <EntityAlias>PreImage</EntityAlias>
+      <ImageType>0</ImageType>
+      <MessagePropertyName>Targets</MessagePropertyName>
+      <IsCustomizable>1</IsCustomizable>
+    </SdkMessageProcessingStepImage>
+  </SdkMessageProcessingStepImages>
+</SdkMessageProcessingStep>

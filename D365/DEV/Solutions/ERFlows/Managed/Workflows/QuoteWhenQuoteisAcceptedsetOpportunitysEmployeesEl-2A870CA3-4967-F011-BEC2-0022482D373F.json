@@ -1,0 +1,131 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_a_Quote_is_Accepted": {
+          "metadata": {
+            "operationMetadataId": "4e402ad2-5a2b-4b9a-94d6-79e4c39be3d5"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 4,
+              "subscriptionRequest/entityname": "quote",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filterexpression": "statuscode eq 122210001"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Condition": {
+          "actions": {
+            "Get_related_Opportunity": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "2c60bd2e-7e8b-430e-9a77-b392f9a6b783"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "GetItem",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "opportunities",
+                  "recordId": "@triggerOutputs()?['body/_opportunityid_value']"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Check_if_Quoted_Lives_Greater_than_#_Employees_Eligible": {
+              "actions": {
+                "Update_Opportunity's_#_Employees_Eligible": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "6941cc95-85c9-4ac1-88b9-aefc9269c7d9"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "UpdateOnlyRecord",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "opportunities",
+                      "recordId": "@triggerOutputs()?['body/_opportunityid_value']",
+                      "item/er_numeeeligible": "@triggerOutputs()?['body/er_quotedlives']"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              },
+              "runAfter": {
+                "Get_related_Opportunity": [
+                  "Succeeded"
+                ]
+              },
+              "expression": {
+                "greater": [
+                  "@triggerOutputs()?['body/er_quotedlives']",
+                  "@outputs('Get_related_Opportunity')?['body/er_numeeeligible']"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "a25027ca-2408-4735-a391-ee26b025d83d"
+              },
+              "type": "If"
+            }
+          },
+          "runAfter": {},
+          "expression": {
+            "not": {
+              "equals": [
+                "@triggerOutputs()?['body/_opportunityid_value']",
+                "@null"
+              ]
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "33c2b2d7-3d9b-433a-9872-0b4e89c6ff2c"
+          },
+          "type": "If"
+        }
+      },
+      "outputs": {}
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

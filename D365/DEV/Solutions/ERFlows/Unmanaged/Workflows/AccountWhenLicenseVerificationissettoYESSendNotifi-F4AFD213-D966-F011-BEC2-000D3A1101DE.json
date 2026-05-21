@@ -1,0 +1,148 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "impersonation": {},
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_Account_Is_verified_is_set_as_YES": {
+          "metadata": {
+            "operationMetadataId": "249261b6-feda-4220-aa7a-6a28abf368b2"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "account",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "er_iscompliancevalidated",
+              "subscriptionRequest/filterexpression": "er_iscompliancevalidated eq true"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Initialize_variable": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "4b70223c-0cd7-4cd1-afef-72bce7321142"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Email template",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "List_Email_Templates": {
+          "runAfter": {
+            "Initialize_variable": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "53a830e0-603f-4a2a-bf8a-b214375a99bd"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "templates",
+              "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"false\">\n  <entity name=\"template\">\n    <attribute name=\"title\" />\n    <attribute name=\"templatetypecode\" />\n    <attribute name=\"ispersonal\" />\n    <attribute name=\"languagecode\" />\n    <attribute name=\"templateid\" />\n    <order attribute=\"title\" descending=\"false\" />\n    <filter type=\"and\">\n      <condition attribute=\"title\" operator=\"eq\" value=\"Agency Verification Notification Template\" />\n    </filter>\n  </entity>\n</fetch>",
+              "$top": 1
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Set_variable": {
+          "runAfter": {
+            "List_Email_Templates": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "20d42597-e802-4352-9791-6098d6dd52ad"
+          },
+          "type": "SetVariable",
+          "inputs": {
+            "name": "Email template",
+            "value": "@{first(outputs('List_Email_Templates')?['body/value'])?['templateid']}"
+          }
+        },
+        "Perform_an_unbound_action": {
+          "runAfter": {
+            "Set_variable": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "395ba701-33d5-4276-ac07-f763078b0210"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "PerformUnboundAction",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "actionName": "SendEmailFromTemplate",
+              "item/TemplateId": "@variables('Email template')",
+              "item/Regarding": "/accounts(@{triggerOutputs()?['body/accountid']})",
+              "item/Target": {
+                "email_activity_parties": [
+                  {
+                    "partyid_systemuser@odata.bind": "/systemusers(@{triggerOutputs()?['body/_ownerid_value']})",
+                    "participationtypemask": 1
+                  },
+                  {
+                    "partyid_systemuser@odata.bind": "/systemusers(@{triggerOutputs()?['body/_er_validatedbyid_value']})",
+                    "participationtypemask": 2
+                  }
+                ],
+                "@@odata.type": "Microsoft.Dynamics.CRM.email"
+              }
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

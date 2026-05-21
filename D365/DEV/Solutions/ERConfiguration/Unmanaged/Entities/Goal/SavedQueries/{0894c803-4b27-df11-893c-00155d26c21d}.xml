@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{0894c803-4b27-df11-893c-00155d26c21d}</savedqueryid>
+    <queryapi></queryapi>
+    <layoutxml>
+      <grid name="goals" jump="title" select="1" icon="1" preview="1">
+        <row name="goal" id="goalid">
+          <cell name="title" width="200" />
+          <cell name="er_agencylocation" width="137" />
+          <cell name="targetmoney" width="143" />
+          <cell name="goalstartdate" width="100" />
+          <cell name="goalenddate" width="100" />
+          <cell name="er_startingagencystage" width="166" />
+          <cell name="er_currentagencystage" width="165" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical" distinct="false">
+        <entity name="goal">
+          <attribute name="goalid" />
+          <attribute name="title" />
+          <attribute name="goalstartdate" />
+          <attribute name="goalenddate" />
+          <order attribute="title" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+            <condition attribute="goalownerid" operator="eq-userid" />
+          </filter>
+          <attribute name="er_agencylocation" />
+          <attribute name="er_startingagencystage" />
+          <attribute name="er_currentagencystage" />
+          <attribute name="targetmoney" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>5.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="My Active Goals" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

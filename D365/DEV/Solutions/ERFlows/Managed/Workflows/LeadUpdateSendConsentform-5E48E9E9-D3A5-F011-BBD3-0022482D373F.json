@@ -1,0 +1,209 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps_2": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_docusigndemo_1": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_DocuSign_MBA_NONPRODUCTION_Demo"
+        },
+        "api": {
+          "name": "shared_docusigndemo"
+        }
+      },
+      "shared_commondataserviceforapps_1": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "new_sharedcommondataserviceforapps_4922d"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "Lead-When_Lead_consent_form_yes": {
+          "metadata": {
+            "operationMetadataId": "b7409101-90a5-4db8-87f6-abc2dc653199"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_2",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "lead",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "er_sendconsentform",
+              "subscriptionRequest/filterexpression": "er_sendconsentform eq true"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Condition": {
+          "actions": {
+            "GetLeadOwner": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "b81c712c-11ad-4c70-835a-0cd02e1793c4"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps_2",
+                  "operationId": "GetItem",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "systemusers",
+                  "recordId": "@triggerOutputs()?['body/_ownerid_value']"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Send_envelope": {
+              "runAfter": {
+                "Create_envelope_using_template_with_recipients_and_tabs": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "2b8f5b20-e30f-4503-a04f-934e9637fd11"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_docusigndemo_1",
+                  "operationId": "SendDraftEnvelope",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_docusigndemo"
+                },
+                "parameters": {
+                  "accountId": "3b2ef79a-5e7a-49a2-bd64-d5bd1e89daee",
+                  "envelopeId": "@outputs('Create_envelope_using_template_with_recipients_and_tabs')?['body/envelopeId']"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Create_DocuSign_Transaction": {
+              "runAfter": {
+                "Send_envelope": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "96df2c9c-808d-456a-a987-981410d19dfd"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps_1",
+                  "operationId": "CreateRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "docusign_statuses",
+                  "item/docusign_name": "@{triggerOutputs()?['body/fullname']}-Individual Agent_Broker Consent Form Sent",
+                  "item/docusign_transactionaction": 506100002,
+                  "item/docusign_entitytype": "lead",
+                  "item/docusign_entityid": "@triggerOutputs()?['body/leadid']",
+                  "item/docusign_envelopeid": "@outputs('Create_envelope_using_template_with_recipients_and_tabs')?['body/envelopeId']",
+                  "item/docusign_envelopestatus": "Sent",
+                  "item/docusign_parent_leadid@odata.bind": "leads(@{triggerOutputs()?['body/leadid']})",
+                  "item/docusign_returnurlbase": "https://www.docusign.com"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Create_envelope_using_template_with_recipients_and_tabs": {
+              "runAfter": {
+                "GetLeadOwner": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "cb5262a0-4051-40f4-a732-7dd70bb9987d"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_docusigndemo_1",
+                  "operationId": "SendEnvelopeWithRecipientFields",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_docusigndemo"
+                },
+                "parameters": {
+                  "accountId": "3b2ef79a-5e7a-49a2-bd64-d5bd1e89daee",
+                  "templateId": "644b9f6c-4ad1-4d8e-b38d-cee0a58ab80a",
+                  "emailSubject": "Individual Agent Agency Consent Form",
+                  "recipients/emailBlurb": "Dear @{triggerOutputs()?['body/fullname']},\n\nWelcome to My Benefit Advisor. Here is the consent document that needs to be signed, so that we can proceed with onboarding you.\n\nRegards,\nMBA Team.",
+                  "recipients/Agent:::Name": "@triggerOutputs()?['body/fullname']",
+                  "recipients/Agent:::Email": "@triggerOutputs()?['body/emailaddress1']",
+                  "recipients/Agent:::textTabs:::AgentName": "@outputs('GetLeadOwner')?['body/fullname']",
+                  "recipients/Agent:::textTabs:::AgentNPN": "@outputs('GetLeadOwner')?['body/er_npn']",
+                  "recipients/Agent:::textTabs:::AgentPhone": "@outputs('GetLeadOwner')?['body/mobilephone']",
+                  "recipients/Agent:::textTabs:::AgentEmail": "@outputs('GetLeadOwner')?['body/internalemailaddress']",
+                  "recipients/Agent:::textTabs:::LeadName": "@triggerOutputs()?['body/fullname']",
+                  "recipients/Agent:::textTabs:::LeadPhone": "@triggerOutputs()?['body/mobilephone']",
+                  "recipients/Agent:::textTabs:::LeadEmail": "@triggerOutputs()?['body/emailaddress1']"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            }
+          },
+          "runAfter": {},
+          "else": {
+            "actions": {
+              "Terminate": {
+                "runAfter": {},
+                "metadata": {
+                  "operationMetadataId": "5e7f989d-e215-4b8a-ad8f-fa57cf948ad4"
+                },
+                "type": "Terminate",
+                "inputs": {
+                  "runStatus": "Cancelled"
+                }
+              }
+            }
+          },
+          "expression": {
+            "equals": [
+              "@triggerOutputs()?['body/_ownerid_value@Microsoft.Dynamics.CRM.lookuplogicalname']",
+              "systemuser"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "879adf1b-a0d3-47ea-976e-798bdd1cc834"
+          },
+          "type": "If"
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

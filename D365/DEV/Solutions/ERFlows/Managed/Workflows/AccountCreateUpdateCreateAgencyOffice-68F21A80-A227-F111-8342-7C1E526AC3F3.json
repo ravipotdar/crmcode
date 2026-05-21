@@ -1,0 +1,158 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps_1": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "On_Create_Update_of_Employer_Group": {
+          "metadata": {
+            "operationMetadataId": "a711c143-4033-490d-8948-113b94968415"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 4,
+              "subscriptionRequest/entityname": "account",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "er_currentbroker,er_officeid",
+              "subscriptionRequest/filterexpression": "(er_accounttypechoice eq 4)"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Condition": {
+          "actions": {
+            "Get_Agency_Offices": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "26cb9d26-fd1c-4e7b-91d4-9da75fa013e5"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps_1",
+                  "operationId": "ListRecords",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "er_agencyoffices",
+                  "$select": "er_agencyofficeid",
+                  "$filter": "(_er_agencyid_value eq '@{triggerOutputs()?['body/_er_currentbroker_value']}' and _er_officeid_value eq '@{triggerOutputs()?['body/_er_officeid_value']}')"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Check_if_Agency_Offices_Exists": {
+              "actions": {
+                "Get_Agency_By_Id": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "a0e6cdca-34a6-4b64-9085-68b7dd95bd4b"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps_1",
+                      "operationId": "GetItem",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "accounts",
+                      "recordId": "@triggerOutputs()?['body/_er_currentbroker_value']",
+                      "$select": "_ownerid_value"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                },
+                "Create_Agency_Office": {
+                  "runAfter": {
+                    "Get_Agency_By_Id": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "35f40842-621f-4948-9161-9bef5cbd05a7"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps_1",
+                      "operationId": "CreateRecord",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "er_agencyoffices",
+                      "item/er_AgencyId@odata.bind": "accounts(@{triggerOutputs()?['body/_er_currentbroker_value']})",
+                      "item/er_OfficeId@odata.bind": "er_offices(@{triggerOutputs()?['body/_er_officeid_value']})",
+                      "item/ownerid@odata.bind": "systemusers(@{triggerOutputs()?['body/_ownerid_value']})"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              },
+              "runAfter": {
+                "Get_Agency_Offices": [
+                  "Succeeded"
+                ]
+              },
+              "expression": {
+                "equals": [
+                  "@empty(outputs('Get_Agency_Offices')?['body/value'])",
+                  "@true"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "7952426f-c2ae-48f9-b5b2-20c4d4aa44dd"
+              },
+              "type": "If"
+            }
+          },
+          "runAfter": {},
+          "expression": {
+            "not": {
+              "equals": [
+                "@triggerOutputs()?['body/_er_officeid_value']",
+                "@null"
+              ]
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "f647c09d-ecd4-4f1a-92d0-1ef05399f4ce"
+          },
+          "type": "If"
+        }
+      },
+      "outputs": {}
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

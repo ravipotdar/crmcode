@@ -1,0 +1,355 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_er-5frating-20hub-5f28b286a4a29c72d8": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_RatingHub"
+        },
+        "api": {
+          "name": "shared_er-5frating-20hub-5f28b286a4a29c72d8",
+          "logicalName": "er_5Frating-20hub"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "metadata": {
+            "operationMetadataId": "ffeea3bb-2ea6-4a56-8fc3-725beb3251e1"
+          },
+          "type": "Request",
+          "kind": "Button",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "title": "contactid",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "Please enter your input",
+                  "x-ms-content-hint": "TEXT"
+                }
+              },
+              "required": [
+                "text"
+              ]
+            }
+          }
+        }
+      },
+      "actions": {
+        "Get_Contact_by_ID": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "baebc2b3-b651-440b-9dca-dc4d66db582f"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "entityName": "contacts",
+              "recordId": "@triggerBody()['text']",
+              "$select": "address1_city,address1_postalcode,createdon,emailaddress1,er_externalid,er_npn,er_ratinghuballowquoting,er_ratinghubbrokertype,er_ratinghubid,er_ratinghublastresponse,er_ratinghublastresponsedate,fax,firstname,hsl_ssn,_hsl_stateid_value,lastname,_masterid_value,mobilephone,modifiedon,statecode,telephone1,address1_line1,address1_line2,address1_line3,_parentcustomerid_value",
+              "$expand": "parentcustomerid_account($select=_er_officeid_value,er_externalid),masterid($select=er_externalid),hsl_stateid($select=hsl_abbreviation)"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "operationId": "GetItem",
+              "connectionName": "shared_commondataserviceforapps"
+            }
+          }
+        },
+        "Add_or_Update_Broker": {
+          "runAfter": {
+            "Log_Into_Office_Array": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "a28fa971-fd55-421c-9d11-b33c70f3045b"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "body/sfId": "@outputs('Get_Contact_by_ID')?['body/er_externalid']",
+              "body/sfAgencyId": "@body('Get_Contact_by_ID')?['parentcustomerid_account']?['er_externalid']",
+              "body/firstName": "@outputs('Get_Contact_by_ID')?['body/firstname']",
+              "body/lastName": "@outputs('Get_Contact_by_ID')?['body/lastname']",
+              "body/emailAddress": "@outputs('Get_Contact_by_ID')?['body/emailaddress1']",
+              "body/phone": "@outputs('Get_Contact_by_ID')?['body/telephone1']",
+              "body/cellPhone": "@outputs('Get_Contact_by_ID')?['body/mobilephone']",
+              "body/fax": "@outputs('Get_Contact_by_ID')?['body/fax']",
+              "body/npn": "@outputs('Get_Contact_by_ID')?['body/er_npn']",
+              "body/federalTaxId": "@outputs('Get_Contact_by_ID')?['body/hsl_ssn']",
+              "body/createdDate": "@outputs('Get_Contact_by_ID')?['body/createdon']",
+              "body/modifiedDate": "@outputs('Get_Contact_by_ID')?['body/modifiedon']",
+              "body/city": "@outputs('Get_Contact_by_ID')?['body/address1_city']",
+              "body/stateId": "@outputs('Get_Contact_by_ID')?['body/hsl_stateid/hsl_abbreviation']",
+              "body/street1": "@concat(outputs('Get_Contact_by_ID')?['body/address1_line1'],outputs('Get_Contact_by_ID')?['body/address1_line2'],outputs('Get_Contact_by_ID')?['body/address1_line3'])",
+              "body/postalCode": "@outputs('Get_Contact_by_ID')?['body/address1_postalcode']",
+              "body/brokerType": "@outputs('Get_Contact_by_ID')?['body/er_ratinghubbrokertype@OData.Community.Display.V1.FormattedValue']",
+              "body/deleted": false,
+              "body/mergedId": "@outputs('Get_Contact_by_ID')?['body/masterid/er_externalid']",
+              "body/allowQuoting": "@coalesce(body('Get_Contact_by_ID')?['er_ratinghuballowquoting'], false)",
+              "body/officeIds": "@variables('Offices')",
+              "body/logIntoOfficeIds": "@variables('LogIntoOfficeId')"
+            },
+            "host": {
+              "apiId": "",
+              "operationId": "update-broker",
+              "connectionName": "shared_er-5frating-20hub-5f28b286a4a29c72d8"
+            }
+          }
+        },
+        "Login_Offices": {
+          "runAfter": {
+            "Get_Office_From_Account": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "624d0476-5a2e-4628-89da-8a0fa3e49547"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "entityName": "er_brokeroffices",
+              "$select": "_er_officeid_value",
+              "$filter": "(statecode eq 0) and (_er_brokerid_value eq '@{triggerBody()['text']}')",
+              "$expand": "er_OfficeId($select=er_externalid)"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "operationId": "ListRecords",
+              "connectionName": "shared_commondataserviceforapps"
+            }
+          }
+        },
+        "Get_Agency_Offices": {
+          "runAfter": {
+            "Login_Offices": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "e2f1fafb-da9e-4ddd-8513-e2907d9d40e8"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "entityName": "er_agencyoffices",
+              "$select": "_er_agencyid_value,_er_officeid_value",
+              "$filter": "(_er_agencyid_value eq @{body('Get_Contact_by_ID')?['_parentcustomerid_value']}) and (statecode eq 0)",
+              "$expand": "er_OfficeId($select=er_externalid)"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "operationId": "ListRecords",
+              "connectionName": "shared_commondataserviceforapps"
+            }
+          }
+        },
+        "Get_Quotable_Broker_Array": {
+          "runAfter": {
+            "Get_Agency_Offices": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "d4c11895-9962-4cd4-a76c-e28e14fa0d1c"
+          },
+          "type": "Select",
+          "inputs": {
+            "from": "@outputs('Login_Offices')?['body/value']",
+            "select": "@item()?['er_Officeid']?['er_externalid']"
+          }
+        },
+        "Get_Agency_Office_Array": {
+          "runAfter": {
+            "Get_Quotable_Broker_Array": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "da7662b5-ad14-42e2-a93b-b626782f8400"
+          },
+          "type": "Select",
+          "inputs": {
+            "from": "@outputs('Get_Agency_Offices')?['body/value']",
+            "select": "@item()?['er_OfficeId']?['er_externalid']"
+          }
+        },
+        "Office_Array": {
+          "runAfter": {
+            "Get_Agency_Office_Array": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "6f464e1d-21bc-403a-a054-174b71315fc5"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Offices",
+                "type": "array",
+                "value": "@union(\r\n\tbody('Get_Agency_Office_Array'),\r\n\tcreateArray(body('Get_Office_From_Account')?['er_externalid'])\r\n)"
+              }
+            ]
+          }
+        },
+        "Log_Into_Office_Array": {
+          "runAfter": {
+            "Office_Array": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "37c9556d-64bb-4b7e-9444-be36def24679"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "LogIntoOfficeId",
+                "type": "array",
+                "value": "@array(body('Get_Quotable_Broker_Array'))"
+              }
+            ]
+          }
+        },
+        "Get_Office_From_Account": {
+          "runAfter": {
+            "Get_Contact_by_ID": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "b28b475b-79b6-40c6-919b-4ee799be0673"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "entityName": "er_offices",
+              "recordId": "@body('Get_Contact_by_ID')?['parentcustomerid_account']?['_er_officeid_value']",
+              "$select": "er_externalid"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "operationId": "GetItem",
+              "connectionName": "shared_commondataserviceforapps"
+            }
+          }
+        },
+        "Respond_to_a_Power_App_or_flow": {
+          "runAfter": {
+            "Update_Contact": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "02a32482-b25d-42d4-a58b-684ccba43099"
+          },
+          "type": "Response",
+          "kind": "PowerApp",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "title": "status",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                }
+              },
+              "additionalProperties": {}
+            },
+            "statusCode": 200,
+            "body": {
+              "status": "success"
+            }
+          }
+        },
+        "Parse_JSON": {
+          "runAfter": {
+            "Add_or_Update_Broker": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "92982e11-91a1-46e7-bcea-f138aee9b76b"
+          },
+          "type": "ParseJson",
+          "inputs": {
+            "content": "@body('Add_or_Update_Broker')",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "type": "boolean"
+                },
+                "message": {
+                  "type": "string"
+                },
+                "hubId": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "Update_Contact": {
+          "runAfter": {
+            "Parse_JSON": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "27ee6bca-3ec5-4559-81e8-f9246557e649"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "entityName": "contacts",
+              "recordId": "@triggerBody()['text']",
+              "item/er_ratinghubid": "@coalesce(body('Parse_JSON')?['hubId'],outputs('Get_Contact_by_ID')?['body/er_ratinghubid'])",
+              "item/er_ratinghublastresponse": "@body('Parse_JSON')?['message']",
+              "item/er_ratinghublastresponsedate": "@utcNow()\r\n"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "operationId": "UpdateOnlyRecord",
+              "connectionName": "shared_commondataserviceforapps"
+            }
+          }
+        }
+      },
+      "outputs": {}
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

@@ -1,0 +1,292 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps_1": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_sql_1": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_SQLOnPremiseDataGatewayERCDirect"
+        },
+        "api": {
+          "name": "shared_sql"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "ERCDirect Database (er_envNCSCometERCDirectSQLDatabaseName)": {
+          "defaultValue": "ERCDirect",
+          "type": "String",
+          "metadata": {
+            "schemaName": "er_envNCSCometERCDirectSQLDatabaseName"
+          }
+        },
+        "ERCDirect Server (er_envNCSCometERCDirectSQLServerName)": {
+          "defaultValue": "DC111209dSQ101:11427",
+          "type": "String",
+          "metadata": {
+            "schemaName": "er_envNCSCometERCDirectSQLServerName",
+            "description": "If there is a Port# you can append to the server name with a comma  (eg DC111209dSQ101, 11427)"
+          }
+        }
+      },
+      "triggers": {
+        "manual": {
+          "metadata": {
+            "operationMetadataId": "ebe3a347-c969-47cc-8c9a-1cde798eb19e"
+          },
+          "type": "Request",
+          "kind": "Button",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "title": "Accountid",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "Please enter your input",
+                  "x-ms-content-hint": "TEXT"
+                }
+              },
+              "required": [
+                "text"
+              ]
+            }
+          }
+        }
+      },
+      "actions": {
+        "Get_Account_By_Id": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "9261942b-a2d5-419c-84f8-507b08a292f5"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "GetItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "accounts",
+              "recordId": "@triggerBody()['text']",
+              "$select": "er_accounttypechoice,er_acct_num,_hsl_stateid_value,_modifiedby_value,_primarycontactid_value,address1_postalcode",
+              "$expand": "modifiedby($select=internalemailaddress),primarycontactid($select=firstname,lastname),hsl_stateid($select=hsl_abbreviation)"
+            },
+            "authentication": {
+              "type": "Raw",
+              "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+            }
+          }
+        },
+        "Check_for_Type_and_Comet_Account_Number": {
+          "actions": {
+            "Terminate": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "66cdde49-6f0d-40da-98ac-ea04e4feb95a"
+              },
+              "type": "Terminate",
+              "inputs": {
+                "runStatus": "Failed",
+                "runError": {
+                  "message": "@{if(\r\n    and(\r\n\t\tnot(equals(body('Get_Account_By_Id')?['er_accounttypechoice'], 5)),\r\n\t\tnot(equals(body('Get_Account_By_Id')?['er_accounttypechoice'], 6))\r\n\t\t),\r\n    'Account Type is not Individual or Medicare.',\r\n    if(\r\n        equals(body('Get_Account_By_Id')?['er_acct_num'], null),\r\n        'Comet Account number does not contain value.',\r\n        ''\r\n    )\r\n)}"
+                }
+              }
+            }
+          },
+          "runAfter": {
+            "Get_Account_By_Id": [
+              "Succeeded"
+            ]
+          },
+          "else": {
+            "actions": {
+              "Call_usp_Set_Upd_Ind_Client_Name_State_Zip": {
+                "runAfter": {},
+                "metadata": {
+                  "operationMetadataId": "5c584e72-0d1d-494e-8f37-eb946b130962"
+                },
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "host": {
+                    "connectionName": "shared_sql_1",
+                    "operationId": "ExecuteProcedure_V2",
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_sql"
+                  },
+                  "parameters": {
+                    "server": "@parameters('ERCDirect Server (er_envNCSCometERCDirectSQLServerName)')",
+                    "database": "@parameters('ERCDirect Database (er_envNCSCometERCDirectSQLDatabaseName)')",
+                    "procedure": "[Crm].[usp_Set_Upd_Ind_Client_Name_State_Zip]",
+                    "parameters/p_ins_num": "@outputs('Get_Account_By_Id')?['body/er_acct_num']",
+                    "parameters/p_ins_fname": "@outputs('Get_Account_By_Id')?['body/primarycontactid/firstname']",
+                    "parameters/p_ins_lname": "@outputs('Get_Account_By_Id')?['body/primarycontactid/lastname']",
+                    "parameters/p_ins_State": "@outputs('Get_Account_By_Id')?['body/hsl_stateid/hsl_abbreviation']",
+                    "parameters/p_ins_Zip": "@outputs('Get_Account_By_Id')?['body/address1_postalcode']",
+                    "parameters/p_ad_user_name": "@outputs('Get_Account_By_Id')?['body/modifiedby/internalemailaddress']"
+                  },
+                  "authentication": {
+                    "type": "Raw",
+                    "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+                  }
+                }
+              },
+              "Parse_JSON": {
+                "runAfter": {
+                  "Call_usp_Set_Upd_Ind_Client_Name_State_Zip": [
+                    "Succeeded"
+                  ]
+                },
+                "metadata": {
+                  "operationMetadataId": "722fc7bd-9dc1-4c4d-9f79-57b5826d1a47"
+                },
+                "type": "ParseJson",
+                "inputs": {
+                  "content": "@outputs('Call_usp_Set_Upd_Ind_Client_Name_State_Zip')?['body/resultsets']",
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "Table1": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "Request_Id": {
+                              "type": "integer"
+                            }
+                          },
+                          "required": [
+                            "Request_Id"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "Check_Request_Id": {
+                "actions": {
+                  "Terminate_2": {
+                    "runAfter": {},
+                    "metadata": {
+                      "operationMetadataId": "d8848be0-efd8-4d87-9495-9fa7e1678414"
+                    },
+                    "type": "Terminate",
+                    "inputs": {
+                      "runStatus": "Failed",
+                      "runError": {
+                        "message": "Stored procedure usp_Set_Upd_Ind_Client_Name_State_Zip returned failure"
+                      }
+                    }
+                  }
+                },
+                "runAfter": {
+                  "Parse_JSON": [
+                    "Succeeded"
+                  ]
+                },
+                "expression": {
+                  "not": {
+                    "equals": [
+                      "@first(body('Parse_JSON')?['Table1'])?['Request_Id']",
+                      0
+                    ]
+                  }
+                },
+                "metadata": {
+                  "operationMetadataId": "2f0d3eff-ff43-42d2-92a6-48fa9df69d6a"
+                },
+                "type": "If"
+              }
+            }
+          },
+          "expression": {
+            "and": [
+              {
+                "or": [
+                  {
+                    "not": {
+                      "equals": [
+                        "@outputs('Get_Account_By_Id')?['body/er_accounttypechoice']",
+                        5
+                      ]
+                    }
+                  },
+                  {
+                    "not": {
+                      "equals": [
+                        "@outputs('Get_Account_By_Id')?['body/er_accounttypechoice']",
+                        6
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "equals": [
+                  "@outputs('Get_Account_By_Id')?['body/er_acct_num']",
+                  "@null"
+                ]
+              }
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "45b16540-8db3-46b3-a444-1faca90f3b4f"
+          },
+          "type": "If"
+        },
+        "Respond_to_a_Power_App_or_flow_3": {
+          "runAfter": {
+            "Check_for_Type_and_Comet_Account_Number": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "6b583463-c7e2-4b52-85ef-8c9e115814f9"
+          },
+          "type": "Response",
+          "kind": "PowerApp",
+          "inputs": {
+            "statusCode": 200,
+            "body": {
+              "result": "success"
+            },
+            "schema": {
+              "type": "object",
+              "properties": {
+                "result": {
+                  "title": "Result",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "outputs": {}
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

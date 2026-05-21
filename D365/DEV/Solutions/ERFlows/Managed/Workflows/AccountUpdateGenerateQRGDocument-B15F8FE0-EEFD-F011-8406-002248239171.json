@@ -1,0 +1,430 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps_2": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_wordonlinebusiness": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedwordonlinebusiness_c68d1"
+        },
+        "api": {
+          "name": "shared_wordonlinebusiness"
+        }
+      },
+      "shared_sharepointonline": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedsharepointonline_67b3e"
+        },
+        "api": {
+          "name": "shared_sharepointonline"
+        }
+      },
+      "shared_conversionservice": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedconversionservice_a1b08"
+        },
+        "api": {
+          "name": "shared_conversionservice"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "SharePointSite (er_SharePointSite)": {
+          "defaultValue": "https://usii.sharepoint.com/teams/ERCRM-DEV",
+          "type": "String",
+          "metadata": {
+            "schemaName": "er_SharePointSite"
+          }
+        },
+        "envSPAccountLibrary (er_envSPAccountLibrary)": {
+          "defaultValue": "b!0PATX89tHEmE93CZchJzDOlkYJPmkMlPvQLxfmyKOtYJ9hHifR7OS7XvTv1P-7mG",
+          "type": "String",
+          "metadata": {
+            "schemaName": "er_envSPAccountLibrary"
+          }
+        }
+      },
+      "triggers": {
+        "When_a_row_is_added,_modified_or_deleted": {
+          "metadata": {
+            "operationMetadataId": "5a682614-8a58-4a09-a464-24cbcdfeef07"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_2",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "account",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "er_createquickreferenceguideyn",
+              "subscriptionRequest/filterexpression": "er_createquickreferenceguideyn eq true"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "ListPolicies": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "a3a94ecf-7fd1-425a-82da-4c3a6ffe58b5"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_2",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "hsl_policies",
+              "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"true\" no-lock=\"false\">\n<entity name=\"hsl_policy\">\n<attribute name=\"hsl_name\"/>\n<attribute name=\"statecode\"/>\n<attribute name=\"hsl_policynumber\"/>\n<attribute name=\"hsl_effectivedate\"/>\n<attribute name=\"hsl_groupid\"/>\n<attribute name=\"er_renewaldate\"/>\n<attribute name=\"er_newbusinesseffectivedate\"/>\n<attribute name=\"hsl_lineofbusinessid\"/>\n<attribute name=\"er_est_prem\"/>\n<attribute name=\"er_est_comm\"/>\n<attribute name=\"er_paidinpast90dayscode\"/>\n<order attribute=\"er_renewaldate\" descending=\"true\"/>\n<order attribute=\"er_est_comm\" descending=\"true\"/>\n<attribute name=\"hsl_policyid\"/>\n<attribute name=\"er_dayssincelastpaid\"/>\n<attribute name=\"er_agencyid\"/>\n<attribute name=\"er_planname\"/>\n<attribute name=\"er_paymentmethodcode\"/>\n<attribute name=\"er_paymentfrequencyid\"/>\n<attribute name=\"er_paymentfrequencyid_update\"/>\n<attribute name=\"er_premiumpayment\"/>\n<attribute name=\"er_insurancecarrierid\"/>\n<attribute name=\"hsl_opportunityid\"/>\n<filter type=\"and\">\n<condition attribute=\"statecode\" operator=\"eq\" value=\"0\"/>\n<condition attribute=\"hsl_opportunityid\" operator=\"eq\" value=\"{@{triggerOutputs()?['body/_er_lastwonopportunityid_mbamedicare_value']}}\"/>\n</filter>\n<link-entity name=\"account\" from=\"accountid\" to=\"er_insurancecarrierid\" link-type=\"outer\" alias=\"ic\" visible=\"false\">\n<attribute name=\"name\"/>\n</link-entity>\n<link-entity name=\"er_paymentfrequency\" from=\"er_paymentfrequencyid\" to=\"er_paymentfrequencyid\" link-type=\"outer\" alias=\"pf\" visible=\"false\">\n<attribute name=\"er_name\"/>\n</link-entity>\n</entity>\n</fetch>"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Select": {
+          "runAfter": {
+            "Initialize_variable-varTimeStamp": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "921e3719-0670-40fe-a732-91b93cc52b07"
+          },
+          "type": "Select",
+          "inputs": {
+            "from": "@outputs('ListPolicies')?['body/value']",
+            "select": {
+              "vPlanName": "@item()?['er_planname']",
+              "vProvidedBy": "@item()?['ic.name']",
+              "vPaymentMethod": "@concat(item()?['er_paymentmethodcode@OData.Community.Display.V1.FormattedValue'],' (',item()?['pf.er_name'],')')",
+              "vpremium": "@if(equals(item()?['er_planname'],'Medicare Part B'), 'Refer to URL Below'\r\n,concat('$ ',item()?['er_premiumpayment']))"
+            }
+          },
+          "description": "vPaymentMethod -> concat(item()?['er_paymentmethodcode@OData.Community.Display.V1.FormattedValue'],' (',item()?['pf.er_name'],')')  And   vpremium -> if(equals(item()?['er_planname'],'Medicare Part B'),concat('<a href=\"','https://www.medicare.gov/bas"
+        },
+        "Populate_a_Microsoft_Word_template": {
+          "runAfter": {
+            "Html_to_text": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "016H4PQYWEXD5V7ACQMVFY7E3TQNT5L5XU": "/TEMPLATES/QuickReferenceGuide.docx",
+            "operationMetadataId": "e0d63f6f-303e-4618-b002-fc9e4c9c3a2e"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_wordonlinebusiness",
+              "operationId": "CreateFileItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_wordonlinebusiness"
+            },
+            "parameters": {
+              "source": "sites/usii.sharepoint.com,5f13f0d0-6dcf-491c-84f7-70997212730c,936064e9-90e6-4fc9-bd02-f17e6c8a3ad6",
+              "drive": "b!0PATX89tHEmE93CZchJzDOlkYJPmkMlPvQLxfmyKOtYMwDrag7DhS6CWdIiVOY1f",
+              "file": "016H4PQYWEXD5V7ACQMVFY7E3TQNT5L5XU",
+              "dynamicFileSchema/1524060341": "@body('Html_to_text')",
+              "dynamicFileSchema/-444545888": "@outputs('GetCustomerContact')?['body/fullname']",
+              "dynamicFileSchema/-566729752": "@body('Select')"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Convert_Word_Document_to_PDF": {
+          "runAfter": {
+            "Create_file": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "757941e2-4354-44b0-aa56-f1b0ce26e0ad"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_wordonlinebusiness",
+              "operationId": "GetFilePDF",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_wordonlinebusiness"
+            },
+            "parameters": {
+              "source": "@parameters('SharePointSite (er_SharePointSite)')",
+              "drive": "@parameters('envSPAccountLibrary (er_envSPAccountLibrary)')",
+              "file": "@{split(outputs('Run_a_Child_Flow')?['Body']?['fullpath'],'/')?[1]}/@{outputs('Create_file')?['body/Name']}"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Create_file": {
+          "runAfter": {
+            "Run_a_Child_Flow": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "b1496a23-4363-453a-85f4-657d1a7ec979"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_sharepointonline",
+              "operationId": "CreateFile",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+            },
+            "parameters": {
+              "dataset": "@parameters('SharePointSite (er_SharePointSite)')",
+              "folderPath": "@body('Run_a_Child_Flow')?['fullpath']",
+              "name": "Quick Reference Guide_@{variables('varTimeStamp')}.docx",
+              "body": "@body('Populate_a_Microsoft_Word_template')"
+            },
+            "authentication": "@parameters('$authentication')"
+          },
+          "runtimeConfiguration": {
+            "contentTransfer": {
+              "transferMode": "Chunked"
+            }
+          }
+        },
+        "Run_a_Child_Flow": {
+          "runAfter": {
+            "Populate_a_Microsoft_Word_template": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "d4faaea3-55e7-4974-98aa-8862fd6ff6c5"
+          },
+          "type": "Workflow",
+          "inputs": {
+            "host": {
+              "workflowReferenceName": "75afa4b4-1071-f011-bec2-6045bdef42fa"
+            },
+            "body": {
+              "text": "account",
+              "text_1": "@triggerOutputs()?['body/accountid']",
+              "text_2": "@triggerOutputs()?['body/accountid']"
+            }
+          }
+        },
+        "Initialize_variable-varTimeStamp": {
+          "runAfter": {
+            "ListPolicies": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "c41f5cf3-a21a-4e04-8746-dc79edf9c316"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "varTimeStamp",
+                "type": "string",
+                "value": "@{utcNow()}"
+              }
+            ]
+          }
+        },
+        "CreatePDFfile": {
+          "runAfter": {
+            "Convert_Word_Document_to_PDF": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "2c0d4d60-ed9e-474f-8cdc-d8707347a671"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_sharepointonline",
+              "operationId": "CreateFile",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+            },
+            "parameters": {
+              "dataset": "@parameters('SharePointSite (er_SharePointSite)')",
+              "folderPath": "@body('Run_a_Child_Flow')?['fullpath']",
+              "name": "Quick Reference Guide_@{variables('varTimeStamp')}.pdf",
+              "body": "@body('Convert_Word_Document_to_PDF')"
+            },
+            "authentication": "@parameters('$authentication')"
+          },
+          "runtimeConfiguration": {
+            "contentTransfer": {
+              "transferMode": "Chunked"
+            }
+          }
+        },
+        "GetLastWonOpportunity": {
+          "runAfter": {
+            "Select": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "c7eaeb69-d7c9-4d66-b842-8cfda187e1ef"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_2",
+              "operationId": "GetItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "opportunities",
+              "recordId": "@triggerOutputs()?['body/_er_lastwonopportunityid_mbamedicare_value']"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "GetCustomerContact": {
+          "runAfter": {
+            "GetLastWonOpportunity": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "2311e51e-d834-42c6-ab10-5ef725f9c1ac"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_2",
+              "operationId": "GetItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "contacts",
+              "recordId": "@outputs('GetLastWonOpportunity')?['body/_parentcontactid_value']"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "GetOppAE": {
+          "runAfter": {
+            "GetCustomerContact": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "739ed7bd-2bbe-4064-a675-8758da2d72d1"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_2",
+              "operationId": "GetItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "systemusers",
+              "recordId": "@outputs('GetLastWonOpportunity')?['body/_ownerid_value']"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Html_to_text": {
+          "runAfter": {
+            "GetAccountManager": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "a794dbeb-3297-4d40-89f8-19ea38d32c72"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_conversionservice",
+              "operationId": "HtmlToText",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_conversionservice"
+            },
+            "parameters": {
+              "Content": "<p>@{outputs('GetAccountManager')?['body/er_emailsignature']}</p>"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "GetAccountManager": {
+          "runAfter": {
+            "GetOppAE": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "6fcc3398-ef8b-43e2-a5be-63abfae57371"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_2",
+              "operationId": "GetItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "systemusers",
+              "recordId": "@outputs('GetOppAE')?['body/_er_accountmanagerid_value']"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Update_Account": {
+          "runAfter": {
+            "CreatePDFfile": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "51f50199-79eb-4e14-a83b-0b81d45d424c"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_2",
+              "operationId": "UpdateOnlyRecord",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "accounts",
+              "recordId": "@triggerOutputs()?['body/accountid']",
+              "item/er_createquickreferenceguideyn": false,
+              "item/er_qrgfilename": "@{parameters('SharePointSite (er_SharePointSite)')}@{outputs('CreatePDFfile')?['body/Path']}",
+              "item/er_qrglastcreatedondate": "@utcNow()"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

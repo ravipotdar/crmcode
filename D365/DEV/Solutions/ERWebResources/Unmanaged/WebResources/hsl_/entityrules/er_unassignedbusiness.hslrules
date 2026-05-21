@@ -1,0 +1,616 @@
+{
+  "entityName": "er_unassignedbusiness",
+  "hasUnpublishedChanges": false,
+  "lastPublished": "2026-05-15T16:26:11.1589223Z",
+  "rules": [
+    {
+      "actions": [
+        {
+          "type": "AttachEvent",
+          "actions": [
+            {
+              "type": "SetValue",
+              "attribute": "er_fixedbyid",
+              "value": {
+                "type": "User"
+              }
+            },
+            {
+              "type": "SetValue",
+              "attribute": "er_fixedon",
+              "value": {
+                "type": "Now"
+              }
+            }
+          ],
+          "comment": null,
+          "enabled": true,
+          "id": "da7aea08-7e72-ea42-a492-07f0f7f4200f",
+          "invertRule": false,
+          "triggers": [
+            {
+              "type": "ValueChanged",
+              "alwaysExecute": false,
+              "attributeName": "er_descriptioncode",
+              "clientSideChangesOnly": true,
+              "condition": {
+                "type": "NullCheck",
+                "left": {
+                  "type": "AttributeValue",
+                  "attributeName": "er_descriptioncode"
+                },
+                "notNull": true
+              }
+            }
+          ]
+        },
+        {
+          "type": "AttachEvent",
+          "actions": [
+            {
+              "type": "SetValue",
+              "attribute": "er_fixedbyid",
+              "value": {
+                "type": "NullValue",
+                "expressionType": 6
+              }
+            },
+            {
+              "type": "SetValue",
+              "attribute": "er_fixedon",
+              "value": {
+                "type": "NullValue",
+                "expressionType": 7
+              }
+            }
+          ],
+          "comment": null,
+          "enabled": true,
+          "id": "ff9109a4-e010-7749-feb2-8b6c0b940780",
+          "invertRule": false,
+          "triggers": [
+            {
+              "type": "ValueChanged",
+              "alwaysExecute": false,
+              "attributeName": "er_descriptioncode",
+              "clientSideChangesOnly": true,
+              "condition": {
+                "type": "NullCheck",
+                "left": {
+                  "type": "AttributeValue",
+                  "attributeName": "er_descriptioncode"
+                },
+                "notNull": false
+              }
+            }
+          ]
+        }
+      ],
+      "alwaysExecute": true,
+      "childRules": [],
+      "comment": null,
+      "condition": null,
+      "enabled": true,
+      "id": "38ee2991-d8c3-b54f-7e80-52a45ac3272e",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "8633a52b-e83a-40b6-9886-fbdc2bcdc719"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Unapplied Business | Set Fixed by and Fixed on on change of Description of Fix",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "createdOn": "2025-06-12T09:51:09.865Z",
+        "modifiedBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "modifiedOn": "2025-08-29T14:05:12.3460638Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "SetRequired",
+          "comment": null,
+          "enabled": true,
+          "fieldSet": {
+            "attributes": [],
+            "errorIfNotFound": false,
+            "formData": {
+              "8633a52b-e83a-40b6-9886-fbdc2bcdc719": {
+                "attributes": [
+                  "er_description"
+                ],
+                "controls": [],
+                "sections": [],
+                "tabs": []
+              }
+            }
+          },
+          "id": "5aede6e7-9da2-a749-7fab-c6639aa38761",
+          "invertRule": false
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "NullCheck",
+        "left": {
+          "type": "AttributeValue",
+          "attributeName": "er_policyid"
+        },
+        "notNull": true
+      },
+      "enabled": false,
+      "id": "0fede463-bb79-4249-619f-469a4d00e7b5",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "8633a52b-e83a-40b6-9886-fbdc2bcdc719"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Unapplied Business | Set Description of Fix as Mandatory",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "createdOn": "2025-06-12T10:32:31.245Z",
+        "modifiedBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "modifiedOn": "2025-06-30T13:17:22.8943369Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "AttachEvent",
+          "actions": [
+            {
+              "type": "SetValue",
+              "attribute": "er_descriptioncode",
+              "value": {
+                "type": "NullValue",
+                "expressionType": 5
+              }
+            },
+            {
+              "type": "SetValue",
+              "attribute": "er_fixedbyid",
+              "value": {
+                "type": "NullValue",
+                "expressionType": 6
+              }
+            },
+            {
+              "type": "SetValue",
+              "attribute": "er_fixedon",
+              "value": {
+                "type": "NullValue",
+                "expressionType": 7
+              }
+            },
+            {
+              "type": "SetValue",
+              "attribute": "er_completedbyid",
+              "value": {
+                "type": "NullValue",
+                "expressionType": 6
+              }
+            },
+            {
+              "type": "SetValue",
+              "attribute": "er_completedon",
+              "value": {
+                "type": "NullValue",
+                "expressionType": 7
+              }
+            },
+            {
+              "type": "SetValue",
+              "attribute": "er_iscomplete",
+              "value": {
+                "type": "ConstantBoolean",
+                "optionSetAttribute": "er_iscomplete",
+                "optionSetEntity": "er_unassignedbusiness",
+                "value": false
+              }
+            }
+          ],
+          "comment": null,
+          "enabled": true,
+          "id": "7d182099-becf-df42-d198-908eb17ea16c",
+          "invertRule": false,
+          "triggers": [
+            {
+              "type": "ValueChanged",
+              "alwaysExecute": false,
+              "attributeName": "er_policyid",
+              "clientSideChangesOnly": true,
+              "condition": {
+                "type": "NullCheck",
+                "left": {
+                  "type": "AttributeValue",
+                  "attributeName": "er_policyid"
+                },
+                "notNull": false
+              }
+            }
+          ]
+        }
+      ],
+      "alwaysExecute": true,
+      "childRules": [],
+      "comment": null,
+      "condition": null,
+      "enabled": true,
+      "id": "e19715ca-8e25-d944-f9b6-170ad14e590e",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "8633a52b-e83a-40b6-9886-fbdc2bcdc719"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Unapplied Business | Clear fields on Removing Policy",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "createdOn": "2025-06-26T10:45:14.548Z",
+        "modifiedBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "modifiedOn": "2025-08-29T14:03:28.2748005Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "SetHidden",
+          "booleanClearMode": 1,
+          "clear": false,
+          "comment": null,
+          "enabled": true,
+          "fieldSet": {
+            "attributes": [
+              "er_mbacode"
+            ],
+            "errorIfNotFound": false,
+            "formData": {
+              "8633a52b-e83a-40b6-9886-fbdc2bcdc719": {
+                "attributes": [],
+                "controls": [],
+                "sections": [],
+                "tabs": []
+              }
+            }
+          },
+          "id": "748a4473-845a-d94a-2195-ca9ce6dc36a9",
+          "invertRule": false,
+          "priority": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "Or",
+        "conditions": [
+          {
+            "type": "In",
+            "left": {
+              "type": "AttributeValue",
+              "attributeName": "er_branch"
+            },
+            "notIn": false,
+            "rightValues": [
+              {
+                "type": "ConstantOption",
+                "optionSetAttribute": "er_branch",
+                "optionSetEntity": "er_unassignedbusiness",
+                "value": 51
+              }
+            ]
+          },
+          {
+            "type": "NullCheck",
+            "left": {
+              "type": "AttributeValue",
+              "attributeName": "er_branch"
+            },
+            "notNull": false
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "ff67fedc-1622-e44c-2880-d2d4fbefcca7",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "8633a52b-e83a-40b6-9886-fbdc2bcdc719"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Unapplied Business | Hide MBA field if Division = Emerson Rogers",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "createdOn": "2026-04-28T23:07:17.0838759Z",
+        "modifiedBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "modifiedOn": "2026-04-28T23:07:17.0838759Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "AttachEvent",
+          "actions": [
+            {
+              "type": "SetValue",
+              "attribute": "er_iscomplete",
+              "value": {
+                "type": "ConstantBoolean",
+                "optionSetAttribute": "er_iscomplete",
+                "optionSetEntity": "er_unassignedbusiness",
+                "value": true
+              }
+            },
+            {
+              "type": "SetValue",
+              "attribute": "er_completedon",
+              "value": {
+                "type": "Now"
+              }
+            }
+          ],
+          "comment": null,
+          "enabled": true,
+          "id": "09eb105e-0754-114c-cebb-b8d9c5286c79",
+          "invertRule": false,
+          "triggers": [
+            {
+              "type": "ValueChanged",
+              "alwaysExecute": false,
+              "attributeName": "er_policyid",
+              "clientSideChangesOnly": true,
+              "condition": {
+                "type": "And",
+                "conditions": [
+                  {
+                    "type": "NullCheck",
+                    "left": {
+                      "type": "AttributeValue",
+                      "attributeName": "er_policyid"
+                    },
+                    "notNull": true
+                  },
+                  {
+                    "type": "NullCheck",
+                    "left": {
+                      "type": "AttributeValue",
+                      "attributeName": "er_descriptioncode"
+                    },
+                    "notNull": true
+                  },
+                  {
+                    "type": "NullCheck",
+                    "left": {
+                      "type": "RelatedValue",
+                      "attributeName": "er_case_cov_id",
+                      "lookupFields": [
+                        "er_policyid"
+                      ]
+                    },
+                    "notNull": true
+                  }
+                ]
+              }
+            },
+            {
+              "type": "ValueChanged",
+              "alwaysExecute": false,
+              "attributeName": "er_descriptioncode",
+              "clientSideChangesOnly": true,
+              "condition": {
+                "type": "And",
+                "conditions": [
+                  {
+                    "type": "NullCheck",
+                    "left": {
+                      "type": "AttributeValue",
+                      "attributeName": "er_policyid"
+                    },
+                    "notNull": true
+                  },
+                  {
+                    "type": "NullCheck",
+                    "left": {
+                      "type": "AttributeValue",
+                      "attributeName": "er_descriptioncode"
+                    },
+                    "notNull": true
+                  },
+                  {
+                    "type": "NullCheck",
+                    "left": {
+                      "type": "RelatedValue",
+                      "attributeName": "er_case_cov_id",
+                      "lookupFields": [
+                        "er_policyid"
+                      ]
+                    },
+                    "notNull": true
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "alwaysExecute": true,
+      "childRules": [],
+      "comment": "No Longer Needed",
+      "condition": null,
+      "enabled": false,
+      "id": "2c2032be-e99d-c74c-4ba5-905a7402bd96",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "8633a52b-e83a-40b6-9886-fbdc2bcdc719"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Unapplied Business | If Policy, Fix Details and Policy Comet Coverage ID Set | Set Mark As Complete to Yes",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "createdOn": "2026-04-28T23:13:08.353Z",
+        "modifiedBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "modifiedOn": "2026-05-15T16:10:29.3295507Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "AttachEvent",
+          "actions": [
+            {
+              "type": "SetValue",
+              "attribute": "er_iscomplete",
+              "value": {
+                "type": "ConstantBoolean",
+                "optionSetAttribute": "er_iscomplete",
+                "optionSetEntity": "er_unassignedbusiness",
+                "value": true
+              }
+            },
+            {
+              "type": "SetValue",
+              "attribute": "er_completedon",
+              "value": {
+                "type": "Now"
+              }
+            }
+          ],
+          "comment": null,
+          "enabled": true,
+          "id": "6da505e5-7163-7a4d-ac8d-d9e42a4501bd",
+          "invertRule": false,
+          "triggers": [
+            {
+              "type": "OnLoad",
+              "alwaysExecute": false,
+              "condition": {
+                "type": "And",
+                "conditions": [
+                  {
+                    "type": "NullCheck",
+                    "left": {
+                      "type": "AttributeValue",
+                      "attributeName": "er_policyid"
+                    },
+                    "notNull": true
+                  },
+                  {
+                    "type": "NullCheck",
+                    "left": {
+                      "type": "AttributeValue",
+                      "attributeName": "er_descriptioncode"
+                    },
+                    "notNull": true
+                  },
+                  {
+                    "type": "NullCheck",
+                    "left": {
+                      "type": "RelatedValue",
+                      "attributeName": "er_case_cov_id",
+                      "lookupFields": [
+                        "er_policyid"
+                      ]
+                    },
+                    "notNull": true
+                  }
+                ]
+              },
+              "loadType": 2
+            }
+          ]
+        }
+      ],
+      "alwaysExecute": true,
+      "childRules": [],
+      "comment": null,
+      "condition": null,
+      "enabled": false,
+      "id": "8a13b658-b226-3843-5db7-dca47d303e07",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "8633a52b-e83a-40b6-9886-fbdc2bcdc719"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Unapplied Business | OnLoad If Policy Set with Coverage ID and Description Set then set Mark As Complete to Yes",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "createdOn": "2026-04-29T01:02:47.644Z",
+        "modifiedBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "modifiedOn": "2026-05-06T20:01:48.0185811Z"
+      }
+    }
+  ],
+  "rulesEnabledFormIds": [
+    "8633a52b-e83a-40b6-9886-fbdc2bcdc719"
+  ],
+  "serializationFormat": 0,
+  "showClearBooleansToNull": false,
+  "variables": [],
+  "versionNumber": 6
+}

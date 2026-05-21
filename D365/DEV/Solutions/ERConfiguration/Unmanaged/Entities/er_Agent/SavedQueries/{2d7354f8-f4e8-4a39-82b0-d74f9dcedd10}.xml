@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{2d7354f8-f4e8-4a39-82b0-d74f9dcedd10}</savedqueryid>
+    <layoutxml>
+      <grid name="er_agents" jump="er_name" select="1" icon="1" preview="0">
+        <row name="er_agent" id="er_agentid">
+          <cell name="er_name" width="300" />
+          <cell name="er_cometid" width="120" />
+          <cell name="er_agenttype" width="106" />
+          <cell name="er_branchname" width="118" />
+          <cell name="er_description" width="300" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>64</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="er_agent">
+          <attribute name="er_agentid" />
+          <attribute name="er_name" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <attribute name="er_cometid" />
+          <attribute name="er_description" />
+          <attribute name="er_branchname" />
+          <attribute name="er_agenttype" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Comet Agent Lookup View" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

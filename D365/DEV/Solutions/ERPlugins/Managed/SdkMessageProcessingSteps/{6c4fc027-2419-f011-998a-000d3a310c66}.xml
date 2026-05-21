@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<SdkMessageProcessingStep Name="ER.HS.Plugins.Entities.Contact.PostUpdateSync: UpdateMultiple of contact" SdkMessageProcessingStepId="{6c4fc027-2419-f011-998a-000d3a310c66}" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <SdkMessageId>e2ac2e19-aea0-47a3-b024-f7a7015b4d60</SdkMessageId>
+  <PluginTypeName>ER.HS.Plugins.Entities.Contact.PostUpdateSync, ER.HS.Plugins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=128cd59a8ca0fe54</PluginTypeName>
+  <PluginTypeId>743b1e95-77aa-4baf-8453-455384dbd925</PluginTypeId>
+  <PrimaryEntity>contact</PrimaryEntity>
+  <AsyncAutoDelete>0</AsyncAutoDelete>
+  <Configuration>{"TraceConfiguration": {
+  "LogLevel": "Trace", 
+  "Indent": "  ", 
+  "LogContext": false,
+ },
+}</Configuration>
+  <Description>ER.HS.Plugins.Entities.Contact.PostUpdateSync: UpdateMultiple of contact</Description>
+  <FilteringAttributes>emailaddress1,firstname,lastname,er_npn,hsl_ssn</FilteringAttributes>
+  <InvocationSource>1</InvocationSource>
+  <Mode>0</Mode>
+  <Rank>1</Rank>
+  <EventHandlerTypeCode>4602</EventHandlerTypeCode>
+  <Stage>40</Stage>
+  <IsCustomizable>1</IsCustomizable>
+  <IsHidden>0</IsHidden>
+  <SupportedDeployment>0</SupportedDeployment>
+  <IntroducedVersion>1.0</IntroducedVersion>
+  <SdkMessageProcessingStepImages>
+    <SdkMessageProcessingStepImage Name="PreImage">
+      <SdkMessageProcessingStepImageId>{3c4e5390-2419-f011-998a-000d3a310c66}</SdkMessageProcessingStepImageId>
+      <Attributes>parentcustomerid,emailaddress1,firstname,lastname,er_npn,er_regedprofileid,hsl_ssn</Attributes>
+      <EntityAlias>PreImage</EntityAlias>
+      <ImageType>0</ImageType>
+      <MessagePropertyName>Targets</MessagePropertyName>
+      <IsCustomizable>1</IsCustomizable>
+    </SdkMessageProcessingStepImage>
+  </SdkMessageProcessingStepImages>
+</SdkMessageProcessingStep>

@@ -1,0 +1,239 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "Policy_Created_or_Updated": {
+          "metadata": {
+            "operationMetadataId": "07913e4b-060d-4c1e-8ad2-1b8a1c2ee43d"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 4,
+              "subscriptionRequest/entityname": "hsl_policy",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "er_prev_pol_num",
+              "subscriptionRequest/filterexpression": "er_prev_pol_num ne null"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Condition": {
+          "actions": {
+            "GetPreviousPolicy": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "a7ccff82-4381-417c-8001-0f4bcc75b951"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "hsl_policies",
+                  "$filter": "hsl_policynumber eq '@{triggerOutputs()?['body/er_prev_pol_num']}'",
+                  "$top": 1
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Condition_2": {
+              "actions": {
+                "CheckPreviousPolicy": {
+                  "actions": {
+                    "GetPreviousPolicyLookup": {
+                      "runAfter": {},
+                      "metadata": {
+                        "operationMetadataId": "404ed484-f933-4a21-8221-14cab3e883a4"
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "connectionName": "shared_commondataserviceforapps",
+                          "operationId": "GetItem",
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                        },
+                        "parameters": {
+                          "entityName": "hsl_policies",
+                          "recordId": "@triggerOutputs()?['body/_er_previouspolicyid_value']"
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      }
+                    },
+                    "CheckPreviousPolicyMatch": {
+                      "actions": {
+                        "Set_Previous_Policy": {
+                          "runAfter": {},
+                          "metadata": {
+                            "operationMetadataId": "eb6425b1-aafd-4af1-90bf-09a1c921c62c"
+                          },
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "host": {
+                              "connectionName": "shared_commondataserviceforapps",
+                              "operationId": "UpdateOnlyRecord",
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                            },
+                            "parameters": {
+                              "entityName": "hsl_policies",
+                              "recordId": "@triggerOutputs()?['body/hsl_policyid']",
+                              "item/er_previouspolicyid@odata.bind": "/hsl_policies(@{first(outputs('GetPreviousPolicy')?['body/value'])?['hsl_policyid']})"
+                            },
+                            "authentication": "@parameters('$authentication')"
+                          }
+                        }
+                      },
+                      "runAfter": {
+                        "GetPreviousPolicyLookup": [
+                          "Succeeded"
+                        ]
+                      },
+                      "else": {
+                        "actions": {
+                          "Terminate_2": {
+                            "runAfter": {},
+                            "metadata": {
+                              "operationMetadataId": "01419bcf-f6fb-4620-9a11-998cd6e70abb"
+                            },
+                            "type": "Terminate",
+                            "inputs": {
+                              "runStatus": "Cancelled"
+                            }
+                          }
+                        }
+                      },
+                      "expression": {
+                        "equals": [
+                          "@if(equals(triggerOutputs()?['body/er_prev_pol_num'],outputs('GetPreviousPolicyLookup')?['body/hsl_policynumber']),0,1)",
+                          1
+                        ]
+                      },
+                      "metadata": {
+                        "operationMetadataId": "5119471b-1ff6-45d6-aa22-93803551b409"
+                      },
+                      "type": "If"
+                    }
+                  },
+                  "runAfter": {},
+                  "else": {
+                    "actions": {
+                      "Set_Previous_Policy2": {
+                        "runAfter": {},
+                        "metadata": {
+                          "operationMetadataId": "530f385b-fc38-467f-84b5-e0ce1f9e1678"
+                        },
+                        "type": "OpenApiConnection",
+                        "inputs": {
+                          "host": {
+                            "connectionName": "shared_commondataserviceforapps",
+                            "operationId": "UpdateOnlyRecord",
+                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                          },
+                          "parameters": {
+                            "entityName": "hsl_policies",
+                            "recordId": "@triggerOutputs()?['body/hsl_policyid']",
+                            "item/er_previouspolicyid@odata.bind": "/hsl_policies(@{first(outputs('GetPreviousPolicy')?['body/value'])?['hsl_policyid']})"
+                          },
+                          "authentication": "@parameters('$authentication')"
+                        }
+                      }
+                    }
+                  },
+                  "expression": {
+                    "equals": [
+                      "@if(empty(triggerOutputs()?['body/_er_previouspolicyid_value']),0,1)",
+                      1
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "3ae3fb72-ce09-441b-a4f5-f9a1db59346f"
+                  },
+                  "type": "If"
+                }
+              },
+              "runAfter": {
+                "GetPreviousPolicy": [
+                  "Succeeded"
+                ]
+              },
+              "else": {
+                "actions": {
+                  "Terminate": {
+                    "runAfter": {},
+                    "metadata": {
+                      "operationMetadataId": "986f548c-9936-4183-9ec7-12be54900f9a"
+                    },
+                    "type": "Terminate",
+                    "inputs": {
+                      "runStatus": "Cancelled"
+                    }
+                  }
+                }
+              },
+              "expression": {
+                "not": {
+                  "equals": [
+                    "@length(outputs('GetPreviousPolicy')?['body/value'])",
+                    0
+                  ]
+                }
+              },
+              "metadata": {
+                "operationMetadataId": "fe97175f-b1cd-4e03-b703-bda150ef507e"
+              },
+              "type": "If"
+            }
+          },
+          "runAfter": {},
+          "expression": {
+            "not": {
+              "equals": [
+                "@triggerOutputs()?['body/er_prev_pol_num']",
+                "@null"
+              ]
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "1a8e3968-0edc-4bc9-9128-86b50188b063"
+          },
+          "type": "If"
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

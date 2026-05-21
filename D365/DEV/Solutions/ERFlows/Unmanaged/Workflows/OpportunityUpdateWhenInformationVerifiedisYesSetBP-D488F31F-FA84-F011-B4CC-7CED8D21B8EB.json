@@ -1,0 +1,606 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps_1": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "Opportunity_Update_-_InformationVerifed_Yes": {
+          "metadata": {
+            "operationMetadataId": "65e8799a-0374-4b33-8d4e-4a3f4e5ee6cd"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "opportunity",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "er_informationverified",
+              "subscriptionRequest/filterexpression": "er_informationverified eq 122210000"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "List_rows_-_Get_BPF": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "df59a525-a303-4c12-bde8-62afd8ba9003"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "er_opportunitysalesprocesses",
+              "$select": "businessprocessflowinstanceid, _processid_value",
+              "$filter": "_bpf_opportunityid_value eq @{triggerOutputs()?['body/opportunityid']}",
+              "$top": 1
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "List_rows_-_Get_Process_Stage": {
+          "runAfter": {
+            "List_rows_-_Get_BPF": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "ad91b6fb-7f2a-4dbe-b7ba-946881713b3b"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "processstages",
+              "$filter": "_processid_value eq @{first(outputs('List_rows_-_Get_BPF')?['body/value'])?['_processid_value']} and stagename eq 'Installing'",
+              "$top": 1
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Update_BPF_stage": {
+          "runAfter": {
+            "List_rows_-_Get_Process_Stage": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "73e4410f-b4b7-4db0-b9d8-3b17f0ce57f2"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "UpdateOnlyRecord",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "er_opportunitysalesprocesses",
+              "recordId": "@first(outputs('List_rows_-_Get_BPF')?['body/value'])?['businessprocessflowinstanceid']",
+              "item/activestageid@odata.bind": "/processstages(@{first(outputs('List_rows_-_Get_Process_Stage')?['body/value'])?['processstageid']})"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "List_rows_-_Quotes": {
+          "runAfter": {
+            "Update_BPF_stage": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "b9be2239-082a-4ec7-803a-f53157c5330b"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "quotes",
+              "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"false\">\n<entity name=\"quote\">\n<attribute name=\"name\"/>\n<attribute name=\"customerid\"/>\n<attribute name=\"statecode\"/>\n<attribute name=\"totalamount\"/>\n<attribute name=\"quoteid\"/>\n<attribute name=\"createdon\"/>\n<order attribute=\"name\" descending=\"false\"/>\n<filter type=\"and\">\n<condition attribute=\"statecode\" operator=\"in\">\n<value>1</value>\n<value>0</value>\n</condition>\n<condition attribute=\"opportunityid\" operator=\"eq\" value=\"{@{triggerOutputs()?['body/opportunityid']}}\"/>\n<condition attribute=\"statuscode\" operator=\"eq\" value=\"122210001\"/>\n<condition attribute=\"er_isinstallready\" operator=\"ne\" value=\"1\"/>\n</filter>\n</entity>\n</fetch>"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "List_Returns_Accepted_Quotes": {
+          "actions": {
+            "Apply_to_each": {
+              "foreach": "@outputs('List_rows_-_Quotes')?['body/value']",
+              "actions": {
+                "Update_Quote_-_Install_ready": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "68982c5c-72d2-43b6-80b7-ade3d52a56f6"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps_1",
+                      "operationId": "UpdateOnlyRecord",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "quotes",
+                      "recordId": "@items('Apply_to_each')?['quoteid']",
+                      "item/er_isinstallready": true
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              },
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "bab860c2-127e-454d-9d36-428893e1c613"
+              },
+              "type": "Foreach"
+            }
+          },
+          "runAfter": {
+            "List_rows_-_Quotes": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "not": {
+              "equals": [
+                "@length(outputs('List_rows_-_Quotes')?['body/value'])",
+                0
+              ]
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "f0b66ea4-a525-472a-88ea-27a368a05318"
+          },
+          "type": "If"
+        },
+        "List_Cases": {
+          "runAfter": {
+            "CheckDivision=MBA_and_Type_=_Employer_Group": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "4c432508-e3d7-4a72-9772-647d813af630"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "incidents",
+              "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"false\">\n  <entity name=\"incident\">\n    <attribute name=\"title\" />\n    <attribute name=\"ticketnumber\" />\n    <attribute name=\"createdon\" />\n    <attribute name=\"incidentid\" />\n    <attribute name=\"caseorigincode\" />\n    <attribute name=\"er_originatingopportunityid\"/>\n    <attribute name=\"subjectid\"/>\n    <order attribute=\"title\" descending=\"false\" />\n<filter type=\"and\">\n<condition attribute=\"statecode\" operator=\"eq\" value=\"0\"/>\n<condition attribute=\"er_originatingopportunityid\" operator=\"eq\" value=\"@{triggerOutputs()?['body/opportunityid']}\" uitype=\"opportunity\"/>\n</filter>\n  <link-entity name=\"subject\" alias=\"aa\" link-type=\"inner\" from=\"subjectid\" to=\"subjectid\">\n<filter type=\"and\">\n<condition attribute=\"title\" operator=\"like\" value=\"Policy Renewal%\"/>\n</filter>\n</link-entity>\n </entity>\n</fetch>"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Apply_to_each_2": {
+          "foreach": "@outputs('List_Cases')?['body/value']",
+          "actions": {
+            "Get_Case": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "804782d6-7004-4a32-b6c4-bacb91c4c096"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps_1",
+                  "operationId": "GetItem",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "incidents",
+                  "recordId": "@items('Apply_to_each_2')?['incidentid']"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Add_Case_resolution": {
+              "runAfter": {
+                "Get_Case": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "7a8b1e3b-f40c-4f5a-827c-f519f8ef927f"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps_1",
+                  "operationId": "CreateRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "incidentresolutions",
+                  "item/subject": "Automatically set when Information Verified is Yes and Client Accepted is Yes.",
+                  "item/resolutiontypecode": 122210004,
+                  "item/incidentid@odata.bind": "/incidents(@{items('Apply_to_each_2')?['incidentid']})"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            }
+          },
+          "runAfter": {
+            "List_Cases": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "c0459420-70b7-4460-b552-a24ea8ed6e8e"
+          },
+          "type": "Foreach"
+        },
+        "CheckDivision=MBA_and_Type_=_Employer_Group": {
+          "actions": {
+            "CheckGroupSize": {
+              "actions": {
+                "Create_Task_-_Create_Welcome_emails_and_attach_BST_Contact_Sheet": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "c0f8edec-39af-436b-b3d0-8f3bac4c0fa2"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps_1",
+                      "operationId": "CreateRecord",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "tasks",
+                      "item/subject": "Create Welcome emails and attach BST Contact Sheet",
+                      "item/description": "Create Welcome emails using existing welcome emailtemplates and please attach BST Contact Sheet to the Email",
+                      "item/ownerid_task@odata.bind": "systemusers(@{triggerOutputs()?['body/_ownerid_value']})",
+                      "item/regardingobjectid_opportunity_task@odata.bind": "opportunities(@{triggerOutputs()?['body/opportunityid']})"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              },
+              "runAfter": {},
+              "expression": {
+                "equals": [
+                  "@triggerOutputs()?['body/er_marketsegmentsizecode']",
+                  1
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "1d7272ba-9f1f-423c-aec9-15509cec21b9"
+              },
+              "type": "If"
+            },
+            "Create_Task_-_BOR_letters_submitted": {
+              "runAfter": {
+                "CheckGroupSize": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "bfba33dd-305c-42c8-904b-9f3bc99a5d77"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps_1",
+                  "operationId": "CreateRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "tasks",
+                  "item/subject": "Task to Please confirm whether BOR letters submitted",
+                  "item/description": "Please confirm whether BOR letters submitted",
+                  "item/ownerid_task@odata.bind": "systemusers(@{triggerOutputs()?['body/_ownerid_value']})",
+                  "item/regardingobjectid_opportunity_task@odata.bind": "opportunities(@{triggerOutputs()?['body/opportunityid']})"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Create_Task_-_Account_Executive_and_Account_Manager_to_set_collaboration_meeting": {
+              "runAfter": {
+                "Create_Task_-_BOR_letters_submitted": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "d0ffe4eb-373b-4840-abd5-007755a4e774"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps_1",
+                  "operationId": "CreateRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "tasks",
+                  "item/subject": "Task to Account Executive and Account Manager to set collaboration meeting",
+                  "item/description": "Account Executive and Account Manager to set collaboration meeting",
+                  "item/ownerid_task@odata.bind": "systemusers(@{triggerOutputs()?['body/_ownerid_value']})",
+                  "item/regardingobjectid_opportunity_task@odata.bind": "opportunities(@{triggerOutputs()?['body/opportunityid']})"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Create_Task_-_Documents_Collected": {
+              "runAfter": {
+                "Create_Task_-_Account_Executive_and_Account_Manager_to_set_collaboration_meeting": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "0b1ea509-567a-4405-8a6b-4ae7fed00249"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps_1",
+                  "operationId": "CreateRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "tasks",
+                  "item/subject": "Task to Confirm whether Documents Collected",
+                  "item/description": "Confirm whether Documents Collected",
+                  "item/ownerid_task@odata.bind": "systemusers(@{triggerOutputs()?['body/_ownerid_value']})",
+                  "item/regardingobjectid_opportunity_task@odata.bind": "opportunities(@{triggerOutputs()?['body/opportunityid']})"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Create_Task_-_Confirm_Carriers": {
+              "runAfter": {
+                "Create_Task_-_Documents_Collected": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "52669ba5-44a4-4d3e-9e82-6923e077e80e"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps_1",
+                  "operationId": "CreateRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "tasks",
+                  "item/subject": "Task to Confirm Carriers",
+                  "item/description": "Confirm Carriers",
+                  "item/ownerid_task@odata.bind": "systemusers(@{triggerOutputs()?['body/_ownerid_value']})",
+                  "item/regardingobjectid_opportunity_task@odata.bind": "opportunities(@{triggerOutputs()?['body/opportunityid']})"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Create_Task_-_Confirm_Number_of_FTE": {
+              "runAfter": {
+                "Create_Task_-_Confirm_Carriers": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "4d8530cd-ffea-4be3-92e4-d7278038e116"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps_1",
+                  "operationId": "CreateRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "tasks",
+                  "item/subject": "Task to Confirm Number of FTE",
+                  "item/description": "Confirm Number of FTE",
+                  "item/ownerid_task@odata.bind": "systemusers(@{triggerOutputs()?['body/_ownerid_value']})",
+                  "item/regardingobjectid_opportunity_task@odata.bind": "opportunities(@{triggerOutputs()?['body/opportunityid']})"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Create_Task_-_Confirm_Total_#_Employees": {
+              "runAfter": {
+                "Create_Task_-_Confirm_Number_of_FTE": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "4adc3ec0-6ff6-4346-af0d-4310862e5f36"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps_1",
+                  "operationId": "CreateRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "tasks",
+                  "item/subject": "Task to Confirm Total # Employees",
+                  "item/description": "Confirm Total # Employees",
+                  "item/ownerid_task@odata.bind": "systemusers(@{triggerOutputs()?['body/_ownerid_value']})",
+                  "item/regardingobjectid_opportunity_task@odata.bind": "opportunities(@{triggerOutputs()?['body/opportunityid']})"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Create_Task_-_Confirm_Primary_Contact_Email_and_Phone_number": {
+              "runAfter": {
+                "Create_Task_-_Confirm_Total_#_Employees": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "ff9d27f1-197c-4384-8a21-91b64999a01d"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps_1",
+                  "operationId": "CreateRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "tasks",
+                  "item/subject": "Task to Confirm Primary Contact Email and Phone number",
+                  "item/description": "Confirm Primary Contact Email and Phone number",
+                  "item/ownerid_task@odata.bind": "systemusers(@{triggerOutputs()?['body/_ownerid_value']})",
+                  "item/regardingobjectid_opportunity_task@odata.bind": "opportunities(@{triggerOutputs()?['body/opportunityid']})"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Create_Task_-_Confirm_Address": {
+              "runAfter": {
+                "Create_Task_-_Confirm_Primary_Contact_Email_and_Phone_number": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "e5f2a463-c7cc-46ef-9244-d7ad0a3b1cdb"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps_1",
+                  "operationId": "CreateRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "tasks",
+                  "item/subject": "Task to  Confirm Address",
+                  "item/description": "Please Confirm Address",
+                  "item/ownerid_task@odata.bind": "systemusers(@{triggerOutputs()?['body/_ownerid_value']})",
+                  "item/regardingobjectid_opportunity_task@odata.bind": "opportunities(@{triggerOutputs()?['body/opportunityid']})"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Create_Task_-_Confirm_Federal_Tax_ID_Number": {
+              "runAfter": {
+                "Create_Task_-_Confirm_Address": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "39482784-7859-494e-b5cb-414de1198d7a"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps_1",
+                  "operationId": "CreateRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "tasks",
+                  "item/subject": "Task to Confirm Federal Tax ID Number",
+                  "item/description": "Confirm Federal Tax ID Number",
+                  "item/ownerid_task@odata.bind": "systemusers(@{triggerOutputs()?['body/_ownerid_value']})",
+                  "item/regardingobjectid_opportunity_task@odata.bind": "opportunities(@{triggerOutputs()?['body/opportunityid']})"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Create_Task_-_Confirm_Client_Name_as_it_appears_on_Carrier_invoicing": {
+              "runAfter": {
+                "Create_Task_-_Confirm_Federal_Tax_ID_Number": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "086e8300-2ff8-4c03-8906-61a314aa4dbe"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps_1",
+                  "operationId": "CreateRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "tasks",
+                  "item/subject": "Create Welcome emails and attach BST Contact Sheet",
+                  "item/description": "Create Welcome emails using existing welcome emailtemplates and please attach BST Contact Sheet to the Email",
+                  "item/ownerid_task@odata.bind": "systemusers(@{triggerOutputs()?['body/_ownerid_value']})",
+                  "item/regardingobjectid_opportunity_task@odata.bind": "opportunities(@{triggerOutputs()?['body/opportunityid']})"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            }
+          },
+          "runAfter": {
+            "List_Returns_Accepted_Quotes": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "and": [
+              {
+                "equals": [
+                  "@triggerOutputs()?['body/er_branchcode']",
+                  52
+                ]
+              },
+              {
+                "equals": [
+                  "@triggerOutputs()?['body/hsl_opportunitytypecode']",
+                  122210001
+                ]
+              }
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "0a73576d-40be-4fd3-b323-f8cedd3a2cde"
+          },
+          "type": "If"
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

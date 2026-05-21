@@ -1,0 +1,1 @@
+This folder contains the CoreSchema solution.  The CI/CD pipeline will automatically extract the solution and into the CoreSchema folder on the **develop** branch.  It will have to be manually merged to main when it's ready for deployment. 

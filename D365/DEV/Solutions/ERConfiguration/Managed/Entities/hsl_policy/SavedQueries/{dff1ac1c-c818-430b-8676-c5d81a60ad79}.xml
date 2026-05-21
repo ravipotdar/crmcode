@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{dff1ac1c-c818-430b-8676-c5d81a60ad79}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="hsl_name" select="1" icon="1" preview="1">
+        <row name="result" id="hsl_policyid">
+          <cell name="hsl_name" width="260" />
+          <cell name="er_agencyid" width="100" />
+          <cell name="hsl_subscriberid" width="150" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
+          <cell name="hsl_groupid" width="150" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
+          <cell name="hsl_groupconfigurationid" width="150" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
+          <cell name="hsl_policynumber" width="126" />
+          <cell name="hsl_grossannualpremium" width="173" />
+          <cell name="hsl_originaleffectivedate" width="172" />
+          <cell name="hsl_effectivedate" width="121" />
+          <cell name="hsl_terminationdate" width="139" />
+          <cell name="ownerid" width="100" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="hsl_policy">
+          <attribute name="hsl_name" />
+          <order attribute="hsl_name" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="1" />
+          </filter>
+          <attribute name="ownerid" />
+          <attribute name="hsl_effectivedate" />
+          <attribute name="hsl_grossannualpremium" />
+          <attribute name="hsl_policynumber" />
+          <attribute name="hsl_originaleffectivedate" />
+          <attribute name="hsl_terminationdate" />
+          <attribute name="hsl_subscriberid" />
+          <attribute name="hsl_groupconfigurationid" />
+          <attribute name="hsl_groupid" />
+          <attribute name="hsl_policyid" />
+          <attribute name="er_agencyid" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Inactive Policies" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

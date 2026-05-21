@@ -1,0 +1,6 @@
+CREATE TABLE dbo.DEFAULT_Values
+(
+	FieldName		NVARCHAR(50) NOT NULL,
+	FieldValue		NVARCHAR(1000) NULL
+)
+GO

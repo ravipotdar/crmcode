@@ -1,0 +1,313 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps_1": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_a_row_is_added,_modified_or_deleted": {
+          "metadata": {
+            "operationMetadataId": "fcd25f1e-6d43-47ce-96f2-d79565a050d1"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "opportunity",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "statecode",
+              "subscriptionRequest/filterexpression": "statecode eq 1"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Get_Account": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "e1166f98-5f16-4fa0-8ad2-ffd5d24cd7d7"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "GetItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "accounts",
+              "recordId": "@triggerOutputs()?['body/_er_agency_value']"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Condition": {
+          "actions": {
+            "List_Agency_Locations": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "b01fc8c4-4b37-479e-99b3-c54dea49cb62"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps_1",
+                  "operationId": "ListRecords",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "accounts",
+                  "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"false\">\n  <entity name=\"account\">\n    <attribute name=\"name\" />\n    <attribute name=\"primarycontactid\" />\n    <attribute name=\"telephone1\" />\n    <attribute name=\"accountid\" />\n    <attribute name=\"accountnumber\" />\n    <attribute name=\"hsl_clientnumber\" />\n    <attribute name=\"hsl_grouptypecode\" />\n    <attribute name=\"hsl_agencynumber\" />\n    <attribute name=\"hsl_agencycode\" />\n    <order attribute=\"name\" descending=\"false\" />\n    <filter type=\"and\">\n      <condition attribute=\"er_accounttypechoice\" operator=\"eq\" value=\"2\" />\n      <condition attribute=\"parentaccountid\" operator=\"eq\"  value=\"@{outputs('Get_Account')?['body/accountid']}\" />\n    </filter>\n  </entity>\n</fetch>"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Apply_to_each": {
+              "foreach": "@outputs('List_Agency_Locations')?['body/value']",
+              "actions": {
+                "List_Goals": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "1b58680a-2907-4772-9c98-42ebd364787b"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps_1",
+                      "operationId": "ListRecords",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "goals",
+                      "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"false\">\n  <entity name=\"goal\">\n    <attribute name=\"goalid\" />\n    <attribute name=\"title\" />\n    <attribute name=\"fiscalperiod\" />\n    <attribute name=\"targetstring\" />\n    <attribute name=\"percentage\" />\n    <attribute name=\"actualstring\" />\n    <attribute name=\"inprogressstring\" />\n    <attribute name=\"metricid\" />\n    <attribute name=\"parentgoalid\" />\n    <attribute name=\"goalstartdate\" />\n    <attribute name=\"goalenddate\" />\n    <order attribute=\"fiscalperiod\" descending=\"false\" />\n    <order attribute=\"title\" descending=\"false\" />\n    <filter type=\"and\">\n      <condition attribute=\"er_agencylocation\" operator=\"eq\"  value=\"@{items('Apply_to_each')?['accountid']}\" />\n    </filter>\n  </entity>\n</fetch>"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                },
+                "Apply_to_each_4": {
+                  "foreach": "@outputs('List_Goals')?['body/value']",
+                  "actions": {
+                    "Get_a_Goal": {
+                      "runAfter": {},
+                      "metadata": {
+                        "operationMetadataId": "dadad00b-78ac-44b8-a583-4949f622ceb6"
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "connectionName": "shared_commondataserviceforapps_1",
+                          "operationId": "GetItem",
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                        },
+                        "parameters": {
+                          "entityName": "goals",
+                          "recordId": "@items('Apply_to_each_4')?['goalid']"
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      }
+                    },
+                    "Update_Goals": {
+                      "runAfter": {
+                        "Get_a_Goal": [
+                          "Succeeded"
+                        ]
+                      },
+                      "metadata": {
+                        "operationMetadataId": "c0fb3d07-b963-4588-b742-6339694519f1"
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "connectionName": "shared_commondataserviceforapps_1",
+                          "operationId": "UpdateOnlyRecord",
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                        },
+                        "parameters": {
+                          "entityName": "goals",
+                          "recordId": "@items('Apply_to_each_4')?['goalid']",
+                          "item/er_nbactuals": "@outputs('Get_Opportunity')?['body/hsl_annualincome']"
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      }
+                    },
+                    "Condition_2": {
+                      "actions": {
+                        "Update_a_row": {
+                          "runAfter": {},
+                          "metadata": {
+                            "operationMetadataId": "b651c655-ffd1-4c7f-bf25-f4d9c5d2f2b9"
+                          },
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "host": {
+                              "connectionName": "shared_commondataserviceforapps_1",
+                              "operationId": "UpdateOnlyRecord",
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                            },
+                            "parameters": {
+                              "entityName": "goals",
+                              "recordId": "@outputs('Get_a_Goal')?['body/goalid']",
+                              "item/er_nbremaining": "@sub(outputs('Get_a_Goal')?['body/targetmoney'], outputs('Get_Opportunity')?['body/hsl_annualincome'])"
+                            },
+                            "authentication": "@parameters('$authentication')"
+                          }
+                        }
+                      },
+                      "runAfter": {
+                        "Update_Goals": [
+                          "Succeeded"
+                        ]
+                      },
+                      "else": {
+                        "actions": {
+                          "Compose_2": {
+                            "runAfter": {},
+                            "metadata": {
+                              "operationMetadataId": "34ee331a-c9af-4619-8736-0ad48337f87f"
+                            },
+                            "type": "Compose",
+                            "inputs": "@concat('{', string(sub(float(outputs('Get_a_Goal')?['body/targetmoney']), float(outputs('Get_Opportunity')?['body/hsl_annualincome']))), '}')"
+                          },
+                          "Update_a_row_2": {
+                            "runAfter": {
+                              "Compose": [
+                                "Succeeded"
+                              ]
+                            },
+                            "metadata": {
+                              "operationMetadataId": "b64d2889-bf81-485f-93d0-48f41015f02d"
+                            },
+                            "type": "OpenApiConnection",
+                            "inputs": {
+                              "host": {
+                                "connectionName": "shared_commondataserviceforapps_1",
+                                "operationId": "UpdateOnlyRecord",
+                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                              },
+                              "parameters": {
+                                "entityName": "goals",
+                                "recordId": "@outputs('Get_a_Goal')?['body/goalid']",
+                                "item/er_nbremaining": "@concat(sub(float(outputs('Get_Opportunity')?['body/hsl_annualincome']),float(outputs('Get_a_Goal')?['body/targetmoney'])))\r\n"
+                              },
+                              "authentication": "@parameters('$authentication')"
+                            }
+                          },
+                          "Compose": {
+                            "runAfter": {
+                              "Compose_2": [
+                                "Succeeded"
+                              ]
+                            },
+                            "metadata": {
+                              "operationMetadataId": "69b614fc-2e21-47b5-ac7c-d6754f6ff514"
+                            },
+                            "type": "Compose",
+                            "inputs": "@outputs('Compose_2')"
+                          }
+                        }
+                      },
+                      "expression": {
+                        "greater": [
+                          "@outputs('Update_Goals')?['body/targetmoney']",
+                          "@outputs('Update_Goals')?['body/er_nbactuals']"
+                        ]
+                      },
+                      "metadata": {
+                        "operationMetadataId": "8ec1122d-180d-4547-b73d-8bda21ff4a03"
+                      },
+                      "type": "If"
+                    }
+                  },
+                  "runAfter": {
+                    "List_Goals": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "36dc7cbf-c3e9-4dcb-9610-45724bfb67ee"
+                  },
+                  "type": "Foreach"
+                }
+              },
+              "runAfter": {
+                "List_Agency_Locations": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "b66a941f-a243-44d3-b8c1-c3d723447772"
+              },
+              "type": "Foreach"
+            }
+          },
+          "runAfter": {
+            "Get_Opportunity": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "equals": [
+              "@outputs('Get_Account')?['body/er_accounttypechoice']",
+              1
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "2d72172f-2de9-4837-8894-0aa0ae436ceb"
+          },
+          "type": "If"
+        },
+        "Get_Opportunity": {
+          "runAfter": {
+            "Get_Account": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "70f5c966-f9d5-4e69-a228-86259bd64ec7"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "GetItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "opportunities",
+              "recordId": "@triggerOutputs()?['body/opportunityid']"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

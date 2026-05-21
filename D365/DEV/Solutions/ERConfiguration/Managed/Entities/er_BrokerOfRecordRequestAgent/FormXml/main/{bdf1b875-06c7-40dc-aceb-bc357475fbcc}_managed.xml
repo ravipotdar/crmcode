@@ -1,0 +1,308 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{bdf1b875-06c7-40dc-aceb-bc357475fbcc}</formid>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form headerdensity="HighWithControls" solutionaction="Modified">
+      <tabs>
+        <tab verticallayout="true" id="{4a9dd031-7bf4-4731-8328-18c679203d19}" IsUserDefined="1" name="General" ordinalvalue="0" solutionaction="Modified">
+          <columns>
+            <column width="50%" id="0" solutionaction="Modified">
+              <sections>
+                <section showlabel="false" showbar="false" IsUserDefined="0" id="{2740bfd3-77db-4471-880e-c63f4c9ac9dd}" ordinalvalue="0">
+                  <rows>
+                    <row>
+                      <cell id="{735999e1-f1b6-4a9a-8246-66d1357ad65b}" ordinalvalue="10000" solutionaction="Removed" />
+                    </row>
+                    <row>
+                      <cell id="{305618d0-c0d3-4442-92e3-f26a42ada743}" ordinalvalue="10001" solutionaction="Removed" />
+                    </row>
+                    <row>
+                      <cell id="{0fd66ce9-85a8-40bf-b218-eb160c7d471d}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10000" solutionaction="Added">
+                        <labels>
+                          <label description="Originally Assigned Commission" languagecode="1033" />
+                        </labels>
+                        <control id="er_commissionid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="er_commissionid" disabled="false">
+                          <parameters>
+                            <DefaultViewId>{E45AAE20-EB0B-F111-8406-002248239171}</DefaultViewId>
+                            <AvailableViewIds>{E9B653C7-C6A9-4AA2-9E50-36A6897C7EB3},{55EFD181-79C9-F011-BBD3-6045BDED4DBA},{E45AAE20-EB0B-F111-8406-002248239171},{6D7A52DA-9590-439F-98FE-17BCCECA5C63},{DEE3C3ED-9449-49D0-92F3-343E29250152},{9F078DB6-2608-F111-8407-002248239171}</AvailableViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell locklevel="0" id="{a157baff-fdbf-4595-950f-2d8456545738}" colspan="1" rowspan="1" ordinalvalue="10001" solutionaction="Added">
+                        <labels>
+                          <label description="New QV control 1758834213681" languagecode="1033" />
+                        </labels>
+                        <control id="QuickviewControl1758834213681" classid="{5C5600E0-1D6E-4205-A272-BE80DA87FD42}" datafieldname="er_commissionid">
+                          <parameters>
+                            <DisplayAsCustomer360Tile>false</DisplayAsCustomer360Tile>
+                            <QuickForms>&lt;QuickFormIds&gt;&lt;QuickFormId entityname="er_commissions"&gt;3628ee2e-52a1-f011-bbd3-6045bded4dba&lt;/QuickFormId&gt;&lt;/QuickFormIds&gt;</QuickForms>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+            <column width="50%" id="1" solutionaction="Added">
+              <sections>
+                <section name="General_section_4" id="4669e774-8c2c-44fa-ac63-cf7cad6740e4" IsUserDefined="0" locklevel="0" showlabel="false" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="0">
+                  <labels>
+                    <label description="New Section" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell locklevel="0" id="{63a93e8b-3bfc-4449-abf6-14b3ff1577e4}" colspan="1" rowspan="1" ordinalvalue="10000">
+                        <labels>
+                          <label description="Broker of Record Request" languagecode="1033" />
+                        </labels>
+                        <control id="QuickviewControl1761246888606" classid="{5C5600E0-1D6E-4205-A272-BE80DA87FD42}" datafieldname="er_BrokerOfRecordRequestid">
+                          <parameters>
+                            <DisplayAsCustomer360Tile>false</DisplayAsCustomer360Tile>
+                            <QuickForms>&lt;QuickFormIds&gt;&lt;QuickFormId entityname="er_brokerofrecordrequest"&gt;8299cc64-42b0-f011-bbd3-0022482d3fe4&lt;/QuickFormId&gt;&lt;/QuickFormIds&gt;</QuickForms>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="_section_989" id="41967d1f-37a5-47f9-bfa6-c0fa9db3f79a" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="1">
+                  <labels>
+                    <label description="Replace Agent" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{821b2239-e276-4782-ad54-96898494debb}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10000">
+                        <labels>
+                          <label description="Primary Agent ?" languagecode="1033" />
+                        </labels>
+                        <control id="er_isprimary" classid="{67FAC785-CD58-4F9F-ABB3-4B7DDC6ED5ED}" datafieldname="er_isprimary" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{7afe0dff-113c-4517-a62f-8fc1fa4c42eb}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10001">
+                        <labels>
+                          <label description="Agent Role" languagecode="1033" />
+                        </labels>
+                        <control id="er_agentrole" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="er_agentrole" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{d4379ed8-188c-48d0-aa16-ab45797cd8d5}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10002">
+                        <labels>
+                          <label description="Replace Agent ?" languagecode="1033" />
+                        </labels>
+                        <control id="er_isreplacingagent" classid="{67FAC785-CD58-4F9F-ABB3-4B7DDC6ED5ED}" datafieldname="er_isreplacingagent" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{516ff53b-2299-4840-86cc-ee057bdc82ea}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10003">
+                        <labels>
+                          <label description="Comet Agent" languagecode="1033" />
+                        </labels>
+                        <control id="er_agentid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="er_agentid" disabled="false">
+                          <parameters>
+                            <DisableMru>true</DisableMru>
+                            <DefaultViewId>{FE6C9E77-F9A1-F011-BBD3-000D3A1101DE}</DefaultViewId>
+                            <AvailableViewIds>{FE6C9E77-F9A1-F011-BBD3-000D3A1101DE}</AvailableViewIds>
+                            <DisableViewPicker>true</DisableViewPicker>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{7108d1a8-35a6-4895-babc-a1f795f76176}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10004">
+                        <labels>
+                          <label description="Commission Type" languagecode="1033" />
+                        </labels>
+                        <control id="er_commissiontype" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="er_commissiontype" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{5fe8360a-1b08-437e-8372-3e89a7aaa335}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10005">
+                        <labels>
+                          <label description="Non Pay ?" languagecode="1033" />
+                        </labels>
+                        <control id="er_nonpay" classid="{67FAC785-CD58-4F9F-ABB3-4B7DDC6ED5ED}" datafieldname="er_nonpay" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{152a7ceb-468e-415f-b29e-9e0ea54b1389}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10006">
+                        <labels>
+                          <label description="Effective Date" languagecode="1033" />
+                        </labels>
+                        <control id="er_effectivedate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="er_effectivedate" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{bf483eea-2114-44e2-99b0-6e98c868ff0a}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10007">
+                        <labels>
+                          <label description="Expiration Date" languagecode="1033" />
+                        </labels>
+                        <control id="er_expirationdate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="er_expirationdate" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab name="tab_RecordInformation" id="f787efa9-cd70-486b-b93a-76fa2a2fff61" IsUserDefined="0" locklevel="0" showlabel="true" ordinalvalue="1" solutionaction="Added">
+          <labels>
+            <label description="Record Information" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="50%" id="0">
+              <sections>
+                <section name="tab_2_section_1" id="6e6ff533-886f-42af-8490-d287afc3b208" IsUserDefined="0" locklevel="0" showlabel="false" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="0">
+                  <labels>
+                    <label description="New Section" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{24cd5187-0b8e-426a-8d22-cf044edde359}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10000">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="er_name" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="er_name" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{b9a960b3-e7c8-4817-874c-28ee5dbd1046}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10001">
+                        <labels>
+                          <label description="Owning Business Unit" languagecode="1033" />
+                        </labels>
+                        <control id="owningbusinessunit" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="owningbusinessunit" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{d322c18e-c046-4623-98cd-254883dbb8c3}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10002">
+                        <labels>
+                          <label description="Created By" languagecode="1033" />
+                        </labels>
+                        <control id="createdby" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="createdby" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{e620ea76-85d1-4bb9-a9bb-62ace36d6811}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10003">
+                        <labels>
+                          <label description="Created On" languagecode="1033" />
+                        </labels>
+                        <control id="createdon" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="createdon" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+            <column width="50%" id="1">
+              <sections>
+                <section name="tab_2_section_2" id="706772e9-54e1-47cf-91c7-033aee4026e2" IsUserDefined="0" locklevel="0" showlabel="false" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="0">
+                  <labels>
+                    <label description="New Section" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{2550e961-ef66-4c01-9a64-6da0f2f6c353}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10000">
+                        <labels>
+                          <label description="Modified By" languagecode="1033" />
+                        </labels>
+                        <control id="modifiedby" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="modifiedby" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{7e20cdaa-a51a-41bf-bbab-6268d0a0ed47}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10001">
+                        <labels>
+                          <label description="Modified On" languagecode="1033" />
+                        </labels>
+                        <control id="modifiedon" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="modifiedon" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{be1c5580-508e-4684-8b2e-0cd1065dc9af}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10002">
+                        <labels>
+                          <label description="Status Reason" languagecode="1033" />
+                        </labels>
+                        <control id="statuscode" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="statuscode" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <header id="{02fe76a3-53eb-45fc-a6c0-0054334cef3c}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left" solutionaction="Added">
+        <rows>
+          <row>
+            <cell id="{305618d0-c0d3-4442-92e3-f26a42ada743}" colspan="1" rowspan="1" ordinalvalue="10000">
+              <labels>
+                <label description="Owner" languagecode="1033" />
+              </labels>
+              <control id="header_ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" />
+            </cell>
+            <cell id="{c053ec29-ba79-4014-8c36-18a9f3f3d956}" showlabel="false" ordinalvalue="20001">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{48215ce5-bc53-4a88-8dd4-c29f18189ba5}" showlabel="false" ordinalvalue="30002">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+          <row>
+            <cell id="{32ba5893-2588-4342-9b53-92fd5a721f09}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10003">
+              <labels>
+                <label description="Broker of Record Request" languagecode="1033" />
+              </labels>
+              <control id="header_er_BrokerOfRecordRequestid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="er_BrokerOfRecordRequestid" disabled="true" />
+            </cell>
+            <cell id="{7c9d9625-774e-43af-9227-a37c769731db}" ordinalvalue="20004">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{39682091-f26f-44e6-901e-de2798331b0f}" ordinalvalue="30005">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </header>
+      <footer id="{d95fca12-b44d-4ba9-a2fe-8fff6265ca23}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left" solutionaction="Added">
+        <rows />
+      </footer>
+      <DisplayConditions Order="0" FallbackForm="true" solutionaction="Added">
+        <Everyone />
+      </DisplayConditions>
+      <formLibraries solutionaction="Added">
+        <Library name="hsl_/entityrules/er_brokerofrecordrequestagent_bdf1b87506c740dcacebbc357475fbcc.js" libraryUniqueId="{e13277db-c551-52bf-a8b8-da5b35e24c88}" />
+        <Library name="er_/scripts/form_brokerofrecordrequestagent.js" libraryUniqueId="{d7770a0d-fffd-4c35-9021-f4b2fc617913}" />
+      </formLibraries>
+      <events solutionaction="Added">
+        <event name="onload" application="false" active="false">
+          <Handlers>
+            <Handler functionName="rulesEngineOnLoad$er_brokerofrecordrequestagent$bdf1b87506c740dcacebbc357475fbcc" libraryName="hsl_/entityrules/er_brokerofrecordrequestagent_bdf1b87506c740dcacebbc357475fbcc.js" handlerUniqueId="{74209eea-bc45-57c7-af80-220322b98db4}" enabled="true" parameters="" passExecutionContext="true" ordinalvalue="0" />
+            <Handler functionName="er.form_brokerofrecordrequestagent.onLoad" libraryName="er_/scripts/form_brokerofrecordrequestagent.js" handlerUniqueId="{dbff6d08-25bf-460f-b3a6-e1e851e770f1}" enabled="true" parameters="" passExecutionContext="true" ordinalvalue="1" />
+          </Handlers>
+        </event>
+      </events>
+    </form>
+    <LocalizedNames>
+      <LocalizedName description="ER - BOR Request Agent" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

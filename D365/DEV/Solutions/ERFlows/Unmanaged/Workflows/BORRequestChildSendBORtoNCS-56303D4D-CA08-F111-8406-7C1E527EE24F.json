@@ -1,0 +1,598 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_sql": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_SQLOnPremiseDataGatewayERCDirect"
+        },
+        "api": {
+          "name": "shared_sql"
+        }
+      },
+      "shared_commondataserviceforapps_2": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "new_sharedcommondataserviceforapps_4922d"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "ERCDirect Database (er_envNCSCometERCDirectSQLDatabaseName)": {
+          "defaultValue": "ERCDirect",
+          "type": "String",
+          "metadata": {
+            "schemaName": "er_envNCSCometERCDirectSQLDatabaseName"
+          }
+        },
+        "ERCDirect Server (er_envNCSCometERCDirectSQLServerName)": {
+          "defaultValue": "DC111209dSQ101:11427",
+          "type": "String",
+          "metadata": {
+            "schemaName": "er_envNCSCometERCDirectSQLServerName",
+            "description": "If there is a Port# you can append to the server name with a comma  (eg DC111209dSQ101, 11427)"
+          }
+        }
+      },
+      "triggers": {
+        "manual": {
+          "metadata": {
+            "operationMetadataId": "56c3ca5e-48c3-456d-b848-204577e5b289"
+          },
+          "type": "Request",
+          "kind": "Button",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "title": "brokerofrecordrequestid",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "Please enter your input",
+                  "x-ms-content-hint": "TEXT"
+                },
+                "text_1": {
+                  "title": "domainname",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "Please enter your input",
+                  "x-ms-content-hint": "TEXT"
+                },
+                "text_2": {
+                  "title": "triggeredby",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "Please enter your input",
+                  "x-ms-content-hint": "TEXT"
+                }
+              },
+              "required": [
+                "text",
+                "text_1",
+                "text_2"
+              ]
+            }
+          }
+        }
+      },
+      "actions": {
+        "ListBORRequestAgent": {
+          "runAfter": {
+            "GetBORRequest": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "9b787bd8-9749-48f6-8baa-d2486f188e75"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "er_brokerofrecordrequestagents",
+              "$select": "_er_agentid_value,er_agentrole,er_commissiontype,er_effectivedate,er_isprimary,er_isreplacingagent,er_expirationdate,er_nonpay,er_brokerofrecordrequestagentid",
+              "$filter": "(er_isreplacingagent eq true and statecode eq 0) and (_er_BrokerOfRecordRequestid_value eq @{triggerBody()['text']}) and (er_ncsrequestid eq null)",
+              "$expand": "er_CommissionId($select=er_agent_cov_comm_id),er_AgentId($select=er_cometid)"
+            },
+            "authentication": {
+              "type": "Raw",
+              "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+            }
+          }
+        },
+        "GetBORRequest": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "e8621d54-a3dc-40d7-9460-bd2c0fc8082f"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "GetItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "er_brokerofrecordrequests",
+              "recordId": "@triggerBody()['text']",
+              "$select": "_er_accountexecutiveid_value,_er_agencyid_value,er_brokerofrecordrequestid,_er_departmentid_value,_er_policyid_value",
+              "$expand": "er_PolicyId($select=er_case_cov_id),er_DepartmentId($select=er_dept_type)"
+            },
+            "authentication": {
+              "type": "Raw",
+              "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+            }
+          }
+        },
+        "Apply_to_each": {
+          "foreach": "@outputs('ListBORRequestAgent')?['body/value']",
+          "actions": {
+            "Try": {
+              "actions": {
+                "ExecuteProcedureToSendBORToNCS": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "5b52600c-6f27-4d55-88e3-577b436934c3"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_sql",
+                      "operationId": "ExecuteProcedure_V2",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_sql"
+                    },
+                    "parameters": {
+                      "server": "@parameters('ERCDirect Server (er_envNCSCometERCDirectSQLServerName)')",
+                      "database": "@parameters('ERCDirect Database (er_envNCSCometERCDirectSQLDatabaseName)')",
+                      "procedure": "[Crm].[usp_Set_Add_NCS_Policy_BOR]",
+                      "parameters/p_case_cov_id": "@outputs('GetBORRequest')?['body/er_policyid/er_case_cov_id']",
+                      "parameters/p_income_department": "@outputs('GetBORRequest')?['body/er_departmentid/er_dept_type']",
+                      "parameters/p_commission_type": "@items('Apply_to_each')?['er_commissiontype']",
+                      "parameters/p_ad_user_name": "@triggerBody()['text_1']",
+                      "parameters/p_agent_type": "@if(equals(items('Apply_to_each')?['er_agentrole'], 1), 'S', if(equals(items('Apply_to_each')?['er_agentrole'], 2), 'A', ''))",
+                      "parameters/p_agent_id": "@items('Apply_to_each')?['er_agentid/er_cometid']",
+                      "parameters/p_agent_cov_comm_id": "@items('Apply_to_each')?['er_commissionid/er_agent_cov_comm_id']",
+                      "parameters/p_non_pay": "@if(equals(items('Apply_to_each')?['er_nonpay'], true), 'Y', 'N')",
+                      "parameters/p_effective_date": "@items('Apply_to_each')?['er_effectivedate']",
+                      "parameters/p_expiry_date": "@items('Apply_to_each')?['er_expirationdate']"
+                    },
+                    "authentication": {
+                      "type": "Raw",
+                      "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+                    }
+                  }
+                },
+                "Parse_JSON": {
+                  "runAfter": {
+                    "ExecuteProcedureToSendBORToNCS": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "8901bb5d-f18f-4870-960c-8d32c4797b77"
+                  },
+                  "type": "ParseJson",
+                  "inputs": {
+                    "content": "@outputs('ExecuteProcedureToSendBORToNCS')?['body/resultsets']",
+                    "schema": {
+                      "type": "object",
+                      "properties": {
+                        "Table1": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "Requst_id": {
+                                "type": "integer"
+                              },
+                              "NCS_Account_Id": {
+                                "type": "integer"
+                              },
+                              "NCS_Case_cov_id": {
+                                "type": "integer"
+                              }
+                            },
+                            "required": [
+                              "Requst_id",
+                              "NCS_Account_Id",
+                              "NCS_Case_cov_id"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "CheckForRequestID": {
+                  "actions": {
+                    "Set_NCSRequestId": {
+                      "runAfter": {},
+                      "metadata": {
+                        "operationMetadataId": "48853ff1-439b-49b4-885e-c0a2f8da729e"
+                      },
+                      "type": "SetVariable",
+                      "inputs": {
+                        "name": "NCSRequestID",
+                        "value": "@{first(body('Parse_JSON')?['Table1'])['Requst_id']}"
+                      }
+                    },
+                    "Update_NCS_Request_Id_on_BOR_Agent": {
+                      "runAfter": {
+                        "Set_NCSRequestId": [
+                          "Succeeded"
+                        ]
+                      },
+                      "metadata": {
+                        "operationMetadataId": "1d37f9d8-7b19-414e-9ed5-aee2a6e7e8b3"
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "connectionName": "shared_commondataserviceforapps",
+                          "operationId": "UpdateOnlyRecord",
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                        },
+                        "parameters": {
+                          "entityName": "er_brokerofrecordrequestagents",
+                          "recordId": "@items('Apply_to_each')?['er_brokerofrecordrequestagentid']",
+                          "item/er_ncsrequestid": "@variables('NCSRequestID')"
+                        },
+                        "authentication": {
+                          "type": "Raw",
+                          "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+                        }
+                      }
+                    }
+                  },
+                  "runAfter": {
+                    "Parse_JSON": [
+                      "Succeeded"
+                    ]
+                  },
+                  "else": {
+                    "actions": {
+                      "Set_NCS_Request_ID_to_Null-Response": {
+                        "runAfter": {},
+                        "metadata": {
+                          "operationMetadataId": "5a109cd8-290a-4b66-ae92-0c6423ed4bde"
+                        },
+                        "type": "SetVariable",
+                        "inputs": {
+                          "name": "NCSRequestID",
+                          "value": "@{null}"
+                        }
+                      }
+                    }
+                  },
+                  "expression": {
+                    "not": {
+                      "equals": [
+                        "@first(body('Parse_JSON')?['Table1'])['Requst_id']",
+                        "@null"
+                      ]
+                    }
+                  },
+                  "metadata": {
+                    "operationMetadataId": "19f54ce4-b09e-4552-9005-f56ed53960de"
+                  },
+                  "type": "If"
+                }
+              },
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "e5b73fa6-13ea-45aa-a709-07cdc8b05bad"
+              },
+              "type": "Scope"
+            },
+            "Catch": {
+              "actions": {
+                "Set_ErrorMessage": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "2844332d-e6df-4d23-8311-b2e62d14101f"
+                  },
+                  "type": "SetVariable",
+                  "inputs": {
+                    "name": "ErrorMessage",
+                    "value": "@{body('ExecuteProcedureToSendBORToNCS')?['error']?['message']}"
+                  }
+                },
+                "Set_NCS_Request_ID_to_Null-Catch": {
+                  "runAfter": {
+                    "Set_ErrorMessage": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "84a379cf-cb23-4493-b5b6-18fb817a4439"
+                  },
+                  "type": "SetVariable",
+                  "inputs": {
+                    "name": "NCSRequestID",
+                    "value": "@{null}"
+                  }
+                },
+                "Increment_ErrorCount": {
+                  "runAfter": {
+                    "Set_NCS_Request_ID_to_Null-Catch": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "8d75c16f-7a16-45bb-b9b2-574b2ea71153"
+                  },
+                  "type": "IncrementVariable",
+                  "inputs": {
+                    "name": "ErrorCount",
+                    "value": 1
+                  }
+                }
+              },
+              "runAfter": {
+                "Try": [
+                  "Failed"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "e11e4a6b-dccd-4083-9771-812b63accd10"
+              },
+              "type": "Scope"
+            }
+          },
+          "runAfter": {
+            "Initialize_ErrorCount": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "adb2d2a6-0bc7-4fc4-b2fa-7dedb0d738e7"
+          },
+          "type": "Foreach"
+        },
+        "Initialize_NCSRequestID": {
+          "runAfter": {
+            "Initialize_ErrorMessage": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "58a26fdc-0404-45c1-9311-c114a5a889e7"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "NCSRequestID",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "Respond_to_a_Power_App_or_flow": {
+          "runAfter": {
+            "CheckForRequestIDAndError": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "112e5bc4-739d-4567-8b4f-a786da5bad34"
+          },
+          "type": "Response",
+          "kind": "PowerApp",
+          "inputs": {
+            "statusCode": 200,
+            "body": {
+              "ncsrequestid": "@variables('NCSRequestID')"
+            },
+            "schema": {
+              "type": "object",
+              "properties": {
+                "ncsrequestid": {
+                  "title": "ncsrequestid",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "Initialize_ErrorMessage": {
+          "runAfter": {
+            "ListBORRequestAgent": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "2def20f2-add7-497d-bed1-89f1148d3a98"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "ErrorMessage",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "CheckForRequestIDAndError": {
+          "actions": {
+            "UpdateBORRequest": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "24355d97-286e-4e8c-957d-d2f0d64632e1"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "UpdateOnlyRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "er_brokerofrecordrequests",
+                  "recordId": "@triggerBody()['text']",
+                  "item/er_ncsrequestid": "@variables('NCSRequestID')"
+                },
+                "authentication": {
+                  "type": "Raw",
+                  "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+                }
+              }
+            },
+            "UpdatePolicy": {
+              "runAfter": {
+                "UpdateBORRequest": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "19cdfb00-224e-4fe5-90b2-e6e02efee613"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "UpdateOnlyRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "hsl_policies",
+                  "recordId": "@outputs('GetBORRequest')?['body/_er_policyid_value']",
+                  "item/er_ncsrequestid": "@variables('NCSRequestID')"
+                },
+                "authentication": {
+                  "type": "Raw",
+                  "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+                }
+              }
+            }
+          },
+          "runAfter": {
+            "Apply_to_each": [
+              "Succeeded"
+            ]
+          },
+          "else": {
+            "actions": {
+              "Create_In-app_Notification": {
+                "runAfter": {},
+                "metadata": {
+                  "operationMetadataId": "d5857933-a641-4218-8ee1-1ae38e550c1b"
+                },
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "host": {
+                    "connectionName": "shared_commondataserviceforapps_2",
+                    "operationId": "CreateRecord",
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                  },
+                  "parameters": {
+                    "entityName": "appnotifications",
+                    "item/title": "Unable to Send Broker Of Request Request",
+                    "item/body": "@concat(\r\n    'Unable to send Broker of Record Request for Policy Number ',\r\n    body('GetBORRequest')?['er_PolicyId']?['hsl_policynumber'],\r\n    ' ',\r\n    ' to NCS. ',\r\n    variables('ErrorMessage')\r\n)",
+                    "item/icontype": 100000002,
+                    "item/ownerid@odata.bind": "/systemusers(@{triggerBody()['text_2']})"
+                  },
+                  "authentication": {
+                    "type": "Raw",
+                    "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+                  }
+                }
+              },
+              "Terminate": {
+                "runAfter": {
+                  "Create_In-app_Notification": [
+                    "Succeeded"
+                  ]
+                },
+                "metadata": {
+                  "operationMetadataId": "c4c2d650-5523-4594-81dd-b42b83068000"
+                },
+                "type": "Terminate",
+                "inputs": {
+                  "runStatus": "Failed",
+                  "runError": {
+                    "message": "@variables('ErrorMessage')"
+                  }
+                }
+              }
+            }
+          },
+          "expression": {
+            "and": [
+              {
+                "not": {
+                  "equals": [
+                    "@variables('NCSRequestID')",
+                    "@null"
+                  ]
+                }
+              },
+              {
+                "equals": [
+                  "@variables('ErrorCount')",
+                  0
+                ]
+              }
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "3d4db36e-0839-4a6d-a21c-4909dab7f5e9"
+          },
+          "type": "If"
+        },
+        "Initialize_ErrorCount": {
+          "runAfter": {
+            "Initialize_NCSRequestID": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "c61f68ff-12e1-4081-9ca4-94759fe56976"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "ErrorCount",
+                "type": "integer",
+                "value": 0
+              }
+            ]
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

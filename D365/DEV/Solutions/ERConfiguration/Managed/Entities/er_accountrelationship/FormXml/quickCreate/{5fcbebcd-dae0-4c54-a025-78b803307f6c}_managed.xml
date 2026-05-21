@@ -1,0 +1,119 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{5fcbebcd-dae0-4c54-a025-78b803307f6c}</formid>
+    <IntroducedVersion>1.0.20251128.115170</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form maxWidth="1920">
+      <tabs>
+        <tab id="{29149eeb-748b-4d7f-baf1-a3c126d570a9}" name="tab_1" showlabel="false">
+          <labels>
+            <label description="Tab" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="33%">
+              <sections>
+                <section id="{83c84d24-8dbf-4904-94d2-ee785d52b164}" name="tab_1_column_1_section_1" columns="1" showlabel="false" showbar="false" IsUserDefined="0">
+                  <labels>
+                    <label description="section" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{98bad901-6198-6390-7d4d-3c7bab263371}" showlabel="false" locklevel="0" visible="false">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="er_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="er_name" disabled="false" uniqueid="{3dc5cd95-65a3-9640-a245-3dd93564e37c}" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{bdb31459-1b89-8342-65b3-7224ab006464}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Primary Account" languagecode="1033" />
+                        </labels>
+                        <control id="er_primaryaccountid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="er_primaryaccountid" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{28ee7232-b560-8565-7d78-8cd568a09823}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Related Account" languagecode="1033" />
+                        </labels>
+                        <control id="er_releatedaccountid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="er_releatedaccountid" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{54b9885c-e824-6369-0a18-00e96a667c18}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Relationship Type" languagecode="1033" />
+                        </labels>
+                        <control id="er_accountrelationshiptypecode" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="er_accountrelationshiptypecode" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+            <column width="33%">
+              <sections>
+                <section id="{984dd1df-ba2f-4927-8738-cbc60fd993f7}" name="tab_1_column_2_section_1" columns="1" showlabel="false" showbar="false" IsUserDefined="0">
+                  <labels>
+                    <label description="section" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{8b1397d5-cf3f-4dec-be98-74dd5a3e8928}" showlabel="false">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+            <column width="33%">
+              <sections>
+                <section id="{a76e3628-9746-4ebd-b79e-e1418c0aeebf}" name="tab_1_column_3_section_1" columns="1" showlabel="false" showbar="false" IsUserDefined="0">
+                  <labels>
+                    <label description="section" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{a954f7ec-83be-4178-8c72-4d3cf5bd05e1}" showlabel="false">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <controlDescriptions />
+      <DisplayConditions Order="1" FallbackForm="true">
+        <Role Id="{627090ff-40a3-4053-8790-584edc5be201}" />
+        <Role Id="{119f245c-3cc8-4b62-b31c-d1a046ced15d}" />
+      </DisplayConditions>
+      <formLibraries>
+        <Library name="hsl_/entityrules/er_accountrelationship_5fcbebcddae04c54a02578b803307f6c.js" libraryUniqueId="{98a5b8b9-0ad5-535f-a13d-bd648258592c}" />
+      </formLibraries>
+      <events>
+        <event name="onload" application="false" active="false">
+          <Handlers>
+            <Handler functionName="rulesEngineOnLoad$er_accountrelationship$5fcbebcddae04c54a02578b803307f6c" libraryName="hsl_/entityrules/er_accountrelationship_5fcbebcddae04c54a02578b803307f6c.js" handlerUniqueId="{be485a67-bde0-59d0-87c2-1c2baf462fd6}" enabled="true" parameters="" passExecutionContext="true" />
+          </Handlers>
+        </event>
+      </events>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Account Relationship Quick Create" languagecode="1033" />
+    </LocalizedNames>
+  </systemform>
+</forms>

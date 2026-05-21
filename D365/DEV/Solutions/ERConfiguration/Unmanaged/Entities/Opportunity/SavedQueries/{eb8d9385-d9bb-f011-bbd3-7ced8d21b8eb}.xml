@@ -1,0 +1,60 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{eb8d9385-d9bb-f011-bbd3-7ced8d21b8eb}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="name" select="1" icon="1" preview="1">
+        <row name="result" id="opportunityid">
+          <cell name="name" width="300" />
+          <cell name="customerid" width="189" />
+          <cell name="estimatedclosedate" width="125" />
+          <cell name="hsl_annualincome" width="134" />
+          <cell name="parentcontactid" width="176" />
+          <cell name="parentaccountid" width="100" />
+          <cell name="closeprobability" width="100" />
+          <cell name="opportunityratingcode" width="100" />
+          <cell name="opportunitycustomeridcontactcontactid.emailaddress1" width="222" disableSorting="1" />
+          <cell name="hsl_isatrisk" width="100" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical" distinct="true">
+        <entity name="opportunity">
+          <attribute name="name" />
+          <attribute name="estimatedclosedate" />
+          <order attribute="estimatedclosedate" descending="false" />
+          <attribute name="closeprobability" />
+          <attribute name="opportunityratingcode" />
+          <link-entity alias="opportunitycustomeridcontactcontactid" name="contact" from="contactid" to="customerid" link-type="outer" visible="false">
+            <attribute name="emailaddress1" />
+          </link-entity>
+          <attribute name="parentcontactid" />
+          <attribute name="parentaccountid" />
+          <attribute name="customerid" />
+          <attribute name="opportunityid" />
+          <attribute name="hsl_isatrisk" />
+          <link-entity name="systemuser" alias="aa" link-type="inner" from="systemuserid" to="owninguser">
+            <filter type="and">
+              <condition attribute="parentsystemuserid" operator="eq-userid" />
+            </filter>
+          </link-entity>
+          <attribute name="hsl_annualincome" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.20251107.110804</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="My Team - Open Opportunities" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="View for Market Leaders to review Opportunities for AEs that report to them." languagecode="1033" />
+    </Descriptions>
+  </savedquery>
+</savedqueries>

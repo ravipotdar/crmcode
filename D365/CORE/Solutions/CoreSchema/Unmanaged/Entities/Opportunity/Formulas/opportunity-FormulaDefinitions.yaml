@@ -1,0 +1,4 @@
+er_dayssincelastactivity: =DateDiff(er_lastactivitydatetime,Now(),TimeUnit.Days)
+er_dayssincequotesentcalc: =DateDiff(er_quotesenton,Now(),TimeUnit.Days)
+er_opportunityage: =DateDiff(er_datereceived,Now())
+er_percentageofenrolledvseligible: =(er_numeeenrolling/er_numeeeligible)*100

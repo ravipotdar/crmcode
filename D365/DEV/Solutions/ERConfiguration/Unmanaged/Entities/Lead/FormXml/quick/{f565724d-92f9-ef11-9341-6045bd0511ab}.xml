@@ -1,0 +1,101 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{f565724d-92f9-ef11-9341-6045bd0511ab}</formid>
+    <IntroducedVersion>1.0.20250305.63814</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab id="ACBA75B7-97B6-4116-AA55-51312992B721" name="tab_1" showlabel="false" labelid="{fe2e9dde-27ff-4aee-9d97-adf67bebc0e4}">
+          <labels>
+            <label description="New Tab" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section id="AD49B5BF-256F-46A8-9C75-947146172EB9" name="tab_1_column_1_section_1" columns="1" showlabel="false" showbar="false" IsUserDefined="0" labelwidth="130" labelid="{0469475c-7b28-4507-814e-8254440e4e1d}">
+                  <labels>
+                    <label description="Originating Lead Details" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="C0550AC7-0F44-45A4-8EF5-D2911C0689D9" labelid="{05cbd73c-cc60-4c81-8a6a-f3dd87a8f6fd}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{7108860e-9160-49fe-924a-5c9dde2d3353}" locklevel="0" colspan="1" rowspan="1" labelid="{b077b6e9-b3eb-4076-9295-43905aec2213}">
+                        <labels>
+                          <label description="DBA" languagecode="1033" />
+                        </labels>
+                        <control id="er_doingbusinessas" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="er_doingbusinessas" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{c2bac1cc-06e2-4a2e-8990-e58ea746674f}" locklevel="0" colspan="1" rowspan="1" labelid="{b6bbccfc-13d0-4b6c-bbe0-ba778b722ba5}">
+                        <labels>
+                          <label description="Company Name" languagecode="1033" />
+                        </labels>
+                        <control id="companyname" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="companyname" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{f60afa27-0cb3-433b-a38c-6be789880dec}" locklevel="0" colspan="1" rowspan="1" labelid="{a170063f-663e-464c-ba5a-42278a299fae}">
+                        <labels>
+                          <label description="Created On" languagecode="1033" />
+                        </labels>
+                        <control id="createdon" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="createdon" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{9614b095-56ef-4da2-be94-928fb32ae197}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Lead Type" languagecode="1033" />
+                        </labels>
+                        <control id="er_leadtypecode" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="er_leadtypecode" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{6b0cadd1-20be-43c3-b37c-878c717ce279}" locklevel="0" colspan="1" rowspan="1" labelid="{fbefedcf-a540-4e91-97e4-67f94daaae90}">
+                        <labels>
+                          <label description="Lead Source" languagecode="1033" />
+                        </labels>
+                        <control id="leadsourcecode" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="leadsourcecode" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{e28eeb1e-c21c-477e-b967-991de624c7b8}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Lead Description" languagecode="1033" />
+                        </labels>
+                        <control id="er_mktformmessage" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="er_mktformmessage" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <DisplayConditions Order="3" FallbackForm="true">
+        <Role Id="{627090ff-40a3-4053-8790-584edc5be201}" />
+        <Role Id="{119f245c-3cc8-4b62-b31c-d1a046ced15d}" />
+        <Role Id="{e5401fb7-91e5-4c96-8436-13b083326da9}" />
+        <Role Id="{2aecafc0-90b8-40c4-b212-72a576bafdd1}" />
+        <Role Id="{93870ab3-670a-4149-a278-d4e262c53a32}" />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="ER - Lead - QuickView" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="ER - Lead - Quick View form on Opportunity " languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

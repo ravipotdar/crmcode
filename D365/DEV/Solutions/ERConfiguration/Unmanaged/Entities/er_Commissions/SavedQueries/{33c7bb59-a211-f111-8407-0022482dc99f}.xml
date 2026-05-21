@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{33c7bb59-a211-f111-8407-0022482dc99f}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="er_name" select="1" icon="1" preview="1">
+        <row name="result" id="er_commissionsid">
+          <cell name="er_name" width="200" />
+          <cell name="a_d86d8ff2324d40ec9e53f6958445bf34.er_cometid" width="202" />
+          <cell name="er_agentrole" width="170" />
+          <cell name="er_effectivedate" width="150" />
+          <cell name="er_expirationdate" width="150" />
+          <cell name="er_commissiontype" width="170" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical">
+        <entity name="er_commissions">
+          <attribute name="er_name" />
+          <attribute name="er_commissionsid" />
+          <attribute name="er_expirationdate" />
+          <attribute name="er_effectivedate" />
+          <attribute name="er_commissiontype" />
+          <attribute name="er_agentrole" />
+          <order attribute="er_name" descending="false" />
+          <link-entity alias="a_d86d8ff2324d40ec9e53f6958445bf34" name="er_agent" to="er_agentid" from="er_agentid" link-type="outer" visible="false">
+            <attribute name="er_cometid" />
+          </link-entity>
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.20260224.133145</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Policy Commissions" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

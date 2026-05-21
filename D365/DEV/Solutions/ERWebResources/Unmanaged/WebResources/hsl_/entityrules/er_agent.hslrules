@@ -1,0 +1,687 @@
+{
+  "entityName": "er_agent",
+  "hasUnpublishedChanges": false,
+  "lastPublished": "2026-05-13T17:31:38.5419508Z",
+  "rules": [
+    {
+      "actions": [
+        {
+          "type": "HidePicklistOptions",
+          "attribute": "er_affiliateidcode",
+          "comment": null,
+          "enabled": true,
+          "id": "9881297a-b6b4-de4b-358b-486012ceb712",
+          "invertRule": false,
+          "isWhitelist": false,
+          "items": [
+            2,
+            3
+          ],
+          "selectedOptionBehavior": 1
+        }
+      ],
+      "alwaysExecute": true,
+      "childRules": [],
+      "comment": null,
+      "condition": null,
+      "enabled": true,
+      "id": "614668b4-c53c-4b41-0290-90542b248877",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "55a119f8-9048-4341-98f7-fb0241b23554"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Agent | Hide Affiliate ID options",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "createdOn": "2025-05-07T09:09:48.4412687Z",
+        "modifiedBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "modifiedOn": "2025-05-07T09:09:48.4412687Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "SetDisabled",
+          "comment": null,
+          "enabled": true,
+          "fieldSet": {
+            "attributes": [],
+            "errorIfNotFound": false,
+            "formData": {
+              "55a119f8-9048-4341-98f7-fb0241b23554": {
+                "attributes": [
+                  "er_mcode",
+                  "er_agenttype",
+                  "er_branchname",
+                  "er_branch",
+                  "er_payee",
+                  "er_shortname",
+                  "er_affiliateidcode",
+                  "er_branchchoice"
+                ],
+                "controls": [],
+                "sections": [],
+                "tabs": []
+              }
+            }
+          },
+          "id": "7c87aaf7-cb31-9240-2ca3-5ead8341e8ad",
+          "invertRule": false
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": "Once the record has a Comet Id, fields from the Comet Integration should not be changed.",
+      "condition": {
+        "type": "NullCheck",
+        "left": {
+          "type": "AttributeValue",
+          "attributeName": "er_cometid"
+        },
+        "notNull": true
+      },
+      "enabled": true,
+      "id": "aa72fe53-d858-0645-28a9-7bddc6fd4360",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "55a119f8-9048-4341-98f7-fb0241b23554"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Comet Agent ID | Lock Unlock MCODE",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "createdOn": "2025-11-17T10:22:07.349Z",
+        "modifiedBy": {
+          "Id": "625f537b-f1b6-ef11-b8e9-0022480c6fc8",
+          "LogicalName": "systemuser",
+          "Name": "Eric Labashosky"
+        },
+        "modifiedOn": "2026-03-13T11:54:09.0347001Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "FilterLookup",
+          "attribute": "er_accountid",
+          "comment": null,
+          "enabled": true,
+          "id": "d6770bea-f9b3-f142-eb81-47fa60a89545",
+          "invertRule": false,
+          "orConditions": [
+            {
+              "attribute": "er_accounttypechoice",
+              "operator": 6,
+              "value": {
+                "type": "ConstantOption",
+                "optionSetAttribute": "er_accounttypechoice",
+                "optionSetEntity": "account",
+                "value": 1
+              }
+            }
+          ],
+          "verifyOnLoad": false
+        }
+      ],
+      "alwaysExecute": true,
+      "childRules": [],
+      "comment": "Rule always on; filter Agency where Account Type = Agency",
+      "condition": null,
+      "enabled": true,
+      "id": "023bb137-a0fd-164a-e8a5-2db715462b5d",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "55a119f8-9048-4341-98f7-fb0241b23554"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Comet Agent ID | Filter Agency lookup",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "2e54fb62-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Marshal Stanes"
+        },
+        "createdOn": "2025-11-24T09:09:31.974Z",
+        "modifiedBy": {
+          "Id": "2e54fb62-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Marshal Stanes"
+        },
+        "modifiedOn": "2025-11-24T09:14:36.4141951Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "SetDisabled",
+          "comment": null,
+          "enabled": true,
+          "fieldSet": {
+            "attributes": [
+              "er_teamoruserid"
+            ],
+            "errorIfNotFound": false,
+            "formData": {
+              "55a119f8-9048-4341-98f7-fb0241b23554": {
+                "attributes": [],
+                "controls": [],
+                "sections": [],
+                "tabs": []
+              }
+            }
+          },
+          "id": "b915c295-f345-2f4d-1899-e30603f6744a",
+          "invertRule": false
+        },
+        {
+          "type": "SetFieldValue",
+          "attribute": "er_teamoruserid:team",
+          "autoTruncate": true,
+          "comment": null,
+          "deployment": 1,
+          "enabled": true,
+          "evaluateOnExistingRecordLoad": true,
+          "evaluateOnServerWhenAlreadySet": false,
+          "filterConditions": [],
+          "hideField": false,
+          "id": "e6adb3f1-1c92-4941-1993-acab1141a894",
+          "invertRule": false,
+          "priority": 1,
+          "value": {
+            "type": "NullValue",
+            "expressionType": 6
+          },
+          "valueType": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "In",
+        "left": {
+          "type": "AttributeValue",
+          "attributeName": "er_agenttype"
+        },
+        "notIn": false,
+        "rightValues": [
+          {
+            "type": "ConstantOption",
+            "optionSetAttribute": "er_agenttype",
+            "optionSetEntity": "er_agent",
+            "value": 122210002
+          },
+          {
+            "type": "ConstantOption",
+            "optionSetAttribute": "er_agenttype",
+            "optionSetEntity": "er_agent",
+            "value": 122210003
+          }
+        ]
+      },
+      "enabled": false,
+      "id": "2e3cb0b6-915e-894e-0788-87f12012cc1e",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "55a119f8-9048-4341-98f7-fb0241b23554"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "User or Team | Lock | Agent Type = Broker",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "625f537b-f1b6-ef11-b8e9-0022480c6fc8",
+          "LogicalName": "systemuser",
+          "Name": "Eric Labashosky"
+        },
+        "createdOn": "2026-04-20T19:28:34.627Z",
+        "modifiedBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "modifiedOn": "2026-05-07T21:14:15.9119688Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "SetDisabled",
+          "comment": null,
+          "enabled": true,
+          "fieldSet": {
+            "attributes": [],
+            "errorIfNotFound": false,
+            "formData": {
+              "55a119f8-9048-4341-98f7-fb0241b23554": {
+                "attributes": [
+                  "er_teamoruserid"
+                ],
+                "controls": [],
+                "sections": [],
+                "tabs": []
+              }
+            }
+          },
+          "id": "4d6926fa-1f1c-d741-5fa5-726833caa4a0",
+          "invertRule": false
+        },
+        {
+          "type": "HidePicklistOptions",
+          "attribute": "er_agenttype",
+          "comment": null,
+          "enabled": true,
+          "id": "21b8bf73-1488-1a43-b492-2623ce5cc160",
+          "invertRule": false,
+          "isWhitelist": false,
+          "items": [
+            122210000,
+            122210001,
+            122210004,
+            122210003
+          ],
+          "selectedOptionBehavior": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "NullCheck",
+        "left": {
+          "type": "AttributeValue",
+          "attributeName": "er_accountid"
+        },
+        "notNull": true
+      },
+      "enabled": true,
+      "id": "33212a32-0177-234d-65ba-e5d7f65bebc1",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "55a119f8-9048-4341-98f7-fb0241b23554"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Comet Agent ID | If Agency contains data | Filter List and Clear and Lock Team or User",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "625f537b-f1b6-ef11-b8e9-0022480c6fc8",
+          "LogicalName": "systemuser",
+          "Name": "Eric Labashosky"
+        },
+        "createdOn": "2026-04-20T19:30:48.676Z",
+        "modifiedBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "modifiedOn": "2026-05-13T17:30:59.9012908Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "SetDisabled",
+          "comment": null,
+          "enabled": true,
+          "fieldSet": {
+            "attributes": [],
+            "errorIfNotFound": false,
+            "formData": {
+              "55a119f8-9048-4341-98f7-fb0241b23554": {
+                "attributes": [
+                  "er_accountid"
+                ],
+                "controls": [],
+                "sections": [],
+                "tabs": []
+              }
+            }
+          },
+          "id": "c7b9f5da-6696-7047-5ead-1d6f984a0618",
+          "invertRule": false
+        },
+        {
+          "type": "HidePicklistOptions",
+          "attribute": "er_agenttype",
+          "comment": null,
+          "enabled": true,
+          "id": "d93b66ec-6afc-894b-ba83-0e32f6f1cb8f",
+          "invertRule": false,
+          "isWhitelist": false,
+          "items": [
+            122210002,
+            122210003
+          ],
+          "selectedOptionBehavior": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "Or",
+        "conditions": [
+          {
+            "type": "NullCheck",
+            "left": {
+              "type": "AttributeValue",
+              "attributeName": "er_teamoruserid:team"
+            },
+            "notNull": true
+          },
+          {
+            "type": "NullCheck",
+            "left": {
+              "type": "AttributeValue",
+              "attributeName": "er_teamoruserid:systemuser"
+            },
+            "notNull": true
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "ec373f04-aebd-e841-37a6-f58ad8693c81",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "55a119f8-9048-4341-98f7-fb0241b23554"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Comet Agent ID | If Team or User contains data | Filter List and Clear and Lock Agency",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "createdOn": "2026-05-07T21:10:49.364Z",
+        "modifiedBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "modifiedOn": "2026-05-07T21:58:25.2247098Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "AttachEvent",
+          "actions": [
+            {
+              "type": "SetValue",
+              "attribute": "er_agenttype",
+              "value": {
+                "type": "ConstantOption",
+                "optionSetAttribute": "er_agenttype",
+                "optionSetEntity": "er_agent",
+                "value": 122210002
+              }
+            }
+          ],
+          "comment": null,
+          "enabled": true,
+          "id": "d8899af2-9c07-d14b-ea97-243fc48f9b10",
+          "invertRule": false,
+          "triggers": [
+            {
+              "type": "OnLoad",
+              "alwaysExecute": false,
+              "condition": {
+                "type": "NullCheck",
+                "left": {
+                  "type": "AttributeValue",
+                  "attributeName": "er_accountid"
+                },
+                "notNull": true
+              },
+              "loadType": 1
+            },
+            {
+              "type": "ValueChanged",
+              "alwaysExecute": false,
+              "attributeName": "er_accountid",
+              "clientSideChangesOnly": true,
+              "condition": {
+                "type": "NullCheck",
+                "left": {
+                  "type": "AttributeValue",
+                  "attributeName": "er_accountid"
+                },
+                "notNull": true
+              }
+            }
+          ]
+        }
+      ],
+      "alwaysExecute": true,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "NullCheck",
+        "left": {
+          "type": "AttributeValue",
+          "attributeName": "er_accountid"
+        },
+        "notNull": true
+      },
+      "enabled": true,
+      "id": "702b4936-6eea-b14e-718d-0c5633047124",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "55a119f8-9048-4341-98f7-fb0241b23554"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Comet Agent ID | OnLoad OnChange of Agency | Set Agent Type to Secured Broker",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "createdOn": "2026-05-07T22:00:44.58Z",
+        "modifiedBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "modifiedOn": "2026-05-07T22:03:02.0486623Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "SetDisabled",
+          "comment": null,
+          "enabled": true,
+          "fieldSet": {
+            "attributes": [
+              "er_accountid"
+            ],
+            "errorIfNotFound": false,
+            "formData": {
+              "55a119f8-9048-4341-98f7-fb0241b23554": {
+                "attributes": [],
+                "controls": [],
+                "sections": [],
+                "tabs": []
+              }
+            }
+          },
+          "id": "c1b20d49-c846-cd4f-3d85-1b8b53186ffd",
+          "invertRule": false
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "In",
+        "left": {
+          "type": "AttributeValue",
+          "attributeName": "er_agenttype"
+        },
+        "notIn": false,
+        "rightValues": [
+          {
+            "type": "ConstantOption",
+            "optionSetAttribute": "er_agenttype",
+            "optionSetEntity": "er_agent",
+            "value": 122210000
+          },
+          {
+            "type": "ConstantOption",
+            "optionSetAttribute": "er_agenttype",
+            "optionSetEntity": "er_agent",
+            "value": 122210001
+          },
+          {
+            "type": "ConstantOption",
+            "optionSetAttribute": "er_agenttype",
+            "optionSetEntity": "er_agent",
+            "value": 122210004
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "6f3e51f4-75d9-f147-ccb0-b075f1914116",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "55a119f8-9048-4341-98f7-fb0241b23554"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Comet Agent ID | When Agent Type is set for User | Lock Agency",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "createdOn": "2026-05-07T22:06:22.553Z",
+        "modifiedBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "modifiedOn": "2026-05-08T00:40:46.6173872Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "SetDisabled",
+          "comment": null,
+          "enabled": true,
+          "fieldSet": {
+            "attributes": [
+              "er_teamoruserid"
+            ],
+            "errorIfNotFound": false,
+            "formData": {
+              "55a119f8-9048-4341-98f7-fb0241b23554": {
+                "attributes": [],
+                "controls": [],
+                "sections": [],
+                "tabs": []
+              }
+            }
+          },
+          "id": "78d1cfa3-d0ca-5548-1689-cada505951b9",
+          "invertRule": false
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "In",
+        "left": {
+          "type": "AttributeValue",
+          "attributeName": "er_agenttype"
+        },
+        "notIn": false,
+        "rightValues": [
+          {
+            "type": "ConstantOption",
+            "optionSetAttribute": "er_agenttype",
+            "optionSetEntity": "er_agent",
+            "value": 122210002
+          },
+          {
+            "type": "ConstantOption",
+            "optionSetAttribute": "er_agenttype",
+            "optionSetEntity": "er_agent",
+            "value": 122210003
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "a9e751e9-0733-a345-ee9a-57a844ed1cb4",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "55a119f8-9048-4341-98f7-fb0241b23554"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Comet Agent ID | When Agent Type is set for Agency | Lock Team or User",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "createdOn": "2026-05-07T22:18:20.672Z",
+        "modifiedBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "modifiedOn": "2026-05-07T22:19:27.5623011Z"
+      }
+    }
+  ],
+  "rulesEnabledFormIds": [
+    "55a119f8-9048-4341-98f7-fb0241b23554"
+  ],
+  "serializationFormat": 0,
+  "showClearBooleansToNull": false,
+  "variables": [],
+  "versionNumber": 6
+}

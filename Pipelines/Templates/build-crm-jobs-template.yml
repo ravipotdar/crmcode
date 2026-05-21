@@ -1,0 +1,308 @@
+# VERSION: 1.2.1
+
+# DESCRIPTION:
+# A JOBS template used to re-build solutions and data from Git in preparation for
+# deployment to a target CRM environment.
+
+# USAGE:
+# You shouldn't need to use this directly.  Instead use the STAGES template(s).
+
+parameters:
+  # The list of solutions to export
+  # ex: 
+  # Solutions:
+  #   - SalesWebresources
+  #   - SalesConfiguration
+  #   - SalesPlugins
+  #   - SalesFlows
+  - name: Solutions
+    type: object
+
+  # The path in the repo where all code is stored for a source environment
+  # ex: 
+  # CodeFolder: 'Code/DEV'
+  - name: CodeFolder
+    type: string
+
+  # The yml template to call to build any code (plugins, web resources, 
+  # pcf controls, etc.)
+  # ex: 
+  # CodeBuildTemplate: 'dev-code-build.yml'
+  - name: CodeBuildTemplate
+    type: string
+
+  # The path in the repo where solutions should be placed
+  # ex: 
+  # SolutionFolder: 'D365/DEV/Solutions'
+  - name: SolutionFolder
+    type: string
+
+  # The path in the repo where data should be placed
+  # ex: 
+  # DataFolder: 'D365/DEV/Data'
+  - name: DataFolder
+    type: string
+
+  # The path in the repo where the version.txt file should be placed
+  # ex: 
+  # VersionFolder: 'D365/DEV'
+  - name: VersionFolder
+    type: string
+
+  # The path in the repo where the mapping file is found
+  # ex: 
+  # MappingXmlFolder: 'D365/DEV'
+  - name: MappingXmlFolder
+    type: string
+
+  # The file name of the mapping file
+  # ex: 
+  # MappingXmlFileName: 'mapping.xml'
+  - name: MappingXmlFileName
+    type: string
+
+  # DO NOT USE (this has been replaced by the TargetEnvironments parameter in version 1.2.0)
+  # The path in the repo where the deployment settings file is found
+  # ex: 
+  # DeploymentSettingsFolder: 'D365/DEV'
+  - name: DeploymentSettingsFolder
+    type: string
+    default: ''
+
+  # DO NOT USE (this has been replaced by the TargetEnvironments parameter in version 1.2.0)
+  # The file name of the deployment settings file
+  # ex: 
+  # DeploymentSettingsFileName: 'deploymentsettings.json'
+  - name: DeploymentSettingsFileName
+    type: string
+    default: ''
+
+  # The list of target environments to deploy to
+  # NOTE: Ideally, the name should match an Azure DevOps Environment that has been pre-created,
+  #       but this will create it if it hasn't.  Pre-creating the environment allows you to
+  #       setup deploy approvals so that things aren't auto-deployed (unless that's what you
+  #       want).
+  # ex:
+  # TargetEnvironments:
+  #  - name: DEV
+  #    PowerPlatformSPN: >-
+  #      William's Developer Environment
+  #    ManualValidation: false
+  #    DeploymentSettingsFolder: 'path/to/DEV'
+  #    DeploymentSettingsFileName: 'deploymentsettings.json'
+  #  - name: QA
+  #    PowerPlatformSPN: >-
+  #      William's Developer Environment
+  #    ManualValidation: true
+  #    DeploymentSettingsFolder: 'path/to/QA'
+  #    DeploymentSettingsFileName: 'deploymentsettings.json'
+  - name: TargetEnvironments
+    displayName: Target Environments
+    type: object
+    default: []
+
+  # The path in the repo where the application list file is found
+  # ex: 
+  # ApplicationListFolder: 'D365/DEV'
+  - name: ApplicationListFolder
+    type: string
+
+  # The file name of the application list file
+  # ex: 
+  # ApplicationListFileName: 'applications.json'
+  - name: ApplicationListFileName
+    type: string
+
+  # The solution version to use intead of the version in the repo
+  # ex: 
+  # SolutionVersionOverride: '1.0.0.0'
+  - name: SolutionVersionOverride
+    type: string
+ 
+  # The Power Platform Service Connection name for routing rules source
+  # RoutingRuleSourceEnvironmentSPN: 'PowerPlatformServicePrincipal-DEV'
+  - name: RoutingRuleSourceEnvironmentSPN
+    type: string
+    default: ''
+
+  # The Routing Rules Solution's UniqueName
+  # RoutingRuleSolution: 'MyRoutingRules'
+  - name: RoutingRuleSolution
+    type: string
+    default: ''
+
+jobs:
+  - job: Build
+    displayName: 'Build Solutions'
+    timeoutInMinutes: 0
+    pool:
+      vmImage: windows-latest
+    steps:
+      # CHECKOUT THE SELECT BRANCH
+      - checkout: self
+
+      # INSTALL TOOLS
+      - task: microsoft-IsvExpTools.PowerPlatform-BuildTools.tool-installer.PowerPlatformToolInstaller@2
+        displayName: 'Power Platform Tool Installer'
+
+      # LOG PARAMETERS
+      - task: PowerShell@2
+        displayName: 'Log Parameters'
+        inputs:
+          targetType: inline
+          script: |    
+            echo "${{ convertToJson(parameters) }}"
+
+      # Generate SourceRoutingResults.json file at Artifacts -> RoutingRuleArtifact 
+      - ${{ if containsValue(parameters.Solutions, parameters.RoutingRuleSolution) }}:
+        - template: get-crm-source-routingrule-template.yml
+          parameters:
+            RoutingRuleSourceEnvironmentSPN: '${{ parameters.RoutingRuleSourceEnvironmentSPN }}'   
+
+      # COPY THE SOLUTION VERSION TO ARTIFACT STAGING DIRECTORY
+      - ${{ if ne(parameters.VersionFolder, '') }}:
+        - task: CopyFiles@2
+          displayName: 'Copy version.txt'
+          inputs:
+            SourceFolder: ${{ parameters.VersionFolder }}
+            Contents: version.txt
+            TargetFolder: '$(Build.ArtifactStagingDirectory)'
+
+      # COPY THE DEPLOYMENT SETTINGS FILE TO ARTIFACT STAGING DIRECTORY
+      - ${{each TargetEnvironment in parameters.TargetEnvironments}}:
+        - ${{ if and(ne(TargetEnvironment.DeploymentSettingsFolder, ''), ne(TargetEnvironment.DeploymentSettingsFileName, '')) }}:
+          - task: CopyFiles@2
+            displayName: 'Copy Deployment Settings ${{ TargetEnvironment.name }}'
+            inputs:
+              SourceFolder: '${{ TargetEnvironment.DeploymentSettingsFolder }}'
+              Contents: '${{ TargetEnvironment.DeploymentSettingsFileName }}'
+              TargetFolder: '$(Build.ArtifactStagingDirectory)/deploymentsettings/${{ TargetEnvironment.name }}'
+    
+      # COPY THE APPLICATION LIST FILE TO ARTIFACT STAGING DIRECTORY
+      - ${{ if and(ne(parameters.ApplicationListFolder, ''), ne(parameters.ApplicationListFileName, '')) }}:
+        - task: CopyFiles@2
+          displayName: 'Copy Application List'
+          inputs:
+            SourceFolder: ${{ parameters.ApplicationListFolder }}
+            Contents: ${{ parameters.ApplicationListFileName }}
+            TargetFolder: '$(Build.ArtifactStagingDirectory)'
+
+      # BUILD ANYTHING (Visual Studio projects, VS Code projects, etc.)
+      - template: ${{ parameters.CodeBuildTemplate }}
+        parameters:
+          CodeFolder: '${{ parameters.CodeFolder }}'
+
+      # REPACK SOLUTIONS
+      - ${{ if ne(parameters.SolutionFolder, '') }}:
+        - ${{each Solution in parameters.Solutions}}:
+          # THIS IS A PLACEHOLDER TASK THAT JUST SHOW IN THE ADO RUN TO GROUP SOLUTION STEPS
+          - task: PowerShell@2
+            displayName: '== ${{ Solution }} =='
+            inputs:
+              targetType: inline
+              script: |
+                Write-Host "Building ${{ Solution }}"
+                $CurrentSolution="${{ Solution }}"
+                Write-Output "##vso[task.setvariable variable=CurrentSolutionName]$CurrentSolution"
+
+          # READ SOLUTION VERSION (use override first, then read it from the solution.xml)
+          - ${{ if and(ne(parameters.SolutionVersionOverride, ''), eq(length(split(parameters.SolutionVersionOverride, '.')), 4)) }}:
+            - task: PowerShell@2
+              displayName: 'Use Override Version'
+              condition: not(startsWith(variables.CurrentSolutionName,'ERPCF'))
+              inputs:
+                targetType: inline
+                script: |
+                  $version = "${{ parameters.SolutionVersionOverride }}"
+                  Write-Output "VERSION: $version"
+                  Write-Output "##vso[task.setvariable variable=SolutionVersion]$version"
+          - ${{ else }}:
+            - task: PowerShell@2
+              displayName: 'Read & Use Solution Version'
+              condition: not(startsWith(variables.CurrentSolutionName,'ERPCF'))
+              inputs:
+                targetType: inline
+                script: |
+                  $filePath = "${{ parameters.SolutionFolder }}/${{ Solution }}/Managed/Other/Solution.xml"
+                  $xml = [xml](Get-Content -Path $filePath)
+                  $version = $xml.SelectSingleNode('ImportExportXml/SolutionManifest/Version').InnerText
+                  Write-Output "VERSION: $version"
+                  Write-Output "##vso[task.setvariable variable=SolutionVersion]$version"
+                  
+          # SET MANAGED SOLUTION VERSION
+          - ${{ if and(ne(parameters.SolutionVersionOverride, ''), eq(length(split(parameters.SolutionVersionOverride, '.')), 4)) }}:
+            - task: PowerShell@2
+              displayName: 'Set Solution Version'
+              condition: not(startsWith(variables.CurrentSolutionName,'ERPCF'))
+              inputs:
+                targetType: inline
+                script: |
+                  $filePath = "${{ parameters.SolutionFolder }}/${{ Solution }}/Managed/Other/Solution.xml"
+                  $xml = [xml](Get-Content -Path $filePath)
+                  $original = $xml.SelectSingleNode('ImportExportXml/SolutionManifest/Version').InnerText
+                  Write-Output "VERSION: $original"
+                  $target = "$(SolutionVersion)"
+                  Write-Output "VERSION: $target"
+                  $xml.SelectSingleNode('ImportExportXml/SolutionManifest/Version').InnerText = $target
+                  $xml.Save($filePath)
+
+          # BUILD MANAGED SOLUTION
+          - task: microsoft-IsvExpTools.PowerPlatform-BuildTools.pack-solution.PowerPlatformPackSolution@2
+            displayName: 'Pack Managed Solution'
+            condition: not(startsWith(variables.CurrentSolutionName,'ERPCF'))
+            inputs:
+              SolutionSourceFolder: ${{ parameters.SolutionFolder }}/${{ Solution }}/Managed
+              SolutionOutputFile: $(Build.ArtifactStagingDirectory)/${{ Solution }}_managed_$(SolutionVersion).zip
+              SolutionType: Managed
+              ${{ if and(ne(parameters.MappingXmlFolder, ''), ne(parameters.MappingXmlFileName, '')) }}:
+                MapFile: '${{ parameters.MappingXmlFolder }}/${{ parameters.MappingXmlFileName }}'
+
+          # SET UNMANAGED SOLUTION VERSION
+          - ${{ if and(ne(parameters.SolutionVersionOverride, ''), eq(length(split(parameters.SolutionVersionOverride, '.')), 4)) }}:
+            - task: PowerShell@2
+              displayName: 'Set Solution Version'
+              condition: not(startsWith(variables.CurrentSolutionName,'ERPCF'))
+              inputs:
+                targetType: inline
+                script: |
+                  $filePath = "${{ parameters.SolutionFolder }}/${{ Solution }}/Unmanaged/Other/Solution.xml"
+                  $xml = [xml](Get-Content -Path $filePath)
+                  $original = $xml.SelectSingleNode('ImportExportXml/SolutionManifest/Version').InnerText
+                  Write-Output "VERSION: $original"
+                  $target = "$(SolutionVersion)"
+                  Write-Output "VERSION: $target"
+                  $xml.SelectSingleNode('ImportExportXml/SolutionManifest/Version').InnerText = $target
+                  $xml.Save($filePath)
+
+          # BUILD UNMANAGED SOLUTION
+          - task: microsoft-IsvExpTools.PowerPlatform-BuildTools.pack-solution.PowerPlatformPackSolution@2
+            displayName: 'Pack Unmanaged Solution'
+            condition: not(startsWith(variables.CurrentSolutionName,'ERPCF'))
+            inputs:
+              SolutionSourceFolder: ${{ parameters.SolutionFolder }}/${{ Solution }}/Unmanaged
+              SolutionOutputFile: $(Build.ArtifactStagingDirectory)/${{ Solution }}_unmanaged_$(SolutionVersion).zip
+              SolutionType: Unmanaged
+              ${{ if and(ne(parameters.MappingXmlFolder, ''), ne(parameters.MappingXmlFileName, '')) }}:
+                MapFile: '${{ parameters.MappingXmlFolder }}/${{ parameters.MappingXmlFileName }}'
+
+      # REPACK DATA
+      - ${{ if ne(parameters.DataFolder, '') }}:
+        - task: PowerShell@2
+          displayName: 'Pack Data'
+          inputs:
+            targetType: inline
+            script: |
+              $path = "${{ parameters.DataFolder }}"
+              Remove-Item "$path/*" -Recurse -Exclude *.xml
+              $fileCount = [System.IO.Directory]::GetFiles($path, "*.xml").Count
+              Write-Output "Data XML File Count: $fileCount"
+              if ($fileCount -gt 0) {
+                Compress-Archive -Path "$path/*" -DestinationPath "$(Build.ArtifactStagingDirectory)/data.zip"
+              }
+
+      # PUBLISH ARTIFACT
+      - task: PublishPipelineArtifact@1
+        displayName: Publish Pipeline Artifact
+        inputs:
+          targetPath: '$(Build.ArtifactStagingDirectory)'
+          artifactName: Artifact

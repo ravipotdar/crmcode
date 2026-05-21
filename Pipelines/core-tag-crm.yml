@@ -1,0 +1,22 @@
+# VERSION: 1.0.0
+
+# Only trigger on main when version.txt updates
+trigger:
+  branches:
+    include:
+    - refs/heads/main
+  paths:
+    include:
+    - D365/CORE/version.txt
+
+# Disable pull request (PR) triggers
+pr: none
+
+stages:
+  - template: "Templates/tag-crm-stages-template.yml"
+    parameters:
+      EnvironmentName: CORE
+      SolutionName: 'SCHEMA'
+      VersionFolder: 'D365/CORE'
+      GitUserName: 'alm-service@hitachisolutions.com'
+      GitUserEmail: 'ALM Service'

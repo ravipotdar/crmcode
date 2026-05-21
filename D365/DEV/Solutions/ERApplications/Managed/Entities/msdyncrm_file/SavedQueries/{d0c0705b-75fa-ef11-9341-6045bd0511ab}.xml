@@ -1,0 +1,57 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{d0c0705b-75fa-ef11-9341-6045bd0511ab}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="msdyncrm_name" select="1" icon="1" preview="1">
+        <row name="result" id="msdyncrm_fileid">
+          <cell name="msdyncrm_name" width="200" />
+          <cell name="createdon" width="125" />
+          <cell name="msdyncrm_blobcdnuri" width="300" />
+          <cell name="msdyncrm_contenttype" width="100" />
+          <cell name="msdyncrm_blobsize" width="100" />
+          <cell name="msdyncrm_height" width="100" />
+          <cell name="msdyncrm_thumbnail_url" width="100" />
+          <cell name="msdyncrm_width" width="100" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical" distinct="true">
+        <entity name="msdyncrm_file">
+          <attribute name="msdyncrm_fileid" />
+          <attribute name="msdyncrm_name" />
+          <attribute name="msdyncrm_bloburi" />
+          <attribute name="msdyncrm_width" />
+          <attribute name="msdyncrm_thumbnail_url" />
+          <attribute name="msdyncrm_height" />
+          <attribute name="msdyncrm_blobsize" />
+          <attribute name="msdyncrm_contenttype" />
+          <attribute name="msdyncrm_blobcdnuri" />
+          <attribute name="createdon" />
+          <order attribute="createdon" descending="true" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <link-entity name="msdyncrm_msdyncrm_keyword_msdyncrm_file" intersect="true" visible="false" from="msdyncrm_fileid" to="msdyncrm_fileid">
+            <link-entity name="msdyncrm_keyword" alias="aa" from="msdyncrm_keywordid" to="msdyncrm_keywordid">
+              <filter type="and">
+                <condition attribute="msdyncrm_keywordid" operator="eq" value="{fc9f543f-07ee-ef11-9341-000d3a34d472}" uiname="ER" uitype="msdyncrm_keyword" />
+              </filter>
+            </link-entity>
+          </link-entity>
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.20250306.64083</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Emerson Rogers Active Files" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

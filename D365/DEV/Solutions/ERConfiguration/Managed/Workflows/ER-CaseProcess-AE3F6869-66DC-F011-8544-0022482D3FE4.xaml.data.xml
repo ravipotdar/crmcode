@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Workflow WorkflowId="{ae3f6869-66dc-f011-8544-0022482d3fe4}" Name="ER - Case Process" Description="Process for ER cases." xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <XamlFileName>/Workflows/ER-CaseProcess-AE3F6869-66DC-F011-8544-0022482D3FE4.xaml</XamlFileName>
+  <Type>1</Type>
+  <Subprocess>0</Subprocess>
+  <Category>4</Category>
+  <Mode>0</Mode>
+  <Scope>4</Scope>
+  <OnDemand>0</OnDemand>
+  <TriggerOnCreate>1</TriggerOnCreate>
+  <TriggerOnDelete>0</TriggerOnDelete>
+  <AsyncAutodelete>0</AsyncAutodelete>
+  <SyncWorkflowLogOnFailure>0</SyncWorkflowLogOnFailure>
+  <StateCode>1</StateCode>
+  <StatusCode>2</StatusCode>
+  <processorder>0</processorder>
+  <RunAs>1</RunAs>
+  <UniqueName>er_ercaseprocess</UniqueName>
+  <IsTransacted>1</IsTransacted>
+  <IntroducedVersion>1.0.20251218.119369</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <BusinessProcessType>0</BusinessProcessType>
+  <IsCustomProcessingStepAllowedForOtherPublishers>1</IsCustomProcessingStepAllowedForOtherPublishers>
+  <ProcessTriggerScope>1</ProcessTriggerScope>
+  <ModernFlowType>0</ModernFlowType>
+  <PrimaryEntity>Incident</PrimaryEntity>
+  <LocalizedNames>
+    <LocalizedName languagecode="1033" description="ER - Case Process" />
+  </LocalizedNames>
+  <Descriptions>
+    <Description languagecode="1033" description="Process for ER cases." />
+  </Descriptions>
+  <labels>
+    <steplabels id="{49f3d5f4-c9f6-4a84-8d31-b2d54f725ca7}">
+      <label languagecode="1033" description="New Stage" />
+    </steplabels>
+    <steplabels id="{b31b9263-9e6b-478d-9f0d-1d99bc9635f1}">
+      <label languagecode="1033" description="Case Type" />
+    </steplabels>
+    <steplabels id="{4257fe15-c8f0-4fdb-84d1-a9e3384092b8}">
+      <label languagecode="1033" description="Division" />
+    </steplabels>
+    <steplabels id="{2c49f2f6-38c8-407d-9a51-a26e1e17bf46}">
+      <label languagecode="1033" description="Priority" />
+    </steplabels>
+    <steplabels id="{2ae4b7c6-0b70-4522-9f7f-f0f6e7faa004}">
+      <label languagecode="1033" description="Resolve" />
+    </steplabels>
+    <steplabels id="{5433bc61-4eef-49df-aa5b-e6c2dcbb7afe}">
+      <label languagecode="1033" description="Division" />
+    </steplabels>
+  </labels>
+</Workflow>

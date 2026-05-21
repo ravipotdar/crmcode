@@ -1,0 +1,76 @@
+# VERSION: 1.0
+# This pipeline is used to extract data from the SEED environment and check it into the repo.
+# It must be manually run (as the CMT add timestamps to the XML files that are generated).
+
+# Disable continuous integration (CI) triggers
+trigger: none
+
+# Disable pull request (PR) triggers
+pr: none
+
+parameters:
+  # Whether to perform data exports or not
+  # ex: 
+  # ExportData: false
+  - name: ExportData
+    displayName: Export, Extract & Check-in Data?
+    type: boolean
+    default: true
+
+  # The major version to use
+  # ex: 
+  # MajorVersion: '1'
+  - name: MajorVersion
+    displayName: Major Version
+    type: string
+    default: '1'
+
+  # The minor version to use
+  # ex: 
+  # MinorVersion: '0'
+  - name: MinorVersion
+    displayName: Minor Version
+    type: string
+    default: '0'
+
+  # The Work Item Number to associate to the PR.
+  # ex: 
+  # WorkItemNumbers: '12345,65789'
+  - name: WorkItemNumbers
+    displayName: Work Item Numbers (Comma Separated)
+    type: string
+    default: ' '
+
+stages:
+  - stage: Validation
+    jobs: 
+    - job: ValidateNotMain
+      steps:
+      - checkout: none
+      - script: |
+          if [ "$(Build.SourceBranchName)" == "main" ]; then
+            echo "This pipeline should not be run on the main branch"
+            exit 1
+          fi
+        displayName: "Validate Not Main Branch"
+
+  - template: "Templates/extract-crm-stages-template.yml"
+    parameters:
+      PowerPlatformSPN: >-
+        PowerPlatformServicePrincipal-SEED
+      EnvironmentName: SEED
+      SolutionFolder: 'D365/SEED/Data'
+      DataFolder: 'D365/SEED/Data'
+      VersionFolder: 'D365/SEED'
+      SchemaFolder: 'D365/SEED'
+      SchemaFileName: 'DataSchema.xml'
+      GitUserName: 'alm-service@hitachisolutions.com'
+      GitUserEmail: 'ALM Service'
+      MajorVersion: '${{ parameters.MajorVersion }}'
+      MinorVersion: '${{ parameters.MinorVersion }}'
+      WorkItemNumbers: '${{ parameters.WorkItemNumbers }}'
+      ExportSolutions: false
+      ExportData: ${{ parameters.ExportData }}
+      PRCompletionType: 'setAutoComplete'
+      RunPowerAppsChecker: true
+      PowerAppsCheckerErrorLevel: HighIssueCount

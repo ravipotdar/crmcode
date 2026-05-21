@@ -1,0 +1,212 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps_1": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_a_row_is_added,_modified_or_deleted": {
+          "metadata": {
+            "operationMetadataId": "33817772-6a5e-44b7-803f-8dd31b494582"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "account",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "er_employergroupname,hsl_stateid,address1_postalcode",
+              "subscriptionRequest/filterexpression": "er_acct_num ne null and er_accounttypechoice eq 4"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Get_Account_By_Id": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "b5da5ea2-f0ac-4686-8114-1a00c18af858"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "GetItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "accounts",
+              "recordId": "@triggerOutputs()?['body/accountid']",
+              "$select": "er_acct_num,er_skipsendtoncs,er_accounttypechoice,er_activepolicies"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Check_Type_And_Comet_Account_Number": {
+          "actions": {
+            "Terminate": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "91c43723-fe8b-4230-b018-ceb9a2c05b79"
+              },
+              "type": "Terminate",
+              "inputs": {
+                "runStatus": "Failed",
+                "runError": {
+                  "message": "@{if(\r\n    not(equals(body('Get_Account_By_Id')?['er_accounttypechoice'], 4)),\r\n    'Account Type is not Employer Group.',\r\n    if(\r\n        equals(body('Get_Account_By_Id')?['er_acct_num'], null),\r\n        'Comet Account number does not contain value.',\r\n        ''\r\n    )\r\n)}"
+                }
+              }
+            }
+          },
+          "runAfter": {
+            "Get_Account_By_Id": [
+              "Succeeded"
+            ]
+          },
+          "else": {
+            "actions": {
+              "Check_Skip_Send_To_NCS": {
+                "actions": {
+                  "Update_Account": {
+                    "runAfter": {},
+                    "metadata": {
+                      "operationMetadataId": "25e767cb-c999-4721-8c60-adaef127b2e0"
+                    },
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "host": {
+                        "connectionName": "shared_commondataserviceforapps_1",
+                        "operationId": "UpdateOnlyRecord",
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                      },
+                      "parameters": {
+                        "entityName": "accounts",
+                        "recordId": "@triggerOutputs()?['body/accountid']"
+                      },
+                      "authentication": "@parameters('$authentication')"
+                    }
+                  }
+                },
+                "runAfter": {},
+                "else": {
+                  "actions": {
+                    "Check_for_Active_Policies": {
+                      "actions": {
+                        "Call_Flow_to_Sync_Name_State_and_Zip": {
+                          "runAfter": {},
+                          "metadata": {
+                            "operationMetadataId": "1a002503-a633-470b-8a92-235859ed3ed8"
+                          },
+                          "type": "Workflow",
+                          "inputs": {
+                            "host": {
+                              "workflowReferenceName": "00d63186-aacb-f011-bbd3-0022482d3fe4"
+                            },
+                            "body": {
+                              "text": "@triggerOutputs()?['body/accountid']"
+                            }
+                          }
+                        },
+                        "Run_a_Child_Flow": {
+                          "runAfter": {
+                            "Call_Flow_to_Sync_Name_State_and_Zip": [
+                              "Succeeded"
+                            ]
+                          },
+                          "metadata": {
+                            "operationMetadataId": "5a83766a-f73a-44ed-a946-b50d295b93e1"
+                          },
+                          "type": "Workflow",
+                          "inputs": {
+                            "host": {
+                              "workflowReferenceName": "a7072732-96cb-f011-bbd2-000d3a1101de"
+                            },
+                            "body": {
+                              "text": "@triggerOutputs()?['body/accountid']"
+                            }
+                          }
+                        }
+                      },
+                      "runAfter": {},
+                      "expression": {
+                        "greater": [
+                          "@coalesce(body('Get_Account_By_Id')?['er_activepolicies'],0)",
+                          0
+                        ]
+                      },
+                      "metadata": {
+                        "operationMetadataId": "c1fee9c9-c150-4c57-9cf7-53069506ed10"
+                      },
+                      "type": "If"
+                    }
+                  }
+                },
+                "expression": {
+                  "equals": [
+                    "@outputs('Get_Account_By_Id')?['body/er_skipsendtoncs']",
+                    "@true"
+                  ]
+                },
+                "metadata": {
+                  "operationMetadataId": "6d777fd7-5582-4892-9c73-0e5acdabaec8"
+                },
+                "type": "If"
+              }
+            }
+          },
+          "expression": {
+            "or": [
+              {
+                "not": {
+                  "equals": [
+                    "@outputs('Get_Account_By_Id')?['body/er_accounttypechoice']",
+                    4
+                  ]
+                }
+              },
+              {
+                "equals": [
+                  "@outputs('Get_Account_By_Id')?['body/er_acct_num']",
+                  "@null"
+                ]
+              }
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "34daff12-4dac-411a-87d0-4b8d7c931d0b"
+          },
+          "type": "If"
+        }
+      },
+      "outputs": {}
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

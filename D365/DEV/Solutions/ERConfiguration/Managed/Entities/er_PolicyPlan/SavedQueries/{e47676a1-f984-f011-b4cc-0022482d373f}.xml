@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{e47676a1-f984-f011-b4cc-0022482d373f}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="er_name" select="1" icon="1" preview="1">
+        <row name="result" id="er_policyplanid">
+          <cell name="er_description" width="300" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical">
+        <entity name="er_policyplan">&lt;attribute name="er_name" /&gt;&lt;attribute name="er_policyid" /&gt;&lt;attribute name="statecode" /&gt;&lt;attribute name="statuscode" /&gt;&lt;attribute name="createdon" /&gt;<attribute name="er_policyplanid" /><attribute name="er_description" /></entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.20250829.96822</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Policy Plans" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

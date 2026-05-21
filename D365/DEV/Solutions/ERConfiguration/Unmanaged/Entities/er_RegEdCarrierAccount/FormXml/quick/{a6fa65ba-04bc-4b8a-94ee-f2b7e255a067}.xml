@@ -1,0 +1,61 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{a6fa65ba-04bc-4b8a-94ee-f2b7e255a067}</formid>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab verticallayout="true" id="{8c2d7bb0-83cf-408e-8f40-639231af1499}" IsUserDefined="1" ordinalvalue="0">
+          <columns>
+            <column width="100%" id="0">
+              <sections>
+                <section showlabel="false" showbar="false" IsUserDefined="0" id="{687126cf-2c92-4c5a-91a3-49035f823b1e}" ordinalvalue="0">
+                  <rows>
+                    <row>
+                      <cell id="{f3fec504-6861-4590-8ee1-0065c02fbf87}" ordinalvalue="10000">
+                        <labels>
+                          <label description="Name" languagecode="1033" solutionaction="Added" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{9cd80799-b321-406a-af7a-9aa023530e38}" visible="false" ordinalvalue="10003" solutionaction="Modified">
+                        <labels>
+                          <label description="Owner" languagecode="1033" solutionaction="Added" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{40f57e6e-3a78-482d-bb31-735cfe056da9}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10001" solutionaction="Added">
+                        <labels>
+                          <label description="RegEd Carrier Acct Id" languagecode="1033" />
+                        </labels>
+                        <control id="er_carrier_acct_id" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="er_carrier_acct_id" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{95f10baa-d6fb-49df-b9be-1b92302e5941}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10002" solutionaction="Added">
+                        <labels>
+                          <label description="Carrier" languagecode="1033" />
+                        </labels>
+                        <control id="er_carrierid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="er_carrierid" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <DisplayConditions Order="0" FallbackForm="true" solutionaction="Added">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <LocalizedNames>
+      <LocalizedName description="Information" languagecode="1033" />
+    </LocalizedNames>
+  </systemform>
+</forms>

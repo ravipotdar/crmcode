@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="SRC SQL Comet"
+  DTS:DTSID="{A6398065-9EE0-4677-84BF-5FA3F40F01E2}"
+  DTS:CreationName="OLEDB">
+  <DTS:PropertyExpression
+    DTS:Name="InitialCatalog">@[$Project::SRC_SQLComet_DBName]</DTS:PropertyExpression>
+  <DTS:PropertyExpression
+    DTS:Name="ServerName">@[$Project::SRC_SQLComet_ServerName]</DTS:PropertyExpression>
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectRetryCount="1"
+      DTS:ConnectRetryInterval="5"
+      DTS:ConnectionString="Data Source=DC111209DSQ101,11427;Initial Catalog=ERCDirect;Provider=MSOLEDBSQL19.1;Integrated Security=SSPI;Application Name=SSIS-{A6398065-9EE0-4677-84BF-5FA3F40F01E2}SRC SQL Comet;Use Encryption for Data=False;Trust Server Certificate=True;" />
+  </DTS:ObjectData>
+</DTS:ConnectionManager>

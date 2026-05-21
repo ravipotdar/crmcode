@@ -1,0 +1,994 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_webcontents": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedwebcontents_4da51"
+        },
+        "api": {
+          "name": "shared_webcontents"
+        }
+      },
+      "shared_sql_2": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_SQLOnPremiseDataGatewayERCDirect"
+        },
+        "api": {
+          "name": "shared_sql"
+        }
+      },
+      "shared_commondataserviceforapps_2": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "new_sharedcommondataserviceforapps_4922d"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "ERCDirect Database (er_envNCSCometERCDirectSQLDatabaseName)": {
+          "defaultValue": "ERCDirect",
+          "type": "String",
+          "metadata": {
+            "schemaName": "er_envNCSCometERCDirectSQLDatabaseName"
+          }
+        },
+        "ERCDirect Server (er_envNCSCometERCDirectSQLServerName)": {
+          "defaultValue": "DC111209dSQ101:11427",
+          "type": "String",
+          "metadata": {
+            "schemaName": "er_envNCSCometERCDirectSQLServerName",
+            "description": "If there is a Port# you can append to the server name with a comma  (eg DC111209dSQ101, 11427)"
+          }
+        },
+        "envCRMAppURL (er_envCRMAppURL)": {
+          "defaultValue": "https://emersonrogers-dev.crm.dynamics.com/",
+          "type": "String",
+          "metadata": {
+            "schemaName": "er_envCRMAppURL"
+          }
+        }
+      },
+      "triggers": {
+        "manual": {
+          "metadata": {
+            "operationMetadataId": "610ddfaa-fb5e-4d8e-b75e-6cd6006cf299"
+          },
+          "type": "Request",
+          "kind": "Button",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "title": "PolicyId",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "Please enter your input",
+                  "x-ms-content-hint": "TEXT"
+                },
+                "text_1": {
+                  "title": "domainname",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "Please enter your input",
+                  "x-ms-content-hint": "TEXT"
+                }
+              },
+              "required": [
+                "text",
+                "text_1"
+              ]
+            }
+          }
+        }
+      },
+      "actions": {
+        "Get_Policy": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "82cb3152-e5ec-458f-8d81-7d3d43f946eb"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "GetItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "hsl_policies",
+              "recordId": "@triggerBody()['text']",
+              "$select": "er_acct_num,_er_associationid_value,er_carrier_customer_id,_er_commissioncarrierid_value,er_commissiontype,_er_departmentid_value,er_eligibleemployees,_er_insurancecarrierid_value,er_newbusinesseffectivedate,er_numenrolled,er_option,er_originationdate,er_renewaldate,hsl_effectivedate,_hsl_lineofbusinessid_value,hsl_policynumber,_er_paymentfrequencyid_value,er_branch,er_premiumpayment,er_acq_type,_modifiedby_value",
+              "$expand": "er_previouspolicyid($select=er_case_cov_id),er_DepartmentId($select=er_dept_type),hsl_lineofbusinessid($select=er_instype),er_CommissionCarrierId($select=er_agent_carr_id),er_InsuranceCarrierId($select=er_cometname,er_agent_carr_id),er_AssociationId($select=er_associationcometid),er_PaymentFrequencyId($select=er_ren_mode_id),modifiedby($select=internalemailaddress)"
+            },
+            "authentication": {
+              "type": "Raw",
+              "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+            }
+          }
+        },
+        "Get_Primary_Commissions": {
+          "runAfter": {
+            "Get_Policy": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "8fd7b2ab-e604-484e-af7b-5ff8e121896d"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "er_commissionses",
+              "$select": "_er_agentid_value,er_nonpay,er_agentrole",
+              "$filter": "(er_agentrole eq 1 or er_agentrole eq 2) and (er_isprimary eq true) and (er_AgentId/er_agentid ne null) and (_er_policyid_value eq '@{triggerBody()['text']}')",
+              "$expand": "er_AgentId($select=er_cometid)"
+            },
+            "authentication": {
+              "type": "Raw",
+              "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+            }
+          }
+        },
+        "Broker_Comet_ID": {
+          "runAfter": {
+            "Filter_Account_Executive": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "47951987-9c85-41b8-bd2f-470d374f35ab"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Broker_comet",
+                "type": "integer",
+                "value": "@int(first(body('Filter_brokers'))?['er_agentid']?['er_cometid'])"
+              }
+            ]
+          }
+        },
+        "Account_Executive_Comet_ID": {
+          "runAfter": {
+            "Broker_Non_Pay": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "09dd5776-21e7-4137-b20a-a03d98b8ccc3"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "ae_comet",
+                "type": "integer",
+                "value": "@int(first(body('Filter_Account_Executive'))?['er_agentid']?['er_cometid'])"
+              }
+            ]
+          }
+        },
+        "Filter_brokers": {
+          "runAfter": {
+            "Get_Primary_Commissions": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "28e46269-6b19-4828-ac43-d0eff75340c0"
+          },
+          "type": "Query",
+          "inputs": {
+            "from": "@outputs('Get_Primary_Commissions')?['body/value']",
+            "where": "@equals(item()?['er_agentrole'], 1)"
+          }
+        },
+        "Broker_Non_Pay": {
+          "runAfter": {
+            "Broker_Comet_ID": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "634476ba-6e95-48c2-acd6-854a8789f67a"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "broker_nonpay",
+                "type": "boolean",
+                "value": "@first(body('Filter_brokers'))?['er_nonpay']"
+              }
+            ]
+          }
+        },
+        "Filter_Account_Executive": {
+          "runAfter": {
+            "Filter_brokers": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "b6a2621a-29bf-43cb-a866-84aca6d69e6c"
+          },
+          "type": "Query",
+          "inputs": {
+            "from": "@outputs('Get_Primary_Commissions')?['body/value']",
+            "where": "@equals(item()?['er_agentrole'], 2)"
+          }
+        },
+        "Initialize_Options_Array": {
+          "runAfter": {
+            "Account_Executive_Comet_ID": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "5422e52b-d3ca-4995-a6be-c91a81562774"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "OptionSet",
+                "type": "array"
+              }
+            ]
+          }
+        },
+        "Optionset_External_Value": {
+          "runAfter": {
+            "Initialize_Options_Array": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "39fefe34-2431-4526-bc82-bd33a360ffd5"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "External_Value",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "Check_if_Acquisition_has_Value": {
+          "actions": {
+            "Get_Optionset_Values": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "ef6a90ea-1501-4e42-bf45-47d0f8f966fa"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_webcontents",
+                  "operationId": "InvokeHttp",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_webcontents"
+                },
+                "parameters": {
+                  "request/method": "GET",
+                  "request/url": "@concat(\r\n   parameters('envCRMAppURL (er_envCRMAppURL)'),   'api/data/v9.2/EntityDefinitions(LogicalName=''hsl_policy'')/Attributes(LogicalName=''er_acq_type'')/Microsoft.Dynamics.CRM.PicklistAttributeMetadata?$select=LogicalName&$expand=OptionSet($select=Options)'\r\n)"
+                },
+                "authentication": {
+                  "type": "Raw",
+                  "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+                }
+              }
+            },
+            "Parse_Optionset_Response": {
+              "runAfter": {
+                "Get_Optionset_Values": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "96863194-4df4-414c-870c-2bd252ee4b31"
+              },
+              "type": "ParseJson",
+              "inputs": {
+                "content": "@body('Get_Optionset_Values')",
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "@@odata.context": {
+                      "type": "string"
+                    },
+                    "MetadataId": {
+                      "type": "string"
+                    },
+                    "LogicalName": {
+                      "type": "string"
+                    },
+                    "OptionSet": {
+                      "type": "object",
+                      "properties": {
+                        "MetadataId": {
+                          "type": "string"
+                        },
+                        "Options": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "Value": {
+                                "type": "integer"
+                              },
+                              "Color": {},
+                              "IsManaged": {
+                                "type": "boolean"
+                              },
+                              "ExternalValue": {
+                                "type": "string"
+                              },
+                              "ParentValues": {
+                                "type": "array"
+                              },
+                              "Tag": {},
+                              "IsHidden": {
+                                "type": "boolean"
+                              },
+                              "MetadataId": {},
+                              "HasChanged": {},
+                              "Label": {
+                                "type": "object",
+                                "properties": {
+                                  "LocalizedLabels": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "Label": {
+                                          "type": "string"
+                                        },
+                                        "LanguageCode": {
+                                          "type": "integer"
+                                        },
+                                        "IsManaged": {
+                                          "type": "boolean"
+                                        },
+                                        "MetadataId": {
+                                          "type": "string"
+                                        },
+                                        "HasChanged": {}
+                                      },
+                                      "required": [
+                                        "Label",
+                                        "LanguageCode",
+                                        "IsManaged",
+                                        "MetadataId",
+                                        "HasChanged"
+                                      ]
+                                    }
+                                  },
+                                  "UserLocalizedLabel": {
+                                    "type": "object",
+                                    "properties": {
+                                      "Label": {
+                                        "type": "string"
+                                      },
+                                      "LanguageCode": {
+                                        "type": "integer"
+                                      },
+                                      "IsManaged": {
+                                        "type": "boolean"
+                                      },
+                                      "MetadataId": {
+                                        "type": "string"
+                                      },
+                                      "HasChanged": {}
+                                    }
+                                  }
+                                }
+                              },
+                              "Description": {
+                                "type": "object",
+                                "properties": {
+                                  "LocalizedLabels": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "Label": {
+                                          "type": "string"
+                                        },
+                                        "LanguageCode": {
+                                          "type": "integer"
+                                        },
+                                        "IsManaged": {
+                                          "type": "boolean"
+                                        },
+                                        "MetadataId": {
+                                          "type": "string"
+                                        },
+                                        "HasChanged": {}
+                                      },
+                                      "required": [
+                                        "Label",
+                                        "LanguageCode",
+                                        "IsManaged",
+                                        "MetadataId",
+                                        "HasChanged"
+                                      ]
+                                    }
+                                  },
+                                  "UserLocalizedLabel": {
+                                    "type": "object",
+                                    "properties": {
+                                      "Label": {
+                                        "type": "string"
+                                      },
+                                      "LanguageCode": {
+                                        "type": "integer"
+                                      },
+                                      "IsManaged": {
+                                        "type": "boolean"
+                                      },
+                                      "MetadataId": {
+                                        "type": "string"
+                                      },
+                                      "HasChanged": {}
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            "required": [
+                              "Value",
+                              "Color",
+                              "IsManaged",
+                              "ExternalValue",
+                              "ParentValues",
+                              "Tag",
+                              "IsHidden",
+                              "MetadataId",
+                              "HasChanged",
+                              "Label",
+                              "Description"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "Set_Optionset": {
+              "runAfter": {
+                "Parse_Optionset_Response": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "9ac1749e-dd2c-4646-9edc-a43f19a86470"
+              },
+              "type": "SetVariable",
+              "inputs": {
+                "name": "OptionSet",
+                "value": "@body('Parse_Optionset_Response')?['OptionSet']?['Options']"
+              }
+            },
+            "Filter_array": {
+              "runAfter": {
+                "Set_Optionset": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "8fbd8673-2160-4cd7-824c-1b1a24863a89"
+              },
+              "type": "Query",
+              "inputs": {
+                "from": "@variables('OptionSet')",
+                "where": "@equals(item()['Value'], body('Get_Policy')?['er_acq_type'])"
+              }
+            },
+            "Set_External_Value": {
+              "runAfter": {
+                "Filter_array": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "e892fece-36e1-4e3d-b67c-1973a1ca124c"
+              },
+              "type": "SetVariable",
+              "inputs": {
+                "name": "External_Value",
+                "value": "@{first(body('Filter_array'))['ExternalValue']}"
+              }
+            }
+          },
+          "runAfter": {
+            "Optionset_External_Value": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "not": {
+              "equals": [
+                "@outputs('Get_Policy')?['body/er_acq_type']",
+                "@null"
+              ]
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "df3c96b7-0eab-4a80-ac16-4862c5a5b006"
+          },
+          "type": "If"
+        },
+        "Try": {
+          "actions": {
+            "Execute_stored_procedure_to_rewrite_policy": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "f1dffe3f-85c4-4e1b-9e80-f2c75341ef6a"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_sql_2",
+                  "operationId": "ExecuteProcedure_V2",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sql"
+                },
+                "parameters": {
+                  "server": "@parameters('ERCDirect Server (er_envNCSCometERCDirectSQLServerName)')",
+                  "database": "@parameters('ERCDirect Database (er_envNCSCometERCDirectSQLDatabaseName)')",
+                  "procedure": "[Crm].[usp_Set_Add_NCS_Policy_Rewrite]",
+                  "parameters/p_case_cov_id": "@outputs('Get_Policy')?['body/er_previouspolicyid/er_case_cov_id']",
+                  "parameters/p_income_department": "@outputs('Get_Policy')?['body/er_departmentid/er_dept_type']",
+                  "parameters/p_customer_id": "@outputs('Get_Policy')?['body/er_carrier_customer_id']",
+                  "parameters/p_commission_type": "@outputs('Get_Policy')?['body/er_commissiontype']",
+                  "parameters/p_insurance_type": "@outputs('Get_Policy')?['body/hsl_lineofbusinessid/er_instype']",
+                  "parameters/p_comm_carrier": "@outputs('Get_Policy')?['body/er_commissioncarrierid/er_agent_carr_id']",
+                  "parameters/p_ins_carrier": "@outputs('Get_Policy')?['body/er_insurancecarrierid/er_agent_carr_id']",
+                  "parameters/p_comm_eff_date": "@outputs('Get_Policy')?['body/hsl_effectivedate']",
+                  "parameters/p_origination_date": "@outputs('Get_Policy')?['body/er_originationdate']",
+                  "parameters/p_nb_eff_date": "@outputs('Get_Policy')?['body/er_newbusinesseffectivedate']",
+                  "parameters/p_renewal_date": "@outputs('Get_Policy')?['body/er_renewaldate']",
+                  "parameters/p_payment_frq": "@outputs('Get_Policy')?['body/er_paymentfrequencyid/er_ren_mode_id']",
+                  "parameters/p_premium_amt": "@outputs('Get_Policy')?['body/er_premiumpayment']",
+                  "parameters/p_group_num": "@outputs('Get_Policy')?['body/hsl_policynumber']",
+                  "parameters/p_eligible": "@outputs('Get_Policy')?['body/er_eligibleemployees']",
+                  "parameters/p_enrolled": "@outputs('Get_Policy')?['body/er_numenrolled']",
+                  "parameters/p_association_code": "@outputs('Get_Policy')?['body/er_associationid/er_associationcometid']",
+                  "parameters/p_acquired": "@variables('External_Value')",
+                  "parameters/p_primary_broker": "@variables('Broker_comet')",
+                  "parameters/p_primary_ae": "@variables('ae_comet')",
+                  "parameters/p_ad_user_name": "@triggerBody()['text_1']",
+                  "parameters/p_branch": "@outputs('Get_Policy')?['body/er_branch']"
+                },
+                "authentication": {
+                  "type": "Raw",
+                  "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+                }
+              }
+            },
+            "Parse_JSON": {
+              "runAfter": {
+                "Execute_stored_procedure_to_rewrite_policy": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "edb5c318-0149-4db3-8c1e-6276e8285493"
+              },
+              "type": "ParseJson",
+              "inputs": {
+                "content": "@outputs('Execute_stored_procedure_to_rewrite_policy')?['body/resultsets']",
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "Table1": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "Request_id": {
+                            "type": "integer"
+                          },
+                          "NCS_Case_cov_id": {
+                            "type": "integer"
+                          },
+                          "NCS_Account_Id": {
+                            "type": "integer"
+                          }
+                        },
+                        "required": [
+                          "Request_id",
+                          "NCS_Case_cov_id",
+                          "NCS_Account_Id"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "Update_Policy": {
+              "runAfter": {
+                "Parse_JSON": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "2ba78b45-0878-4c34-803e-9b9eb5962484"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "UpdateOnlyRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "hsl_policies",
+                  "recordId": "@triggerBody()['text']",
+                  "item/er_ncsrequestid": "@first(body('Parse_JSON')?['Table1'])['Request_id']"
+                },
+                "authentication": {
+                  "type": "Raw",
+                  "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+                }
+              }
+            },
+            "Get_Non_Primary_Commissions": {
+              "runAfter": {
+                "Update_Policy": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "d9293e87-02fd-4074-9fe1-5f347ca2b700"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "er_commissionses",
+                  "$select": "er_commissionsid,er_name,er_agentrole,_er_agentid_value,er_commissiontype,er_nonpay",
+                  "$filter": "(er_isprimary eq false and _er_policyid_value eq '@{triggerBody()['text']}') and (er_agentrole eq 1 or er_agentrole eq 2)",
+                  "$expand": "er_AgentId($select=er_cometid)"
+                },
+                "authentication": {
+                  "type": "Raw",
+                  "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+                }
+              }
+            },
+            "Process_each_Commission": {
+              "foreach": "@outputs('Get_Non_Primary_Commissions')?['body/value']",
+              "actions": {
+                "Switch": {
+                  "runAfter": {},
+                  "cases": {
+                    "Case": {
+                      "case": 1,
+                      "actions": {
+                        "Execute_Procedure_For_Commissions": {
+                          "runAfter": {},
+                          "metadata": {
+                            "operationMetadataId": "a6c5382f-77ac-441e-b889-e973e3ddacef"
+                          },
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "host": {
+                              "connectionName": "shared_sql_2",
+                              "operationId": "ExecuteProcedure_V2",
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sql"
+                            },
+                            "parameters": {
+                              "server": "@parameters('ERCDirect Server (er_envNCSCometERCDirectSQLServerName)')",
+                              "database": "@parameters('ERCDirect Database (er_envNCSCometERCDirectSQLDatabaseName)')",
+                              "procedure": "[Crm].[usp_Set_Add_NCS_Policy_Agent]",
+                              "parameters/p_request_ID": "@first(body('Parse_JSON')?['Table1'])['Request_id']",
+                              "parameters/p_agent_id": "@int(items('Process_each_Commission')?['er_agentid/er_cometid'])",
+                              "parameters/p_agent_type": "@if(equals(items('Process_each_Commission')?['er_agentrole'], 1), 'S',\r\n   if(equals(items('Process_each_Commission')?['er_agentrole'], 2), 'A',\r\n      null\r\n   )\r\n)",
+                              "parameters/p_commission_type": "@items('Process_each_Commission')?['er_commissiontype']",
+                              "parameters/p_non_pay": "@items('Process_each_Commission')?['er_nonpay']",
+                              "parameters/p_ad_user_name": "@outputs('Get_Policy')?['body/modifiedby/internalemailaddress']"
+                            },
+                            "authentication": {
+                              "type": "Raw",
+                              "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+                            }
+                          }
+                        },
+                        "Parse_Agent_JSON": {
+                          "runAfter": {
+                            "Execute_Procedure_For_Commissions": [
+                              "Succeeded"
+                            ]
+                          },
+                          "metadata": {
+                            "operationMetadataId": "8f92350e-3eaf-482d-88a0-96d23fecb129"
+                          },
+                          "type": "ParseJson",
+                          "inputs": {
+                            "content": "@outputs('Execute_Procedure_For_Commissions')?['body/resultsets']",
+                            "schema": {
+                              "type": "object",
+                              "properties": {
+                                "Table1": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "Request_Id": {
+                                        "type": "integer"
+                                      }
+                                    },
+                                    "required": [
+                                      "Request_Id"
+                                    ]
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "Check_if_NCS_Request_IDs_are_matching": {
+                          "actions": {
+                            "Set_IsIdMatching_to_false": {
+                              "runAfter": {},
+                              "metadata": {
+                                "operationMetadataId": "8349a492-9280-4d89-ae0c-6c88aa374ce6"
+                              },
+                              "type": "SetVariable",
+                              "inputs": {
+                                "name": "IsIdMatching",
+                                "value": 0
+                              }
+                            }
+                          },
+                          "runAfter": {
+                            "Parse_Agent_JSON": [
+                              "Succeeded"
+                            ]
+                          },
+                          "expression": {
+                            "not": {
+                              "equals": [
+                                "@first(body('Parse_JSON')?['Table1'])['Request_id']",
+                                "@first(body('Parse_Agent_JSON')?['Table1'])['Request_Id']"
+                              ]
+                            }
+                          },
+                          "metadata": {
+                            "operationMetadataId": "1bc1a311-bfd1-450a-9efa-6069a03fce07"
+                          },
+                          "type": "If"
+                        }
+                      }
+                    }
+                  },
+                  "default": {
+                    "actions": {}
+                  },
+                  "expression": "@variables('IsIdMatching')",
+                  "metadata": {
+                    "operationMetadataId": "01eb4347-2dea-4784-bc4c-52b3b0955719"
+                  },
+                  "type": "Switch"
+                }
+              },
+              "runAfter": {
+                "Get_Non_Primary_Commissions": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "1ff73b4a-be74-4c75-986f-009ec63e1377"
+              },
+              "type": "Foreach"
+            },
+            "Check_IsIdMatching_flag": {
+              "actions": {
+                "Success_Response": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "e50a30bf-3d8c-47f2-9ea2-88057e44b1a2"
+                  },
+                  "type": "Response",
+                  "kind": "Http",
+                  "inputs": {
+                    "statusCode": 200
+                  }
+                }
+              },
+              "runAfter": {
+                "Process_each_Commission": [
+                  "Succeeded"
+                ]
+              },
+              "else": {
+                "actions": {
+                  "Terminate": {
+                    "runAfter": {},
+                    "metadata": {
+                      "operationMetadataId": "7aca8a31-576d-4c95-8f41-8e9bf5b72e21"
+                    },
+                    "type": "Terminate",
+                    "inputs": {
+                      "runStatus": "Failed",
+                      "runError": {
+                        "message": "NCS Request Ids for Policy rewrite and Agents rewrite does not mcatch."
+                      }
+                    }
+                  }
+                }
+              },
+              "expression": {
+                "equals": [
+                  "@variables('IsIdMatching')",
+                  1
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "4d00e717-eced-4b70-aeed-00af9e865f55"
+              },
+              "type": "If"
+            }
+          },
+          "runAfter": {
+            "Is_Request_ID_Matching": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "89b99181-5c2f-472c-a5fc-bb6b18fc9af6"
+          },
+          "type": "Scope"
+        },
+        "Is_Request_ID_Matching": {
+          "runAfter": {
+            "Check_if_Acquisition_has_Value": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "6bacd2ae-d203-4e08-a267-9ee2f770f8d1"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "IsIdMatching",
+                "type": "integer",
+                "value": 1
+              }
+            ]
+          }
+        },
+        "Catch": {
+          "actions": {
+            "Check_for_Error_message": {
+              "actions": {
+                "Create_Notification": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "aee4c420-583a-4546-8046-df37e811f14a"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps_2",
+                      "operationId": "CreateRecord",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "appnotifications",
+                      "item/title": "Unable to send policy '@{outputs('Get_Policy')?['body/hsl_policynumber']}' to NCS",
+                      "item/body": "@concat(\r\n    'Unable to send ',\r\n    body('Get_Policy')?['er_CommissionCarrierId']?['name'],\r\n    ' ',\r\n    body('Get_Policy')?['hsl_policynumber'],\r\n    ' to NCS. ',\r\n    body('Execute_stored_procedure_to_rewrite_policy')?['error']?['message']\r\n)",
+                      "item/icontype": 100000000,
+                      "item/ownerid@odata.bind": "/systemusers(@{outputs('Get_Policy')?['body/_modifiedby_value']})"
+                    },
+                    "authentication": {
+                      "type": "Raw",
+                      "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+                    }
+                  }
+                },
+                "Update_Policy_on_Failure": {
+                  "runAfter": {
+                    "Create_Notification": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "87987bf1-ba2f-4c28-862f-77111207961a"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps_2",
+                      "operationId": "UpdateOnlyRecord",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "hsl_policies",
+                      "recordId": "@triggerBody()['text']",
+                      "item/er_policyaddedbyid@odata.bind": "@null",
+                      "item/er_policyaddedon": "@null",
+                      "item/er_addpolicyinncs": false
+                    },
+                    "authentication": {
+                      "type": "Raw",
+                      "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+                    }
+                  }
+                }
+              },
+              "runAfter": {},
+              "expression": {
+                "not": {
+                  "equals": [
+                    "@body('Execute_stored_procedure_to_rewrite_policy')?['error']?['message']",
+                    "@null"
+                  ]
+                }
+              },
+              "metadata": {
+                "operationMetadataId": "730af478-4cae-469b-b856-014b0fc3948c"
+              },
+              "type": "If"
+            }
+          },
+          "runAfter": {
+            "Try": [
+              "Failed"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "ba4216e4-3c20-4b97-b1af-00a9557f2075"
+          },
+          "type": "Scope"
+        }
+      },
+      "outputs": {}
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

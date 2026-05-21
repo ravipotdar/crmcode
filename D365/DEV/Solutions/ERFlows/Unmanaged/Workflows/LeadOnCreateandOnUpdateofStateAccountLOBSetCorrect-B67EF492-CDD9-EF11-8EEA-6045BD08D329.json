@@ -1,0 +1,838 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps_1": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "Lead_|_OnCreate_and_OnUpdate_of_State": {
+          "metadata": {
+            "operationMetadataId": "64f97cdc-1509-4c7a-b922-fb20cc99e34c"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 4,
+              "subscriptionRequest/entityname": "lead",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "er_state,er_interestedlobcode,parentaccountid",
+              "subscriptionRequest/filterexpression": "_er_state_value ne null and _parentaccountid_value eq null and er_interestedlobcode ne null"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Parent_Account_on_the_lead_contains_data": {
+          "actions": {
+            "Get_Parent_Account_on_Lead_Record": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "21348519-1b1a-45e1-a0a2-0c1811a43d61"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps_1",
+                  "operationId": "GetItem",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "accounts",
+                  "recordId": "@triggerOutputs()?['body/_parentaccountid_value']",
+                  "$select": "er_ancillaryaeid,er_disabilityaeid,er_individualaeid,er_medicalaeid,er_medicareaeid,er_specialtyaeid,er_specialtypeoaeid"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Switch_on_Interested_LOB_on_the_Lead_for_Account_LOB_AE": {
+              "runAfter": {
+                "Get_Parent_Account_on_Lead_Record": [
+                  "Succeeded"
+                ]
+              },
+              "cases": {
+                "Medical_LOB": {
+                  "case": 122210000,
+                  "actions": {
+                    "Check_if_the_Lead_Type_is_Individual": {
+                      "actions": {
+                        "Check_if_Individual_AE_is_Populated": {
+                          "actions": {
+                            "Update_Lead_Owner_to_Individual_AE_on_Account": {
+                              "runAfter": {},
+                              "metadata": {
+                                "operationMetadataId": "0aea95e8-7d61-467e-aa85-20f21d56495c"
+                              },
+                              "type": "OpenApiConnection",
+                              "inputs": {
+                                "host": {
+                                  "connectionName": "shared_commondataserviceforapps_1",
+                                  "operationId": "UpdateRecord",
+                                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                },
+                                "parameters": {
+                                  "entityName": "leads",
+                                  "recordId": "@triggerOutputs()?['body/leadid']",
+                                  "item/ownerid@odata.bind": "systemusers(@{outputs('Get_Parent_Account_on_Lead_Record')?['body/_er_individualaeid_value']})"
+                                },
+                                "authentication": "@parameters('$authentication')"
+                              }
+                            }
+                          },
+                          "runAfter": {},
+                          "else": {
+                            "actions": {
+                              "Update_Lead_Owner_to_Individual_LOB_Territory_Sales_Manager": {
+                                "runAfter": {},
+                                "metadata": {
+                                  "operationMetadataId": "87f5f6fa-9832-4197-aa22-735ff7d624a5"
+                                },
+                                "type": "OpenApiConnection",
+                                "inputs": {
+                                  "host": {
+                                    "connectionName": "shared_commondataserviceforapps_1",
+                                    "operationId": "UpdateOnlyRecord",
+                                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                  },
+                                  "parameters": {
+                                    "entityName": "leads",
+                                    "recordId": "@triggerOutputs()?['body/leadid']",
+                                    "item/ownerid@odata.bind": "owners(@{outputs('Territories_|_Get_Territory_for_Lead_by_State')?['body/_er_individualsalesmanagerid_value']})"
+                                  },
+                                  "authentication": "@parameters('$authentication')"
+                                }
+                              }
+                            }
+                          },
+                          "expression": {
+                            "not": {
+                              "equals": [
+                                "@outputs('Get_Parent_Account_on_Lead_Record')?['body/_er_individualaeid_value']",
+                                "@null"
+                              ]
+                            }
+                          },
+                          "metadata": {
+                            "operationMetadataId": "2cf60289-08a2-4e98-bb37-aafa2acede27"
+                          },
+                          "type": "If"
+                        }
+                      },
+                      "runAfter": {},
+                      "else": {
+                        "actions": {
+                          "Check_if_Medical_AE_is_populated": {
+                            "actions": {
+                              "Update_Lead_Owner_to_Medical_AE_on_Account": {
+                                "runAfter": {},
+                                "metadata": {
+                                  "operationMetadataId": "2cc53ce2-6a6b-4473-a8df-82d23bb7896e"
+                                },
+                                "type": "OpenApiConnection",
+                                "inputs": {
+                                  "host": {
+                                    "connectionName": "shared_commondataserviceforapps_1",
+                                    "operationId": "UpdateOnlyRecord",
+                                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                  },
+                                  "parameters": {
+                                    "entityName": "leads",
+                                    "recordId": "@triggerOutputs()?['body/leadid']",
+                                    "item/ownerid@odata.bind": "systemusers(@{outputs('Get_Parent_Account_on_Lead_Record')?['body/_er_medicalaeid_value']})"
+                                  },
+                                  "authentication": "@parameters('$authentication')"
+                                }
+                              }
+                            },
+                            "runAfter": {},
+                            "else": {
+                              "actions": {
+                                "Update_Lead_Owner_to_Territory_Medical_LOB_Territory_Sales_Manager": {
+                                  "runAfter": {},
+                                  "metadata": {
+                                    "operationMetadataId": "20c1e8a8-2cf2-46cd-ad30-bb4973c7ce69"
+                                  },
+                                  "type": "OpenApiConnection",
+                                  "inputs": {
+                                    "host": {
+                                      "connectionName": "shared_commondataserviceforapps_1",
+                                      "operationId": "UpdateOnlyRecord",
+                                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                    },
+                                    "parameters": {
+                                      "entityName": "leads",
+                                      "recordId": "@triggerOutputs()?['body/leadid']",
+                                      "item/ownerid@odata.bind": "owners(@{outputs('Territories_|_Get_Territory_for_Lead_by_State')?['body/_er_medicalsalesmanagerid_value']})"
+                                    },
+                                    "authentication": "@parameters('$authentication')"
+                                  }
+                                }
+                              }
+                            },
+                            "expression": {
+                              "not": {
+                                "equals": [
+                                  "@outputs('Get_Parent_Account_on_Lead_Record')?['body/_er_medicalaeid_value']",
+                                  "@null"
+                                ]
+                              }
+                            },
+                            "metadata": {
+                              "operationMetadataId": "7e9c69af-758f-456f-947f-e05e42caafef"
+                            },
+                            "type": "If"
+                          }
+                        }
+                      },
+                      "expression": {
+                        "equals": [
+                          "@triggerOutputs()?['body/er_leadtypecode']",
+                          5
+                        ]
+                      },
+                      "metadata": {
+                        "operationMetadataId": "15f289f3-70f6-48ed-84f8-e31932f49161"
+                      },
+                      "type": "If"
+                    }
+                  }
+                },
+                "Ancillary_LOB": {
+                  "case": 122210001,
+                  "actions": {
+                    "Check_if_Ancillary_AE_is_Populated": {
+                      "actions": {
+                        "Update_Lead_Owner_to_Ancillary_AE_on_Account": {
+                          "runAfter": {},
+                          "metadata": {
+                            "operationMetadataId": "8a715105-f55b-4c6f-9315-b11cc672eee2"
+                          },
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "host": {
+                              "connectionName": "shared_commondataserviceforapps_1",
+                              "operationId": "UpdateOnlyRecord",
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                            },
+                            "parameters": {
+                              "entityName": "leads",
+                              "recordId": "@triggerOutputs()?['body/leadid']",
+                              "item/ownerid@odata.bind": "systemusers(@{outputs('Get_Parent_Account_on_Lead_Record')?['body/_er_ancillaryaeid_value']})"
+                            },
+                            "authentication": "@parameters('$authentication')"
+                          }
+                        }
+                      },
+                      "runAfter": {},
+                      "else": {
+                        "actions": {
+                          "Update_Lead_Owner_to_Ancillary_LOB_Territory_Sales_Manager": {
+                            "runAfter": {},
+                            "metadata": {
+                              "operationMetadataId": "8d823c2a-c9a7-4479-afba-74c9b00cf91b"
+                            },
+                            "type": "OpenApiConnection",
+                            "inputs": {
+                              "host": {
+                                "connectionName": "shared_commondataserviceforapps_1",
+                                "operationId": "UpdateOnlyRecord",
+                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                              },
+                              "parameters": {
+                                "entityName": "leads",
+                                "recordId": "@triggerOutputs()?['body/leadid']",
+                                "item/ownerid@odata.bind": "owners(@{outputs('Territories_|_Get_Territory_for_Lead_by_State')?['body/_er_ancillarysalesmanagerid_value']})"
+                              },
+                              "authentication": "@parameters('$authentication')"
+                            }
+                          }
+                        }
+                      },
+                      "expression": {
+                        "not": {
+                          "equals": [
+                            "@outputs('Get_Parent_Account_on_Lead_Record')?['body/_er_ancillaryaeid_value']",
+                            "@null"
+                          ]
+                        }
+                      },
+                      "metadata": {
+                        "operationMetadataId": "8c848d43-57c4-4b20-a62c-c4d8e0d590b0"
+                      },
+                      "type": "If"
+                    }
+                  }
+                },
+                "Medicare_LOB": {
+                  "case": 122210002,
+                  "actions": {
+                    "Check_if_Medicare_AE_is_Populated": {
+                      "actions": {
+                        "Update_Lead_Owner_to_Medicare_AE_on_Account": {
+                          "runAfter": {},
+                          "metadata": {
+                            "operationMetadataId": "5524eb41-4926-4be8-95ac-abce98da6750"
+                          },
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "host": {
+                              "connectionName": "shared_commondataserviceforapps_1",
+                              "operationId": "UpdateOnlyRecord",
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                            },
+                            "parameters": {
+                              "entityName": "leads",
+                              "recordId": "@triggerOutputs()?['body/leadid']",
+                              "item/ownerid@odata.bind": "systemusers(@{outputs('Get_Parent_Account_on_Lead_Record')?['body/_er_medicareaeid_value']})"
+                            },
+                            "authentication": "@parameters('$authentication')"
+                          }
+                        }
+                      },
+                      "runAfter": {},
+                      "else": {
+                        "actions": {
+                          "Update_Lead_Owner_to_Medicare_LOB_Territory_Sales_Manager": {
+                            "runAfter": {},
+                            "metadata": {
+                              "operationMetadataId": "28784e43-9c1f-4edf-9cfb-28d07841c17f"
+                            },
+                            "type": "OpenApiConnection",
+                            "inputs": {
+                              "host": {
+                                "connectionName": "shared_commondataserviceforapps_1",
+                                "operationId": "UpdateOnlyRecord",
+                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                              },
+                              "parameters": {
+                                "entityName": "leads",
+                                "recordId": "@triggerOutputs()?['body/leadid']",
+                                "item/ownerid@odata.bind": "owners(@{outputs('Territories_|_Get_Territory_for_Lead_by_State')?['body/_er_medicaresalesmanagerid_value']})"
+                              },
+                              "authentication": "@parameters('$authentication')"
+                            }
+                          }
+                        }
+                      },
+                      "expression": {
+                        "not": {
+                          "equals": [
+                            "@outputs('Get_Parent_Account_on_Lead_Record')?['body/_er_medicareaeid_value']",
+                            "@null"
+                          ]
+                        }
+                      },
+                      "metadata": {
+                        "operationMetadataId": "741576b3-149d-41f3-b82a-7ef3cb1df5f7"
+                      },
+                      "type": "If"
+                    }
+                  }
+                },
+                "Specialty_LOB": {
+                  "case": 122210003,
+                  "actions": {
+                    "Check_if_Specialty_AE_is_Populated": {
+                      "actions": {
+                        "Update_Lead_Owner_to_Specialty_AE_on_Account": {
+                          "runAfter": {},
+                          "metadata": {
+                            "operationMetadataId": "3dd4c045-39e5-4a9a-8860-3ca6ec64030a"
+                          },
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "host": {
+                              "connectionName": "shared_commondataserviceforapps_1",
+                              "operationId": "UpdateOnlyRecord",
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                            },
+                            "parameters": {
+                              "entityName": "leads",
+                              "recordId": "@triggerOutputs()?['body/leadid']",
+                              "item/ownerid@odata.bind": "systemusers(@{outputs('Get_Parent_Account_on_Lead_Record')?['body/_er_specialtyaeid_value']})"
+                            },
+                            "authentication": "@parameters('$authentication')"
+                          }
+                        }
+                      },
+                      "runAfter": {},
+                      "else": {
+                        "actions": {
+                          "Update_Lead_Owner_to_Specialty_LOB_Territory_Sales_Manager": {
+                            "runAfter": {},
+                            "metadata": {
+                              "operationMetadataId": "4e8d7da6-ae27-4c37-bf8f-2369a19a791e"
+                            },
+                            "type": "OpenApiConnection",
+                            "inputs": {
+                              "host": {
+                                "connectionName": "shared_commondataserviceforapps_1",
+                                "operationId": "UpdateOnlyRecord",
+                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                              },
+                              "parameters": {
+                                "entityName": "leads",
+                                "recordId": "@triggerOutputs()?['body/leadid']",
+                                "item/ownerid@odata.bind": "owners(@{outputs('Territories_|_Get_Territory_for_Lead_by_State')?['body/_er_specialtysalesmanagerid_value']})"
+                              },
+                              "authentication": "@parameters('$authentication')"
+                            }
+                          }
+                        }
+                      },
+                      "expression": {
+                        "not": {
+                          "equals": [
+                            "@outputs('Get_Parent_Account_on_Lead_Record')?['body/_er_specialtyaeid_value']",
+                            "@null"
+                          ]
+                        }
+                      },
+                      "metadata": {
+                        "operationMetadataId": "7b125df9-d31a-47ef-8357-828bc198cdac"
+                      },
+                      "type": "If"
+                    }
+                  }
+                },
+                "Specialty_PEO": {
+                  "case": 122210005,
+                  "actions": {
+                    "Check_if_Specialty_PEO_AE_is_Populated": {
+                      "actions": {
+                        "Update_Lead_Owner_to_Specialty_PEO_AE_on_Account": {
+                          "runAfter": {},
+                          "metadata": {
+                            "operationMetadataId": "5a066649-b2b8-4bbd-ae1e-327b922d09b8"
+                          },
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "host": {
+                              "connectionName": "shared_commondataserviceforapps_1",
+                              "operationId": "UpdateOnlyRecord",
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                            },
+                            "parameters": {
+                              "entityName": "leads",
+                              "recordId": "@triggerOutputs()?['body/leadid']",
+                              "item/ownerid@odata.bind": "systemusers(@{outputs('Get_Parent_Account_on_Lead_Record')?['body/_er_specialtypeoaeid_value']})"
+                            },
+                            "authentication": "@parameters('$authentication')"
+                          }
+                        }
+                      },
+                      "runAfter": {},
+                      "else": {
+                        "actions": {
+                          "Update_Lead_Owner_to_Specialty_PEO_Territory_Sales_Manager": {
+                            "runAfter": {},
+                            "metadata": {
+                              "operationMetadataId": "5f92b678-dccb-41b1-ab4f-a711a7d66347"
+                            },
+                            "type": "OpenApiConnection",
+                            "inputs": {
+                              "host": {
+                                "connectionName": "shared_commondataserviceforapps_1",
+                                "operationId": "UpdateOnlyRecord",
+                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                              },
+                              "parameters": {
+                                "entityName": "leads",
+                                "recordId": "@triggerOutputs()?['body/leadid']",
+                                "item/ownerid@odata.bind": "owners(@{outputs('Territories_|_Get_Territory_for_Lead_by_State')?['body/_er_specialtysalesmanagerid_value']})"
+                              },
+                              "authentication": "@parameters('$authentication')"
+                            }
+                          }
+                        }
+                      },
+                      "expression": {
+                        "not": {
+                          "equals": [
+                            "@outputs('Get_Parent_Account_on_Lead_Record')?['body/_er_specialtypeoaeid_value']",
+                            "@null"
+                          ]
+                        }
+                      },
+                      "metadata": {
+                        "operationMetadataId": "f1ce536d-8a81-4ea7-8312-4c4d093a0f1c"
+                      },
+                      "type": "If"
+                    }
+                  }
+                },
+                "Disability_LOB": {
+                  "case": 122210006,
+                  "actions": {
+                    "Check_if_Disability_AE_is_Populated": {
+                      "actions": {
+                        "Update_Lead_Owner_to_Disability_AE_on_Account": {
+                          "runAfter": {},
+                          "metadata": {
+                            "operationMetadataId": "dd03e784-9094-4da3-af8b-216f466280bd"
+                          },
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "host": {
+                              "connectionName": "shared_commondataserviceforapps_1",
+                              "operationId": "UpdateOnlyRecord",
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                            },
+                            "parameters": {
+                              "entityName": "leads",
+                              "recordId": "@triggerOutputs()?['body/leadid']",
+                              "item/ownerid@odata.bind": "systemusers(@{outputs('Get_Parent_Account_on_Lead_Record')?['body/_er_disabilityaeid_value']})"
+                            },
+                            "authentication": "@parameters('$authentication')"
+                          }
+                        }
+                      },
+                      "runAfter": {},
+                      "else": {
+                        "actions": {
+                          "Update_Lead_Owner_to_Disability_LOB_Territory_Sales_Manager": {
+                            "runAfter": {},
+                            "metadata": {
+                              "operationMetadataId": "07e28c8e-9ecd-4a71-b949-9240b17e6665"
+                            },
+                            "type": "OpenApiConnection",
+                            "inputs": {
+                              "host": {
+                                "connectionName": "shared_commondataserviceforapps_1",
+                                "operationId": "UpdateOnlyRecord",
+                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                              },
+                              "parameters": {
+                                "entityName": "leads",
+                                "recordId": "@triggerOutputs()?['body/leadid']",
+                                "item/ownerid@odata.bind": "owners(@{outputs('Territories_|_Get_Territory_for_Lead_by_State')?['body/_er_disabilitysalesmanagerid_value']})"
+                              },
+                              "authentication": "@parameters('$authentication')"
+                            }
+                          }
+                        }
+                      },
+                      "expression": {
+                        "not": {
+                          "equals": [
+                            "@outputs('Get_Parent_Account_on_Lead_Record')?['body/_er_disabilityaeid_value']",
+                            "@null"
+                          ]
+                        }
+                      },
+                      "metadata": {
+                        "operationMetadataId": "e88f5e60-180b-4c25-8772-4e70218fd5dc"
+                      },
+                      "type": "If"
+                    }
+                  }
+                }
+              },
+              "default": {
+                "actions": {}
+              },
+              "expression": "@triggerOutputs()?['body/er_interestedlobcode']",
+              "metadata": {
+                "operationMetadataId": "5fbdb4e2-66b3-49eb-9656-a93aafd7afba"
+              },
+              "type": "Switch"
+            }
+          },
+          "runAfter": {
+            "Territories_|_Get_Territory_for_Lead_by_State": [
+              "Succeeded"
+            ]
+          },
+          "else": {
+            "actions": {
+              "Switch_on_Interested_LOB_on_the_Lead_for_Territory_LOB_Manager": {
+                "runAfter": {},
+                "cases": {
+                  "Medical_LOB": {
+                    "case": 122210000,
+                    "actions": {
+                      "Check_if_Lead_Type_is_Individual_2": {
+                        "actions": {
+                          "Update_Lead_Owner_to_Individual_LOB_Territory_Sales_Manager_2": {
+                            "runAfter": {},
+                            "metadata": {
+                              "operationMetadataId": "87f5f6fa-9832-4197-aa22-735ff7d624a5"
+                            },
+                            "type": "OpenApiConnection",
+                            "inputs": {
+                              "host": {
+                                "connectionName": "shared_commondataserviceforapps_1",
+                                "operationId": "UpdateOnlyRecord",
+                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                              },
+                              "parameters": {
+                                "entityName": "leads",
+                                "recordId": "@triggerOutputs()?['body/leadid']",
+                                "item/ownerid@odata.bind": "owners(@{outputs('Territories_|_Get_Territory_for_Lead_by_State')?['body/_er_individualsalesmanagerid_value']})"
+                              },
+                              "authentication": "@parameters('$authentication')"
+                            }
+                          }
+                        },
+                        "runAfter": {},
+                        "else": {
+                          "actions": {
+                            "Update_Lead_Owner_to_Medical_Sales_Manager_in_Territory": {
+                              "runAfter": {},
+                              "metadata": {
+                                "operationMetadataId": "8a5c6562-3d5b-4a79-951c-2d0316b955e7"
+                              },
+                              "type": "OpenApiConnection",
+                              "inputs": {
+                                "host": {
+                                  "connectionName": "shared_commondataserviceforapps_1",
+                                  "operationId": "UpdateOnlyRecord",
+                                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                },
+                                "parameters": {
+                                  "entityName": "leads",
+                                  "recordId": "@triggerOutputs()?['body/leadid']",
+                                  "item/ownerid@odata.bind": "owners(@{outputs('Territories_|_Get_Territory_for_Lead_by_State')?['body/_er_medicalsalesmanagerid_value']})"
+                                },
+                                "authentication": "@parameters('$authentication')"
+                              }
+                            }
+                          }
+                        },
+                        "expression": {
+                          "equals": [
+                            "@triggerOutputs()?['body/er_leadtypecode']",
+                            5
+                          ]
+                        },
+                        "metadata": {
+                          "operationMetadataId": "7e401e63-9888-42f9-8bc7-03d3ca81b113"
+                        },
+                        "type": "If"
+                      }
+                    }
+                  },
+                  "Ancillary_LOB": {
+                    "case": 122210001,
+                    "actions": {
+                      "Update_Lead_Owner_to_Ancillary_Sales_Manager_in_Territory": {
+                        "runAfter": {},
+                        "metadata": {
+                          "operationMetadataId": "5ccf6769-c71f-450f-bd7f-302c24d9d3c4"
+                        },
+                        "type": "OpenApiConnection",
+                        "inputs": {
+                          "host": {
+                            "connectionName": "shared_commondataserviceforapps_1",
+                            "operationId": "UpdateOnlyRecord",
+                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                          },
+                          "parameters": {
+                            "entityName": "leads",
+                            "recordId": "@triggerOutputs()?['body/leadid']",
+                            "item/ownerid@odata.bind": "owners(@{outputs('Territories_|_Get_Territory_for_Lead_by_State')?['body/_er_ancillarysalesmanagerid_value']})"
+                          },
+                          "authentication": "@parameters('$authentication')"
+                        }
+                      }
+                    }
+                  },
+                  "Medicare_LOB": {
+                    "case": 122210002,
+                    "actions": {
+                      "Update_Lead_Owner_to_Medicare_Sales_Manager_in_Territory": {
+                        "runAfter": {},
+                        "metadata": {
+                          "operationMetadataId": "f995d2fa-ed7e-4934-b9cd-ccd4a9552c9c"
+                        },
+                        "type": "OpenApiConnection",
+                        "inputs": {
+                          "host": {
+                            "connectionName": "shared_commondataserviceforapps_1",
+                            "operationId": "UpdateOnlyRecord",
+                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                          },
+                          "parameters": {
+                            "entityName": "leads",
+                            "recordId": "@triggerOutputs()?['body/leadid']",
+                            "item/ownerid@odata.bind": "owners(@{outputs('Territories_|_Get_Territory_for_Lead_by_State')?['body/_er_medicaresalesmanagerid_value']})"
+                          },
+                          "authentication": "@parameters('$authentication')"
+                        }
+                      }
+                    }
+                  },
+                  "Specialty_LOB": {
+                    "case": 122210003,
+                    "actions": {
+                      "Update_Lead_Owner_to_Specialty_Sales_Manager_in_Territory": {
+                        "runAfter": {},
+                        "metadata": {
+                          "operationMetadataId": "648718dd-0422-4d5a-a628-33852762229e"
+                        },
+                        "type": "OpenApiConnection",
+                        "inputs": {
+                          "host": {
+                            "connectionName": "shared_commondataserviceforapps_1",
+                            "operationId": "UpdateOnlyRecord",
+                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                          },
+                          "parameters": {
+                            "entityName": "leads",
+                            "recordId": "@triggerOutputs()?['body/leadid']",
+                            "item/ownerid@odata.bind": "owners(@{outputs('Territories_|_Get_Territory_for_Lead_by_State')?['body/_er_specialtysalesmanagerid_value']})"
+                          },
+                          "authentication": "@parameters('$authentication')"
+                        }
+                      }
+                    }
+                  },
+                  "Specialty_PEO": {
+                    "case": 122210005,
+                    "actions": {
+                      "Update_Lead_Owner_to_Specialty_PEO_Sales_Manager_in_Territory": {
+                        "runAfter": {},
+                        "metadata": {
+                          "operationMetadataId": "02d581ba-1b68-464a-a435-2595d726f918"
+                        },
+                        "type": "OpenApiConnection",
+                        "inputs": {
+                          "host": {
+                            "connectionName": "shared_commondataserviceforapps_1",
+                            "operationId": "UpdateOnlyRecord",
+                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                          },
+                          "parameters": {
+                            "entityName": "leads",
+                            "recordId": "@triggerOutputs()?['body/leadid']",
+                            "item/ownerid@odata.bind": "owners(@{outputs('Territories_|_Get_Territory_for_Lead_by_State')?['body/_er_specialtysalesmanagerid_value']})"
+                          },
+                          "authentication": "@parameters('$authentication')"
+                        }
+                      }
+                    }
+                  },
+                  "Disability_LOB": {
+                    "case": 122210006,
+                    "actions": {
+                      "Update_Lead_Owner_to_Disability_Sales_Manager_in_Territory": {
+                        "runAfter": {},
+                        "metadata": {
+                          "operationMetadataId": "9d019bef-4ecb-45a8-b388-4445ae816ef2"
+                        },
+                        "type": "OpenApiConnection",
+                        "inputs": {
+                          "host": {
+                            "connectionName": "shared_commondataserviceforapps_1",
+                            "operationId": "UpdateOnlyRecord",
+                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                          },
+                          "parameters": {
+                            "entityName": "leads",
+                            "recordId": "@triggerOutputs()?['body/leadid']",
+                            "item/ownerid@odata.bind": "owners(@{outputs('Territories_|_Get_Territory_for_Lead_by_State')?['body/_er_disabilitysalesmanagerid_value']})"
+                          },
+                          "authentication": "@parameters('$authentication')"
+                        }
+                      }
+                    }
+                  }
+                },
+                "default": {
+                  "actions": {}
+                },
+                "expression": "@triggerOutputs()?['body/er_interestedlobcode']",
+                "metadata": {
+                  "operationMetadataId": "43be02fb-5dc1-4bed-8cd7-04ba2150a296"
+                },
+                "type": "Switch"
+              }
+            }
+          },
+          "expression": {
+            "not": {
+              "equals": [
+                "@triggerOutputs()?['body/_parentaccountid_value']",
+                "@null"
+              ]
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "9403f052-e3b3-4d5e-a3d7-5a0eede48cb4"
+          },
+          "type": "If"
+        },
+        "State_|_Get_State_Record_from_lead": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "eef3d739-f9a9-4c8e-aad5-6e1c3d4ec5ad"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "GetItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "hsl_states",
+              "recordId": "@triggerOutputs()?['body/_er_state_value']"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Territories_|_Get_Territory_for_Lead_by_State": {
+          "runAfter": {
+            "State_|_Get_State_Record_from_lead": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "b86b064b-ae79-4e21-b4f8-73be6a74ede5"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "GetItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "territories",
+              "recordId": "@outputs('State_|_Get_State_Record_from_lead')?['body/_er_territory_value']"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

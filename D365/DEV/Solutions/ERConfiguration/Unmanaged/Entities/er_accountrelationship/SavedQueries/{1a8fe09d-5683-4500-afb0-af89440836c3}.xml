@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery unmodified="1">
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{1a8fe09d-5683-4500-afb0-af89440836c3}</savedqueryid>
+    <layoutxml>
+      <grid name="er_accountrelationships" jump="er_name" select="1" icon="1" preview="0">
+        <row name="er_accountrelationship" id="er_accountrelationshipid">
+          <cell name="er_name" width="300" />
+          <cell name="er_primaryaccountid" width="100" />
+          <cell name="er_releatedaccountid" width="100" />
+          <cell name="er_accountrelationshiptypecode" width="100" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>64</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="er_accountrelationship">
+          <attribute name="er_accountrelationshipid" />
+          <attribute name="er_name" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <order attribute="er_name" descending="false" />
+          <attribute name="er_accountrelationshiptypecode" />
+          <attribute name="er_releatedaccountid" />
+          <attribute name="er_primaryaccountid" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.20251127.115132</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Account Relationship Lookup View" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

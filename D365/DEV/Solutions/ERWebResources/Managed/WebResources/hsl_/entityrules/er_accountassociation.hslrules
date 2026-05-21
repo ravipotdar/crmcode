@@ -1,0 +1,244 @@
+{
+  "entityName": "er_accountassociation",
+  "hasUnpublishedChanges": false,
+  "lastPublished": "2026-03-24T20:32:43.7498289Z",
+  "rules": [
+    {
+      "actions": [
+        {
+          "type": "AttachEvent",
+          "actions": [
+            {
+              "type": "SetValue",
+              "attribute": "er_associationid",
+              "value": {
+                "type": "NullValue",
+                "expressionType": 6
+              }
+            }
+          ],
+          "comment": null,
+          "enabled": true,
+          "id": "6adbe9a7-48dd-ac4b-2cbe-2293c85423bb",
+          "invertRule": false,
+          "triggers": [
+            {
+              "type": "OnLoad",
+              "alwaysExecute": true,
+              "condition": null,
+              "loadType": 3
+            }
+          ]
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "In",
+        "left": {
+          "type": "RelatedValue",
+          "attributeName": "er_accounttypechoice",
+          "lookupFields": [
+            "er_associationid"
+          ]
+        },
+        "notIn": true,
+        "rightValues": [
+          {
+            "type": "ConstantOption",
+            "optionSetAttribute": "er_accounttypechoice",
+            "optionSetEntity": "account",
+            "value": 10
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "5ce9c05f-e09e-5f4d-56a4-f2508c550a40",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "2bd500b6-cb4e-4b60-84da-04fde05b90a4",
+          "98ef24c7-6f47-f011-877a-6045bd01068f"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Account Association | On Create Form Clear Non Association from Association field",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "createdOn": "2025-06-13T13:21:16.172Z",
+        "modifiedBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "modifiedOn": "2026-03-24T20:32:37.8545521Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "AttachEvent",
+          "actions": [
+            {
+              "type": "SetValue",
+              "attribute": "er_name",
+              "value": {
+                "type": "RelatedValue",
+                "attributeName": "name",
+                "lookupFields": [
+                  "er_associationid"
+                ]
+              }
+            }
+          ],
+          "comment": null,
+          "enabled": true,
+          "id": "a6bd05b2-d423-c342-d787-85766c5fc2da",
+          "invertRule": false,
+          "triggers": [
+            {
+              "type": "ValueChanged",
+              "alwaysExecute": true,
+              "attributeName": "er_associationid",
+              "clientSideChangesOnly": true,
+              "condition": null
+            }
+          ]
+        }
+      ],
+      "alwaysExecute": true,
+      "childRules": [],
+      "comment": null,
+      "condition": null,
+      "enabled": true,
+      "id": "ea483cdb-4f9b-6949-0cbb-7ba17c565029",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "2bd500b6-cb4e-4b60-84da-04fde05b90a4",
+          "98ef24c7-6f47-f011-877a-6045bd01068f"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Association | Set Name",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "createdOn": "2025-06-13T13:39:35.3859742Z",
+        "modifiedBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "modifiedOn": "2025-06-13T13:39:35.3859742Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "AttachEvent",
+          "actions": [
+            {
+              "type": "SetValue",
+              "attribute": "er_accountid",
+              "value": {
+                "type": "NullValue",
+                "expressionType": 6
+              }
+            }
+          ],
+          "comment": null,
+          "enabled": true,
+          "id": "13ab71f8-db90-d540-868d-d6786bbedc6c",
+          "invertRule": false,
+          "triggers": [
+            {
+              "type": "OnLoad",
+              "alwaysExecute": true,
+              "condition": null,
+              "loadType": 3
+            }
+          ]
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "In",
+        "left": {
+          "type": "RelatedValue",
+          "attributeName": "er_accounttypechoice",
+          "lookupFields": [
+            "er_accountid"
+          ]
+        },
+        "notIn": true,
+        "rightValues": [
+          {
+            "type": "ConstantOption",
+            "optionSetAttribute": "er_accounttypechoice",
+            "optionSetEntity": "account",
+            "value": 4
+          },
+          {
+            "type": "ConstantOption",
+            "optionSetAttribute": "er_accounttypechoice",
+            "optionSetEntity": "account",
+            "value": 5
+          },
+          {
+            "type": "ConstantOption",
+            "optionSetAttribute": "er_accounttypechoice",
+            "optionSetEntity": "account",
+            "value": 6
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "0eddeaca-bdad-c347-6a94-09f73a0df70c",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "2bd500b6-cb4e-4b60-84da-04fde05b90a4",
+          "98ef24c7-6f47-f011-877a-6045bd01068f"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Account Association | On Create Form Clear Association from Account field",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "createdOn": "2026-03-24T20:30:14.64Z",
+        "modifiedBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "modifiedOn": "2026-03-24T20:32:13.9700132Z"
+      }
+    }
+  ],
+  "rulesEnabledFormIds": [
+    "2bd500b6-cb4e-4b60-84da-04fde05b90a4",
+    "98ef24c7-6f47-f011-877a-6045bd01068f"
+  ],
+  "serializationFormat": 0,
+  "showClearBooleansToNull": false,
+  "variables": [],
+  "versionNumber": 6
+}

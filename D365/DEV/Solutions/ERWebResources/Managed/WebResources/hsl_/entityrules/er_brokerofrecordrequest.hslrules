@@ -1,0 +1,66 @@
+{
+  "entityName": "er_brokerofrecordrequest",
+  "hasUnpublishedChanges": false,
+  "lastPublished": "2025-12-17T20:42:07.0914568Z",
+  "rules": [
+    {
+      "actions": [
+        {
+          "type": "DisableForm",
+          "comment": null,
+          "enabled": true,
+          "except": {
+            "attributes": [],
+            "errorIfNotFound": true,
+            "formData": {}
+          },
+          "id": "4f2c6c21-7a61-f24f-fe8f-c7eb6e00c3b0",
+          "invertRule": false
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "NullCheck",
+        "left": {
+          "type": "AttributeValue",
+          "attributeName": "er_ncsrequestid"
+        },
+        "notNull": true
+      },
+      "enabled": true,
+      "id": "9dda0a2f-6463-ad4a-1499-d39a3f9ea1dd",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "6da27edb-131d-4b02-bf8a-20a9dc9e83d1"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Read Only when NCS Request Id",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "625f537b-f1b6-ef11-b8e9-0022480c6fc8",
+          "LogicalName": "systemuser",
+          "Name": "Eric Labashosky"
+        },
+        "createdOn": "2025-12-17T20:41:51.264Z",
+        "modifiedBy": {
+          "Id": "625f537b-f1b6-ef11-b8e9-0022480c6fc8",
+          "LogicalName": "systemuser",
+          "Name": "Eric Labashosky"
+        },
+        "modifiedOn": "2025-12-17T20:41:57.3089819Z"
+      }
+    }
+  ],
+  "rulesEnabledFormIds": [
+    "6da27edb-131d-4b02-bf8a-20a9dc9e83d1"
+  ],
+  "serializationFormat": 0,
+  "showClearBooleansToNull": false,
+  "variables": [],
+  "versionNumber": 6
+}

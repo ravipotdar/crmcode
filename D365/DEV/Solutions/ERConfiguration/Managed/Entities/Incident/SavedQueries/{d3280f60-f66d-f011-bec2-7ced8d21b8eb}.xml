@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{d3280f60-f66d-f011-bec2-7ced8d21b8eb}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="title" select="1" icon="1" preview="1">
+        <row name="result" id="incidentid">
+          <cell name="ticketnumber" width="134" />
+          <cell name="title" width="252" />
+          <cell name="statuscode" width="119" />
+          <cell name="er_insurancecarrierid" width="138" />
+          <cell name="a_b52e955afcc24975be062311534a8436.hsl_policynumber" width="174" />
+          <cell name="a_b52e955afcc24975be062311534a8436.hsl_lineofbusinessid" width="183" />
+          <cell name="ownerid" width="228" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical">
+        <entity name="incident">
+          <attribute name="title" />
+          <attribute name="incidentid" />
+          <attribute name="ticketnumber" />
+          <attribute name="er_insurancecarrierid" />
+          <link-entity alias="a_b52e955afcc24975be062311534a8436" name="hsl_policy" to="er_policyid" from="hsl_policyid" link-type="outer" visible="false">
+            <attribute name="hsl_lineofbusinessid" />
+            <attribute name="hsl_policynumber" />
+          </link-entity>
+          <attribute name="ownerid" />
+          <attribute name="statuscode" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.20250731.90968</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Block Transfer Child Cases" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

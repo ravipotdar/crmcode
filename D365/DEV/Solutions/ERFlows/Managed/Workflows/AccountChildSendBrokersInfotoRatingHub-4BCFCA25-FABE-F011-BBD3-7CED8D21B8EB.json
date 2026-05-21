@@ -1,0 +1,202 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "metadata": {
+            "operationMetadataId": "196dec32-705c-4d82-b47d-7d11a4cbd5cb"
+          },
+          "type": "Request",
+          "kind": "Button",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "title": "accountid",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "Please enter your input",
+                  "x-ms-content-hint": "TEXT"
+                }
+              },
+              "required": [
+                "text"
+              ]
+            }
+          }
+        }
+      },
+      "actions": {
+        "Get_Account_by_ID": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "c2112660-118c-4401-81e5-f818b6eaca1d"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "GetItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "accounts",
+              "recordId": "@triggerBody()['text']",
+              "$select": "er_accounttypechoice,statecode"
+            },
+            "authentication": {
+              "type": "Raw",
+              "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+            }
+          }
+        },
+        "Check_Status_and_Account_Type": {
+          "actions": {
+            "Get_Contacts_by_Account": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "1900c8d2-6545-40a4-ab58-f7926d8e862c"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "contacts",
+                  "$select": "contactid",
+                  "$filter": "(_parentcustomerid_value eq @{triggerBody()['text']})"
+                },
+                "authentication": {
+                  "type": "Raw",
+                  "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+                }
+              }
+            },
+            "Call_Contact_|_Child_|_Send_Broker_Info_to_Rating_Hub": {
+              "foreach": "@outputs('Get_Contacts_by_Account')?['body/value']",
+              "actions": {
+                "Run_a_Child_Flow": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "d1c9bf43-9867-45bb-bbef-5c15a8bbd439"
+                  },
+                  "type": "Workflow",
+                  "inputs": {
+                    "host": {
+                      "workflowReferenceName": "458ee58b-e4bb-f011-bbd3-7c1e520b432e"
+                    },
+                    "body": {
+                      "text": "@items('Call_Contact_|_Child_|_Send_Broker_Info_to_Rating_Hub')?['contactid']"
+                    }
+                  }
+                }
+              },
+              "runAfter": {
+                "Get_Contacts_by_Account": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "f953a689-b0fd-4dcd-9a71-a88afa97f432"
+              },
+              "type": "Foreach"
+            }
+          },
+          "runAfter": {
+            "Get_Account_by_ID": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "and": [
+              {
+                "equals": [
+                  "@outputs('Get_Account_by_ID')?['body/statecode']",
+                  0
+                ]
+              },
+              {
+                "or": [
+                  {
+                    "equals": [
+                      "@outputs('Get_Account_by_ID')?['body/er_accounttypechoice']",
+                      1
+                    ]
+                  },
+                  {
+                    "equals": [
+                      "@outputs('Get_Account_by_ID')?['body/er_accounttypechoice']",
+                      2
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "88641e4c-5a48-4332-aa38-c47509ec7b26"
+          },
+          "type": "If"
+        },
+        "Respond_to_a_Power_App_or_flow": {
+          "runAfter": {
+            "Check_Status_and_Account_Type": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "c3af6644-f99e-4315-b99d-c5ab2be27551"
+          },
+          "type": "Response",
+          "kind": "PowerApp",
+          "inputs": {
+            "statusCode": 200,
+            "body": {
+              "status": "success"
+            },
+            "schema": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "title": "status",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "outputs": {}
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

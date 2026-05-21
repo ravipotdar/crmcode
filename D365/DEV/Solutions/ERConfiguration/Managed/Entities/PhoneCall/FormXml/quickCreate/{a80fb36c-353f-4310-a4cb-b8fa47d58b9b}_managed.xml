@@ -1,0 +1,188 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{a80fb36c-353f-4310-a4cb-b8fa47d58b9b}</formid>
+    <IntroducedVersion>9.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab name="PhoneCall_Tab_1" id="{ddbec6c0-c9d7-49b0-b066-37452cc224d0}" showlabel="false" ordinalvalue="0">
+          <columns>
+            <column width="33%" id="0">
+              <sections>
+                <section name="PhoneCall_Description" id="{d31b733c-2d1b-020b-4335-ea510c673378}" columns="1" showlabel="true" showbar="false" IsUserDefined="0" ordinalvalue="0">
+                  <rows>
+                    <row>
+                      <cell id="{b721cae8-b39c-4bb9-989f-3fd40130a2c0}" ordinalvalue="10000">
+                        <labels>
+                          <label description="Owner" languagecode="1033" solutionaction="Added" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{c75d0ed5-b39c-4678-a94b-1382258ea55e}" ordinalvalue="10001">
+                        <labels>
+                          <label description="Main Topic" languagecode="1033" solutionaction="Added" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{405658c7-633b-44f6-91ba-038b9baf4a41}" ordinalvalue="10002">
+                        <labels>
+                          <label description="Call From" languagecode="1033" solutionaction="Added" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{efa00b37-8e3e-4229-8331-47dc1f3615be}" ordinalvalue="10003">
+                        <labels>
+                          <label description="Call To" languagecode="1033" solutionaction="Added" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{0729f3f9-8ce3-43b2-8e3c-067927071477}" ordinalvalue="10004">
+                        <labels>
+                          <label description="Direction" languagecode="1033" solutionaction="Added" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{c55a461e-203a-3342-4c08-cb55c0bea779}" showlabel="true" locklevel="0" ordinalvalue="10005" solutionaction="Added">
+                        <labels>
+                          <label description="Follow Up Date" languagecode="1033" />
+                        </labels>
+                        <control id="er_followupdate" classid="{5B773807-9FB2-42db-97C3-7A91EFF8ADFF}" datafieldname="er_followupdate" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{96bbadcb-79e9-b0a7-7d55-2c5599098b43}" showlabel="true" locklevel="0" ordinalvalue="10006" solutionaction="Added">
+                        <labels>
+                          <label description="Call Result" languagecode="1033" />
+                        </labels>
+                        <control id="er_callresult" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="er_callresult" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{ac776b88-38b7-ccb5-2195-05d7a66ecba7}" showlabel="true" locklevel="0" ordinalvalue="10007" solutionaction="Added">
+                        <labels>
+                          <label description="Purpose" languagecode="1033" />
+                        </labels>
+                        <control id="er_purpose" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="er_purpose" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{2010a3d3-14d6-a8a1-4a04-b57e362a5093}" showlabel="true" locklevel="0" ordinalvalue="10008" solutionaction="Added">
+                        <labels>
+                          <label description="Call Date" languagecode="1033" />
+                        </labels>
+                        <control id="scheduledstart" classid="{5B773807-9FB2-42db-97C3-7A91EFF8ADFF}" datafieldname="scheduledstart" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{2267585f-a5ff-4c4d-9114-ca601ccda5b6}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10009" solutionaction="Added">
+                        <labels>
+                          <label description="Appointment Scheduled For" languagecode="1033" />
+                        </labels>
+                        <control id="er_appointmentscheduledfordate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="er_appointmentscheduledfordate" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+            <column width="33%" id="1">
+              <sections>
+                <section name="PhoneCall_Description_2" id="{d31b733c-2d1b-020b-4335-ea510c673377}" columns="1" showlabel="true" showbar="false" IsUserDefined="0" ordinalvalue="0">
+                  <rows>
+                    <row>
+                      <cell id="{6965d7bf-c0ea-4bbb-90ad-7f3415df1bab}" ordinalvalue="10000">
+                        <labels>
+                          <label description="Phone Number" languagecode="1033" solutionaction="Added" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{f481f1a2-6111-40c9-8eca-ff477666b75a}" ordinalvalue="10001">
+                        <labels>
+                          <label description="Comments" languagecode="1033" solutionaction="Added" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{7474f28a-c24c-44a6-bd4e-b648d5d1acab}" ordinalvalue="10002">
+                        <labels>
+                          <label description="Duration" languagecode="1033" solutionaction="Added" />
+                        </labels>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+            <column width="33%" id="2">
+              <sections>
+                <section name="PhoneCall_Description_3" id="{d31b733c-2d1b-020b-4335-ea510c673376}" columns="1" showlabel="true" showbar="false" IsUserDefined="0" ordinalvalue="0">
+                  <rows>
+                    <row>
+                      <cell id="{850991fd-30c2-4098-a369-aa6ec7cee7cb}" ordinalvalue="10001">
+                        <control id="prioritycode" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="prioritycode" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{196075AD-03CE-4F20-A982-02C8DB06769B}" ordinalvalue="10002">
+                        <labels>
+                          <label description="Regarding" languagecode="1033" solutionaction="Added" />
+                        </labels>
+                        <control id="regardingobjectid" classid="{F3015350-44A2-4aa0-97B5-00166532B5E9}" datafieldname="regardingobjectid" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{1aad0f23-2b4b-4109-9998-58d11f1ca060}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10003" solutionaction="Added">
+                        <labels>
+                          <label description="Regarding Account" languagecode="1033" />
+                        </labels>
+                        <control id="er_regardingaccountid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="er_regardingaccountid" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{0ccd5cd0-ab1b-4d3e-8da1-58769d8f2f6c}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10004" solutionaction="Added">
+                        <labels>
+                          <label description="Regarding Contact" languagecode="1033" />
+                        </labels>
+                        <control id="er_regardingcontactid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="er_regardingcontactid" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <events>
+        <event name="onload" application="true" active="true">
+          <Handlers solutionaction="Added">
+            <Handler functionName="rulesEngineOnLoad$phonecall$a80fb36c353f4310a4cbb8fa47d58b9b" libraryName="hsl_/entityrules/phonecall_a80fb36c353f4310a4cbb8fa47d58b9b.js" handlerUniqueId="{c034f51a-c929-5a17-8d3b-7249c5de2625}" enabled="true" parameters="" passExecutionContext="true" ordinalvalue="0" />
+            <Handler functionName="er.form_phonecall.onLoad" libraryName="hsl_/entityrules/phonecall_a80fb36c353f4310a4cbb8fa47d58b9b.js" handlerUniqueId="{e7acb06e-1195-444c-b150-42313648daed}" enabled="true" parameters="" passExecutionContext="true" ordinalvalue="1" />
+          </Handlers>
+        </event>
+      </events>
+      <controlDescriptions solutionaction="Added" />
+      <formLibraries solutionaction="Added">
+        <Library name="hsl_/entityrules/phonecall_a80fb36c353f4310a4cbb8fa47d58b9b.js" libraryUniqueId="{1a046601-965d-51b3-876e-89ed6f07d788}" />
+        <Library name="er_/scripts/form_phonecall.js" libraryUniqueId="{7622d56a-4e96-4315-a2d9-ae2f29f11078}" />
+      </formLibraries>
+      <DisplayConditions Order="0" FallbackForm="true" solutionaction="Added">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <LocalizedNames>
+      <LocalizedName description="Phone call quick create form." languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Phone call quick create form." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

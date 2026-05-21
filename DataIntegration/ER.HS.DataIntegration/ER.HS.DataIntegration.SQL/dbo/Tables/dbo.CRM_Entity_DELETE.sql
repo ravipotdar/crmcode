@@ -1,0 +1,6 @@
+CREATE TABLE dbo.CRM_Entity_DELETE
+(
+	EntityName		NVARCHAR(255),
+	EntityId		UNIQUEIDENTIFIER
+)
+GO

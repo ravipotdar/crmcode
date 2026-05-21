@@ -1,0 +1,255 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{556119c5-38f9-4cff-8100-6c0e24a7dd64}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form shownavigationbar="true" showImage="false" maxWidth="1920" headerdensity="HighWithControls">
+      <tabs>
+        <tab verticallayout="true" id="{ae5ba0b3-66f7-4f34-9ca2-8a4f0810e0df}" IsUserDefined="1" labelid="{c7498532-615c-47bc-9922-4bc6931805bf}" name="Summary_Tab" locklevel="0" expanded="true" showlabel="true" ordinalvalue="0" solutionaction="Modified">
+          <labels>
+            <label description="Summary" languagecode="1033" solutionaction="Modified" />
+          </labels>
+          <columns>
+            <column width="100%" id="0">
+              <sections>
+                <section showlabel="false" showbar="false" IsUserDefined="0" id="{66b450cb-475a-4976-9302-d53651d29b0a}" labelid="{5310cfb4-2e1b-489b-ad27-084bb62a7733}" name="General_Section" columns="11" locklevel="0" labelwidth="130" celllabelalignment="Left" celllabelposition="Top" ordinalvalue="0" solutionaction="Modified">
+                  <rows>
+                    <row>
+                      <cell id="{b0b7d115-d228-586d-da05-ca4d0a7ac665}" showlabel="true" locklevel="0" ordinalvalue="10000">
+                        <labels>
+                          <label description="Group" languagecode="1033" solutionaction="Added" />
+                        </labels>
+                      </cell>
+                      <cell id="{ab2cab8e-81e8-28b2-6bbb-8b3097ebdc56}" showlabel="true" locklevel="0" ordinalvalue="20001">
+                        <labels>
+                          <label description="Group Configuration" languagecode="1033" solutionaction="Added" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{de194609-815a-b9ba-4647-53bcec06e290}" showlabel="true" locklevel="0" ordinalvalue="10002">
+                        <labels>
+                          <label description="Implementation Start Date" languagecode="1033" solutionaction="Added" />
+                        </labels>
+                      </cell>
+                      <cell id="{b7e1771e-3816-e4b4-8ebc-51b57053c82e}" showlabel="true" locklevel="0" ordinalvalue="20003">
+                        <labels>
+                          <label description="Implementation Type" languagecode="1033" solutionaction="Added" />
+                        </labels>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab name="Implementation_Tasks_Tab" id="{e781d266-bdb4-68d6-5734-6d229cc8a418}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" contenttype="singleComponent" ordinalvalue="1">
+          <columns>
+            <column width="100%" id="0">
+              <sections>
+                <section name="tab_2_section_1" showlabel="false" showbar="false" locklevel="0" id="{73ce989e-097e-240e-2a1b-03ecdb81e578}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" ordinalvalue="0">
+                  <rows>
+                    <row>
+                      <cell id="{6c473786-d517-72a1-9a25-e457edc58cae}" showlabel="false" colspan="1" auto="false" rowspan="252" ordinalvalue="10000">
+                        <control id="Tasks" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" indicationOfSubgrid="true" uniqueid="{3792B9E0-CC76-498F-AC28-4E1B50F1BC84}" solutionaction="Modified" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab name="tab_record_information" id="56dd699b-9f03-4f0b-ae9c-c5721ac093d1" IsUserDefined="0" locklevel="0" showlabel="true" ordinalvalue="2" solutionaction="Added">
+          <labels>
+            <label description="Record Information" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="50%" id="0">
+              <sections>
+                <section name="tab_creation" id="71b9b0a2-1f77-424f-8aea-9f75531d69ae" IsUserDefined="0" locklevel="0" showlabel="false" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="0">
+                  <labels>
+                    <label description="Record Information Creation" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{8fc3571b-a106-4637-be15-563b442d5d77}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10000">
+                        <labels>
+                          <label description="Owner" languagecode="1033" />
+                        </labels>
+                        <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{e0706c7a-0991-4e0e-9a38-76a67e6487c6}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10001">
+                        <labels>
+                          <label description="Created By" languagecode="1033" />
+                        </labels>
+                        <control id="createdby" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="createdby" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{e9eb4cef-725f-44a3-a29a-d97f9abbafc5}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10002">
+                        <labels>
+                          <label description="Created On" languagecode="1033" />
+                        </labels>
+                        <control id="createdon" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="createdon" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+            <column width="50%" id="1">
+              <sections>
+                <section name="tab_modification" id="aad8ae3c-9523-4b09-860e-c2cf0a89c21f" IsUserDefined="0" locklevel="0" showlabel="false" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="0">
+                  <labels>
+                    <label description="Record Information Modification" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{da79fc26-c063-4296-a806-d9a91dbe5fdc}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10000">
+                        <labels>
+                          <label description="Modified By" languagecode="1033" />
+                        </labels>
+                        <control id="modifiedby" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="modifiedby" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{40cb6b84-5359-4a7e-b3b6-551f6fa7ba96}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10001">
+                        <labels>
+                          <label description="Modified On" languagecode="1033" />
+                        </labels>
+                        <control id="modifiedon" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="modifiedon" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{dfa902f8-0c4c-482b-87a2-a410262246b4}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10002">
+                        <labels>
+                          <label description="Status Reason" languagecode="1033" />
+                        </labels>
+                        <control id="statuscode" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="statuscode" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <controlDescriptions>
+        <controlDescription forControl="{3792B9E0-CC76-498F-AC28-4E1B50F1BC84}" solutionaction="Modified">
+          <customControl id="{E7A81278-8635-4D9E-8D4D-59480B391C5B}">
+            <parameters />
+          </customControl>
+          <customControl formFactor="2" name="hsl_HSL.TaskManager">
+            <parameters>
+              <data-set name="records">
+                <ViewId>{330c76f6-ef98-ed11-aad1-000d3a1f6bd0}</ViewId>
+                <TargetEntityType>task</TargetEntityType>
+                <IsUserView>false</IsUserView>
+                <EnableViewPicker>false</EnableViewPicker>
+                <RelationshipName>hsl_groupimplementation_Tasks</RelationshipName>
+                <FilteredViewIds>{330C76F6-EF98-ED11-AAD1-000D3A1F6BD0},{6CF285AA-EB20-4277-925A-3E9735411FF0}</FilteredViewIds>
+                <Name>hsl_name</Name>
+                <StartDate>scheduledstart</StartDate>
+                <DueDate>scheduledend</DueDate>
+                <TaskCategory>hsl_tasklistinstancecategoryid</TaskCategory>
+                <StatusReason>statuscode</StatusReason>
+                <TaskListInstance>hsl_tasklistinstanceid</TaskListInstance>
+                <TopLevelSortDate>hsl_templategeneratedon</TopLevelSortDate>
+                <CategorySequence>hsl_categorysequence</CategorySequence>
+                <Sequence>hsl_sequence</Sequence>
+                <Owner>ownerid</Owner>
+              </data-set>
+              <UnassignedId type="SingleLine.Text" static="true">Unassigned</UnassignedId>
+              <EntityId type="SingleLine.Text">hsl_groupimplementationid</EntityId>
+              <EntityLogicalName type="SingleLine.Text" static="true">hsl_groupimplementation</EntityLogicalName>
+              <TopLevelSortOrder type="Enum" static="true">Oldest first</TopLevelSortOrder>
+            </parameters>
+          </customControl>
+          <customControl formFactor="0" name="hsl_HSL.TaskManager">
+            <parameters>
+              <data-set name="records">
+                <ViewId>{330c76f6-ef98-ed11-aad1-000d3a1f6bd0}</ViewId>
+                <TargetEntityType>task</TargetEntityType>
+                <IsUserView>false</IsUserView>
+                <EnableViewPicker>false</EnableViewPicker>
+                <RelationshipName>hsl_groupimplementation_Tasks</RelationshipName>
+                <FilteredViewIds>{330C76F6-EF98-ED11-AAD1-000D3A1F6BD0},{6CF285AA-EB20-4277-925A-3E9735411FF0}</FilteredViewIds>
+                <Name>hsl_name</Name>
+                <StartDate>scheduledstart</StartDate>
+                <DueDate>scheduledend</DueDate>
+                <TaskCategory>hsl_tasklistinstancecategoryid</TaskCategory>
+                <StatusReason>statuscode</StatusReason>
+                <TaskListInstance>hsl_tasklistinstanceid</TaskListInstance>
+                <TopLevelSortDate>hsl_templategeneratedon</TopLevelSortDate>
+                <CategorySequence>hsl_categorysequence</CategorySequence>
+                <Sequence>hsl_sequence</Sequence>
+                <Owner>ownerid</Owner>
+              </data-set>
+              <UnassignedId type="SingleLine.Text" static="true">Unassigned</UnassignedId>
+              <EntityId type="SingleLine.Text">hsl_groupimplementationid</EntityId>
+              <EntityLogicalName type="SingleLine.Text" static="true">hsl_groupimplementation</EntityLogicalName>
+              <TopLevelSortOrder type="Enum" static="true">Oldest first</TopLevelSortOrder>
+            </parameters>
+          </customControl>
+          <customControl formFactor="1" name="hsl_HSL.TaskManager">
+            <parameters>
+              <data-set name="records">
+                <ViewId>{330c76f6-ef98-ed11-aad1-000d3a1f6bd0}</ViewId>
+                <TargetEntityType>task</TargetEntityType>
+                <IsUserView>false</IsUserView>
+                <EnableViewPicker>false</EnableViewPicker>
+                <RelationshipName>hsl_groupimplementation_Tasks</RelationshipName>
+                <FilteredViewIds>{330C76F6-EF98-ED11-AAD1-000D3A1F6BD0},{6CF285AA-EB20-4277-925A-3E9735411FF0}</FilteredViewIds>
+                <Name>hsl_name</Name>
+                <StartDate>scheduledstart</StartDate>
+                <DueDate>scheduledend</DueDate>
+                <TaskCategory>hsl_tasklistinstancecategoryid</TaskCategory>
+                <StatusReason>statuscode</StatusReason>
+                <TaskListInstance>hsl_tasklistinstanceid</TaskListInstance>
+                <TopLevelSortDate>hsl_templategeneratedon</TopLevelSortDate>
+                <CategorySequence>hsl_categorysequence</CategorySequence>
+                <Sequence>hsl_sequence</Sequence>
+                <Owner>ownerid</Owner>
+              </data-set>
+              <UnassignedId type="SingleLine.Text" static="true">Unassigned</UnassignedId>
+              <EntityId type="SingleLine.Text">hsl_groupimplementationid</EntityId>
+              <EntityLogicalName type="SingleLine.Text" static="true">hsl_groupimplementation</EntityLogicalName>
+              <TopLevelSortOrder type="Enum" static="true">Oldest first</TopLevelSortOrder>
+            </parameters>
+          </customControl>
+        </controlDescription>
+      </controlDescriptions>
+      <header id="{645d6eca-ef11-457d-a399-b6fc5036a228}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{8b3d3a37-d2f2-485f-8fd5-6f64d9a72e58}" showlabel="false" ordinalvalue="10000" solutionaction="Removed" />
+            <cell id="{a39e7141-ae77-46a3-a438-636fa003e148}" showlabel="false" ordinalvalue="20001" solutionaction="Removed" />
+            <cell id="{b0fef6e3-0646-499f-ab18-f39428694f5a}" showlabel="false" ordinalvalue="30002" solutionaction="Removed" />
+          </row>
+        </rows>
+      </header>
+      <footer id="{ca8ba8c0-1242-450d-b2bd-a1da461c360f}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{e0c664ef-e852-4778-9c57-16a5fe115eef}" showlabel="false" ordinalvalue="10000" solutionaction="Removed" />
+            <cell id="{76dc243e-4f64-43ef-acf4-771eea0167a7}" showlabel="false" ordinalvalue="20001" solutionaction="Removed" />
+            <cell id="{09f819f7-b1c3-438b-9a3d-db41a3c2d012}" showlabel="false" ordinalvalue="30002" solutionaction="Removed" />
+          </row>
+        </rows>
+      </footer>
+    </form>
+    <LocalizedNames>
+      <LocalizedName description="EHP - Group Implementation" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

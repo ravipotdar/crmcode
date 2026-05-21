@@ -1,0 +1,198 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps_1": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_docusigndemo": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_shareddocusigndemo_57b33"
+        },
+        "api": {
+          "name": "shared_docusigndemo"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "erMBAPartnershipSignerName (er_erMBAPartnershipSignerName)": {
+          "defaultValue": "Avon Scherff",
+          "type": "String",
+          "metadata": {
+            "schemaName": "er_erMBAPartnershipSignerName"
+          }
+        },
+        "erMBAPartnershipSignerEmail (er_erMBAPartnershipSigner)": {
+          "defaultValue": "prashant.ravada@usi.com",
+          "type": "String",
+          "metadata": {
+            "schemaName": "er_erMBAPartnershipSigner"
+          }
+        }
+      },
+      "triggers": {
+        "When_a_row_is_added,_modified_or_deleted": {
+          "metadata": {
+            "operationMetadataId": "38bf22a2-1946-4f5b-85a7-b41c4a8a5f28"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "account",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "er_mba_generatepartnershipagreementurl",
+              "subscriptionRequest/filterexpression": "er_mba_generatepartnershipagreementurl eq true"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "List_rows": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "8bbcc75d-ace5-4fbc-85e9-b6d2722e2b21"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "docusign_statuses",
+              "$filter": "_docusign_parent_accountid_value eq @{triggerOutputs()?['body/accountid']} and docusign_envelopestatus eq 'Sent'",
+              "$orderby": "createdon desc",
+              "$top": 1
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Apply_to_each": {
+          "foreach": "@outputs('List_rows')?['body/value']",
+          "actions": {
+            "Update_Account": {
+              "runAfter": {
+                "Generate_Embedded_Signing_URL_(V2)": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "e8d91fb6-5c4b-4255-ad64-05c7037e3d57"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps_1",
+                  "operationId": "UpdateOnlyRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "accounts",
+                  "recordId": "@triggerOutputs()?['body/accountid']",
+                  "item/er_mba_generatepartnershipagreementurl": false,
+                  "item/er_mbapartnershipagreementurl": "@outputs('Generate_Embedded_Signing_URL_(V2)')?['body/url']",
+                  "item/er_urlgeneratedon": "@utcNow()"
+                },
+                "authentication": "@parameters('$authentication')"
+              },
+              "description": "Update account generate URL flag and URL Value"
+            },
+            "Update_recipient_on_an_envelope": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "60ae9b95-fa6b-4b3e-aa87-02ea7b872884"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_docusigndemo",
+                  "operationId": "UpdateEnvelopeRecipient",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_docusigndemo"
+                },
+                "parameters": {
+                  "accountId": "3b2ef79a-5e7a-49a2-bd64-d5bd1e89daee",
+                  "envelopeId": "@items('Apply_to_each')?['docusign_envelopeid']",
+                  "recipientId": "3",
+                  "recipientType": "signers",
+                  "clientUserId": "@parameters('erMBAPartnershipSignerEmail (er_erMBAPartnershipSigner)')",
+                  "routingOrder": "3",
+                  "emailNotificationSubject": "MBA Partnership Agreement",
+                  "emailNotificationBody": "Dear Avon Scherff,\n\nPrimary Contact , has completed their portion in the MBA Partnership Agreement, please review and complete the MBA Signer portion.\n\nBest Regards,\nMBA.",
+                  "roleName": "MBASigner",
+                  "additionalRecipientParams/name": "@parameters('erMBAPartnershipSignerName (er_erMBAPartnershipSignerName)')",
+                  "additionalRecipientParams/email": "@parameters('erMBAPartnershipSignerEmail (er_erMBAPartnershipSigner)')"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Generate_Embedded_Signing_URL_(V2)": {
+              "runAfter": {
+                "Update_recipient_on_an_envelope": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "4bcebe00-52f4-4a84-8d92-95762e05bd40"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_docusigndemo",
+                  "operationId": "GenerateEmbeddedSigningURLV2",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_docusigndemo"
+                },
+                "parameters": {
+                  "accountId": "3b2ef79a-5e7a-49a2-bd64-d5bd1e89daee",
+                  "envelopeId": "@items('Apply_to_each')?['docusign_envelopeid']",
+                  "isInPersonSigner": "No",
+                  "authenticationMethod": "None",
+                  "returnUrl": "Default URL",
+                  "additionalURL/userName": "@parameters('erMBAPartnershipSignerName (er_erMBAPartnershipSignerName)')",
+                  "additionalURL/email": "@parameters('erMBAPartnershipSignerEmail (er_erMBAPartnershipSigner)')",
+                  "additionalURL/clientUserId": "@parameters('erMBAPartnershipSignerEmail (er_erMBAPartnershipSigner)')"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            }
+          },
+          "runAfter": {
+            "List_rows": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "0db8b347-98f6-44d3-809e-5db7e99eac69"
+          },
+          "type": "Foreach"
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

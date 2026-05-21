@@ -1,0 +1,91 @@
+# VERSION: 1.0.0
+
+# setup a schedule for nightly deployments to DEV and QA 
+# 23 UTC
+# 6 PM EST/7 PM EDT
+# 3 PM PST/4 PM PDT
+# Monday-Friday
+schedules:
+- cron: 0 23 * * 1,2,3,4,5
+  branches:
+    include:
+    - refs/heads/develop
+  always: true
+
+# Disable continuous integration (CI) triggers
+trigger: none
+
+# Disable pull request (PR) triggers
+pr: none
+
+parameters:
+  # Whether to perform solution exports or not
+  # ex: 
+  # ExportSolutions: true
+  - name: ExportSolutions
+    displayName: Export, Extract & Check-in Solutions?
+    type: boolean
+    default: true
+
+  # Whether to perform data exports or not
+  # ex: 
+  # ExportData: false
+  - name: ExportData
+    displayName: Export, Extract & Check-in Data?
+    type: boolean
+    default: false
+
+  # The major version to use
+  # ex: 
+  # MajorVersion: '1'
+  - name: MajorVersion
+    displayName: Major Version
+    type: string
+    default: '1'
+
+  # The minor version to use
+  # ex: 
+  # MinorVersion: '0'
+  - name: MinorVersion
+    displayName: Minor Version
+    type: string
+    default: '0'
+
+stages:
+  - stage: Validation
+    jobs: 
+    - job: ValidateNotMain
+      steps:
+      - checkout: none
+      - script: |
+          if [ "$(Build.SourceBranchName)" == "main" ]; then
+            echo "This pipeline should not be run on the main branch"
+            exit 1
+          fi
+        displayName: "Validate Not Main Branch"
+
+  - template: "Templates/extract-crm-stages-template.yml"
+    parameters:
+      PowerPlatformSPN: >-
+        PowerPlatformServicePrincipal-CORE
+      EnvironmentName: CORE
+      Solutions:
+        - CoreSchema
+        # - CoreWebresources
+        # - CoreConfiguration
+        # - CorePlugins
+        # - CoreFlows
+      SolutionFolder: 'D365/CORE/Solutions'
+      DataFolder: 'D365/CORE/Data'
+      VersionFolder: 'D365/CORE'
+      SchemaFolder: 'D365/CORE'
+      SchemaFileName: 'schema.xml'
+      GitUserName: 'alm-service@hitachisolutions.com'
+      GitUserEmail: 'ALM Service'
+      MajorVersion: '${{ parameters.MajorVersion }}'
+      MinorVersion: '${{ parameters.MinorVersion }}'
+      ExportSolutions: ${{ parameters.ExportSolutions }}
+      ExportData: ${{ parameters.ExportData }}
+      PRCompletionType: 'completeBypassPolicy'
+      RunPowerAppsChecker: true
+      PowerAppsCheckerErrorLevel: HighIssueCount

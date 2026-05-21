@@ -1,0 +1,117 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps_2": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "Recurrence": {
+          "recurrence": {
+            "frequency": "Day",
+            "interval": 1,
+            "timeZone": "Eastern Standard Time",
+            "startTime": "2025-03-03T04:30:00Z",
+            "schedule": {
+              "hours": [
+                "2"
+              ]
+            }
+          },
+          "evaluatedRecurrence": {
+            "frequency": "Day",
+            "interval": 1,
+            "timeZone": "Eastern Standard Time",
+            "startTime": "2025-03-03T04:30:00Z",
+            "schedule": {
+              "hours": [
+                "2"
+              ]
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "86cd3fb8-38f1-4f66-95f6-c05236b28ece"
+          },
+          "type": "Recurrence"
+        }
+      },
+      "actions": {
+        "List_Leads_created_before_14_days": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "ee8e41f4-f36e-4998-b381-117809d82e59"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_2",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "leads",
+              "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"true\">\n<entity name=\"lead\">\n<attribute name=\"fullname\"/>\n<attribute name=\"companyname\"/>\n<attribute name=\"telephone1\"/>\n<attribute name=\"leadid\"/>\n<attribute name=\"firstname\"/>\n<attribute name=\"lastname\"/>\n<order attribute=\"fullname\" descending=\"false\"/>\n<filter type=\"and\">\n<condition attribute=\"statecode\" operator=\"eq\" value=\"0\"/>\n<condition attribute=\"statuscode\" operator=\"ne\" value=\"122210004\"/>\n</filter>\n<link-entity name=\"leadtoopportunitysalesprocess\" alias=\"aa\" link-type=\"inner\" from=\"leadid\" to=\"leadid\">\n<filter type=\"and\">\n<condition attribute=\"activestagestartedon\" operator=\"olderthan-x-days\" value=\"14\"/>\n</filter>\n<link-entity name=\"processstage\" alias=\"ab\" link-type=\"inner\" from=\"processstageid\" to=\"activestageid\">\n<filter type=\"and\">\n<condition attribute=\"stagename\" operator=\"ne\" value=\"Suspect\"/>\n</filter>\n</link-entity>\n</link-entity>\n</entity>\n</fetch>"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Apply_to_each_4": {
+          "foreach": "@outputs('List_Leads_created_before_14_days')?['body/value']",
+          "actions": {
+            "Auto_-_Closure_of_Lead": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "4537c8e5-1953-43cc-bb13-f13a7edc3de7"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps_2",
+                  "operationId": "UpdateOnlyRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "leads",
+                  "recordId": "@items('Apply_to_each_4')?['leadid']",
+                  "item/statecode": 2,
+                  "item/statuscode": 122210003
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            }
+          },
+          "runAfter": {
+            "List_Leads_created_before_14_days": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "057e4f5c-88f8-499e-86a1-238459e2bddc"
+          },
+          "type": "Foreach"
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

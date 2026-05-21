@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{471b3947-6382-f011-b4cc-0022482d3fe4}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="er_name" select="1" preview="1" icon="1">
+        <row name="result" id="er_casestagedurationsid">
+          <cell name="er_name" width="189" />
+          <cell name="er_durations" width="100" />
+          <cell name="er_stageentrydate" width="145" />
+          <cell name="er_stageexitdate" width="145" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical">
+        <entity name="er_casestagedurations">
+          <attribute name="er_name" />
+          <attribute name="er_stageexitdate" />
+          <attribute name="er_stageentrydate" />
+          <attribute name="er_durations" />
+          <attribute name="er_casestagedurationsid" />
+          <order attribute="er_stageentrydate" descending="true" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.20250826.95874</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Case Stage Durations" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

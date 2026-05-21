@@ -1,0 +1,121 @@
+# VERSION: 1.0.0
+
+# DESCRIPTION:
+# A STEPS template used to export and extract a single solution from a source
+# CRM environment.
+
+# USAGE:
+# You shouldn't need to use this directly.  Instead use the STAGES template(s).
+
+parameters:
+  # The Power Platform Service Connection name
+  # for the environment to export from
+  # ex: 
+  # PowerPlatformSPN: 'My Connection Name'
+  - name: PowerPlatformSPN
+    type: string
+
+  # The path in the repo where solutions should be placed
+  # ex: 
+  # SolutionFolder: 'D365/DEV/Solutions'
+  - name: SolutionFolder
+    type: string
+
+  # The unique name of the solution to export and extract
+  # ex: 
+  # SolutionUniqueName: 'SalesConfiguration'
+  - name: SolutionUniqueName
+    type: string
+
+  # The version to apply to the solution before export
+  # ex: 
+  # SolutionVersion: '1.0.20230809.3482'
+  - name: SolutionVersion
+    type: string
+
+  # Whether to run the PowerApps Solution Checker
+  # ex: 
+  # RunPowerAppsChecker: true
+  - name: RunPowerAppsChecker
+    type: boolean
+
+  # PowerApps Solution Checker error level
+  # ex: 
+  # RunPowerAppsChecker: one of CriticalIssueCount, HighIssueCount, MediumIssueCount, LowIssueCount, InformationalIssueCount
+  - name: PowerAppsCheckerErrorLevel
+    type: string
+
+steps:
+  # THIS IS A PLACEHOLDER TASK THAT JUST SHOW IN THE ADO RUN TO GROUP SOLUTION STEPS
+  - task: PowerShell@2
+    displayName: '== ${{ parameters.SolutionUniqueName }} =='
+    inputs:
+      targetType: inline
+      script: |
+        Write-Host "Exporting and extracting ${{ parameters.SolutionUniqueName }}"
+
+  # SET SOLUTION VERSION
+  - task: microsoft-IsvExpTools.PowerPlatform-BuildTools.set-solution-version.PowerPlatformSetSolutionVersion@2
+    displayName: 'Set Solution Version'
+    inputs:
+      authenticationType: 'PowerPlatformSPN'
+      PowerPlatformSPN: ${{ parameters.PowerPlatformSPN  }}
+      SolutionName: ${{ parameters.SolutionUniqueName }}
+      SolutionVersionNumber: ${{ parameters.SolutionVersion }}
+      
+  # EXPORT UNMANAGED
+  - task: microsoft-IsvExpTools.PowerPlatform-BuildTools.export-solution.PowerPlatformExportSolution@2
+    displayName: 'Export Unmanaged Solution'
+    inputs:
+      authenticationType: 'PowerPlatformSPN'
+      PowerPlatformSPN: ${{ parameters.PowerPlatformSPN  }}
+      SolutionName: ${{ parameters.SolutionUniqueName }}
+      SolutionOutputFile: ${{ parameters.SolutionFolder }}/${{ parameters.SolutionUniqueName }}_unmanaged.zip
+      AsyncOperation: true
+      MaxAsyncWaitTime: 240
+
+  # EXPORT MANAGED
+  - task: microsoft-IsvExpTools.PowerPlatform-BuildTools.export-solution.PowerPlatformExportSolution@2
+    displayName: 'Export Managed Solution'
+    inputs:
+      authenticationType: 'PowerPlatformSPN'
+      PowerPlatformSPN: ${{ parameters.PowerPlatformSPN  }}
+      SolutionName: ${{ parameters.SolutionUniqueName }}
+      SolutionOutputFile: ${{ parameters.SolutionFolder }}/${{ parameters.SolutionUniqueName }}_managed.zip
+      Managed: true
+      AsyncOperation: true
+      MaxAsyncWaitTime: 240
+
+  # RUN POWERAPPS SOLUTION CHECKER
+  - ${{ if eq(parameters.RunPowerAppsChecker, true) }}:
+    - task: microsoft-IsvExpTools.PowerPlatform-BuildTools.checker.PowerPlatformChecker@2
+      displayName: 'Power Platform Checker'
+      inputs:
+        authenticationType: 'PowerPlatformSPN'
+        PowerPlatformSPN: ${{ parameters.PowerPlatformSPN  }}
+        FilesToAnalyze: ${{ parameters.SolutionFolder }}\**\*.zip
+        RuleSet: '0ad12346-e108-40b8-a956-9a8f95ea18c9'
+        ErrorLevel: ${{ parameters.PowerAppsCheckerErrorLevel }}
+        ErrorThreshold: 0
+
+  # EXTRACT UNMANAGED
+  - task: microsoft-IsvExpTools.PowerPlatform-BuildTools.unpack-solution.PowerPlatformUnpackSolution@2
+    displayName: 'Unpack Unmanaged Solution'
+    inputs:
+      SolutionInputFile: ${{ parameters.SolutionFolder }}/${{ parameters.SolutionUniqueName }}_unmanaged.zip
+      SolutionTargetFolder: ${{ parameters.SolutionFolder }}/${{ parameters.SolutionUniqueName }}/Unmanaged
+
+  # EXTRACT MANAGED
+  - task: microsoft-IsvExpTools.PowerPlatform-BuildTools.unpack-solution.PowerPlatformUnpackSolution@2
+    displayName: 'Unpack Managed Solution'
+    inputs:
+      SolutionInputFile: ${{ parameters.SolutionFolder }}/${{ parameters.SolutionUniqueName }}_managed.zip
+      SolutionTargetFolder: ${{ parameters.SolutionFolder }}/${{ parameters.SolutionUniqueName }}/Managed
+      SolutionType: Managed
+
+  # DELETE ZIP FILES
+  - task: DeleteFiles@1
+    displayName: 'Delete ZIP Files'
+    inputs:
+      SourceFolder: ${{ parameters.SolutionFolder }}
+      Contents: '*.zip'

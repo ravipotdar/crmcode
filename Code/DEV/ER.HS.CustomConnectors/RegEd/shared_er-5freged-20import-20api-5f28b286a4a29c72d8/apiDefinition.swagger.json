@@ -1,0 +1,213 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "version": "1.0.0",
+    "title": "RegEd Import",
+    "description": "The RegEd Custom Connector was designed by Hitachi Solutions for use by Emerson Rogers.   It allows RegEd Profile to be created or updated in RegEd.",
+    "contact": {
+      "name": "Mohammad 'Mo' Khan - Implementation Manager",
+      "url": "https://www.reged.com/",
+      "email": "mohammad.khan@reged.com"
+    }
+  },
+  "x-ms-connector-metadata": [
+    {
+      "propertyName": "Website",
+      "propertyValue": "https://www.reged.com/"
+    },
+    {
+      "propertyName": "Privacy policy",
+      "propertyValue": "https://www.reged.com/privacy-policy/"
+    },
+    {
+      "propertyName": "Categories",
+      "propertyValue": "Business Management"
+    }
+  ],
+  "host": "ext.xchange.reged.com",
+  "basePath": "/",
+  "schemes": [
+    "https"
+  ],
+  "consumes": [
+    "application/json"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "paths": {
+    "/agent": {
+      "post": {
+        "summary": "Individual",
+        "description": "Create or udate an Individual profile in RegEd.",
+        "operationId": "Individual",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "PROFILEKEY": {
+                  "type": "string",
+                  "description": "PROFILEKEY"
+                },
+                "SSN": {
+                  "type": "string",
+                  "description": "SSN"
+                },
+                "DEMOGRAPHIC": {
+                  "type": "object",
+                  "properties": {
+                    "LASTNAME": {
+                      "type": "string",
+                      "description": "LASTNAME"
+                    },
+                    "FIRSTNAME": {
+                      "type": "string",
+                      "description": "FIRSTNAME"
+                    },
+                    "NIPRNUMBER": {
+                      "type": "string",
+                      "description": "NIPRNUMBER"
+                    },
+                    "EMPSTATUS": {
+                      "type": "string",
+                      "description": "EMPSTATUS"
+                    },
+                    "EMPLOYERID": {
+                      "type": "string",
+                      "description": "EMPLOYERID"
+                    }
+                  },
+                  "description": "DEMOGRAPHIC",
+                  "required": [
+                    "EMPSTATUS"
+                  ]
+                },
+                "CONTACT": {
+                  "type": "object",
+                  "properties": {
+                    "BUSINESSEMAILADDRESS": {
+                      "type": "string",
+                      "description": "BUSINESSEMAILADDRESS"
+                    }
+                  },
+                  "description": "CONTACT"
+                }
+              },
+              "default": {
+                "PROFILEKEY": "1835520250310",
+                "SSN": "123458000",
+                "DEMOGRAPHIC": {
+                  "LASTNAME": "Paul",
+                  "FIRSTNAME": "Sam",
+                  "NIPRNUMBER": "555674",
+                  "EMPSTATUS": "7040",
+                  "EMPLOYERID": "1835520250310"
+                },
+                "CONTACT": {
+                  "BUSINESSEMAILADDRESS": "SAMPAUL@REGED.COM"
+                }
+              },
+              "required": [
+                "PROFILEKEY",
+                "SSN",
+                "DEMOGRAPHIC"
+              ]
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "default",
+            "schema": {}
+          }
+        }
+      }
+    },
+    "/agency": {
+      "post": {
+        "summary": "Firm",
+        "description": "Create or update a Firm profile in RegEd.",
+        "operationId": "Firm",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "PROFILEKEY": {
+                  "type": "string",
+                  "description": "PROFILEKEY"
+                },
+                "TIN": {
+                  "type": "string",
+                  "description": "TIN"
+                },
+                "DEMOGRAPHIC": {
+                  "type": "object",
+                  "properties": {
+                    "FIRMNAME": {
+                      "type": "string",
+                      "description": "FIRMNAME"
+                    },
+                    "STATUS": {
+                      "type": "string",
+                      "description": "STATUS"
+                    },
+                    "NIPR": {
+                      "type": "string",
+                      "description": "NIPR"
+                    }
+                  },
+                  "description": "DEMOGRAPHIC",
+                  "required": [
+                    "STATUS"
+                  ]
+                }
+              },
+              "required": [
+                "PROFILEKEY",
+                "TIN",
+                "DEMOGRAPHIC"
+              ],
+              "default": {
+                "PROFILEKEY": "202503100001",
+                "TIN": "202503100",
+                "DEMOGRAPHIC": {
+                  "FIRMNAME": "Sample Firm",
+                  "STATUS": "7040",
+                  "NIPR": "1234512345"
+                }
+              }
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "default",
+            "schema": {}
+          }
+        }
+      }
+    }
+  },
+  "definitions": {},
+  "parameters": {},
+  "responses": {},
+  "securityDefinitions": {
+    "basic-auth": {
+      "type": "basic"
+    }
+  },
+  "security": [
+    {
+      "basic-auth": []
+    }
+  ],
+  "tags": []
+}

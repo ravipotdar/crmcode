@@ -1,0 +1,134 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_a_row_is_added,_modified_or_deleted": {
+          "metadata": {
+            "operationMetadataId": "320d7509-7b91-4127-949a-6914cc63c624"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "er_casecaseinstallation",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "statuscode"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Condition": {
+          "actions": {
+            "List_Case_Stage_Durations": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "39deb07f-1ad6-42ea-9a9e-3e72d747d239"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "er_casestagedurationses",
+                  "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"false\">\n<entity name=\"er_casestagedurations\">\n<attribute name=\"er_casestagedurationsid\"/>\n<attribute name=\"er_name\"/>\n<attribute name=\"createdon\"/>\n<order attribute=\"createdon\" descending=\"true\"/>\n    <filter type=\"and\">\n      <condition attribute=\"er_case\" operator=\"eq\" uitype=\"incident\" value=\"@{triggerOutputs()?['body/_bpf_incidentid_value']}\" />\n      <condition attribute=\"er_stageentrydate\" operator=\"not-null\" />\n      <condition attribute=\"er_stageexitdate\" operator=\"null\" />\n</filter>\n</entity>\n</fetch>\n"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Apply_to_each": {
+              "foreach": "@outputs('List_Case_Stage_Durations')?['body/value']",
+              "actions": {
+                "Update_Case_Stage_Durations": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "79683cd4-4044-449f-b7c3-d378d42bd356"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "UpdateOnlyRecord",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "er_casestagedurationses",
+                      "recordId": "@items('Apply_to_each')?['er_casestagedurationsid']",
+                      "item/er_Case@odata.bind": "incidents(@{triggerOutputs()?['body/_bpf_incidentid_value']})",
+                      "item/er_stageexitdate": "@triggerOutputs()?['body/modifiedon']"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              },
+              "runAfter": {
+                "List_Case_Stage_Durations": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "7da12a56-41c4-4b6a-862c-69ae6bba1140"
+              },
+              "type": "Foreach"
+            }
+          },
+          "runAfter": {},
+          "expression": {
+            "or": [
+              {
+                "equals": [
+                  "@triggerOutputs()?['body/statuscode']",
+                  2
+                ]
+              },
+              {
+                "equals": [
+                  "@triggerOutputs()?['body/statuscode']",
+                  3
+                ]
+              }
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "092ac3ca-d489-4c14-8f75-03b9775bf19b"
+          },
+          "type": "If"
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

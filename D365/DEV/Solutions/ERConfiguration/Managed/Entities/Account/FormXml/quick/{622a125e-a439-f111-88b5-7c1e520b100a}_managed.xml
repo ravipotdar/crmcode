@@ -1,0 +1,127 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{622a125e-a439-f111-88b5-7c1e520b100a}</formid>
+    <IntroducedVersion>1.0.20260416.144667</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab id="ACBA75B7-97B6-4116-AA55-51312992B721" name="tab_1" showlabel="false" labelid="{e7725881-748a-47ff-8082-489f5bf200c6}">
+          <labels>
+            <label description="New Tab" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section id="AD49B5BF-256F-46A8-9C75-947146172EB9" name="tab_1_column_1_section_1" columns="1" showlabel="false" showbar="false" IsUserDefined="0" labelwidth="130" labelid="{bd092e0c-888e-4a53-8532-3798cb114b89}">
+                  <labels>
+                    <label description="Customer Information" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="C0550AC7-0F44-45A4-8EF5-D2911C0689D9" labelid="{a92650ca-6c7e-44f6-8bfc-b029e3144262}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{44502cfe-7a3a-43d5-bdd3-a5049df30a85}" locklevel="0" colspan="1" rowspan="1" labelid="{3d4c7457-45ad-45d0-806c-72b3a434489c}">
+                        <labels>
+                          <label description="Account Type" languagecode="1033" />
+                        </labels>
+                        <control id="er_accounttypechoice" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="er_accounttypechoice" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{f7d057b8-ddc2-4cab-9daa-c696e2fc4414}" locklevel="0" colspan="1" rowspan="1" labelid="{3cfc6843-01e7-415b-9be2-b196b377b0b7}">
+                        <labels>
+                          <label description="Account Name" languagecode="1033" />
+                        </labels>
+                        <control id="name" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="name" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{6fcf9ba6-4be1-47d2-8903-5999e04e8b15}" locklevel="0" colspan="1" rowspan="1" labelid="{21340de8-b1b5-4109-a41f-d8788f2e210b}">
+                        <labels>
+                          <label description="DBA" languagecode="1033" />
+                        </labels>
+                        <control id="er_doingbusinessas" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="er_doingbusinessas" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{3e212aad-50a8-46a0-ac36-c73b16ec63c5}" locklevel="0" colspan="1" rowspan="1" labelid="{48fabc3e-a9f4-4274-b20b-3671370ed957}">
+                        <labels>
+                          <label description="Street 1" languagecode="1033" />
+                        </labels>
+                        <control id="address1_line1" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="address1_line1" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{40fde742-5d89-4c06-83ac-cd09a1240d5c}" locklevel="0" colspan="1" rowspan="1" labelid="{faf4df2a-8c58-4b89-b893-3969ee940fec}">
+                        <labels>
+                          <label description="Street 2" languagecode="1033" />
+                        </labels>
+                        <control id="address1_line2" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="address1_line2" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{a8126f0e-f1d7-4e7e-9148-19c7578e6811}" locklevel="0" colspan="1" rowspan="1" labelid="{a353f3a0-6232-432b-a66a-7b55474635ad}">
+                        <labels>
+                          <label description="City" languagecode="1033" />
+                        </labels>
+                        <control id="address1_city" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="address1_city" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{4bd76448-afe8-44d6-8914-36939f056616}" locklevel="0" colspan="1" rowspan="1" labelid="{cb645c32-ec4e-4e61-a683-1e4def99703e}">
+                        <labels>
+                          <label description="County" languagecode="1033" />
+                        </labels>
+                        <control id="address1_county" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="address1_county" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{08a689ad-8fe1-40ab-bf36-8458a69d582f}" locklevel="0" colspan="1" rowspan="1" labelid="{a91f31b4-f06b-452b-bed9-ce7bbeba0a56}">
+                        <labels>
+                          <label description="State" languagecode="1033" />
+                        </labels>
+                        <control id="hsl_stateid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hsl_stateid" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{05ccf8b5-1d59-40a8-bc74-acf3d7819e46}" locklevel="0" colspan="1" rowspan="1" labelid="{17587d7d-b354-4631-84a2-f48da03c1491}">
+                        <labels>
+                          <label description="ZIP Code" languagecode="1033" />
+                        </labels>
+                        <control id="address1_postalcode" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="address1_postalcode" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{c12260fb-ba27-42b3-b3e3-2c5b8570e110}" locklevel="0" colspan="1" rowspan="1" labelid="{8bb19a61-7886-4092-9975-fe0f5047dd0e}">
+                        <labels>
+                          <label description="Phone" languagecode="1033" />
+                        </labels>
+                        <control id="telephone1" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="telephone1" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <DisplayConditions Order="11" FallbackForm="true">
+        <Role Id="{627090ff-40a3-4053-8790-584edc5be201}" />
+        <Role Id="{119f245c-3cc8-4b62-b31c-d1a046ced15d}" />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Account Address Details for Opportunity" languagecode="1033" />
+    </LocalizedNames>
+  </systemform>
+</forms>

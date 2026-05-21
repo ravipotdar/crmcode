@@ -1,0 +1,120 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps_1": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_Contact_comments_added": {
+          "metadata": {
+            "operationMetadataId": "825e7e6b-8e85-4c3a-9742-0b26e2fd7a45"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "contact",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "er_marketingcomments"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Condition": {
+          "actions": {
+            "CreateTask": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "b0ef9c22-c3f5-4375-a124-00ac88e289ae"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps_1",
+                  "operationId": "CreateRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "tasks",
+                  "item/subject": "Update Contact Information Provided in Form Submission",
+                  "item/description": "Update Contact Information Provided in Form Submission\n\nComments:\n @{triggerOutputs()?['body/er_marketingcomments']}\nAgency NPN : @{triggerOutputs()?['body/er_agencynpn']}",
+                  "item/ownerid_task@odata.bind": "@if(equals(triggerOutputs()?['body/_ownerid_value@Microsoft.Dynamics.CRM.lookuplogicalname'],'systemuser'),concat('systemusers(', triggerOutputs()?['body/_ownerid_value'], ')'),concat('teams(', triggerOutputs()?['body/_ownerid_value'], ')'))",
+                  "item/regardingobjectid_contact_task@odata.bind": "/contacts(@{triggerOutputs()?['body/contactid']})"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            }
+          },
+          "runAfter": {},
+          "else": {
+            "actions": {
+              "CreateTask_2": {
+                "runAfter": {},
+                "metadata": {
+                  "operationMetadataId": "b0ef9c22-c3f5-4375-a124-00ac88e289ae"
+                },
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "host": {
+                    "connectionName": "shared_commondataserviceforapps_1",
+                    "operationId": "CreateRecord",
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                  },
+                  "parameters": {
+                    "entityName": "tasks",
+                    "item/subject": "Update Contact Information Provided in Form Submission",
+                    "item/description": "Update Contact Information Provided in Form Submission\n\nComments:\n @{triggerOutputs()?['body/er_marketingcomments']}",
+                    "item/ownerid_task@odata.bind": "@if(equals(triggerOutputs()?['body/_ownerid_value@Microsoft.Dynamics.CRM.lookuplogicalname'], 'systemuser'), concat('systemusers(', triggerOutputs()?['body/_ownerid_value'], ')'), concat('teams(', triggerOutputs()?['body/_ownerid_value'], ')'))",
+                    "item/regardingobjectid_contact_task@odata.bind": "/contacts(@{triggerOutputs()?['body/contactid']})"
+                  },
+                  "authentication": "@parameters('$authentication')"
+                }
+              }
+            }
+          },
+          "expression": {
+            "not": {
+              "equals": [
+                "@triggerOutputs()?['body/er_agencynpn']",
+                "@null"
+              ]
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "63866ad0-1e83-47e3-88d1-d37e23a5836f"
+          },
+          "type": "If"
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

@@ -1,0 +1,66 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{f553cf75-d1f2-ef11-9341-6045bd05d729}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="hsl_name" select="1" icon="1" preview="1">
+        <row name="result" id="hsl_policyid">
+          <cell name="hsl_name" width="260" />
+          <cell name="hsl_policynumber" width="150" />
+          <cell name="hsl_groupid" width="250" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
+          <cell name="a_de0ae3be534f4a3f9c765743c002e9d1.er_accounttypechoice" width="165" />
+          <cell name="er_brokerid" width="175" />
+          <cell name="er_insurancecarrierid" width="175" />
+          <cell name="er_est_prem" width="180" />
+          <cell name="hsl_originaleffectivedate" width="180" />
+          <cell name="hsl_effectivedate" width="219" />
+          <cell name="er_renewaldate" width="150" />
+          <cell name="er_paymentstatuscode" width="150" />
+          <cell name="er_cancellationdate" width="160" />
+          <cell name="ownerid" width="150" />
+          <cell name="statuscode" width="125" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical" distinct="false">
+        <entity name="hsl_policy">
+          <attribute name="hsl_name" />
+          <attribute name="ownerid" />
+          <attribute name="hsl_effectivedate" />
+          <attribute name="hsl_policynumber" />
+          <attribute name="hsl_originaleffectivedate" />
+          <attribute name="hsl_groupid" />
+          <attribute name="er_renewaldate" />
+          <attribute name="hsl_policyid" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="1" />
+          </filter>
+          <link-entity alias="a_de0ae3be534f4a3f9c765743c002e9d1" name="account" to="hsl_groupid" from="accountid" link-type="outer" visible="false">
+            <attribute name="er_accounttypechoice" />
+          </link-entity>
+          <attribute name="er_brokerid" />
+          <attribute name="er_insurancecarrierid" />
+          <attribute name="er_cancellationdate" />
+          <attribute name="statuscode" />
+          <attribute name="er_est_prem" />
+          <order attribute="hsl_groupid" descending="false" />
+          <attribute name="er_paymentstatuscode" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.20250222.62004</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Inactive Policies" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Inactive Agency and Agency Location Policies" languagecode="1033" />
+    </Descriptions>
+  </savedquery>
+</savedqueries>

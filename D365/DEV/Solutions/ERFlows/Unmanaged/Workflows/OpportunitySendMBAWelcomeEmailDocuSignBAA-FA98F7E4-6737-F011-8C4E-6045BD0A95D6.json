@@ -1,0 +1,427 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps_1": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_docusigndemo_1": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_shareddocusigndemo_57b33"
+        },
+        "api": {
+          "name": "shared_docusigndemo"
+        }
+      },
+      "shared_commondataserviceforapps_2": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "new_sharedcommondataserviceforapps_4922d"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_an_MBA_Group_Employer_Opportunity_Won": {
+          "metadata": {
+            "operationMetadataId": "394a6667-7480-4a7e-b749-a0e62201faef"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "opportunity",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "statuscode",
+              "subscriptionRequest/filterexpression": "statuscode eq 3 and er_branchcode eq 52 and er_marketsegmentsizecode eq 1 and hsl_opportunitytypecode eq 122210001"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Get_Potential_Customer": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "7e56cdd1-be09-4a8f-86e8-4ae35698fb79"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "GetItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "accounts",
+              "recordId": "@triggerOutputs()?['body/_customerid_value']"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Condition": {
+          "actions": {
+            "Terminate": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "19594485-eb47-4ee0-b103-6c2205b72d33"
+              },
+              "type": "Terminate",
+              "inputs": {
+                "runStatus": "Cancelled"
+              }
+            }
+          },
+          "runAfter": {
+            "Get_Primary_Contact": [
+              "Succeeded"
+            ]
+          },
+          "else": {
+            "actions": {
+              "Delay": {
+                "runAfter": {},
+                "metadata": {
+                  "operationMetadataId": "7db8707d-0d55-4450-b1f1-6a5f060cfc6a"
+                },
+                "type": "Wait",
+                "inputs": {
+                  "interval": {
+                    "count": 10,
+                    "unit": "Second"
+                  }
+                }
+              },
+              "Create_Email_Message_Record": {
+                "runAfter": {
+                  "Delay": [
+                    "Succeeded"
+                  ]
+                },
+                "metadata": {
+                  "operationMetadataId": "0465a11b-254f-4e37-897a-b4e11fd00043"
+                },
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "host": {
+                    "connectionName": "shared_commondataserviceforapps_1",
+                    "operationId": "CreateRecord",
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                  },
+                  "parameters": {
+                    "entityName": "emails",
+                    "item/activitypointer_activity_parties": [
+                      {
+                        "participationtypemask": 1,
+                        "partyid@odata.bind": "/systemusers(@{outputs('Get_Potential_Customer')?['body/_ownerid_value']})"
+                      },
+                      {
+                        "participationtypemask": 2,
+                        "partyid@odata.bind": "/contacts(@{outputs('Get_Potential_Customer')?['body/_primarycontactid_value']})"
+                      }
+                    ],
+                    "item/description": "<p style='margin:0cm;font-size:15px;font-family:\"Calibri\",sans-serif;margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;font-size:11.0pt;line-height:normal;'><img src=\"https://assets-usa.mkt.dynamics.com/21ab6837-f5b3-ef11-8a66-000d3a106f20/digitalassets/images/0efae224-383a-f011-b4cc-6045bd08b91f?ts=638838641415867115\" width=\"157\" height=\"169\"></p>\n<p style='margin:0cm;font-size:15px;font-family:\"Calibri\",sans-serif;margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;font-size:11.0pt;line-height:normal;'><br></p>\n<p style='margin:0cm;font-size:15px;font-family:\"Calibri\",sans-serif;margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;font-size:11.0pt;line-height:normal;'><span style=\"font-family:Calibri;\">Hello @{outputs('Get_Primary_Contact')?['body/fullname']},</span></p>\n<p style='margin:0cm;font-size:15px;font-family:\"Calibri\",sans-serif;margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;font-size:11.0pt;line-height:normal;'><span style=\"font-family:Calibri;\">&nbsp;</span></p>\n<p style='margin:0cm;font-size:15px;font-family:\"Calibri\",sans-serif;margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;font-size:11.0pt;line-height:normal;'><span style=\"font-family:Calibri;\">On behalf of the Benefit Service Team, welcome @{outputs('Get_Potential_Customer')?['body/name']} to My Benefit Advisor (MBA) effective @{formatDateTime(triggerOutputs()?['body/modifiedon'], 'yyyy-MM-dd')}. We are happy that you chose us as your trusted employee benefits partner and do not take that confidence lightly!&nbsp;</span></p>\n<p style='margin:0cm;font-size:15px;font-family:\"Calibri\",sans-serif;margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;font-size:11.0pt;line-height:normal;'><span style=\"font-family:Calibri;\">&nbsp;</span></p>\n<p style='margin:0cm;font-size:15px;font-family:\"Calibri\",sans-serif;margin-top:0cm;margin-right:0cm;margin-bottom:8.0pt;margin-left:0cm;font-size:11.0pt;'><span style=\"color:black;\">As a My Benefit Advisor client, you have an entire team of<strong>&nbsp;</strong>industry professionals to support you and your employees. &nbsp;We are committed to providing the highest level of service while guiding you through the complexities of managing a successful employee benefits program.</span></p>\n<p style='margin:0cm;font-size:15px;font-family:\"Calibri\",sans-serif;margin-top:0cm;margin-right:0cm;margin-bottom:8.0pt;margin-left:0cm;font-size:11.0pt;'><span style=\"color:black;\">As a new client you have access to several tools and resources - &nbsp;</span></p>\n<p style='margin:0cm;font-size:15px;font-family:\"Calibri\",sans-serif;margin-top:0cm;margin-right:0cm;margin-bottom:8.0pt;margin-left:36.0pt;font-size:11.0pt;'><strong>Service Team:&nbsp;</strong>My Benefit Advisor <a href=\"@{outputs('Get_BST')?['body/er_bsthyperlink']}\"><strong>Benefit Service Team</strong></a></p>\n<p style='margin:0cm;font-size:15px;font-family:\"Calibri\",sans-serif;margin-top:0cm;margin-right:0cm;margin-bottom:8.0pt;margin-left:36.0pt;font-size:11.0pt;'><strong>Communication</strong>: Register and receive our monthly newsletters.</p>\n<p style='margin:0cm;font-size:15px;font-family:\"Calibri\",sans-serif;margin-top:0cm;margin-right:0cm;margin-bottom:8.0pt;margin-left:36.0pt;font-size:11.0pt;'><strong>HR Support</strong>: Access to comprehensive HR tools and resources.</p>\n<p style='margin:0cm;font-size:15px;font-family:\"Calibri\",sans-serif;margin-top:0cm;margin-right:0cm;margin-bottom:8.0pt;margin-left:36.0pt;font-size:11.0pt;'><strong>Compliance</strong>: Ask about our exclusive discounted services.</p>\n<p style='margin:0cm;font-size:15px;font-family:\"Calibri\",sans-serif;margin-top:0cm;margin-right:0cm;margin-bottom:8.0pt;margin-left:0cm;font-size:11.0pt;'>Please visit&nbsp;<a href=\"http://www.mybenefitadvisor.com\"><strong>www.mybenefitadvisor.com</strong></a> to register for a username and log in. <span style=\"font-family:Calibri;\">&nbsp;</span></p>\n<p style='margin:0cm;font-size:15px;font-family:\"Calibri\",sans-serif;margin-top:0cm;margin-right:0cm;margin-bottom:8.0pt;margin-left:0cm;font-size:11.0pt;line-height:105%;'><span style=\"font-family:Calibri;color:black;\">Under the HIPAA Privacy and Security Rules, entities who handle PHI or &ldquo;Protected Health Information&rdquo; should have an agreement in place that states how this information will be protected. We have attached a FAQ for your reference, along with the agreement outlining how MBA will handle your employees&rsquo; information. Please digitally sign the <strong>Business Associates Agreement</strong> sent via DocuSign and send it back to us at your earliest convenience.</span></p>\n<p style='margin:0cm;font-size:15px;font-family:\"Calibri\",sans-serif;margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;font-size:11.0pt;line-height:normal;'><span style=\"color:black;\">If you have any questions regarding your employee benefits program, or our services,&nbsp;</span><span style=\"color:black;\">please do not hesitate to reach out to us. We appreciate your business and look forward to our partnership.</span></p>\n<p style='margin:0cm;font-size:15px;font-family:\"Calibri\",sans-serif;margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;font-size:11.0pt;line-height:normal;'><span style=\"font-family:Calibri;\">&nbsp;</span></p>\n<p style='margin:0cm;font-size:15px;font-family:\"Calibri\",sans-serif;margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;font-size:11.0pt;line-height:normal;'><span style=\"font-family:Calibri;\">Sincerely,</span></p>\n<p style='margin:0cm;font-size:15px;font-family:\"Calibri\",sans-serif;margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;font-size:11.0pt;line-height:normal;'><strong><span style=\"font-family:Calibri;color:#4472C4;\">&nbsp;</span></strong></p>\n<p><strong><span style='font-size:15px;font-family:\"Calibri\",sans-serif;color:#2F5496;'>My Benefit Advisor, LLC</span></strong><span style='font-size:15px;font-family:\"Calibri\",sans-serif;color:#1F497D;'><br> <strong>Benefit Service Team</strong></span></p>",
+                    "item/ownerid_email@odata.bind": "/systemusers(@{outputs('Get_Potential_Customer')?['body/_ownerid_value']})",
+                    "item/regardingobjectid_account_email@odata.bind": "/accounts(@{outputs('Get_Potential_Customer')?['body/accountid']})",
+                    "item/subject": "New Employer Group Onboarding"
+                  },
+                  "authentication": "@parameters('$authentication')"
+                }
+              },
+              "Update_Account_as_Welcome_Email_Sent": {
+                "runAfter": {
+                  "Perform_a_bound_action": [
+                    "Succeeded"
+                  ]
+                },
+                "metadata": {
+                  "operationMetadataId": "b6269e45-e682-49a2-8ba6-d662e11f02e4"
+                },
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "host": {
+                    "connectionName": "shared_commondataserviceforapps_1",
+                    "operationId": "UpdateOnlyRecord",
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                  },
+                  "parameters": {
+                    "entityName": "accounts",
+                    "recordId": "@outputs('Get_Potential_Customer')?['body/accountid']",
+                    "item/er_mbaemployergrouponboardingsenton": "@utcNow()",
+                    "item/er_ismbawelcomeemailsent": true
+                  },
+                  "authentication": "@parameters('$authentication')"
+                }
+              },
+              "Perform_a_bound_action": {
+                "runAfter": {
+                  "Create_Email_Message_Record": [
+                    "Succeeded"
+                  ]
+                },
+                "metadata": {
+                  "operationMetadataId": "129ef32e-0165-43e3-b12b-a8fe3c4beb8c"
+                },
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "host": {
+                    "connectionName": "shared_commondataserviceforapps_1",
+                    "operationId": "PerformBoundAction",
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                  },
+                  "parameters": {
+                    "entityName": "emails",
+                    "actionName": "Microsoft.Dynamics.CRM.SendEmail",
+                    "recordId": "@outputs('Create_Email_Message_Record')?['body/activityid']",
+                    "item/IssueSend": true
+                  },
+                  "authentication": "@parameters('$authentication')"
+                }
+              },
+              "DocuSign_|_Create_Envelope_for_BAA": {
+                "runAfter": {
+                  "Update_Account_as_Welcome_Email_Sent": [
+                    "Succeeded"
+                  ]
+                },
+                "metadata": {
+                  "operationMetadataId": "05cc5533-988a-4fb1-912e-69d67c41c4a6"
+                },
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "host": {
+                    "connectionName": "shared_docusigndemo_1",
+                    "operationId": "SendEnvelope",
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_docusigndemo"
+                  },
+                  "parameters": {
+                    "accountId": "3b2ef79a-5e7a-49a2-bd64-d5bd1e89daee",
+                    "status": "Created",
+                    "templateId": "ab795a41-1329-4de8-a3c9-dbfd50305e59",
+                    "emailSubject": "Business Associate Agreement",
+                    "emailBody": "Dear @{outputs('Get_Primary_Contact')?['body/fullname']},\n\nPlease digitally sign the <strong>Business Associates Agreement</strong> and send it back to us at your earliest convenience.\n\nIf you have any questions regarding your employee benefits program, or our services, please do not hesitate to reach out to us. We appreciate your business and look forward to our partnership\n\nSincerely,\n\n<strong>My Benefit Advisor, LLC</strong>\n<strong>Benefit Service Team</strong>\n",
+                    "signers/Business Associate Name": "@outputs('Get_Primary_Contact')?['body/fullname']",
+                    "signers/Business Associate Email": "@outputs('Get_Primary_Contact')?['body/emailaddress1']"
+                  },
+                  "authentication": "@parameters('$authentication')"
+                }
+              },
+              "Send_envelope": {
+                "runAfter": {
+                  "DocuSign_|_Create_Envelope_for_BAA": [
+                    "Succeeded"
+                  ]
+                },
+                "metadata": {
+                  "operationMetadataId": "5868cabe-3039-4b87-b686-7124fc942abf"
+                },
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "host": {
+                    "connectionName": "shared_docusigndemo_1",
+                    "operationId": "SendDraftEnvelope",
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_docusigndemo"
+                  },
+                  "parameters": {
+                    "accountId": "3b2ef79a-5e7a-49a2-bd64-d5bd1e89daee",
+                    "envelopeId": "@outputs('DocuSign_|_Create_Envelope_for_BAA')?['body/envelopeId']"
+                  },
+                  "authentication": "@parameters('$authentication')"
+                }
+              },
+              "DocuSign_Transaction_|_Create_on_Account": {
+                "runAfter": {
+                  "Send_envelope": [
+                    "Succeeded"
+                  ]
+                },
+                "metadata": {
+                  "operationMetadataId": "0d3d5303-1fb7-40d6-992a-f6c61166038e"
+                },
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "host": {
+                    "connectionName": "shared_commondataserviceforapps_2",
+                    "operationId": "CreateRecord",
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                  },
+                  "parameters": {
+                    "entityName": "docusign_statuses",
+                    "item/docusign_name": "@{outputs('Get_Primary_Contact')?['body/fullname']} - Business Associate Agreement Paperwork Sent",
+                    "item/docusign_transactionaction": 506100002,
+                    "item/docusign_parent_accountid@odata.bind": "/accounts/@{outputs('Get_Potential_Customer')?['body/accountid']}",
+                    "item/docusign_parent_contactid@odata.bind": "/contacts/@{outputs('Get_Primary_Contact')?['body/contactid']}",
+                    "item/docusign_entitytype": "account",
+                    "item/docusign_entityid": "account",
+                    "item/docusign_envelopeid": "@outputs('DocuSign_|_Create_Envelope_for_BAA')?['body/envelopeId']",
+                    "item/docusign_envelopestatus": "Sent",
+                    "item/ownerid@odata.bind": "/systemusers/@{outputs('Get_Potential_Customer')?['body/_ownerid_value']}",
+                    "item/docusign_returnurlbase": "https://www.docusign.com"
+                  },
+                  "authentication": "@parameters('$authentication')"
+                }
+              },
+              "Update_Account_as_BAA_Sent": {
+                "runAfter": {
+                  "DocuSign_Transaction_|_Create_on_Account": [
+                    "Succeeded"
+                  ]
+                },
+                "metadata": {
+                  "operationMetadataId": "3415fea2-11be-49d8-ba0f-787368aff939"
+                },
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "host": {
+                    "connectionName": "shared_commondataserviceforapps_1",
+                    "operationId": "UpdateOnlyRecord",
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                  },
+                  "parameters": {
+                    "entityName": "accounts",
+                    "recordId": "@outputs('Get_Potential_Customer')?['body/accountid']",
+                    "item/er_ismbabaadocusignsent": true
+                  },
+                  "authentication": "@parameters('$authentication')"
+                }
+              }
+            }
+          },
+          "expression": {
+            "and": [
+              {
+                "equals": [
+                  "@outputs('Get_Potential_Customer')?['body/er_ismbawelcomeemailsent']",
+                  true
+                ]
+              },
+              {
+                "equals": [
+                  "@outputs('Get_Potential_Customer')?['body/er_ismbabaadocusignsent']",
+                  true
+                ]
+              }
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "a634b73c-9325-43b3-b711-2330fe7b1a2e"
+          },
+          "type": "If"
+        },
+        "Get_Primary_Contact": {
+          "runAfter": {
+            "Get_BST": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "93a7872f-c353-45bf-8e21-41b49195c59f"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "GetItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "contacts",
+              "recordId": "@outputs('Get_Potential_Customer')?['body/_primarycontactid_value']"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Condition_2": {
+          "actions": {
+            "Update_Potential_Customer_": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "b4f04535-7bdd-4034-8168-7bb1b01694af"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps_1",
+                  "operationId": "UpdateOnlyRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "accounts",
+                  "recordId": "@outputs('Get_Potential_Customer')?['body/accountid']",
+                  "item/er_BenefitsServiceTeamId@odata.bind": "/er_benefitsserviceteams(@{triggerOutputs()?['body/_er_benefitsserviceteamid_value']})"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            }
+          },
+          "runAfter": {
+            "Get_BST": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "equals": [
+              "@outputs('Get_Potential_Customer')?['body/_er_benefitsserviceteamid_value']",
+              "@null"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "16f5e080-bd93-4278-a26e-9c383d08c205"
+          },
+          "type": "If"
+        },
+        "Get_BST": {
+          "runAfter": {
+            "Get_Potential_Customer": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "a0efcdaf-ea02-41ed-b8b4-b3beab4ed459"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "GetItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "er_benefitsserviceteams",
+              "recordId": "@triggerOutputs()?['body/_er_benefitsserviceteamid_value']"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

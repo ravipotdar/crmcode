@@ -1,0 +1,498 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps_2": {
+        "impersonation": {},
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_commondataserviceforapps": {
+        "impersonation": {},
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_Case_is_modified": {
+          "metadata": {
+            "operationMetadataId": "57bc6f88-566f-43cc-922a-3b342e5ebb5a"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "incident",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "er_dosendbenefitelectionreminders",
+              "subscriptionRequest/filterexpression": "er_dosendbenefitelectionreminders eq true "
+            },
+            "authentication": "@parameters('$authentication')"
+          },
+          "conditions": []
+        }
+      },
+      "actions": {
+        "Initialize_variable": {
+          "runAfter": {
+            "Condition_2": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "7caab2e9-35ee-4a9f-8bff-c4f5dc4014bb"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Benefit Election Reminders",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "Initialize_variable_3": {
+          "runAfter": {
+            "Initialize_variable": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "8857f138-5fa9-4882-88b2-476e9a1079cd"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "EmailAddress",
+                "type": "array",
+                "value": [
+                  {
+                    "partyid_systemuser@odata.bind": "/systemusers(@{outputs('Get_Agent')?['body/_ownerid_value']})",
+                    "participationtypemask": 1
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "List_BPF_-_Eligibility_Service_Process": {
+          "runAfter": {
+            "Initialize_variable_3": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "963ddaa8-ba3d-46eb-b0fa-b0071a105648"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_2",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "er_eligibilityserviceprocesses",
+              "$select": "businessprocessflowinstanceid, _processid_value,_activestageid_value",
+              "$filter": "_bpf_incidentid_value eq '@{triggerOutputs()?['body/incidentid']}'"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Condition_2": {
+          "actions": {
+            "Get_Agent": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "d5ba8a46-e608-45e3-acae-19fdb760f97c"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "GetItem",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "contacts",
+                  "recordId": "@triggerOutputs()?['body/_er_agentid_value']"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            }
+          },
+          "runAfter": {},
+          "else": {
+            "actions": {
+              "Terminate": {
+                "runAfter": {},
+                "metadata": {
+                  "operationMetadataId": "ff19ddf1-577d-4d97-b6b8-2098730b0f03"
+                },
+                "type": "Terminate",
+                "inputs": {
+                  "runStatus": "Cancelled"
+                }
+              }
+            }
+          },
+          "expression": {
+            "not": {
+              "equals": [
+                "@triggerOutputs()?['body/_er_agentid_value']",
+                "@null"
+              ]
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "7b7403c2-888d-4997-853d-469aee2bd78b"
+          },
+          "type": "If"
+        },
+        "Condition_3": {
+          "actions": {
+            "List_Contact_Relationship": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "27119640-2cb5-4e49-ac91-07e8953885db"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "er_contactrelationships",
+                  "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"false\">\n  <entity name=\"er_contactrelationship\">\n    <attribute name=\"er_contactrelationshipid\" />\n   <attribute name=\"er_relatedcontactoruserid\" />\n    <attribute name=\"er_name\" />\n    <attribute name=\"createdon\" />\n    <order attribute=\"er_name\" descending=\"false\" />\n    <filter type=\"and\">\n      <condition attribute=\"er_parentcontactid\" operator=\"eq\" value=\"@{outputs('Get_Agent')?['body/contactid']}\" />\n      <condition attribute=\"er_contactrelationshiptypecode\" operator=\"eq\" value=\"122210002\" />\n    </filter>\n  </entity>\n</fetch>"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Append_to_array_variable_4": {
+              "runAfter": {
+                "List_Contact_Relationship": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "d2be7dc3-079b-4fce-9770-696aba5c8506"
+              },
+              "type": "AppendToArrayVariable",
+              "inputs": {
+                "name": "EmailAddress",
+                "value": {
+                  "partyid_contact@odata.bind": "/contacts(@{outputs('Get_Agent')?['body/contactid']})",
+                  "participationtypemask": 2
+                }
+              }
+            },
+            "List_Email_Templates_2": {
+              "runAfter": {
+                "Apply_to_each_3": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "9e86f1a3-8a68-40d3-9fe7-f16901d49f88"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "templates",
+                  "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"false\">\n<entity name=\"template\">\n<attribute name=\"title\"/>\n<attribute name=\"templatetypecode\"/>\n<attribute name=\"ispersonal\"/>\n<attribute name=\"languagecode\"/>\n<attribute name=\"templateid\"/>\n<order attribute=\"title\" descending=\"false\"/>\n<filter type=\"and\">\n<condition attribute=\"title\" operator=\"like\" value=\"%Benefit Election Reminder%\"/>\n</filter>\n</entity>\n</fetch>"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Set_variable_2": {
+              "runAfter": {
+                "List_Email_Templates_2": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "89655592-c43b-4879-9c68-9f167b288e8f"
+              },
+              "type": "SetVariable",
+              "inputs": {
+                "name": "Benefit Election Reminders",
+                "value": "@{first(outputs('List_email_templates_2')?['body/value'])?['templateid']}"
+              }
+            },
+            "Perform_an_unbound_action_2": {
+              "runAfter": {
+                "Set_variable_2": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "275ea07b-1006-4f3f-960c-3c605df5310a"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "PerformUnboundAction",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "actionName": "SendEmailFromTemplate",
+                  "item/TemplateId": "@variables('Benefit Election Reminders')",
+                  "item/Regarding": "incidents(@{triggerOutputs()?['body/incidentid']})",
+                  "item/Target": {
+                    "email_activity_parties": "@variables('EmailAddress')",
+                    "@@odata.type": "Microsoft.Dynamics.CRM.email"
+                  }
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Update_Case_2": {
+              "runAfter": {
+                "Perform_an_unbound_action_2": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "482f5af2-d1d4-4aa9-994a-a0db9871e15c"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "UpdateOnlyRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "incidents",
+                  "recordId": "@triggerOutputs()?['body/incidentid']",
+                  "item/er_lastbenefitelectionremindersenton": "@utcNow()",
+                  "item/er_sendmiautomatically": false
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Apply_to_each_3": {
+              "foreach": "@outputs('List_Contact_Relationship')?['body/value']",
+              "actions": {
+                "Condition": {
+                  "actions": {
+                    "Append_to_array_variable_5": {
+                      "runAfter": {
+                        "Get_User_2": [
+                          "Succeeded"
+                        ]
+                      },
+                      "metadata": {
+                        "operationMetadataId": "7c7d2cb7-b0f0-4cab-8615-89653620b67d"
+                      },
+                      "type": "AppendToArrayVariable",
+                      "inputs": {
+                        "name": "EmailAddress",
+                        "value": {
+                          "partyid_systemuser@odata.bind": "systemusers(@{outputs('Get_User_2')?['body/systemuserid']})",
+                          "participationtypemask": 3
+                        }
+                      }
+                    },
+                    "Get_Contact_Relationship_3": {
+                      "runAfter": {},
+                      "metadata": {
+                        "operationMetadataId": "dbe9966d-6cbd-444f-8337-edcdd5fba281"
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "connectionName": "shared_commondataserviceforapps",
+                          "operationId": "GetItem",
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                        },
+                        "parameters": {
+                          "entityName": "er_contactrelationships",
+                          "recordId": "@items('Apply_to_each_3')?['er_contactrelationshipid']"
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      }
+                    },
+                    "Get_User_2": {
+                      "runAfter": {
+                        "Get_Contact_Relationship_3": [
+                          "Succeeded"
+                        ]
+                      },
+                      "metadata": {
+                        "operationMetadataId": "3a9cb7cf-fcac-48ab-a5d9-93a2f54674b1"
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "connectionName": "shared_commondataserviceforapps",
+                          "operationId": "GetItem",
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                        },
+                        "parameters": {
+                          "entityName": "systemusers",
+                          "recordId": "@outputs('Get_Contact_Relationship_3')?['body/_er_relatedcontactoruserid_value']"
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      }
+                    }
+                  },
+                  "runAfter": {},
+                  "else": {
+                    "actions": {
+                      "Append_to_array_variable_3": {
+                        "runAfter": {
+                          "Get_Contact_2": [
+                            "Succeeded"
+                          ]
+                        },
+                        "metadata": {
+                          "operationMetadataId": "4425ec6a-558a-4df7-bc01-37fb1c19bb14"
+                        },
+                        "type": "AppendToArrayVariable",
+                        "inputs": {
+                          "name": "EmailAddress",
+                          "value": {
+                            "partyid_contact@odata.bind": "contacts(@{outputs('Get_Contact_2')?['body/contactid']})",
+                            "participationtypemask": 3
+                          }
+                        }
+                      },
+                      "Get_Contact_Relationship_2": {
+                        "runAfter": {},
+                        "metadata": {
+                          "operationMetadataId": "9475b1cc-e084-470c-9b44-579e0e44ad4f"
+                        },
+                        "type": "OpenApiConnection",
+                        "inputs": {
+                          "host": {
+                            "connectionName": "shared_commondataserviceforapps",
+                            "operationId": "GetItem",
+                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                          },
+                          "parameters": {
+                            "entityName": "er_contactrelationships",
+                            "recordId": "@items('Apply_to_each_3')?['er_contactrelationshipid']"
+                          },
+                          "authentication": "@parameters('$authentication')"
+                        }
+                      },
+                      "Get_Contact_2": {
+                        "runAfter": {
+                          "Get_Contact_Relationship_2": [
+                            "Succeeded"
+                          ]
+                        },
+                        "metadata": {
+                          "operationMetadataId": "51eeeb55-1859-4422-8ba8-0a483a6aace9"
+                        },
+                        "type": "OpenApiConnection",
+                        "inputs": {
+                          "host": {
+                            "connectionName": "shared_commondataserviceforapps",
+                            "operationId": "GetItem",
+                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                          },
+                          "parameters": {
+                            "entityName": "contacts",
+                            "recordId": "@outputs('Get_Contact_Relationship_2')?['body/_er_relatedcontactoruserid_value']"
+                          },
+                          "authentication": "@parameters('$authentication')"
+                        }
+                      }
+                    }
+                  },
+                  "expression": {
+                    "equals": [
+                      "@items('Apply_to_each_3')?['_er_relatedcontactoruserid_value@Microsoft.Dynamics.CRM.lookuplogicalname']",
+                      "systemuser"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "170f0e5f-723b-4732-a674-c3dd16d9b668"
+                  },
+                  "type": "If"
+                }
+              },
+              "runAfter": {
+                "Append_to_array_variable_4": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "c82e04bc-abcc-4c2e-a5de-c31e5ef08907"
+              },
+              "type": "Foreach"
+            }
+          },
+          "runAfter": {
+            "List_BPF_-_Eligibility_Service_Process": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "and": [
+              {
+                "not": {
+                  "equals": [
+                    "@outputs('Get_Agent')?['body/emailaddress1']",
+                    "@null"
+                  ]
+                }
+              },
+              {
+                "equals": [
+                  "@first(outputs('List_BPF_-_Eligibility_Service_Process')?['body/value'])?['_activestageid_value@OData.Community.Display.V1.FormattedValue']",
+                  "Pending Elections"
+                ]
+              }
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "c49445b8-f1eb-4382-a3bb-525e1a4d4b2b"
+          },
+          "type": "If"
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

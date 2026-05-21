@@ -1,0 +1,295 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps_1": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "Recurrence": {
+          "recurrence": {
+            "frequency": "Day",
+            "interval": 1,
+            "startTime": "2025-01-29T01:30:00Z"
+          },
+          "metadata": {
+            "operationMetadataId": "e68aadaa-2b56-4c32-9a01-0dfae839ec14"
+          },
+          "type": "Recurrence"
+        }
+      },
+      "actions": {
+        "List_rows": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "4af2dc70-f146-4100-a29a-051f616ee46e"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "entityName": "activitypointers",
+              "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"false\">\n  <entity name=\"activitypointer\">\n    <attribute name=\"activitytypecode\" />\n    <attribute name=\"subject\" />\n    <attribute name=\"statecode\" />\n    <attribute name=\"prioritycode\" />\n    <attribute name=\"modifiedon\" />\n    <attribute name=\"activityid\" />\n    <attribute name=\"instancetypecode\" />\n    <attribute name=\"community\" />\n    <order attribute=\"modifiedon\" descending=\"false\" />\n    <filter type=\"and\">\n      <condition attribute=\"activitytypecode\" operator=\"in\">\n        <value>4202</value>\n        <value>4210</value>\n        <value>4212</value>\n        <value>4201</value>\n      </condition>\n      <condition attribute=\"createdon\" operator=\"olderthan-x-days\" value=\"13\" />\n      <condition attribute=\"statecode\" operator=\"not-in\">\n        <value>1</value>\n        <value>2</value>\n      </condition>\n    </filter>\n  </entity>\n</fetch>"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "operationId": "ListRecords",
+              "connectionName": "shared_commondataserviceforapps_1"
+            }
+          }
+        },
+        "Apply_to_each": {
+          "foreach": "@outputs('List_rows')?['body/value']",
+          "actions": {
+            "Switch": {
+              "cases": {
+                "Case_-_Update_Emails_with_Status_Reason_as_Expired": {
+                  "case": "email",
+                  "actions": {
+                    "List_Emails_where_followup_date_Does_not_contains_data": {
+                      "metadata": {
+                        "operationMetadataId": "f2ca33b3-1c6e-456d-8c5c-62aec0436846"
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "parameters": {
+                          "entityName": "emails",
+                          "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"false\">\n  <entity name=\"email\">\n    <attribute name=\"subject\" />\n    <attribute name=\"regardingobjectid\" />\n    <attribute name=\"from\" />\n    <attribute name=\"to\" />\n    <attribute name=\"prioritycode\" />\n    <attribute name=\"statuscode\" />\n    <attribute name=\"modifiedon\" />\n    <attribute name=\"activityid\" />\n    <order attribute=\"subject\" descending=\"false\" />\n    <filter type=\"and\">\n      <condition attribute=\"er_followupdate\" operator=\"null\" />\n    </filter>\n  </entity>\n</fetch>"
+                        },
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                          "operationId": "ListRecords",
+                          "connectionName": "shared_commondataserviceforapps_1"
+                        }
+                      }
+                    },
+                    "Update_Emails_with_Status_Reason_as_Expired": {
+                      "runAfter": {
+                        "List_Emails_where_followup_date_Does_not_contains_data": [
+                          "Succeeded"
+                        ]
+                      },
+                      "metadata": {
+                        "operationMetadataId": "f294a83a-eff6-4057-923c-97a1262726be"
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "parameters": {
+                          "entityName": "emails",
+                          "recordId": "@items('Apply_to_each')?['activityid']",
+                          "item/statecode": 1,
+                          "item/statuscode": 122210001
+                        },
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                          "operationId": "UpdateOnlyRecord",
+                          "connectionName": "shared_commondataserviceforapps_1"
+                        }
+                      }
+                    }
+                  }
+                },
+                "Case__-_Update_Task_Status_Reason_as_Expired": {
+                  "case": "task",
+                  "actions": {
+                    "List_Tasks_where_followup_date_Does_not_Contains_Data": {
+                      "metadata": {
+                        "operationMetadataId": "160f3f14-2e1f-485b-814e-90f5ea6dec41"
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "parameters": {
+                          "entityName": "tasks",
+                          "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"false\">\n  <entity name=\"task\">\n    <attribute name=\"subject\" />\n    <attribute name=\"statecode\" />\n    <attribute name=\"prioritycode\" />\n    <attribute name=\"scheduledend\" />\n    <attribute name=\"createdby\" />\n    <attribute name=\"regardingobjectid\" />\n    <attribute name=\"activityid\" />\n    <order attribute=\"subject\" descending=\"false\" />\n    <filter type=\"and\">\n      <condition attribute=\"er_followupdate\" operator=\"null\" />\n    </filter>\n  </entity>\n</fetch>"
+                        },
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                          "operationId": "ListRecords",
+                          "connectionName": "shared_commondataserviceforapps_1"
+                        }
+                      }
+                    },
+                    "Update_Task_Status_as_Completed_-_Expired": {
+                      "runAfter": {
+                        "List_Tasks_where_followup_date_Does_not_Contains_Data": [
+                          "Succeeded"
+                        ]
+                      },
+                      "metadata": {
+                        "operationMetadataId": "85ecc58d-6950-49c3-afd0-bfcefe86933f"
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "parameters": {
+                          "entityName": "tasks",
+                          "recordId": "@items('Apply_to_each')?['activityid']",
+                          "item/statecode": 1,
+                          "item/statuscode": 122210001
+                        },
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                          "operationId": "UpdateOnlyRecord",
+                          "connectionName": "shared_commondataserviceforapps_1"
+                        }
+                      }
+                    }
+                  }
+                },
+                "Case_-_Update_Appointments_Status_Reason_as_Expired": {
+                  "case": "appointment",
+                  "actions": {
+                    "List_Appointments_Where_FollowUp_Date_Does_not_Contains_Data": {
+                      "metadata": {
+                        "operationMetadataId": "d90cb364-d9d1-4f10-afe9-2589861e4d96"
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "parameters": {
+                          "entityName": "appointments",
+                          "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"false\">\n  <entity name=\"appointment\">\n    <attribute name=\"subject\" />\n    <attribute name=\"statecode\" />\n    <attribute name=\"scheduledstart\" />\n    <attribute name=\"scheduledend\" />\n    <attribute name=\"createdby\" />\n    <attribute name=\"regardingobjectid\" />\n    <attribute name=\"activityid\" />\n    <attribute name=\"instancetypecode\" />\n    <order attribute=\"subject\" descending=\"false\" />\n    <filter type=\"and\">\n     <condition attribute=\"createdon\" operator=\"olderthan-x-days\" value=\"13\" />\n      <condition attribute=\"er_followupdate\" operator=\"null\" />\n    </filter>\n  </entity>\n</fetch>"
+                        },
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                          "operationId": "ListRecords",
+                          "connectionName": "shared_commondataserviceforapps_1"
+                        }
+                      }
+                    },
+                    "Apply_to_each_2": {
+                      "foreach": "@outputs('List_Appointments_Where_FollowUp_Date_Does_not_Contains_Data')?['body/value']",
+                      "actions": {
+                        "Update_Appointments_with_Status_Completed_-_Expired": {
+                          "metadata": {
+                            "operationMetadataId": "6793c752-10f5-4016-bb93-339bfbac8990"
+                          },
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "parameters": {
+                              "entityName": "appointments",
+                              "recordId": "@items('Apply_to_each_2')?['activityid']",
+                              "item/statecode": 1,
+                              "item/statuscode": 122210001
+                            },
+                            "host": {
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                              "operationId": "UpdateOnlyRecord",
+                              "connectionName": "shared_commondataserviceforapps_1"
+                            }
+                          }
+                        }
+                      },
+                      "runAfter": {
+                        "List_Appointments_Where_FollowUp_Date_Does_not_Contains_Data": [
+                          "Succeeded"
+                        ]
+                      },
+                      "metadata": {
+                        "operationMetadataId": "181f567c-df82-418d-acfb-7e25c1f78e52"
+                      },
+                      "type": "Foreach"
+                    }
+                  }
+                },
+                "Case_-_Update_Phone_Call_Status_Reason_as_Expired": {
+                  "case": "phonecall",
+                  "actions": {
+                    "List_PhoneCalls_with_Followup_Date_does_not_Contains_data": {
+                      "metadata": {
+                        "operationMetadataId": "2c5f6fc3-9a42-4c8e-8f40-554c6805944c"
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "parameters": {
+                          "entityName": "phonecalls",
+                          "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"false\">\n  <entity name=\"phonecall\">\n    <attribute name=\"subject\" />\n    <attribute name=\"statecode\" />\n    <attribute name=\"prioritycode\" />\n    <attribute name=\"scheduledend\" />\n    <attribute name=\"createdby\" />\n    <attribute name=\"regardingobjectid\" />\n    <attribute name=\"activityid\" />\n    <order attribute=\"subject\" descending=\"false\" />\n    <filter type=\"and\">\n      <condition attribute=\"er_followupdate\" operator=\"null\" />\n    </filter>\n  </entity>\n</fetch>"
+                        },
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                          "operationId": "ListRecords",
+                          "connectionName": "shared_commondataserviceforapps_1"
+                        }
+                      }
+                    },
+                    "Update_Phonecall_with_Status_Completed_-_Expired": {
+                      "runAfter": {
+                        "List_PhoneCalls_with_Followup_Date_does_not_Contains_data": [
+                          "Succeeded"
+                        ]
+                      },
+                      "metadata": {
+                        "operationMetadataId": "4508468b-a06e-415b-bd14-f56efc49c34a"
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "parameters": {
+                          "entityName": "phonecalls",
+                          "recordId": "@items('Apply_to_each')?['activityid']",
+                          "item/statecode": 1,
+                          "item/statuscode": 122210001
+                        },
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                          "operationId": "UpdateOnlyRecord",
+                          "connectionName": "shared_commondataserviceforapps_1"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "default": {
+                "actions": {}
+              },
+              "expression": "@items('Apply_to_each')?['activitytypecode']",
+              "metadata": {
+                "operationMetadataId": "a2bdd376-1294-45f4-b94f-f6ac79485ad1"
+              },
+              "type": "Switch"
+            }
+          },
+          "runAfter": {
+            "Compose": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "7949841e-4b2d-4c40-ae18-ea80be896ae6"
+          },
+          "type": "Foreach"
+        },
+        "Compose": {
+          "runAfter": {
+            "List_rows": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "19b282bd-6a56-4e04-964e-976bf235551d"
+          },
+          "type": "Compose",
+          "inputs": "@outputs('List_rows')?['body/value']"
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

@@ -1,0 +1,133 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps_1": {
+        "impersonation": {},
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "envCaseSubject_ Collections (er_envCaseSubject_Collections)": {
+          "defaultValue": "394e9f42-c89d-f011-b41c-6045bded4dba",
+          "type": "String",
+          "metadata": {
+            "schemaName": "er_envCaseSubject_Collections"
+          }
+        }
+      },
+      "triggers": {
+        "OnUpdateofPolicy": {
+          "metadata": {
+            "operationMetadataId": "440602b6-3777-46d5-a600-e2035b4a1783"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "hsl_policy",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "er_lastpaidto",
+              "subscriptionRequest/filterexpression": "er_lastpaidto ne null"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "ListActiveCases": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "5d3b00d5-b423-4e08-aa47-ff13c3a74874"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "incidents",
+              "$filter": "statecode eq 0 and _er_policyid_value eq @{triggerOutputs()?['body/hsl_policyid']} and _subjectid_value eq @{parameters('envCaseSubject_ Collections (er_envCaseSubject_Collections)')}"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Apply_to_each": {
+          "foreach": "@outputs('ListActiveCases')?['body/value']",
+          "actions": {
+            "Condition": {
+              "actions": {
+                "CreateCaseResolution": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "b84acbfa-57ba-4897-a711-2d3109499a7e"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps_1",
+                      "operationId": "CreateRecord",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "incidentresolutions",
+                      "item/subject": "Policy Paid to Date on @{triggerOutputs()?['body/er_lastpaidto']}",
+                      "item/resolutiontypecode": 5,
+                      "item/incidentid@odata.bind": "incidents(@{first(outputs('ListActiveCases')?['body/value'])?['incidentid']})"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              },
+              "runAfter": {},
+              "expression": {
+                "greater": [
+                  "@length(outputs('ListActiveCases')?['body/value'])",
+                  0
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "5928aa86-4765-42a9-ac10-4cccb10435bc"
+              },
+              "type": "If"
+            }
+          },
+          "runAfter": {
+            "ListActiveCases": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "d9c5885d-fd5e-4b47-8674-f79c3732b0ba"
+          },
+          "type": "Foreach"
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

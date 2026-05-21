@@ -1,0 +1,52 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Dashboard xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <LocalizedNames>
+    <LocalizedName description="Agency Trend" languagecode="1033" />
+  </LocalizedNames>
+  <FormId>{d63a2ff7-a5ef-ef11-9342-6045bd0511ab}</FormId>
+  <IsCustomizable>1</IsCustomizable>
+  <IsDefault>0</IsDefault>
+  <FormXml>
+    <forms type="powerbi">
+      <form>
+        <tabs>
+          <tab showlabel="false" verticallayout="true" id="{79643758-9f24-4e9c-89dc-b490fd123245}">
+            <labels>
+              <label description="" languagecode="1033" />
+            </labels>
+            <columns>
+              <column width="100%">
+                <sections>
+                  <section showlabel="false" showbar="false" columns="111" id="{73c4c648-c99a-4342-b58a-7cf3d498f5f1}">
+                    <labels>
+                      <label description="" languagecode="1033" />
+                    </labels>
+                    <rows>
+                      <row>
+                        <cell colspan="3" rowspan="24" showlabel="false" id="{ed42a442-57b0-48c0-a46d-8916cb0be012}" availableforphone="false">
+                          <labels>
+                            <label description="" languagecode="1033" />
+                          </labels>
+                          <control id="ab21664a-11d2-4b73-9b3d-4c87e7b38545" classid="{8C54228C-1B25-4909-A12A-F2B968BB0D62}">
+                            <parameters>
+                              <PowerBIGroupId>{EV:er_envAgencyTrendPowerBI.group.id}</PowerBIGroupId>
+                              <PowerBIReportId>{EV:er_envAgencyTrendPowerBI.component.id}</PowerBIReportId>
+                              <TileUrl>https://app.powerbi.com/reportEmbed?groupId={EV:er_envAgencyTrendPowerBI.group.id}&amp;reportId={EV:er_envAgencyTrendPowerBI.component.id}</TileUrl>
+                              <Type>2</Type>
+                            </parameters>
+                          </control>
+                        </cell>
+                      </row>
+                    </rows>
+                  </section>
+                </sections>
+              </column>
+            </columns>
+          </tab>
+        </tabs>
+      </form>
+    </forms>
+  </FormXml>
+  <IntroducedVersion>1.0.20250220.61663</IntroducedVersion>
+  <IsTabletEnabled>0</IsTabletEnabled>
+</Dashboard>

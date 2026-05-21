@@ -1,0 +1,298 @@
+{
+  "entityName": "appointment",
+  "hasUnpublishedChanges": false,
+  "lastPublished": "2025-08-07T16:28:24.1873244Z",
+  "rules": [
+    {
+      "actions": [
+        {
+          "type": "SetHidden",
+          "booleanClearMode": 1,
+          "clear": false,
+          "comment": null,
+          "enabled": true,
+          "fieldSet": {
+            "attributes": [
+              "regardingobjectid"
+            ],
+            "errorIfNotFound": false,
+            "formData": {
+              "549a8aa3-c349-4ab9-8bac-4873fa9a7a5c": {
+                "attributes": [],
+                "controls": [],
+                "sections": [],
+                "tabs": []
+              },
+              "5895e983-598b-4834-80f9-68a4e9f4f744": {
+                "attributes": [],
+                "controls": [],
+                "sections": [],
+                "tabs": []
+              }
+            }
+          },
+          "id": "61935bdd-4ae4-f748-bb80-de2570026557",
+          "invertRule": false,
+          "priority": 0
+        },
+        {
+          "type": "SetHidden",
+          "booleanClearMode": 1,
+          "clear": false,
+          "comment": null,
+          "enabled": true,
+          "fieldSet": {
+            "attributes": [
+              "er_regardingaccountid",
+              "er_regardingcontactid"
+            ],
+            "errorIfNotFound": false,
+            "formData": {
+              "549a8aa3-c349-4ab9-8bac-4873fa9a7a5c": {
+                "attributes": [],
+                "controls": [],
+                "sections": [],
+                "tabs": []
+              },
+              "5895e983-598b-4834-80f9-68a4e9f4f744": {
+                "attributes": [],
+                "controls": [],
+                "sections": [],
+                "tabs": []
+              }
+            }
+          },
+          "id": "c31d8eee-1804-c642-b9a7-cb268f54a90e",
+          "invertRule": true,
+          "priority": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "Or",
+        "conditions": [
+          {
+            "type": "NullCheck",
+            "left": {
+              "type": "AttributeValue",
+              "attributeName": "regardingobjectid:account"
+            },
+            "notNull": true
+          },
+          {
+            "type": "NullCheck",
+            "left": {
+              "type": "AttributeValue",
+              "attributeName": "regardingobjectid:contact"
+            },
+            "notNull": true
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "8be2655f-8a3c-b143-3cbb-98b7619d316c",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "549a8aa3-c349-4ab9-8bac-4873fa9a7a5c",
+          "5895e983-598b-4834-80f9-68a4e9f4f744"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Appointment | Show/Hide Regarding Account/ Contact",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "2e54fb62-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Marshal Stanes"
+        },
+        "createdOn": "2025-07-11T11:01:38.029Z",
+        "modifiedBy": {
+          "Id": "2e54fb62-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Marshal Stanes"
+        },
+        "modifiedOn": "2025-07-11T11:18:33.7403054Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "SetFieldValue",
+          "attribute": "er_regardingcontactid",
+          "autoTruncate": true,
+          "comment": null,
+          "deployment": 1,
+          "enabled": true,
+          "evaluateOnExistingRecordLoad": true,
+          "evaluateOnServerWhenAlreadySet": false,
+          "filterConditions": [],
+          "hideField": false,
+          "id": "a49f90eb-e911-9448-c0a8-2b12da43a0a2",
+          "invertRule": false,
+          "priority": 1,
+          "value": {
+            "type": "RelatedValue",
+            "attributeName": "primarycontactid",
+            "lookupFields": [
+              "regardingobjectid:account"
+            ]
+          },
+          "valueType": 0
+        },
+        {
+          "type": "SetFieldValue",
+          "attribute": "er_regardingaccountid",
+          "autoTruncate": true,
+          "comment": null,
+          "deployment": 1,
+          "enabled": true,
+          "evaluateOnExistingRecordLoad": true,
+          "evaluateOnServerWhenAlreadySet": false,
+          "filterConditions": [],
+          "hideField": false,
+          "id": "3001ae55-4bda-ee4c-c4a7-54cf1d0264a1",
+          "invertRule": false,
+          "priority": 1,
+          "value": {
+            "type": "AttributeValue",
+            "attributeName": "regardingobjectid:account"
+          },
+          "valueType": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "NullCheck",
+        "left": {
+          "type": "AttributeValue",
+          "attributeName": "regardingobjectid:account"
+        },
+        "notNull": true
+      },
+      "enabled": true,
+      "id": "4c563fb3-8d85-6a40-c2bc-e03e857c03d3",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "549a8aa3-c349-4ab9-8bac-4873fa9a7a5c",
+          "5895e983-598b-4834-80f9-68a4e9f4f744"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Appointment | Set Regarding Account/Contact if created from Account",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "2e54fb62-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Marshal Stanes"
+        },
+        "createdOn": "2025-07-11T11:14:25.519Z",
+        "modifiedBy": {
+          "Id": "2e54fb62-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Marshal Stanes"
+        },
+        "modifiedOn": "2025-08-07T16:28:19.0759582Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "SetFieldValue",
+          "attribute": "er_regardingcontactid",
+          "autoTruncate": true,
+          "comment": null,
+          "deployment": 1,
+          "enabled": true,
+          "evaluateOnExistingRecordLoad": true,
+          "evaluateOnServerWhenAlreadySet": false,
+          "filterConditions": [],
+          "hideField": false,
+          "id": "7baaa5c5-8058-a244-56a0-7db6a58868ac",
+          "invertRule": false,
+          "priority": 1,
+          "value": {
+            "type": "AttributeValue",
+            "attributeName": "regardingobjectid:contact"
+          },
+          "valueType": 0
+        },
+        {
+          "type": "SetFieldValue",
+          "attribute": "er_regardingaccountid",
+          "autoTruncate": true,
+          "comment": null,
+          "deployment": 1,
+          "enabled": true,
+          "evaluateOnExistingRecordLoad": true,
+          "evaluateOnServerWhenAlreadySet": false,
+          "filterConditions": [],
+          "hideField": false,
+          "id": "6d0ef8dd-8074-d84a-57bf-ac2c455826a0",
+          "invertRule": false,
+          "priority": 1,
+          "value": {
+            "type": "RelatedValue",
+            "attributeName": "parentcustomerid:account",
+            "lookupFields": [
+              "regardingobjectid:contact"
+            ]
+          },
+          "valueType": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "NullCheck",
+        "left": {
+          "type": "AttributeValue",
+          "attributeName": "regardingobjectid:contact"
+        },
+        "notNull": true
+      },
+      "enabled": true,
+      "id": "c9d213bd-9ffe-6445-0b9e-7b9c4f7e282c",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "549a8aa3-c349-4ab9-8bac-4873fa9a7a5c",
+          "5895e983-598b-4834-80f9-68a4e9f4f744"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Appointment | Set Regarding Account/Contact if created from Contact",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "2e54fb62-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Marshal Stanes"
+        },
+        "createdOn": "2025-07-11T11:20:06.118Z",
+        "modifiedBy": {
+          "Id": "2e54fb62-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Marshal Stanes"
+        },
+        "modifiedOn": "2025-08-06T14:48:33.6401733Z"
+      }
+    }
+  ],
+  "rulesEnabledFormIds": [
+    "549a8aa3-c349-4ab9-8bac-4873fa9a7a5c",
+    "5895e983-598b-4834-80f9-68a4e9f4f744"
+  ],
+  "serializationFormat": 0,
+  "showClearBooleansToNull": false,
+  "variables": [],
+  "versionNumber": 6
+}

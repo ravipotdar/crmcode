@@ -1,0 +1,110 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps_1": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "envExcludedEmailDomains (er_envExcludedEmailDomains)": {
+          "defaultValue": "(contains(emailaddress1,'mcgriff.com') or contains(emailaddress1,'nfp') or contains(emailaddress1,'bmsgroup.com') or contains(emailaddress1,'alliant.com')",
+          "type": "String",
+          "metadata": {
+            "schemaName": "er_envExcludedEmailDomains",
+            "description": "The Variable will be used for identifying the excluded email domains"
+          }
+        }
+      },
+      "triggers": {
+        "When_a_lead_created_or_updated": {
+          "metadata": {
+            "operationMetadataId": "bbab1576-184f-4370-af42-a9323d0d291c"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 4,
+              "subscriptionRequest/entityname": "lead",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "emailaddress1",
+              "subscriptionRequest/filterexpression": "@{parameters('envExcludedEmailDomains (er_envExcludedEmailDomains)')} and statecode ne 2)"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "DisqualifyLead": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "be6981d7-4f42-43b9-8959-dab7c75a43fc"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "UpdateOnlyRecord",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "leads",
+              "recordId": "@triggerOutputs()?['body/leadid']",
+              "item/statecode": 2,
+              "item/statuscode": 122210003
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "CreateNote": {
+          "runAfter": {
+            "DisqualifyLead": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "8358b6f3-986c-4379-a984-4655dd2638fa"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "CreateRecord",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "annotations",
+              "item/subject": "Lead Disqualified",
+              "item/notetext": "Lead is auto disqualified - Email is from excluded domain",
+              "item/objectid_lead@odata.bind": "/leads(@{outputs('DisqualifyLead')?['body/leadid']})"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

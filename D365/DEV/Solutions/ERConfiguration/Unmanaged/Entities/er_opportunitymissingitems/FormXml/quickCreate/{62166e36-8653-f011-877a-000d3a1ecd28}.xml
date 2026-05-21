@@ -1,0 +1,106 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{62166e36-8653-f011-877a-000d3a1ecd28}</formid>
+    <IntroducedVersion>1.0.20250627.84685</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab verticallayout="true" id="{99faade0-0374-4e38-ab9a-cb32d249aafb}" showlabel="false" name="New Tab" labelid="{a1b7b3c4-1a74-4a63-9bbe-5f9566f36134}">
+          <labels>
+            <label description="New Tab" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="34%">
+              <sections>
+                <section showlabel="true" columns="1" showbar="false" IsUserDefined="false" labelwidth="130" id="{f340c252-c53f-4692-b265-02b556088fbe}" name="tab_1_column_1_section_1" labelid="{225655aa-5308-47d7-b013-fafc6c6662a7}">
+                  <labels>
+                    <label description="New Section" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row />
+                    <row>
+                      <cell id="{a17ea07f-ee07-4002-b8ee-6d156bf5064e}" locklevel="0" colspan="1" rowspan="1" labelid="{81bac3da-3ad9-4a8a-a2be-4d40b103ef05}">
+                        <labels>
+                          <label description="Opportunity" languagecode="1033" />
+                        </labels>
+                        <control id="er_opportunityid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="er_opportunityid" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{b48b3991-4d28-43dd-ac40-917a1639174d}" locklevel="0" colspan="1" rowspan="3" labelid="{6b3a7a8b-976d-40f8-8092-37ebfea909d5}">
+                        <labels>
+                          <label description="Missing Item" languagecode="1033" />
+                        </labels>
+                        <control id="er_missingitem" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="er_missingitem" disabled="false" />
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row>
+                      <cell id="{80d5905a-5ebf-4fa6-b11a-819b5072977f}" locklevel="0" colspan="1" rowspan="1" labelid="{95cc342b-9ee1-40b8-b545-fba331ac3fe0}">
+                        <labels>
+                          <label description="Missing Item Received" languagecode="1033" />
+                        </labels>
+                        <control id="er_ismissingitemreceived" classid="{67FAC785-CD58-4F9F-ABB3-4B7DDC6ED5ED}" datafieldname="er_ismissingitemreceived" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+            <column width="33%">
+              <sections>
+                <section id="{615815f7-7d06-4e97-a960-3981af171104}" name="tab_1_column_2_section_1" columns="1" showlabel="true" showbar="false" IsUserDefined="0" labelwidth="130" labelid="{b0a5f615-ab1f-40ab-964b-a98423e057cb}">
+                  <labels>
+                    <label description="New Section" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{fe1744d0-638a-47f3-97d7-fb85ffdcb4fc}" labelid="{b825d541-1c5a-430a-9eea-e8ed149fd6cf}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+            <column width="33%">
+              <sections>
+                <section id="{c726a516-27b9-4795-8cd1-13d57c7a2ba1}" name="tab_1_column_3_section_1" columns="1" showlabel="true" showbar="false" IsUserDefined="0" labelwidth="130" labelid="{0b83eee0-c237-4aec-873c-d6cf0553a0f9}">
+                  <labels>
+                    <label description="New Section" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{28b52af8-37cc-4bd5-90bf-9bfb481a5c2d}" labelid="{28faa7e3-ccde-468f-b4f9-783732819b41}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Role Id="{627090ff-40a3-4053-8790-584edc5be201}" />
+        <Role Id="{119f245c-3cc8-4b62-b31c-d1a046ced15d}" />
+        <Role Id="{e5401fb7-91e5-4c96-8436-13b083326da9}" />
+        <Role Id="{2aecafc0-90b8-40c4-b212-72a576bafdd1}" />
+        <Role Id="{93870ab3-670a-4149-a278-d4e262c53a32}" />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="ER | Opportunity Missing Items | Quick Create" languagecode="1033" />
+    </LocalizedNames>
+  </systemform>
+</forms>

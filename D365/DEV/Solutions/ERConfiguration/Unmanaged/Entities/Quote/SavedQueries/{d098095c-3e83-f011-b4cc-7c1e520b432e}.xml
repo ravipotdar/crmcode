@@ -1,0 +1,108 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{d098095c-3e83-f011-b4cc-7c1e520b432e}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="name" select="1" icon="1" preview="1">
+        <row name="result" id="quoteid">
+          <cell name="er_quotesourcecode" width="153" />
+          <cell name="er_receivedon" width="184" />
+          <cell name="er_dateoflastupdate" width="200" />
+          <cell name="ownerid" width="182" />
+          <cell name="statuscode" width="146" />
+          <cell name="er_senttocarrieron" width="196" />
+          <cell name="er_duedatefromcarrier" width="206" />
+          <cell name="er_outsourcevendorcode" width="169" />
+          <cell name="er_vendorrequest" width="176" />
+          <cell name="er_duedatefromvendor" width="218" />
+          <cell name="er_duedatetoaccountexecutive" width="200" />
+          <cell name="er_duedatetoagent" width="187" />
+          <cell name="a_82315f36b1ca4e9c8c3bbfd3d976f88f.er_opportunityage" width="201" />
+          <cell name="er_effectivedate" width="175" />
+          <cell name="a_c8f5e3fab6d94159a57dd71072e3c9c2.er_renewalmonthcode" width="212" />
+          <cell name="er_agencyaccountid" width="225" />
+          <cell name="er_primaryagentid" width="248" />
+          <cell name="a_82315f36b1ca4e9c8c3bbfd3d976f88f.er_agencycontactid" width="276" />
+          <cell name="a_82315f36b1ca4e9c8c3bbfd3d976f88f.er_marketsegmentsizecode" width="185" />
+          <cell name="a_82315f36b1ca4e9c8c3bbfd3d976f88f.ownerid" width="224" />
+          <cell name="a_c8f5e3fab6d94159a57dd71072e3c9c2.er_brokerconsultant" width="263" />
+          <cell name="a_82315f36b1ca4e9c8c3bbfd3d976f88f.er_benefitsadmin" width="237" />
+          <cell name="a_82315f36b1ca4e9c8c3bbfd3d976f88f.er_brokerassociate" width="245" />
+          <cell name="customerid" width="214" />
+          <cell name="er_quotetypecode" width="252" />
+          <cell name="er_linesofcoveragecode" width="232" />
+          <cell name="er_fundingquotedcode" width="193" />
+          <cell name="er_carrierid" width="194" />
+          <cell name="a_82315f36b1ca4e9c8c3bbfd3d976f88f.er_agencydeliverablecode" width="251" />
+          <cell name="description" width="300" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical" distinct="true">
+        <entity name="quote">
+          <attribute name="quoteid" />
+          <attribute name="er_receivedon" />
+          <attribute name="er_dateoflastupdate" />
+          <attribute name="er_senttocarrieron" />
+          <attribute name="er_duedatefromcarrier" />
+          <attribute name="er_effectivedate" />
+          <attribute name="er_agencyaccountid" />
+          <attribute name="er_quotetypecode" />
+          <attribute name="er_linesofcoveragecode" />
+          <attribute name="er_carrierid" />
+          <filter type="and">
+            <condition attribute="statecode" operator="in">
+              <value>1</value>
+              <value>0</value>
+            </condition>
+          </filter>
+          <link-entity alias="a_c8f5e3fab6d94159a57dd71072e3c9c2" name="opportunity" to="opportunityid" from="opportunityid" link-type="inner">
+            <attribute name="er_renewalmonthcode" />
+            <attribute name="er_brokerconsultant" />
+            <filter type="and">
+              <filter type="or">
+                <condition attribute="er_marketsegmentsizecode" operator="eq" value="4" />
+                <filter type="and">
+                  <condition attribute="er_marketsegmentsizecode" operator="eq" value="3" />
+                  <condition attribute="er_stateid" operator="ne" value="{612a950e-49d7-ef11-8eea-6045bd08cd52}" uiname="New York" uitype="hsl_state" />
+                </filter>
+              </filter>
+            </filter>
+          </link-entity>
+          <attribute name="customerid" />
+          <attribute name="er_fundingquotedcode" />
+          <attribute name="er_quotesourcecode" />
+          <link-entity alias="a_82315f36b1ca4e9c8c3bbfd3d976f88f" name="opportunity" to="opportunityid" from="opportunityid" link-type="outer" visible="false">
+            <attribute name="ownerid" />
+            <attribute name="er_agencydeliverablecode" />
+            <attribute name="er_benefitsadmin" />
+            <attribute name="er_brokerassociate" />
+            <attribute name="er_opportunityage" />
+            <attribute name="er_agencycontactid" />
+            <attribute name="er_marketsegmentsizecode" />
+          </link-entity>
+          <attribute name="er_outsourcevendorcode" />
+          <attribute name="er_duedatefromvendor" />
+          <attribute name="er_duedatetoagent" />
+          <attribute name="er_vendorrequest" />
+          <attribute name="er_primaryagentid" />
+          <attribute name="description" />
+          <attribute name="ownerid" />
+          <attribute name="er_duedatetoaccountexecutive" />
+          <attribute name="statuscode" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.20250827.96186</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Large Group Quote Tracking View" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

@@ -1,0 +1,77 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{515f8a4c-6953-f011-877a-7c1e520c0472}</formid>
+    <IntroducedVersion>1.0.20250627.84685</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab id="ACBA75B7-97B6-4116-AA55-51312992B721" name="tab_1" showlabel="false" labelid="{0e07bdbf-fb75-4a66-8eb0-c0d1cd21bcf6}">
+          <labels>
+            <label description="New Tab" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section id="AD49B5BF-256F-46A8-9C75-947146172EB9" name="tab_1_section_licenses" columns="1" showlabel="false" showbar="false" IsUserDefined="0" labelwidth="130" labelid="{111d9ea1-c5c1-45cf-8cdd-bf3149becc9e}">
+                  <labels>
+                    <label description="Broker Licenses" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="C0550AC7-0F44-45A4-8EF5-D2911C0689D9" labelid="{8094aba8-c8ba-4d94-99ae-57cdba47674e}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell locklevel="0" id="{94c1ba64-efaf-4d40-86a2-13b9e31d4269}" rowspan="4" colspan="1" auto="false" labelid="{93600d03-899b-4f98-924e-f84dd0ed9073}" showlabel="false">
+                        <labels>
+                          <label description="Broker Licenses" languagecode="1033" />
+                        </labels>
+                        <control indicationOfSubgrid="true" id="Subgrid_licenses" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>true</EnableChartPicker>
+                            <ChartGridMode>All</ChartGridMode>
+                            <RelationshipName>er_hsl_brokerlicense_RegEdProfileId_er_regedprofile</RelationshipName>
+                            <TargetEntityType>hsl_brokerlicense</TargetEntityType>
+                            <ViewId>{9C6B2E98-D5C1-4E7F-9A9E-92AE08106737}</ViewId>
+                            <ViewIds>{9C6B2E98-D5C1-4E7F-9A9E-92AE08106737}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <DisplayConditions Order="3" FallbackForm="true">
+        <Role Id="{627090ff-40a3-4053-8790-584edc5be201}" />
+        <Role Id="{119f245c-3cc8-4b62-b31c-d1a046ced15d}" />
+        <Role Id="{e5401fb7-91e5-4c96-8436-13b083326da9}" />
+        <Role Id="{2aecafc0-90b8-40c4-b212-72a576bafdd1}" />
+        <Role Id="{93870ab3-670a-4149-a278-d4e262c53a32}" />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="RegEd - QuickView - License " languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="QuickView for Carrier appointments" languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{c8419f67-9218-4be2-bb50-0d61efaee1d4}</savedqueryid>
+    <layoutxml>
+      <grid name="er_officeusers" jump="er_name" select="1" icon="1" preview="0">
+        <row name="er_officeuser" id="er_officeuserid">
+          <cell name="er_name" width="100" />
+          <cell name="er_officeid" width="300" />
+          <cell name="er_systemuserid" width="239" />
+          <cell name="er_isdefaultoffice" width="135" />
+          <cell name="createdon" width="125" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>64</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="er_officeuser">
+          <attribute name="er_officeuserid" />
+          <attribute name="createdon" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <attribute name="er_systemuserid" />
+          <attribute name="er_officeid" />
+          <attribute name="er_isdefaultoffice" />
+          <attribute name="er_name" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.20251013.105751</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="ER Office User Lookup View" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

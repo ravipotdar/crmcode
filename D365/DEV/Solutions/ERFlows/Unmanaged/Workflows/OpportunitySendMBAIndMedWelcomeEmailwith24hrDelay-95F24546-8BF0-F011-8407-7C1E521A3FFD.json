@@ -1,0 +1,420 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps_1": {
+        "impersonation": {},
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_a_Opportunity_is_modified": {
+          "metadata": {
+            "operationMetadataId": "25c4b02a-d255-49d2-a9a9-06c7663f3757"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "opportunity",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "er_issendmbaindmedwelcomeemail",
+              "subscriptionRequest/filterexpression": "er_issendmbaindmedwelcomeemail eq true and er_ismbaindmedwelcomeemailsent eq false"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Condition": {
+          "actions": {
+            "Get_Contact": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "9cbc14db-8d80-41d7-bbd1-92880f80dd6c"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps_1",
+                  "operationId": "GetItem",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "contacts",
+                  "recordId": "@triggerOutputs()?['body/_parentcontactid_value']"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Condition_2": {
+              "actions": {
+                "Get_Account_Executive_(User)": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "bd14a129-8cf3-4e98-b2bf-96c093821592"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps_1",
+                      "operationId": "GetItem",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "systemusers",
+                      "recordId": "@triggerOutputs()?['body/_ownerid_value']"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                },
+                "Condition_3": {
+                  "actions": {
+                    "24_Hour_Delay": {
+                      "runAfter": {},
+                      "metadata": {
+                        "operationMetadataId": "049c712e-e533-427f-abba-23575b2f7d32"
+                      },
+                      "type": "Wait",
+                      "inputs": {
+                        "interval": {
+                          "count": 24,
+                          "unit": "Second"
+                        }
+                      }
+                    },
+                    "Get_Opportunity": {
+                      "runAfter": {
+                        "24_Hour_Delay": [
+                          "Succeeded"
+                        ]
+                      },
+                      "metadata": {
+                        "operationMetadataId": "ba3402ff-7e20-4a53-aed3-cb5846d0bd04"
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "connectionName": "shared_commondataserviceforapps_1",
+                          "operationId": "GetItem",
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                        },
+                        "parameters": {
+                          "entityName": "opportunities",
+                          "recordId": "@triggerOutputs()?['body/opportunityid']"
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      }
+                    },
+                    "Condition_4": {
+                      "actions": {
+                        "Condition_5": {
+                          "actions": {
+                            "Add_a_new_Email": {
+                              "runAfter": {},
+                              "metadata": {
+                                "operationMetadataId": "bb3b6f74-c963-4dd1-93b2-a066db4498f3"
+                              },
+                              "type": "OpenApiConnection",
+                              "inputs": {
+                                "host": {
+                                  "connectionName": "shared_commondataserviceforapps_1",
+                                  "operationId": "CreateRecord",
+                                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                },
+                                "parameters": {
+                                  "entityName": "emails",
+                                  "item/activitypointer_activity_parties": [
+                                    {
+                                      "participationtypemask": 1,
+                                      "partyid@odata.bind": "systemusers(@{outputs('Get_Account_Executive_(User)')?['body/_er_accountmanagerid_value']})"
+                                    },
+                                    {
+                                      "participationtypemask": 2,
+                                      "partyid@odata.bind": "contacts(@{outputs('Get_Contact')?['body/contactid']})"
+                                    },
+                                    {
+                                      "participationtypemask": 3,
+                                      "partyid@odata.bind": "systemusers(@{outputs('Get_Opportunity')?['body/_ownerid_value']})"
+                                    }
+                                  ],
+                                  "item/description": "<b>Hi @{outputs('Get_Contact')?['body/fullname']},</b><br>\n<br>\nMy name is <b>@{outputs('Get_Account_Manager_(User)')?['body/fullname']}</b>, and I am <b>@{outputs('Get_Account_Executive_(User)')?['body/fullname']}’s Individual Account Manager</b>. I wanted to take a moment to introduce myself and let you know that I am here to assist you with any questions or concerns regarding your new insurance coverage.<br><br>\nI am typically available Monday through Friday during normal business hours (EST). Please feel free to reach out at any time if you need assistance.<br><br>\nWe will notify you once your new coverage has been approved and issued, so please keep an eye on your email for updates from our team.<br><br>\n\nFor helpful information about the Healthcare Marketplace, please click the link below:<br>\n<a href=\"https://www.healthcare.gov/\">https://www.healthcare.gov/</a><br>\n<br>\nThank you for choosing My Benefit Advisor for your Insurance needs. My contact information is listed below should you have any questions now or in the future.<br>\n<br>\nSincerely,<br>\n<b>@{outputs('Get_Account_Manager_(User)')?['body/fullname']}</b><br>\n<b>@{outputs('Get_Account_Manager_(User)')?['body/title']}</b><br>\nMy Benefit Advisor, LLC<br>\n<b>@{outputs('Get_Account_Manager_(User)')?['body/address1_telephone1']}</b><br>\n<b>@{outputs('Get_Account_Manager_(User)')?['body/internalemailaddress']}</b> | www.mybenefitadvisor.com\n",
+                                  "item/regardingobjectid_contact_email@odata.bind": "contacts(@{triggerOutputs()?['body/_parentcontactid_value']})",
+                                  "item/regardingobjectid_opportunity_email@odata.bind": "opportunities(@{outputs('Get_Opportunity')?['body/opportunityid']})",
+                                  "item/subject": "Welcome to My Benefit Advisor – Individual Support"
+                                },
+                                "authentication": "@parameters('$authentication')"
+                              }
+                            },
+                            "Send_Email": {
+                              "runAfter": {
+                                "Add_a_new_Email": [
+                                  "Succeeded"
+                                ]
+                              },
+                              "metadata": {
+                                "operationMetadataId": "980ab0be-4dfa-44e2-bb9d-68c78dc1a791"
+                              },
+                              "type": "OpenApiConnection",
+                              "inputs": {
+                                "host": {
+                                  "connectionName": "shared_commondataserviceforapps_1",
+                                  "operationId": "PerformBoundAction",
+                                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                },
+                                "parameters": {
+                                  "entityName": "emails",
+                                  "actionName": "Microsoft.Dynamics.CRM.SendEmail",
+                                  "recordId": "@outputs('Add_a_new_Email')?['body/activityid']",
+                                  "item/IssueSend": true
+                                },
+                                "authentication": "@parameters('$authentication')"
+                              }
+                            }
+                          },
+                          "runAfter": {},
+                          "else": {
+                            "actions": {
+                              "Condition_6": {
+                                "actions": {
+                                  "Add_a_new_Email_2": {
+                                    "runAfter": {},
+                                    "metadata": {
+                                      "operationMetadataId": "bb3b6f74-c963-4dd1-93b2-a066db4498f3"
+                                    },
+                                    "type": "OpenApiConnection",
+                                    "inputs": {
+                                      "host": {
+                                        "connectionName": "shared_commondataserviceforapps_1",
+                                        "operationId": "CreateRecord",
+                                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                      },
+                                      "parameters": {
+                                        "entityName": "emails",
+                                        "item/activitypointer_activity_parties": [
+                                          {
+                                            "participationtypemask": 1,
+                                            "partyid@odata.bind": "systemusers(@{outputs('Get_Account_Executive_(User)')?['body/_er_accountmanagerid_value']})"
+                                          },
+                                          {
+                                            "participationtypemask": 2,
+                                            "partyid@odata.bind": "contacts(@{outputs('Get_Contact')?['body/contactid']})"
+                                          },
+                                          {
+                                            "participationtypemask": 3,
+                                            "partyid@odata.bind": "systemusers(@{outputs('Get_Opportunity')?['body/_ownerid_value']})"
+                                          }
+                                        ],
+                                        "item/description": "<b>Hi @{outputs('Get_Contact')?['body/fullname']},</b><br>\n<br>\nMy name is <b>@{outputs('Get_Account_Manager_(User)')?['body/fullname']}</b>, and I am <b>@{outputs('Get_Account_Executive_(User)')?['body/fullname']}’s Medicare Account Manager.</b> I wanted to take a moment to introduce myself and let you know that I am here to assist you with any questions or concerns regarding your new Medicare coverage.<br><br>\nI am typically available Monday through Friday during normal business hours (EST). Please feel free to reach out at any time if you need assistance.<br><br>\nWe will notify you once your new coverage has been approved and issued, so please keep an eye on your email for updates from our team.<br><br>\n\nFor helpful information about the different parts of Medicare (Parts A, B, C, D, and Medigap), please click the link below:<br><br>\n<a href=\"https://www.medicare.gov/basics/costs/medicare-costs\">https://www.medicare.gov/basics/costs/medicare-costs</a><br>\n<br>\nThank you for choosing My Benefit Advisor for your Medicare needs. My contact information is listed below should you have any questions now or in the future.<br>\n<br>\nSincerely,<br>\n<b>@{outputs('Get_Account_Manager_(User)')?['body/fullname']}</b><br>\n<b>Account Manager, Medicare</b><br>\nMy Benefit Advisor, LLC<br>\n<b>@{outputs('Get_Account_Manager_(User)')?['body/address1_telephone1']}</b><br>\n<b>@{outputs('Get_Account_Manager_(User)')?['body/internalemailaddress']}</b> | www.mybenefitadvisor.com\n",
+                                        "item/regardingobjectid_contact_email@odata.bind": "contacts(@{triggerOutputs()?['body/_parentcontactid_value']})",
+                                        "item/regardingobjectid_opportunity_email@odata.bind": "opportunities(@{outputs('Get_Opportunity')?['body/opportunityid']})",
+                                        "item/subject": "Welcome to My Benefit Advisor – Medicare Support"
+                                      },
+                                      "authentication": "@parameters('$authentication')"
+                                    }
+                                  },
+                                  "Send_Email_2": {
+                                    "runAfter": {
+                                      "Add_a_new_Email_2": [
+                                        "Succeeded"
+                                      ]
+                                    },
+                                    "metadata": {
+                                      "operationMetadataId": "980ab0be-4dfa-44e2-bb9d-68c78dc1a791"
+                                    },
+                                    "type": "OpenApiConnection",
+                                    "inputs": {
+                                      "host": {
+                                        "connectionName": "shared_commondataserviceforapps_1",
+                                        "operationId": "PerformBoundAction",
+                                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                      },
+                                      "parameters": {
+                                        "entityName": "emails",
+                                        "actionName": "Microsoft.Dynamics.CRM.SendEmail",
+                                        "recordId": "@outputs('Add_a_new_Email_2')?['body/activityid']",
+                                        "item/IssueSend": true
+                                      },
+                                      "authentication": "@parameters('$authentication')"
+                                    }
+                                  }
+                                },
+                                "runAfter": {},
+                                "expression": {
+                                  "equals": [
+                                    "@outputs('Get_Opportunity')?['body/hsl_opportunitytypecode']",
+                                    122210004
+                                  ]
+                                },
+                                "metadata": {
+                                  "operationMetadataId": "8b65f384-fe3a-4e0d-8ef0-fc5afa3c1a7f"
+                                },
+                                "type": "If",
+                                "description": "Opportunity Type = Medicare"
+                              }
+                            }
+                          },
+                          "expression": {
+                            "equals": [
+                              "@outputs('Get_Opportunity')?['body/hsl_opportunitytypecode']",
+                              122210003
+                            ]
+                          },
+                          "metadata": {
+                            "operationMetadataId": "a19c2687-3dbc-49b1-b08d-a419f8d36730"
+                          },
+                          "type": "If",
+                          "description": "Opportunity Type = Individual"
+                        },
+                        "Update_Opportunity": {
+                          "runAfter": {
+                            "Condition_5": [
+                              "Succeeded"
+                            ]
+                          },
+                          "metadata": {
+                            "operationMetadataId": "34461c15-9e82-47f1-ad1c-965c848efe62"
+                          },
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "host": {
+                              "connectionName": "shared_commondataserviceforapps_1",
+                              "operationId": "UpdateOnlyRecord",
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                            },
+                            "parameters": {
+                              "entityName": "opportunities",
+                              "recordId": "@outputs('Get_Opportunity')?['body/opportunityid']",
+                              "item/er_ismbaindmedwelcomeemailsent": true,
+                              "item/er_mbaindmedwelcomeemailsenton": "@utcNow()"
+                            },
+                            "authentication": "@parameters('$authentication')"
+                          }
+                        }
+                      },
+                      "runAfter": {
+                        "Get_Account_Manager_(User)": [
+                          "Succeeded"
+                        ]
+                      },
+                      "expression": {
+                        "equals": [
+                          "@outputs('Get_Opportunity')?['body/er_clientacceptedcode']",
+                          "@true"
+                        ]
+                      },
+                      "metadata": {
+                        "operationMetadataId": "a7011b03-1e07-4b76-a6f4-c2c680ac45c4"
+                      },
+                      "type": "If",
+                      "description": "Checking if Client Accepted is still Yes"
+                    },
+                    "Get_Account_Manager_(User)": {
+                      "runAfter": {
+                        "Get_Opportunity": [
+                          "Succeeded"
+                        ]
+                      },
+                      "metadata": {
+                        "operationMetadataId": "3a1ea477-2d93-4f04-bd6a-e8525eab3050"
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "connectionName": "shared_commondataserviceforapps_1",
+                          "operationId": "GetItem",
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                        },
+                        "parameters": {
+                          "entityName": "systemusers",
+                          "recordId": "@outputs('Get_Account_Executive_(User)')?['body/_er_accountmanagerid_value']"
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      }
+                    }
+                  },
+                  "runAfter": {
+                    "Get_Account_Executive_(User)": [
+                      "Succeeded"
+                    ]
+                  },
+                  "expression": {
+                    "not": {
+                      "equals": [
+                        "@outputs('Get_Account_Executive_(User)')?['body/_er_accountmanagerid_value']",
+                        "@null"
+                      ]
+                    }
+                  },
+                  "metadata": {
+                    "operationMetadataId": "78a97532-ed26-4df9-9922-cf022f8ed3c0"
+                  },
+                  "type": "If",
+                  "description": "Checking if Account Manager contains data"
+                }
+              },
+              "runAfter": {
+                "Get_Contact": [
+                  "Succeeded"
+                ]
+              },
+              "expression": {
+                "not": {
+                  "equals": [
+                    "@outputs('Get_Contact')?['body/emailaddress1']",
+                    "@null"
+                  ]
+                }
+              },
+              "metadata": {
+                "operationMetadataId": "cef4d364-f697-4eee-8a48-292bc990b221"
+              },
+              "type": "If",
+              "description": "Checking if Customer Contact's Email contains data"
+            }
+          },
+          "runAfter": {},
+          "expression": {
+            "not": {
+              "equals": [
+                "@triggerOutputs()?['body/_parentcontactid_value']",
+                "@null"
+              ]
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "91c43136-5bda-46db-845d-55c099ef6aed"
+          },
+          "type": "If",
+          "description": "Checking if Customer Contact contains data"
+        }
+      },
+      "outputs": {}
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

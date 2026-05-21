@@ -1,0 +1,140 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Workflow WorkflowId="{cfc36f6a-7427-f011-8c4e-000d3a310c66}" Name="ER-Opportunity - Sales Process" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <XamlFileName>/Workflows/ER-Opportunity-SalesProcess-CFC36F6A-7427-F011-8C4E-000D3A310C66.xaml</XamlFileName>
+  <Type>1</Type>
+  <Subprocess>0</Subprocess>
+  <Category>4</Category>
+  <Mode>0</Mode>
+  <Scope>4</Scope>
+  <OnDemand>0</OnDemand>
+  <TriggerOnCreate>1</TriggerOnCreate>
+  <TriggerOnDelete>0</TriggerOnDelete>
+  <AsyncAutodelete>0</AsyncAutodelete>
+  <SyncWorkflowLogOnFailure>0</SyncWorkflowLogOnFailure>
+  <StateCode>1</StateCode>
+  <StatusCode>2</StatusCode>
+  <processorder>0</processorder>
+  <RunAs>1</RunAs>
+  <UniqueName>er_opportunitysalesprocess</UniqueName>
+  <IsTransacted>1</IsTransacted>
+  <IntroducedVersion>1.0.20250502.74135</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <BusinessProcessType>0</BusinessProcessType>
+  <IsCustomProcessingStepAllowedForOtherPublishers>1</IsCustomProcessingStepAllowedForOtherPublishers>
+  <ProcessTriggerScope>1</ProcessTriggerScope>
+  <ModernFlowType>0</ModernFlowType>
+  <PrimaryEntity>Opportunity</PrimaryEntity>
+  <LocalizedNames>
+    <LocalizedName languagecode="1033" description="ER-Opportunity - Sales Process" />
+  </LocalizedNames>
+  <labels>
+    <steplabels id="{925666a2-baf9-43a7-b1b8-b8e058268f9d}">
+      <label languagecode="1033" description="New" />
+    </steplabels>
+    <steplabels id="{d8773b3c-cc63-4046-98ed-e7104aa0a684}">
+      <label languagecode="1033" description="Opportunity Type" />
+    </steplabels>
+    <steplabels id="{16115d3f-9a6c-4fe3-91cb-df37e13d18c0}">
+      <label languagecode="1033" description="Identify Contact" />
+    </steplabels>
+    <steplabels id="{a65d732f-49e1-406c-851d-2233a0c8975c}">
+      <label languagecode="1033" description="Identify Account" />
+    </steplabels>
+    <steplabels id="{956d067b-9bd2-446e-b04f-a46c3a1135c3}">
+      <label languagecode="1033" description="Summary" />
+    </steplabels>
+    <steplabels id="{2dc6f765-d658-4224-b530-5135af9d0ee1}">
+      <label languagecode="1033" description="Potential Customer" />
+    </steplabels>
+    <steplabels id="{2338f779-0222-4062-9299-1fd82fd2a05e}">
+      <label languagecode="1033" description="Gathering Info" />
+    </steplabels>
+    <steplabels id="{f916f86f-e9ae-422e-a571-b4f021c2d3eb}">
+      <label languagecode="1033" description="Customer Need" />
+    </steplabels>
+    <steplabels id="{acc829c9-2371-41be-8b13-fde5e6ca3b4f}">
+      <label languagecode="1033" description="Proposed Solution" />
+    </steplabels>
+    <steplabels id="{fe7bea9b-63e7-444a-9071-314006abe2f4}">
+      <label languagecode="1033" description="Appointment Date" />
+    </steplabels>
+    <steplabels id="{48df3d8b-2988-4e19-9a0b-89a02448fe3a}">
+      <label languagecode="1033" description="Permission to Contact Method" />
+    </steplabels>
+    <steplabels id="{33d0721d-a6a4-4740-93df-7e157fab2609}">
+      <label languagecode="1033" description="Permission to Contact Date" />
+    </steplabels>
+    <steplabels id="{47d77b43-ed97-4879-a6d8-9eaa912754ce}">
+      <label languagecode="1033" description="Date SOA Completed" />
+    </steplabels>
+    <steplabels id="{db2df1f6-9a07-4bcb-8a75-57381198607c}">
+      <label languagecode="1033" description="Consumer Consent Form" />
+    </steplabels>
+    <steplabels id="{5dc8bb72-8bbf-4799-8d0c-2b56594dbd43}">
+      <label languagecode="1033" description="Date Sent" />
+    </steplabels>
+    <steplabels id="{405f1166-d3fd-4158-b269-129b3451f673}">
+      <label languagecode="1033" description="Date Received" />
+    </steplabels>
+    <steplabels id="{450801b4-e143-44e4-9678-6a72197a5578}">
+      <label languagecode="1033" description="Quoting" />
+    </steplabels>
+    <steplabels id="{864a51f6-72c4-47d4-9f2c-f39c6bc94519}">
+      <label languagecode="1033" description="Identify Sales Team" />
+    </steplabels>
+    <steplabels id="{e311deee-db6f-4d32-8112-3443b6f6f8c2}">
+      <label languagecode="1033" description="Develop Proposal" />
+    </steplabels>
+    <steplabels id="{81df5bb6-cbf0-4109-841c-51d9c4433ff9}">
+      <label languagecode="1033" description="Complete Internal Review" />
+    </steplabels>
+    <steplabels id="{3c2b16b9-af12-47e3-bdc4-41860e0375bf}">
+      <label languagecode="1033" description="Present Proposal" />
+    </steplabels>
+    <steplabels id="{20604b13-9ebc-48f3-8394-381b8be4b50c}">
+      <label languagecode="1033" description="Vantage65 Profile" />
+    </steplabels>
+    <steplabels id="{22ba5195-8355-464f-ade9-d5506d94c610}">
+      <label languagecode="1033" description="Last Proposal Sent On" />
+    </steplabels>
+    <steplabels id="{f6d49ea9-802f-466b-87fb-354eb4ece352}">
+      <label languagecode="1033" description="How Quotes Sent" />
+    </steplabels>
+    <steplabels id="{fcfa4d30-1cc9-4620-b4a7-ec179ea87b93}">
+      <label languagecode="1033" description="Deciding" />
+    </steplabels>
+    <steplabels id="{9ec6475d-64c1-4d13-b2c7-81127a9cee14}">
+      <label languagecode="1033" description="Current Situation" />
+    </steplabels>
+    <steplabels id="{b6b24767-c8d5-4f83-92fd-f9f9f066b8a2}">
+      <label languagecode="1033" description="Follow Up Date" />
+    </steplabels>
+    <steplabels id="{a5b48337-de7e-4f21-931f-b42107231e60}">
+      <label languagecode="1033" description="All Benefits Added" />
+    </steplabels>
+    <steplabels id="{7994b7ce-b7ab-4806-b438-a3ac94ceb1fa}">
+      <label languagecode="1033" description="Summary" />
+    </steplabels>
+    <steplabels id="{70703e5c-d910-423e-8215-2cfefa7dcfd0}">
+      <label languagecode="1033" description="Client Accepted " />
+    </steplabels>
+    <steplabels id="{49f9cea4-95b4-42eb-a11a-a1f3d6ca1dfb}">
+      <label languagecode="1033" description="Information Verified" />
+    </steplabels>
+    <steplabels id="{5af45914-7427-4fdd-9779-8d2396e3387a}">
+      <label languagecode="1033" description="Installing" />
+    </steplabels>
+    <steplabels id="{1bab9564-3cea-4269-801c-5b13f115b6ee}">
+      <label languagecode="1033" description="Current Situation" />
+    </steplabels>
+    <steplabels id="{7bcd18a1-0212-4bd4-af9d-c2d4a89cc423}">
+      <label languagecode="1033" description="Closed" />
+    </steplabels>
+    <steplabels id="{f5839410-828c-4b0c-8162-5c1947748ef9}">
+      <label languagecode="1033" description="Current Situation" />
+    </steplabels>
+    <steplabels id="{37a3d1bb-f019-4191-ae6a-5e91d51b9e60}">
+      <label languagecode="1033" description="Close As" />
+    </steplabels>
+  </labels>
+</Workflow>

@@ -1,0 +1,1538 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "metadata": {
+            "operationMetadataId": "c5823213-ec4c-43c4-997d-47a380b919fe"
+          },
+          "type": "Request",
+          "kind": "Button",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "title": "Input_payload",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "Please enter your input",
+                  "x-ms-content-hint": "TEXT"
+                }
+              },
+              "required": [
+                "text"
+              ]
+            }
+          }
+        }
+      },
+      "actions": {
+        "ParsePayload": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "23c94ebb-ebfc-4e85-9e95-23ab48f3f5f6"
+          },
+          "type": "ParseJson",
+          "inputs": {
+            "content": "@triggerBody()['text']",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "RecordTypeId": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "Group_Name__c": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "Quoted_Effective_Date__c": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "date",
+                  "description": "Quoted Effective Date (YYYY-MM-DD format)."
+                },
+                "Broker__c": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "Group_Hub_ID__c": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "Agency__c": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "SIC__c": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "Zip__c": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "City__c": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "County__c": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "State__c": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "Eligible__c": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "Enrolling__c": {
+                  "type": "number"
+                },
+                "Last_Quote_ID__c": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "Selected_Plan_Count__c": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "Proposal_Count__c": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "Quoting_Status__c": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "Carriers_Rated__c": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "Last_Quoting_Activity__c": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "date-time",
+                  "description": "Quoted Effective Date (YYYY-MM-DD format)."
+                },
+                "Group_Account__c": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "Coverages_Quoted__c": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "Last_Quoted_By_User_Type__c": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "Last_Quoted_By_Hub_User__c": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "officeId": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "userId": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "Group_Hub_ID__c",
+                "Quoted_Effective_Date__c"
+              ]
+            }
+          }
+        },
+        "SetSubject": {
+          "runAfter": {
+            "ParsePayload": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "34905a14-375a-4a1d-8b07-435023604eda"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "var_Subject",
+                "type": "string",
+                "value": "@{concat(body('ParsePayload')?['Group_Name__c'],' - ',body('ParsePayload')?['Coverages_Quoted__c'],' - ',body('ParsePayload')['Quoted_Effective_Date__c'])}"
+              }
+            ]
+          }
+        },
+        "Response": {
+          "runAfter": {
+            "IfOpenOpportunityNotExists": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "096f87c5-615b-4baa-8fab-69e18e7dabb8"
+          },
+          "type": "Response",
+          "kind": "Http",
+          "inputs": {
+            "statusCode": 200,
+            "body": "@json(concat('{\"opportunityid\":\"', variables('var_CRMOpportunityId'), '\",\"status\":\"', string(variables('var_InsertOrUpdate')), '\"}'))",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "opportunityid": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "SetRecordTypeId": {
+          "runAfter": {
+            "SetSubject": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "61519de0-ea38-406e-a233-aeaed1fd38f3"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "var_RecordTypeId",
+                "type": "string",
+                "value": "@body('ParsePayload')?['RecordTypeId']"
+              }
+            ]
+          }
+        },
+        "SetGroupName": {
+          "runAfter": {
+            "SetRecordTypeId": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "f35d7a2a-6e6d-4a14-aa2f-756760939feb"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "var_GroupName",
+                "type": "string",
+                "value": "@body('ParsePayload')?['Group_Name__c']"
+              }
+            ]
+          }
+        },
+        "SetBrokerId": {
+          "runAfter": {
+            "SetQuotedEffectiveDate": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "3e304492-d513-4759-b93a-576ad51f59da"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "var_BrokerId",
+                "type": "string",
+                "value": "@body('ParsePayload')?['Broker__c']"
+              }
+            ]
+          }
+        },
+        "SetGroupGubId": {
+          "runAfter": {
+            "SetBrokerId": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "b8d7cccc-c635-490f-a506-cbb59e3ed34e"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "var_GroupHubId",
+                "type": "integer",
+                "value": "@body('ParsePayload')['Group_Hub_ID__c']"
+              }
+            ]
+          }
+        },
+        "SetAgencyId": {
+          "runAfter": {
+            "SetGroupGubId": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "44ad5b29-4423-4efc-8ea5-b811db1ec258"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "var_AgencyId",
+                "type": "string",
+                "value": "@body('ParsePayload')?['Agency__c']"
+              }
+            ]
+          }
+        },
+        "SetSIC": {
+          "runAfter": {
+            "SetAgencyId": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "527d58a1-73fd-4601-970c-52f1c760462d"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "var_SIC",
+                "type": "string",
+                "value": "@body('ParsePayload')?['SIC__c']"
+              }
+            ]
+          }
+        },
+        "SetZip": {
+          "runAfter": {
+            "SetSIC": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "f8574ed9-50f2-42a0-9445-a981815103ac"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "var_Zip",
+                "type": "string",
+                "value": "@body('ParsePayload')?['Zip__c']"
+              }
+            ]
+          }
+        },
+        "SetCity": {
+          "runAfter": {
+            "SetZip": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "93ad6bb8-f5e4-4d8b-960d-ef19e81b2ede"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "var_City",
+                "type": "string",
+                "value": "@body('ParsePayload')?['City__c']"
+              }
+            ]
+          }
+        },
+        "SetCounty": {
+          "runAfter": {
+            "SetCity": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "60614095-753d-43c9-8eee-fddd8e3cfb80"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "var_County",
+                "type": "string",
+                "value": "@body('ParsePayload')?['County__c']"
+              }
+            ]
+          }
+        },
+        "SetState": {
+          "runAfter": {
+            "SetCounty": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "db45359d-a97c-4bfa-84cf-8df6b22b9f31"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "var_State",
+                "type": "string",
+                "value": "@body('ParsePayload')?['State__c']"
+              }
+            ]
+          }
+        },
+        "SetEligible": {
+          "runAfter": {
+            "SetState": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "4429c499-f9d6-4883-8b7e-b2daa3e30d5a"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "var_Eligible",
+                "type": "string",
+                "value": "@{if(empty(string(body('ParsePayload')?['Eligible__c'])),null,body('ParsePayload')?['Eligible__c'])}"
+              }
+            ]
+          }
+        },
+        "SetLastQuoteId": {
+          "runAfter": {
+            "SetEnrolling": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "7d1ad908-f135-4565-abb7-b33c8acc7b99"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "var_LastQuoteId",
+                "type": "integer",
+                "value": "@body('ParsePayload')?['Last_Quote_ID__c']"
+              }
+            ]
+          }
+        },
+        "SetSelectedPlanCount": {
+          "runAfter": {
+            "SetLastQuoteId": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "59c118d5-d197-4e66-97ef-9a538c6e6a9b"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "var_SelectedPlanCount",
+                "type": "integer",
+                "value": "@body('ParsePayload')?['Selected_Plan_Count__c']"
+              }
+            ]
+          }
+        },
+        "SetProposalCount": {
+          "runAfter": {
+            "SetSelectedPlanCount": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "64c5dc99-7afb-4a23-9a24-84f17cf08990"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "var_ProposalCount",
+                "type": "integer",
+                "value": "@body('ParsePayload')?['Proposal_Count__c']"
+              }
+            ]
+          }
+        },
+        "SetQuotingStatus": {
+          "runAfter": {
+            "SetProposalCount": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "ea3e75db-1759-4edb-b9d8-f649baa1e8e7"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "var_QuotingStatus",
+                "type": "string",
+                "value": "@{body('ParsePayload')?['Quoting_Status__c']}"
+              }
+            ]
+          }
+        },
+        "SetCarriersRated": {
+          "runAfter": {
+            "SetQuotingStatus": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "43f641cb-eca2-41e7-9e67-10851682bcca"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "var_CarriersRated",
+                "type": "string",
+                "value": "@body('ParsePayload')?['Carriers_Rated__c']"
+              }
+            ]
+          }
+        },
+        "SetLastQuotingActivity": {
+          "runAfter": {
+            "SetCarriersRated": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "3954c5c3-8397-4f65-91d3-c17d82feff7a"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "var_LastQuotingActivity",
+                "type": "string",
+                "value": "@body('ParsePayload')?['Last_Quoting_Activity__c']"
+              }
+            ]
+          }
+        },
+        "SetGroupAccountId": {
+          "runAfter": {
+            "SetLastQuotingActivity": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "d47fcfb5-7ba6-4bda-b5d9-a74a2ffccfab"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "var_GroupAccountId",
+                "type": "string",
+                "value": "@{body('ParsePayload')?['Group_Account__c']}"
+              }
+            ]
+          }
+        },
+        "SetCoveragesQuoted": {
+          "runAfter": {
+            "SetGroupAccountId": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "e5202ab5-29b8-4511-ac74-be5940101bad"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "var_CoveragesQuoted",
+                "type": "string",
+                "value": "@body('ParsePayload')?['Coverages_Quoted__c']"
+              }
+            ]
+          }
+        },
+        "SetLastQuotedByUserType": {
+          "runAfter": {
+            "SetCoveragesQuoted": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "9ca6e820-3957-425c-9f54-dc2a9257f535"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "var_LastQuotedByUserType",
+                "type": "string",
+                "value": "@body('ParsePayload')?['Last_Quoted_By_User_Type__c']"
+              }
+            ]
+          }
+        },
+        "SetLastQuotedByHubUser": {
+          "runAfter": {
+            "SetLastQuotedByUserType": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "7f372c15-dae5-4338-899d-0b0fec9c5512"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "var_LastQuotedByHubUser",
+                "type": "string",
+                "value": "@body('ParsePayload')?['Last_Quoted_By_Hub_User__c']"
+              }
+            ]
+          }
+        },
+        "SetOfficeId": {
+          "runAfter": {
+            "SetLastQuotedByHubUser": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "f275fc17-6157-4ccf-b9c9-8fe105765dad"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "var_OfficeId",
+                "type": "string",
+                "value": "@{body('ParsePayload')?['officeId']}"
+              }
+            ]
+          }
+        },
+        "GetCRMAgency": {
+          "runAfter": {
+            "SetOfficeId": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "c3be88da-d8c0-452c-833f-05e9fff9e5e3"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "accounts",
+              "$select": "accountid,name,er_accounttypechoice",
+              "$filter": "er_externalid eq '@{variables('var_AgencyId')}'",
+              "$top": 1
+            },
+            "authentication": {
+              "type": "Raw",
+              "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+            }
+          }
+        },
+        "SetCRMAgencyId": {
+          "runAfter": {
+            "GetCRMBroker": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "f94aeca2-bc02-4284-878c-f43dd1450fab"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "var_CRMAgencyId",
+                "type": "string",
+                "value": "@{first(body('GetCRMAgency')?['value'])?['AccountId']}"
+              }
+            ]
+          }
+        },
+        "GetCRMState": {
+          "runAfter": {
+            "SetCRMAgencyId": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "f4e87180-7366-4db3-b9e3-40daf07568d9"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "hsl_states",
+              "$select": "hsl_stateid,hsl_abbreviation,hsl_name",
+              "$filter": "hsl_abbreviation eq '@{variables('var_State')}'",
+              "$top": 1
+            },
+            "authentication": {
+              "type": "Raw",
+              "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+            },
+            "retryPolicy": {
+              "type": "none"
+            }
+          }
+        },
+        "SetCRMStateId": {
+          "runAfter": {
+            "GetCRMState": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "a009e9e7-b4c8-4804-ba63-374365e98925"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "var_CRMStateId",
+                "type": "string",
+                "value": "@{first(body('GetCRMState')?['value'])?['hsl_stateId']}"
+              }
+            ]
+          }
+        },
+        "GetCRMOffice": {
+          "runAfter": {
+            "SetRatingHubQuoted": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "4b52d3b6-fc33-483b-84c2-5818f4a33f7e"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "er_offices",
+              "$select": "er_name,er_officeid",
+              "$filter": "er_externalid eq '@{variables('var_OfficeId')}'",
+              "$top": 1
+            },
+            "authentication": {
+              "type": "Raw",
+              "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+            },
+            "retryPolicy": {
+              "type": "none"
+            }
+          }
+        },
+        "SetCRMOfficeId": {
+          "runAfter": {
+            "GetCRMOffice": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "53ee09d2-39e5-47b3-9243-5de6250c8816"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "var_CRMOfficeId",
+                "type": "string",
+                "value": "@{first(body('GetCRMOffice')?['value'])?['er_OfficeId']}"
+              }
+            ]
+          }
+        },
+        "GetCRMLead": {
+          "runAfter": {
+            "SetBranchCode": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "6858a1bd-1b53-4af3-931d-e5b5dc9cf697"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "leads",
+              "$select": "leadid,firstname,lastname,_ownerid_value,statecode",
+              "$filter": "er_plannedeffectivedate eq @{variables('var_QuotedEffectiveDate')} and er_ratinghubgroupid eq '@{variables('var_GroupHubId')}' and er_teamcode eq @{variables('var_CRMUserTeamCode')}",
+              "$top": 1
+            },
+            "authentication": {
+              "type": "Raw",
+              "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+            },
+            "retryPolicy": {
+              "type": "none"
+            }
+          }
+        },
+        "SetQuotedEffectiveDate": {
+          "runAfter": {
+            "SetGroupName": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "5a016406-d81c-4c57-a59e-5622d6288e7e"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "var_QuotedEffectiveDate",
+                "type": "string",
+                "value": "@{body('ParsePayload')['Quoted_Effective_Date__c']}"
+              }
+            ]
+          }
+        },
+        "SetCRMLeadId": {
+          "runAfter": {
+            "GetCRMLead": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "ed844610-43a4-4257-abf7-44479b8c4485"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "var_CRMLeadId",
+                "type": "string",
+                "value": "@{first(body('GetCRMLead')?['value'])?['LeadId']}"
+              }
+            ]
+          }
+        },
+        "SetCRMBranchId": {
+          "runAfter": {
+            "SetCRMParentContactId": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "556056c6-41d4-4214-b678-a6f3896be1c0"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "var_BranchId",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "SetBranchCode": {
+          "runAfter": {
+            "SetCRMBranchId": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "34d895bc-37fa-4edd-a668-f26ed9e290b0"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "var_BranchCode",
+                "type": "integer",
+                "value": "@51"
+              }
+            ]
+          }
+        },
+        "SetEnrolling": {
+          "runAfter": {
+            "SetEligible": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "98a3e2ef-115c-4f00-8a84-a47e1a0e0eac"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "var_Enrolling",
+                "type": "integer",
+                "value": "@body('ParsePayload')?['Enrolling__c']"
+              }
+            ]
+          }
+        },
+        "SetRatingHubQuoted": {
+          "runAfter": {
+            "SetCRMStateId": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "3677e126-c7b3-4d42-b1ae-d6b94c7341f9"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "var_RatingHubQuoted",
+                "type": "integer",
+                "value": "@if(equals(variables('var_LastQuotedByUserType'),'Broker'),1,2)"
+              }
+            ]
+          }
+        },
+        "GetCRMParentContactId": {
+          "runAfter": {
+            "SetCRMUserTeamCode": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "e0a80d0a-6a86-43dc-9eae-ab8903716554"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "contacts",
+              "$select": "contactid,firstname,lastname,middlename",
+              "$filter": "er_externalid eq '@{variables('var_BrokerId')}'",
+              "$top": 1
+            },
+            "authentication": {
+              "type": "Raw",
+              "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+            },
+            "retryPolicy": {
+              "type": "none"
+            }
+          }
+        },
+        "SetCRMParentContactId": {
+          "runAfter": {
+            "GetCRMParentContactId": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "61a79776-987a-4ec9-bb24-2652c1dfe163"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "var_CRMParentContactId",
+                "type": "string",
+                "value": "@{first(body('GetCRMParentContactId')?['value'])?['contactid']}"
+              }
+            ]
+          }
+        },
+        "SetUserId": {
+          "runAfter": {
+            "SetCRMOfficeId": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "5b4e0526-7975-4086-9106-b778ce189841"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "var_userId",
+                "type": "string",
+                "value": "@{body('ParsePayload')?['userId']}"
+              }
+            ]
+          }
+        },
+        "GetCRMUserId": {
+          "runAfter": {
+            "SetUserId": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "4b601239-1207-4f15-a5e5-893b763644ea"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "systemusers",
+              "$select": "systemuserid,er_teamcode,er_externalid,firstname,lastname,middlename",
+              "$filter": "er_externalid eq '@{variables('var_userId')}'",
+              "$top": 1
+            },
+            "authentication": {
+              "type": "Raw",
+              "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+            },
+            "retryPolicy": {
+              "type": "none"
+            }
+          }
+        },
+        "SetCRMUserId": {
+          "runAfter": {
+            "GetCRMUserId": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "105e1fa7-eb7b-4d3c-a507-1e152adb3904"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "var_CRMUserId",
+                "type": "string",
+                "value": "@{first(body('GetCRMUserId')?['value'])?['systemuserid']}"
+              }
+            ]
+          }
+        },
+        "SetCRMUserTeamCode": {
+          "runAfter": {
+            "SetCRMUserId": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "54852043-cb60-435c-8684-9666bd8b1999"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "var_CRMUserTeamCode",
+                "type": "integer",
+                "value": "@if(equals(first(body('GetCRMUserId')?['value'])?['er_teamcode'], null),122210000,first(body('GetCRMUserId')?['value'])?['er_teamcode'])"
+              }
+            ]
+          }
+        },
+        "SetFirstName": {
+          "runAfter": {
+            "SetInsertOrUpdate": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "0ef5f83d-78d1-4fe6-a51d-4a90ca6cd983"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "var_firstname",
+                "type": "string",
+                "value": "@{first(body('GetCRMLead')?['value'])?['firstname']}"
+              }
+            ]
+          }
+        },
+        "SetLastName": {
+          "runAfter": {
+            "SetFirstName": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "77ccb05f-9227-4735-be32-27df655ddabb"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "var_LastName",
+                "type": "string",
+                "value": "@{first(body('GetCRMLead')?['value'])?['lastname']}"
+              }
+            ]
+          }
+        },
+        "SetInsertOrUpdate": {
+          "runAfter": {
+            "SetCRMLeadId": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "935e8da0-de99-4aa9-88ec-5fdedee3b001"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "var_InsertOrUpdate",
+                "type": "string",
+                "value": "@{if(empty(variables('var_CRMLeadId')),'Insert success','update success')}"
+              }
+            ]
+          }
+        },
+        "GetCRMOpportunity": {
+          "runAfter": {
+            "GetAccountsbyExternalId": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "e0bb8e46-4c99-47f1-ba9b-8a232d68185d"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "opportunities",
+              "$select": "opportunityid,name,_ownerid_value,statecode,statuscode",
+              "$filter": "er_teamcode eq @{variables('var_CRMUserTeamCode')} and hsl_plannedeffectivedate eq @{variables('var_QuotedEffectiveDate')} and statecode eq 0 and _customerid_value eq '@{first(body('GetAccountsbyExternalId')?['value'])?['accountid']}'",
+              "$top": 1
+            },
+            "authentication": {
+              "type": "Raw",
+              "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+            },
+            "retryPolicy": {
+              "type": "none"
+            }
+          }
+        },
+        "IfOpenOpportunityNotExists": {
+          "actions": {
+            "CreateOpportunity": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "e98856e8-49a5-42a0-b95c-720a40f8bfd1"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "CreateRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "opportunities",
+                  "item/er_Agency@odata.bind": "@if(empty(variables('var_CRMAgencyId')),null,concat('accounts(',variables('var_CRMAgencyId'),')'))",
+                  "item/transactioncurrencyid@odata.bind": "@null",
+                  "item/er_branchcode": "@variables('var_BranchCode')",
+                  "item/er_linesofcoveragecode": "@null",
+                  "item/er_opportunitysubtypecode": "@null",
+                  "item/hsl_opportunitytypecode": 122210001,
+                  "item/hsl_plannedeffectivedate": "@variables('var_QuotedEffectiveDate')",
+                  "item/er_stateid@odata.bind": "@if(empty(variables('var_CRMStateId')),null,concat('hsl_states(',variables('var_CRMStateId'),')'))",
+                  "item/er_zip": "@variables('var_Zip')",
+                  "item/er_numeeeligible": "@if(empty(variables('var_Eligible')),null,variables('var_Eligible'))",
+                  "item/er_AgentId@odata.bind": "@if(empty(variables('var_CRMParentContactId')),null,concat('contacts(',variables('var_CRMParentContactId'),')'))",
+                  "item/er_county": "@variables('var_County')",
+                  "item/er_OfficeId@odata.bind": "@if(empty(variables('var_CRMOfficeId')),null,concat('er_offices(',variables('var_CRMOfficeId'),')'))",
+                  "item/er_marketsegmentsizecode": "@if(or(empty(variables('var_Eligible')), equals(variables('var_Eligible'), null), less(int(variables('var_Eligible')),2)),null,if(and(greaterOrEquals(int(variables('var_Eligible')),2), lessOrEquals(int(variables('var_Eligible')),10)),1,if(and(greaterOrEquals(int(variables('var_Eligible')),11), lessOrEquals(int(variables('var_Eligible')),50)),2,if(and(greaterOrEquals(int(variables('var_Eligible')),51), lessOrEquals(int(variables('var_Eligible')),99)),3,if(greater(int(variables('var_Eligible')),99),4,null)))))",
+                  "item/customerid_account@odata.bind": "@if(empty(variables('var_EmployerGroup')),null,concat('accounts(',variables('var_EmployerGroup'),')'))",
+                  "item/er_siccode": "@variables('var_SIC')",
+                  "item/er_teamcode": "@if(equals(variables('var_CRMUserTeamCode'),null),null,variables('var_CRMUserTeamCode'))",
+                  "item/name": "@variables('var_Subject')",
+                  "item/er_numeeenrolling": "@variables('var_Enrolling')",
+                  "item/er_sourceleadtype": "@4",
+                  "item/ownerid@odata.bind": "@if(empty(variables('var_CRMUserId')),variables('var_LeadCurrentOwner'),concat('systemusers(',variables('var_CRMUserId'),')'))",
+                  "item/er_ratinghubcarriersrated": "@variables('var_CarriersRated')",
+                  "item/er_ratinghubcoveragesquoted": "@variables('var_CoveragesQuoted')",
+                  "item/er_ratinghubplancount": "@variables('var_SelectedPlanCount')",
+                  "item/er_ratinghubproposalcount": "@variables('var_ProposalCount')",
+                  "item/er_ratinghubquoteid": "@variables('var_LastQuoteId')",
+                  "item/er_ratinghubquoted": "@variables('var_RatingHubQuoted')",
+                  "item/er_ratinghubquotingstatus": "@variables('var_QuotingStatus')"
+                },
+                "authentication": {
+                  "type": "Raw",
+                  "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+                },
+                "retryPolicy": {
+                  "type": "none"
+                }
+              }
+            },
+            "SetNewOpportunityId": {
+              "runAfter": {
+                "CreateOpportunity": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "b7505708-6343-4d1f-acdc-0890b48f725e"
+              },
+              "type": "SetVariable",
+              "inputs": {
+                "name": "var_CRMOpportunityId",
+                "value": "@outputs('CreateOpportunity')?['body/opportunityid']"
+              }
+            }
+          },
+          "runAfter": {
+            "UpdateEmployerGroup": [
+              "Succeeded"
+            ]
+          },
+          "else": {
+            "actions": {
+              "UpdateOpportunity": {
+                "runAfter": {},
+                "metadata": {
+                  "operationMetadataId": "5bc24659-603f-4810-bb8f-5ff42b86cd85"
+                },
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "host": {
+                    "connectionName": "shared_commondataserviceforapps",
+                    "operationId": "UpdateOnlyRecord",
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                  },
+                  "parameters": {
+                    "entityName": "opportunities",
+                    "recordId": "@variables('var_CRMOpportunityId')",
+                    "item/er_numeeeligible": "@if(empty(variables('var_Eligible')),null,variables('var_Eligible'))",
+                    "item/er_Agency@odata.bind": "@if(empty(variables('var_CRMAgencyId')),null,concat('accounts(',variables('var_CRMAgencyId'),')'))",
+                    "item/er_AgentId@odata.bind": "@if(empty(variables('var_CRMParentContactId')),null,concat('contacts(',variables('var_CRMParentContactId'),')'))",
+                    "item/er_county": "@variables('var_County')",
+                    "item/parentcontactid@odata.bind": "@if(empty(variables('var_CRMParentContactId')),null,concat('contacts(',variables('var_CRMParentContactId'),')'))",
+                    "item/er_branchcode": "@variables('var_BranchCode')",
+                    "item/er_OfficeId@odata.bind": "@if(empty(variables('var_CRMOfficeId')),null,concat('er_offices(',variables('var_CRMOfficeId'),')'))",
+                    "item/er_marketsegmentsizecode": "@if(or(empty(variables('var_Eligible')), equals(variables('var_Eligible'), null), less(int(variables('var_Eligible')),2)),null,if(and(greaterOrEquals(int(variables('var_Eligible')),2), lessOrEquals(int(variables('var_Eligible')),10)),1,if(and(greaterOrEquals(int(variables('var_Eligible')),11), lessOrEquals(int(variables('var_Eligible')),50)),2,if(and(greaterOrEquals(int(variables('var_Eligible')),51), lessOrEquals(int(variables('var_Eligible')),99)),3,if(greater(int(variables('var_Eligible')),99),4,null)))))",
+                    "item/hsl_plannedeffectivedate": "@variables('var_QuotedEffectiveDate')",
+                    "item/er_siccode": "@variables('var_SIC')",
+                    "item/er_stateid@odata.bind": "@if(empty(variables('var_CRMStateId')),null,concat('hsl_states(',variables('var_CRMStateId'),')'))",
+                    "item/er_teamcode": "@if(equals(variables('var_CRMUserTeamCode'),null),null,variables('var_CRMUserTeamCode'))",
+                    "item/name": "@variables('var_Subject')",
+                    "item/er_zip": " @{variables('var_Zip')}",
+                    "item/er_numeeenrolling": "@variables('var_Enrolling')",
+                    "item/ownerid@odata.bind": "@if(empty(variables('var_CRMUserId')),variables('var_LeadCurrentOwner'),concat('systemusers(',variables('var_CRMUserId'),')'))",
+                    "item/er_ratinghubcarriersrated": "@variables('var_CarriersRated')",
+                    "item/er_ratinghubcoveragesquoted": "@variables('var_CoveragesQuoted')",
+                    "item/er_ratinghubplancount": "@variables('var_SelectedPlanCount')",
+                    "item/er_ratinghubproposalcount": "@variables('var_ProposalCount')",
+                    "item/er_ratinghubquoteid": "@variables('var_LastQuoteId')",
+                    "item/er_ratinghubquoted": "@variables('var_RatingHubQuoted')",
+                    "item/er_ratinghubquotingstatus": "@variables('var_QuotingStatus')"
+                  },
+                  "authentication": {
+                    "type": "Raw",
+                    "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+                  },
+                  "retryPolicy": {
+                    "type": "none"
+                  }
+                }
+              }
+            }
+          },
+          "expression": {
+            "equals": [
+              "@empty(variables('var_CRMOpportunityId'))",
+              true
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "ff8f7c8f-b860-440a-b765-d35be896387a"
+          },
+          "type": "If"
+        },
+        "SetCRMOpportunityId": {
+          "runAfter": {
+            "GetCRMOpportunity": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "6a36c4ae-b8e4-4387-832d-98f36187e1b7"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "var_CRMOpportunityId",
+                "type": "string",
+                "value": "@{first(body('GetCRMOpportunity')?['value'])?['opportunityid']}"
+              }
+            ]
+          }
+        },
+        "SetLeadCurrentOwner": {
+          "runAfter": {
+            "SetCRMOpportunityId": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "5bb33892-93e3-4449-bb0b-4b526a87379d"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "var_LeadCurrentOwner",
+                "type": "string",
+                "value": "@{if(\r\n    empty(first(body('GetCRMOpportunity')?['value'])?['_ownerid_value']),\r\n    'teams(316c7ecb-07ec-f011-8544-000d3a311731)',\r\n    if(\r\n        equals(\r\n            first(body('GetCRMOpportunity')?['value'])?['_ownerid_value@Microsoft.Dynamics.CRM.lookuplogicalname'],\r\n            'systemuser'\r\n        ),\r\n        concat(\r\n            'systemusers(',\r\n            first(body('GetCRMOpportunity')?['value'])?['_ownerid_value'],\r\n            ')'\r\n        ),\r\n        if(\r\n            equals(\r\n                first(body('GetCRMOpportunity')?['value'])?['_ownerid_value@Microsoft.Dynamics.CRM.lookuplogicalname'],\r\n                'team'\r\n            ),\r\n            concat(\r\n                'teams(',\r\n                first(body('GetCRMOpportunity')?['value'])?['_ownerid_value'],\r\n                ')'\r\n            ),\r\n            null\r\n        )\r\n    )\r\n)\r\n}"
+              }
+            ]
+          }
+        },
+        "GetAccountsbyExternalId": {
+          "runAfter": {
+            "SetLastName": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "4a604f6d-98b3-40d2-b7ef-554d8d292603"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "accounts",
+              "$select": "accountid",
+              "$filter": "er_externalid eq '@{variables('var_GroupAccountId')}'"
+            },
+            "authentication": {
+              "type": "Raw",
+              "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+            }
+          }
+        },
+        "GetCRMBroker": {
+          "runAfter": {
+            "GetCRMAgency": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "a650ec1f-668f-4e2b-8f2b-13e6d1b00d96"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "contacts",
+              "$select": "contactid",
+              "$filter": "er_externalid eq '@{variables('var_BrokerId')}'"
+            },
+            "authentication": {
+              "type": "Raw",
+              "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+            }
+          }
+        },
+        "UpdateEmployerGroup": {
+          "runAfter": {
+            "SetEmployerGroupId": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "142bb86d-de21-44c1-9663-cdd355d8f455"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "UpdateOnlyRecord",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "accounts",
+              "recordId": "@first(body('GetAccountsbyExternalId')?['value'])?['accountid']",
+              "item/er_CurrentBroker@odata.bind": "@if(empty(first(body('GetCRMAgency')?['value'])?['accountid']), null, concat('accounts(', first(body('GetCRMAgency')?['value'])?['accountid'], ')'))\r\n",
+              "item/er_AgentId@odata.bind": "@if(\r\n\tempty(first(body('GetCRMBroker')?['value'])?['contactid']), \r\n\tnull, \r\n\tconcat('contacts(', first(body('GetCRMBroker')?['value'])?['contactid'], ')')\r\n)",
+              "item/address1_city": "@variables('var_City')",
+              "item/address1_county": "@variables('var_County')",
+              "item/er_OfficeId@odata.bind": "@if(empty(variables('var_CRMOfficeId')),null,concat('er_offices(',variables('var_CRMOfficeId'),')'))",
+              "item/sic": "@variables('var_SIC')",
+              "item/hsl_numberofparticipants": "@variables('var_Enrolling')",
+              "item/hsl_eligibleemployees": "@if(\r\n  not(equals(variables('var_Eligible'), null)),\r\n  int(variables('var_Eligible')),\r\n  null\r\n)",
+              "item/er_marketsegmentsizecode": "@if(\r\n    or(\r\n        equals(variables('var_Eligible'), null),\r\n        less(int(variables('var_Eligible')), 1)\r\n    ),\r\n    null,\r\n    if(\r\n        and(greaterOrEquals(int(variables('var_Eligible')), 1), lessOrEquals(int(variables('var_Eligible')), 10)),\r\n        1,\r\n        if(\r\n            and(greaterOrEquals(int(variables('var_Eligible')), 11), lessOrEquals(int(variables('var_Eligible')), 50)),\r\n            2,\r\n            if(\r\n                and(greaterOrEquals(int(variables('var_Eligible')), 51), lessOrEquals(int(variables('var_Eligible')), 99)),\r\n                3,\r\n                4\r\n            )\r\n        )\r\n    )\r\n)",
+              "item/er_ratinghubgroupid": "@variables('var_GroupHubId')",
+              "item/er_ratinghubmodifiedon": "@utcNow()"
+            },
+            "authentication": {
+              "type": "Raw",
+              "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+            }
+          }
+        },
+        "SetEmployerGroupId": {
+          "runAfter": {
+            "SetLeadCurrentOwner": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "a546fce9-209f-4610-ba90-98a6f5393954"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "var_EmployerGroup",
+                "type": "string",
+                "value": "@{first(body('GetAccountsbyExternalId')?['value'])?['accountid']}"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

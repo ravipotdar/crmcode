@@ -1,0 +1,529 @@
+{
+  "entityName": "email",
+  "hasUnpublishedChanges": false,
+  "lastPublished": "2026-01-27T09:59:09.8238218Z",
+  "rules": [
+    {
+      "actions": [
+        {
+          "type": "SetHidden",
+          "booleanClearMode": 1,
+          "clear": false,
+          "comment": null,
+          "enabled": true,
+          "fieldSet": {
+            "attributes": [],
+            "errorIfNotFound": false,
+            "formData": {
+              "0d1e47ff-12b2-4f53-9090-bee951b98cb4": {
+                "attributes": [
+                  "regardingobjectid"
+                ],
+                "controls": [],
+                "sections": [],
+                "tabs": []
+              }
+            }
+          },
+          "id": "aa5ff80d-dfde-6d4b-c8bf-ab3df73317ec",
+          "invertRule": false,
+          "priority": 0
+        },
+        {
+          "type": "SetHidden",
+          "booleanClearMode": 1,
+          "clear": false,
+          "comment": null,
+          "enabled": true,
+          "fieldSet": {
+            "attributes": [],
+            "errorIfNotFound": false,
+            "formData": {
+              "0d1e47ff-12b2-4f53-9090-bee951b98cb4": {
+                "attributes": [
+                  "er_regardingaccountid",
+                  "er_regardingcontactid"
+                ],
+                "controls": [],
+                "sections": [],
+                "tabs": []
+              }
+            }
+          },
+          "id": "b3b3f90f-d4a9-0945-8987-f599bb7ec3a1",
+          "invertRule": true,
+          "priority": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "Or",
+        "conditions": [
+          {
+            "type": "NullCheck",
+            "left": {
+              "type": "AttributeValue",
+              "attributeName": "regardingobjectid:account"
+            },
+            "notNull": true
+          },
+          {
+            "type": "NullCheck",
+            "left": {
+              "type": "AttributeValue",
+              "attributeName": "regardingobjectid:contact"
+            },
+            "notNull": true
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "7cd68c6c-8c15-9940-d8b7-68df518963c0",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "0d1e47ff-12b2-4f53-9090-bee951b98cb4"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Email | Show/Hide Regarding Account/ Contact",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "2e54fb62-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Marshal Stanes"
+        },
+        "createdOn": "2025-07-11T14:12:55.375Z",
+        "modifiedBy": {
+          "Id": "2e54fb62-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Marshal Stanes"
+        },
+        "modifiedOn": "2025-07-11T14:14:03.6204145Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "SetFieldValue",
+          "attribute": "er_regardingaccountid",
+          "autoTruncate": true,
+          "comment": null,
+          "deployment": 1,
+          "enabled": true,
+          "evaluateOnExistingRecordLoad": true,
+          "evaluateOnServerWhenAlreadySet": false,
+          "filterConditions": [],
+          "hideField": false,
+          "id": "b74c783d-4ead-7e42-79b4-6497a3f56808",
+          "invertRule": false,
+          "priority": 1,
+          "value": {
+            "type": "AttributeValue",
+            "attributeName": "regardingobjectid:account"
+          },
+          "valueType": 0
+        },
+        {
+          "type": "SetFieldValue",
+          "attribute": "er_regardingcontactid",
+          "autoTruncate": true,
+          "comment": null,
+          "deployment": 1,
+          "enabled": true,
+          "evaluateOnExistingRecordLoad": true,
+          "evaluateOnServerWhenAlreadySet": false,
+          "filterConditions": [],
+          "hideField": false,
+          "id": "b9ac5c27-1d10-2345-e28b-aa5ed33faeb0",
+          "invertRule": false,
+          "priority": 1,
+          "value": {
+            "type": "RelatedValue",
+            "attributeName": "primarycontactid",
+            "lookupFields": [
+              "regardingobjectid:account"
+            ]
+          },
+          "valueType": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "NullCheck",
+        "left": {
+          "type": "AttributeValue",
+          "attributeName": "regardingobjectid:account"
+        },
+        "notNull": true
+      },
+      "enabled": true,
+      "id": "a48edb92-bfa4-584b-359c-07655afa926b",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "0d1e47ff-12b2-4f53-9090-bee951b98cb4"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Email | Set Regarding Account/Contact if created from Account",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "2e54fb62-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Marshal Stanes"
+        },
+        "createdOn": "2025-07-11T15:17:00.78Z",
+        "modifiedBy": {
+          "Id": "2e54fb62-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Marshal Stanes"
+        },
+        "modifiedOn": "2025-07-11T15:17:43.6376389Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "SetFieldValue",
+          "attribute": "er_regardingcontactid",
+          "autoTruncate": true,
+          "comment": null,
+          "deployment": 1,
+          "enabled": true,
+          "evaluateOnExistingRecordLoad": true,
+          "evaluateOnServerWhenAlreadySet": false,
+          "filterConditions": [],
+          "hideField": false,
+          "id": "0564688a-b0c0-c142-0e99-9dd16f8d5192",
+          "invertRule": false,
+          "priority": 1,
+          "value": {
+            "type": "AttributeValue",
+            "attributeName": "regardingobjectid:contact"
+          },
+          "valueType": 0
+        },
+        {
+          "type": "SetFieldValue",
+          "attribute": "er_regardingaccountid",
+          "autoTruncate": true,
+          "comment": null,
+          "deployment": 1,
+          "enabled": true,
+          "evaluateOnExistingRecordLoad": true,
+          "evaluateOnServerWhenAlreadySet": false,
+          "filterConditions": [],
+          "hideField": false,
+          "id": "d06484da-32b3-1345-20a8-6f4a865b1771",
+          "invertRule": false,
+          "priority": 1,
+          "value": {
+            "type": "RelatedValue",
+            "attributeName": "parentcustomerid:account",
+            "lookupFields": [
+              "regardingobjectid:contact"
+            ]
+          },
+          "valueType": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "NullCheck",
+        "left": {
+          "type": "AttributeValue",
+          "attributeName": "regardingobjectid:contact"
+        },
+        "notNull": true
+      },
+      "enabled": true,
+      "id": "2ac3404c-2cc9-374a-7080-88e5e9d4c4f6",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "0d1e47ff-12b2-4f53-9090-bee951b98cb4"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Email | Set Regarding Account/Contact if created from Contact",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "2e54fb62-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Marshal Stanes"
+        },
+        "createdOn": "2025-07-11T15:21:46.7850318Z",
+        "modifiedBy": {
+          "Id": "2e54fb62-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Marshal Stanes"
+        },
+        "modifiedOn": "2025-07-11T15:21:46.7850318Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "AttachEvent",
+          "actions": [
+            {
+              "type": "SetValue",
+              "attribute": "er_isread",
+              "value": {
+                "type": "ConstantBoolean",
+                "optionSetAttribute": "er_isread",
+                "optionSetEntity": "email",
+                "value": true
+              }
+            }
+          ],
+          "comment": null,
+          "enabled": true,
+          "id": "1744b628-f9ce-7543-5996-33ccd56cb716",
+          "invertRule": false,
+          "triggers": [
+            {
+              "type": "OnLoad",
+              "alwaysExecute": true,
+              "condition": null,
+              "loadType": 2
+            }
+          ]
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "And",
+        "conditions": [
+          {
+            "type": "In",
+            "left": {
+              "type": "AttributeValue",
+              "attributeName": "directioncode"
+            },
+            "notIn": false,
+            "rightValues": [
+              {
+                "type": "ConstantBoolean",
+                "optionSetAttribute": "directioncode",
+                "optionSetEntity": "email",
+                "value": false
+              }
+            ]
+          },
+          {
+            "type": "In",
+            "left": {
+              "type": "AttributeValue",
+              "attributeName": "er_isread"
+            },
+            "notIn": true,
+            "rightValues": [
+              {
+                "type": "ConstantBoolean",
+                "optionSetAttribute": "er_isread",
+                "optionSetEntity": "email",
+                "value": false
+              }
+            ]
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "20a39403-0461-444b-dd85-340100c1c2fe",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "0d1e47ff-12b2-4f53-9090-bee951b98cb4"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Email | Update 'Is Read' flag",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "createdOn": "2025-12-18T14:02:27.3003337Z",
+        "modifiedBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "modifiedOn": "2025-12-18T14:02:27.3003337Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "SetHidden",
+          "booleanClearMode": 1,
+          "clear": false,
+          "comment": null,
+          "enabled": true,
+          "fieldSet": {
+            "attributes": [],
+            "errorIfNotFound": false,
+            "formData": {
+              "0d1e47ff-12b2-4f53-9090-bee951b98cb4": {
+                "attributes": [
+                  "er_isread"
+                ],
+                "controls": [],
+                "sections": [],
+                "tabs": []
+              }
+            }
+          },
+          "id": "8d229d0a-e2ba-094c-19b0-0351705538b9",
+          "invertRule": false,
+          "priority": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "In",
+        "left": {
+          "type": "AttributeValue",
+          "attributeName": "directioncode"
+        },
+        "notIn": true,
+        "rightValues": [
+          {
+            "type": "ConstantBoolean",
+            "optionSetAttribute": "directioncode",
+            "optionSetEntity": "email",
+            "value": false
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "f3b6f53d-340e-064e-a4a7-a55893a7e1e4",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "0d1e47ff-12b2-4f53-9090-bee951b98cb4"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Email | Show and Hide 'Is Read' flag",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "createdOn": "2025-12-18T15:07:04.9374509Z",
+        "modifiedBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "modifiedOn": "2025-12-18T15:07:04.9374509Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "AttachEvent",
+          "actions": [
+            {
+              "type": "SetValue",
+              "attribute": "subject",
+              "value": {
+                "type": "RelatedValue",
+                "attributeName": "ticketnumber",
+                "lookupFields": [
+                  "regardingobjectid:incident"
+                ]
+              }
+            }
+          ],
+          "comment": null,
+          "enabled": true,
+          "id": "e07cbebd-bd6d-0b4d-ffab-f89e0ae28264",
+          "invertRule": false,
+          "triggers": [
+            {
+              "type": "OnLoad",
+              "alwaysExecute": true,
+              "condition": null,
+              "loadType": 1
+            }
+          ]
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "And",
+        "conditions": [
+          {
+            "type": "NullCheck",
+            "left": {
+              "type": "AttributeValue",
+              "attributeName": "regardingobjectid:incident"
+            },
+            "notNull": true
+          },
+          {
+            "type": "FormMode",
+            "formModes": [
+              1
+            ]
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "4a162215-8026-3b42-89b3-43cb4ef8a74d",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "0d1e47ff-12b2-4f53-9090-bee951b98cb4"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Email | When an email is created with regarding as Case | Update subject of Case",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "80b54485-d7b6-ef11-b8e9-6045bd08d329",
+          "LogicalName": "systemuser",
+          "Name": "Pavani Kandanuru"
+        },
+        "createdOn": "2026-01-21T08:55:18.509Z",
+        "modifiedBy": {
+          "Id": "80b54485-d7b6-ef11-b8e9-6045bd08d329",
+          "LogicalName": "systemuser",
+          "Name": "Pavani Kandanuru"
+        },
+        "modifiedOn": "2026-01-27T09:57:44.4356523Z"
+      }
+    }
+  ],
+  "rulesEnabledFormIds": [
+    "0d1e47ff-12b2-4f53-9090-bee951b98cb4"
+  ],
+  "serializationFormat": 0,
+  "showClearBooleansToNull": false,
+  "variables": [],
+  "versionNumber": 6
+}

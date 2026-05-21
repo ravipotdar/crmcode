@@ -1,0 +1,202 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "envUsertosendEmail (er_envUsertosendEmail)": {
+          "defaultValue": "er-d365.svcaccount@emersonrogers.com",
+          "type": "String",
+          "metadata": {
+            "schemaName": "er_envUsertosendEmail"
+          }
+        }
+      },
+      "triggers": {
+        "Lead_Created": {
+          "metadata": {
+            "operationMetadataId": "666f81e8-089f-45bf-ab31-0125e00ee966"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 1,
+              "subscriptionRequest/entityname": "lead",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filterexpression": "_msdynmkt_marketingformid_value ne null"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "List_Sender_User": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "0b563321-a1be-47fb-b55a-1b3918668e45"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "systemusers",
+              "$filter": "domainname eq '@{parameters('envUsertosendEmail (er_envUsertosendEmail)')}'"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Create_Email": {
+          "runAfter": {
+            "Compose-RecordURL": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "8915b1d7-ba97-4549-a4be-e16606433b0d"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "CreateRecord",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "emails",
+              "item/activitypointer_activity_parties": [
+                {
+                  "participationtypemask": 1,
+                  "partyid@odata.bind": "systemusers(@{first(outputs('List_Sender_User')?['body/value'])?['systemuserid']})"
+                },
+                {
+                  "participationtypemask": 2,
+                  "partyid@odata.bind": "systemusers(@{triggerOutputs()?['body/_ownerid_value']})"
+                }
+              ],
+              "item/description": "The following lead has been created from a Marketing Form: @{triggerOutputs()?['body/subject']}\n\n<br><br>Record URL: <a href=\"@{outputs('Compose-RecordURL')}\">click here</a> .\n",
+              "item/regardingobjectid_lead_email@odata.bind": "/leads(@{triggerOutputs()?['body/leadid']})",
+              "item/subject": "New Lead created from a Marketing Form"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Perform_a_bound_action": {
+          "runAfter": {
+            "Create_Email": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "837a93d5-9e98-4764-9222-0c352f9ef521"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "PerformBoundAction",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "emails",
+              "actionName": "Microsoft.Dynamics.CRM.SendEmail",
+              "recordId": "@outputs('Create_Email')?['body/activityid']",
+              "item/IssueSend": true
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "GetAppid": {
+          "runAfter": {
+            "List_Sender_User": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "849cd3e5-ade6-44e6-8c37-e3ef3775b078"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "appmodules",
+              "$select": "appmoduleid",
+              "$filter": "uniquename eq 'hsl_GroupandIndividualSalesManagement'",
+              "$top": 1
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Compose-URL": {
+          "runAfter": {
+            "GetAppid": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "b0de0e60-32b7-4860-b8e9-562c0dc3bccb"
+          },
+          "type": "Compose",
+          "inputs": "@first(split(first(outputs('GetAppId')?['body/value'])?['@odata.id'],'/api'))"
+        },
+        "Compose-appId": {
+          "runAfter": {
+            "Compose-URL": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "6e93e451-fa43-447d-b333-857a7259307a"
+          },
+          "type": "Compose",
+          "inputs": "@first(outputs('GetAppId')?['body/value'])?['appmoduleid']"
+        },
+        "Compose-RecordURL": {
+          "runAfter": {
+            "Compose-appId": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "ae4f4171-d7e9-4feb-88db-ec58e9303e63"
+          },
+          "type": "Compose",
+          "inputs": "@{outputs('Compose-URL')}/main.aspx?appid=@{outputs('Compose-appId')}&pagetype=entityrecord&etn=lead&id=@{triggerOutputs()?['body/leadid']}"
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

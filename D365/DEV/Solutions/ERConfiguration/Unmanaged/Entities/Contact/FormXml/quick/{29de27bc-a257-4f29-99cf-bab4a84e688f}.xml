@@ -1,0 +1,64 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{29de27bc-a257-4f29-99cf-bab4a84e688f}</formid>
+    <IntroducedVersion>6.0.0.0</IntroducedVersion>
+    <FormPresentation>0</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form hasmargin="false" shownavigationbar="false">
+      <tabs showlabels="false">
+        <tab name="general" verticallayout="true" id="{537CCF41-58A1-4C92-B528-605FEE6E338F}" IsUserDefined="0" ordinalvalue="0">
+          <columns>
+            <column width="100%" id="0">
+              <sections>
+                <section name="information" labelwidth="90" id="{B6C3E043-6717-4697-9B42-EB1A4AEA62C6}" IsUserDefined="0" showlabel="false" showbar="false" ordinalvalue="0">
+                  <rows>
+                    <row>
+                      <cell id="{946CEFEF-66B1-4515-8127-680BC9BB4F2E}" showlabel="true" locklevel="0" ordinalvalue="10000">
+                        <labels>
+                          <label description="Contact Email" languagecode="1033" solutionaction="Modified" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{6F275DBE-AEE3-48C4-A5E8-3E2C96129D6F}" showlabel="true" locklevel="0" ordinalvalue="10001">
+                        <labels>
+                          <label description="Contact Direct Phone" languagecode="1033" solutionaction="Modified" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{4c158ec3-ea5d-4dfe-af01-8e0723154e6b}" locklevel="0" colspan="1" rowspan="1" visible="true" ordinalvalue="10002" solutionaction="Added">
+                        <labels>
+                          <label description="Contact Mobile Phone" languagecode="1033" />
+                        </labels>
+                        <control id="mobilephone" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="mobilephone" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{1a19a717-0005-40c6-a8c6-a9655b46b522}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10003" solutionaction="Added">
+                        <labels>
+                          <label description="Contact LinkedIn" languagecode="1033" />
+                        </labels>
+                        <control id="er_linkedin" classid="{71716B6C-711E-476C-8AB8-5D11542BFB47}" datafieldname="er_linkedin" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <DisplayConditions Order="0" FallbackForm="true" solutionaction="Added">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <LocalizedNames>
+      <LocalizedName description="account contact card" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form that displays the contact card in account.&#xA;Business and Mobile phone fields are used on account ribbon button please dont remove them from form" languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

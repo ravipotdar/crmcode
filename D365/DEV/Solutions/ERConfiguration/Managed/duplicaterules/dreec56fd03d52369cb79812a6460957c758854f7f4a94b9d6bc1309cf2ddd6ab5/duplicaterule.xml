@@ -1,0 +1,18 @@
+<duplicaterule uniquename="dreec56fd03d52369cb79812a6460957c758854f7f4a94b9d6bc1309cf2ddd6ab5">
+  <baseentityname>hsl_policy</baseentityname>
+  <excludeinactiverecords>0</excludeinactiverecords>
+  <iscasesensitive>0</iscasesensitive>
+  <iscustomizable>0</iscustomizable>
+  <matchingentityname>hsl_policy</matchingentityname>
+  <name>Policy with same Carrier | Policy Number | Line of Business</name>
+  <duplicateruleconditions>
+    <duplicaterulecondition baseattributename="hsl_lineofbusinessid" matchingattributename="hsl_lineofbusinessid" operatorcode="0" uniquerulename="dreec56fd03d52369cb79812a6460957c758854f7f4a94b9d6bc1309cf2ddd6ab5">
+      <ignoreblankvalues>1</ignoreblankvalues>
+      <iscustomizable>1</iscustomizable>
+    </duplicaterulecondition>
+    <duplicaterulecondition baseattributename="hsl_policynumber" matchingattributename="hsl_policynumber" operatorcode="0" uniquerulename="dreec56fd03d52369cb79812a6460957c758854f7f4a94b9d6bc1309cf2ddd6ab5">
+      <ignoreblankvalues>1</ignoreblankvalues>
+      <iscustomizable>1</iscustomizable>
+    </duplicaterulecondition>
+  </duplicateruleconditions>
+</duplicaterule>

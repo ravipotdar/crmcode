@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{8ef40d37-0868-440c-af6b-cac0c62e78e3}</savedqueryid>
+    <queryapi></queryapi>
+    <layoutxml>
+      <grid name="queueitems" jump="title" select="1" icon="1" preview="1">
+        <row name="queueitem" id="objectid" multiobjectidfield="objecttypecode">
+          <cell name="a_f990b2b3ad864070b7ea1decd7afbde6.ticketnumber" width="163" />
+          <cell name="a_f990b2b3ad864070b7ea1decd7afbde6.subjectid" width="144" />
+          <cell name="title" width="205" />
+          <cell name="a_f990b2b3ad864070b7ea1decd7afbde6.customerid" width="184" />
+          <cell name="a_f990b2b3ad864070b7ea1decd7afbde6.primarycontactid" width="178" />
+          <cell name="enteredon" width="140" />
+          <cell name="objecttypecode" width="100" />
+          <cell name="queueid" width="224" />
+          <cell name="queueitemid" ishidden="1" width="100" />
+          <cell name="workerid" width="150" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch distinct="false" mapping="logical">
+        <entity name="queueitem">
+          <attribute name="title" />
+          <attribute name="enteredon" />
+          <attribute name="objecttypecode" />
+          <attribute name="objectid" />
+          <attribute name="queueid" />
+          <attribute name="workerid" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+            <condition attribute="workerid" operator="eq-userid" />
+          </filter>
+          <order attribute="enteredon" descending="true" />
+          <attribute name="queueitemid" />
+          <link-entity alias="a_f990b2b3ad864070b7ea1decd7afbde6" name="incident" to="objectid" from="incidentid" link-type="outer" visible="false">
+            <attribute name="ticketnumber" />
+            <attribute name="subjectid" />
+            <attribute name="customerid" />
+            <attribute name="primarycontactid" />
+          </link-entity>
+          <attribute name="workerid" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>5.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Items I am working on" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

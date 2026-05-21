@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{2a335f79-6512-f111-8406-7ced8d1e51eb}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="er_name" select="1" icon="1" preview="1">
+        <row name="result" id="er_accountassociationid">
+          <cell name="er_isprimary" width="100" />
+          <cell name="er_associationid" width="250" />
+          <cell name="a_33094e6ffbde430c8c208773f5b85489.er_acronym" width="200" />
+          <cell name="statecode" width="125" />
+          <cell name="a_33094e6ffbde430c8c208773f5b85489.er_associationtypecode" width="175" />
+          <cell name="a_33094e6ffbde430c8c208773f5b85489.er_producer_main" width="300" />
+          <cell name="a_33094e6ffbde430c8c208773f5b85489.er_producer_10plus" width="200" />
+          <cell name="a_33094e6ffbde430c8c208773f5b85489.er_producer_1to9" width="200" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="er_accountassociation">
+          <attribute name="er_accountassociationid" />
+          <attribute name="er_isprimary" />
+          <attribute name="er_associationid" />
+          <attribute name="statecode" />
+          <link-entity alias="a_33094e6ffbde430c8c208773f5b85489" name="account" to="er_associationid" from="accountid" link-type="outer" visible="false">
+            <attribute name="er_acronym" />
+            <attribute name="er_associationtypecode" />
+            <attribute name="er_producer_main" />
+            <attribute name="er_producer_10plus" />
+            <attribute name="er_producer_1to9" />
+          </link-entity>
+          <order attribute="er_isprimary" descending="true" />
+          <order attribute="er_associationid" descending="false" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.20260225.133411</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="All Account Associations" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

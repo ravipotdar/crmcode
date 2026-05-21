@@ -1,0 +1,37 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{46303c3c-8fb0-4fb2-8e33-a2b2db5f019f}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="er_name" select="1" icon="1" preview="1">
+        <row name="result" id="er_opportunitymissingitemsid">
+          <cell name="er_name" width="75" />
+          <cell name="er_missingitem" width="300" />
+          <cell name="er_ismissingitemreceived" width="193" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical" distinct="true">
+        <entity name="er_opportunitymissingitems">
+          <attribute name="er_opportunitymissingitemsid" />
+          <attribute name="er_name" />
+          <order attribute="er_name" descending="false" />
+          <attribute name="er_missingitem" />
+          <attribute name="er_ismissingitemreceived" />
+          <filter type="and">
+            <condition attribute="er_ismissingitemreceived" operator="ne" value="1" />
+          </filter>
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.20250623.83705</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active Missing Items" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

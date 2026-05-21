@@ -1,0 +1,394 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps_1": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_a_lead_is_modified": {
+          "metadata": {
+            "operationMetadataId": "e9037dbf-7b20-461c-a8bf-94ab81d54430"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 4,
+              "subscriptionRequest/entityname": "lead",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "parentaccountid,er_interestedlobcode",
+              "subscriptionRequest/filterexpression": "(_parentaccountid_value ne null and er_interestedlobcode ne null) and (er_leadtypecode eq 3 or er_leadtypecode eq 4 or er_leadtypecode eq 2)"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "GetParentAccount": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "97220e00-cd00-4174-bc38-da37bbca4c25"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "GetItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "accounts",
+              "recordId": "@triggerOutputs()?['body/_parentaccountid_value']"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Switch": {
+          "runAfter": {
+            "GetParentAccount": [
+              "Succeeded"
+            ]
+          },
+          "cases": {
+            "Case_-_Medical": {
+              "case": 122210000,
+              "actions": {
+                "Condition": {
+                  "actions": {
+                    "Assign_Lead_to_Medical_AE": {
+                      "runAfter": {},
+                      "metadata": {
+                        "operationMetadataId": "2ccf0bf0-c8a2-41ee-b466-0b2e078f5941"
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "connectionName": "shared_commondataserviceforapps_1",
+                          "operationId": "UpdateOnlyRecord",
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                        },
+                        "parameters": {
+                          "entityName": "leads",
+                          "recordId": "@triggerOutputs()?['body/leadid']",
+                          "item/ownerid@odata.bind": "systemusers(@{outputs('GetParentAccount')?['body/_er_medicalaeid_value']})"
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      }
+                    }
+                  },
+                  "runAfter": {},
+                  "expression": {
+                    "not": {
+                      "equals": [
+                        "@empty(outputs('GetParentAccount')?['body/_er_medicalaeid_value'])",
+                        "@true"
+                      ]
+                    }
+                  },
+                  "metadata": {
+                    "operationMetadataId": "ec559935-a61c-4593-86f3-06e37498a78e"
+                  },
+                  "type": "If"
+                }
+              }
+            },
+            "Case_-_Ancillary": {
+              "case": 122210001,
+              "actions": {
+                "Condition_2": {
+                  "actions": {
+                    "Assign_Lead_to_Ancillary_AE": {
+                      "runAfter": {},
+                      "metadata": {
+                        "operationMetadataId": "58ce9c38-14ef-4d03-9af2-44d66e6922b9"
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "connectionName": "shared_commondataserviceforapps_1",
+                          "operationId": "UpdateOnlyRecord",
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                        },
+                        "parameters": {
+                          "entityName": "leads",
+                          "recordId": "@triggerOutputs()?['body/leadid']",
+                          "item/ownerid@odata.bind": "systemusers(@{outputs('GetParentAccount')?['body/_er_ancillaryaeid_value']})"
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      }
+                    }
+                  },
+                  "runAfter": {},
+                  "expression": {
+                    "not": {
+                      "equals": [
+                        "@empty(outputs('GetParentAccount')?['body/_er_ancillaryaeid_value'])",
+                        "@true"
+                      ]
+                    }
+                  },
+                  "metadata": {
+                    "operationMetadataId": "bbd268d4-61c2-4fed-85c4-5d99b93baf85"
+                  },
+                  "type": "If"
+                }
+              }
+            },
+            "Case_-_Medicare": {
+              "case": 122210002,
+              "actions": {
+                "Condition_3": {
+                  "actions": {
+                    "Assign_Lead_to_Medicare_AE": {
+                      "runAfter": {},
+                      "metadata": {
+                        "operationMetadataId": "091e43a7-b7bd-4a25-a76d-9d431f47715d"
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "connectionName": "shared_commondataserviceforapps_1",
+                          "operationId": "UpdateOnlyRecord",
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                        },
+                        "parameters": {
+                          "entityName": "leads",
+                          "recordId": "@triggerOutputs()?['body/leadid']",
+                          "item/ownerid@odata.bind": "systemusers(@{outputs('GetParentAccount')?['body/_er_medicareaeid_value']})"
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      }
+                    }
+                  },
+                  "runAfter": {},
+                  "expression": {
+                    "not": {
+                      "equals": [
+                        "@empty(outputs('GetParentAccount')?['body/_er_medicareaeid_value'])",
+                        "@true"
+                      ]
+                    }
+                  },
+                  "metadata": {
+                    "operationMetadataId": "7f0e05d9-2814-4a9c-800d-8d1d4aacb683"
+                  },
+                  "type": "If"
+                }
+              }
+            },
+            "Case_-_Specialty": {
+              "case": 122210003,
+              "actions": {
+                "Condition_4": {
+                  "actions": {
+                    "Assign_Lead_to_Specialty_AE": {
+                      "runAfter": {},
+                      "metadata": {
+                        "operationMetadataId": "8bc0d02e-d6bd-474d-94cc-76b7831650a4"
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "connectionName": "shared_commondataserviceforapps_1",
+                          "operationId": "UpdateOnlyRecord",
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                        },
+                        "parameters": {
+                          "entityName": "leads",
+                          "recordId": "@triggerOutputs()?['body/leadid']",
+                          "item/ownerid@odata.bind": "systemusers(@{outputs('GetParentAccount')?['body/_er_specialtyaeid_value']})"
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      }
+                    }
+                  },
+                  "runAfter": {},
+                  "expression": {
+                    "not": {
+                      "equals": [
+                        "@empty(outputs('GetParentAccount')?['body/_er_specialtyaeid_value'])",
+                        "@true"
+                      ]
+                    }
+                  },
+                  "metadata": {
+                    "operationMetadataId": "d11e705e-d4d5-42b5-ab5d-b0eedcf7caa5"
+                  },
+                  "type": "If"
+                }
+              }
+            },
+            "Case_-_Individual": {
+              "case": 122210004,
+              "actions": {
+                "Condition_5": {
+                  "actions": {
+                    "Assign_Lead_to_Individual_AE": {
+                      "runAfter": {},
+                      "metadata": {
+                        "operationMetadataId": "8bc0d02e-d6bd-474d-94cc-76b7831650a4"
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "connectionName": "shared_commondataserviceforapps_1",
+                          "operationId": "UpdateOnlyRecord",
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                        },
+                        "parameters": {
+                          "entityName": "leads",
+                          "recordId": "@triggerOutputs()?['body/leadid']",
+                          "item/ownerid@odata.bind": "systemusers(@{outputs('GetParentAccount')?['body/_er_individualaeid_value']})"
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      }
+                    }
+                  },
+                  "runAfter": {},
+                  "expression": {
+                    "and": [
+                      {
+                        "not": {
+                          "equals": [
+                            "@empty(outputs('GetParentAccount')?['body/_er_individualaeid_value'])",
+                            "@true"
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "2db383ae-7c7a-45a8-b8f2-324edc4a3693"
+                  },
+                  "type": "If"
+                }
+              }
+            },
+            "Case_-_Specialty_PEO": {
+              "case": 122210005,
+              "actions": {
+                "Condition_6": {
+                  "actions": {
+                    "Assign_Lead_to_Specialty_PEO_AE": {
+                      "runAfter": {},
+                      "metadata": {
+                        "operationMetadataId": "8bc0d02e-d6bd-474d-94cc-76b7831650a4"
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "connectionName": "shared_commondataserviceforapps_1",
+                          "operationId": "UpdateOnlyRecord",
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                        },
+                        "parameters": {
+                          "entityName": "leads",
+                          "recordId": "@triggerOutputs()?['body/leadid']",
+                          "item/ownerid@odata.bind": "systemusers(@{outputs('GetParentAccount')?['body/_er_specialtypeoaeid_value']})"
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      }
+                    }
+                  },
+                  "runAfter": {},
+                  "expression": {
+                    "and": [
+                      {
+                        "not": {
+                          "equals": [
+                            "@empty(outputs('GetParentAccount')?['body/_er_specialtypeoaeid_value'])",
+                            "@true"
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "18d4ddf1-6ecf-41e8-9d23-34823481ad79"
+                  },
+                  "type": "If"
+                }
+              }
+            },
+            "Case_-_Disability": {
+              "case": 122210006,
+              "actions": {
+                "Condition_Disability_AE_contains_data": {
+                  "actions": {
+                    "Assign_Lead_to_Disability_AE": {
+                      "runAfter": {},
+                      "metadata": {
+                        "operationMetadataId": "8bc0d02e-d6bd-474d-94cc-76b7831650a4"
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "connectionName": "shared_commondataserviceforapps_1",
+                          "operationId": "UpdateOnlyRecord",
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                        },
+                        "parameters": {
+                          "entityName": "leads",
+                          "recordId": "@triggerOutputs()?['body/leadid']",
+                          "item/ownerid@odata.bind": "systemusers(@{outputs('GetParentAccount')?['body/_er_disabilityaeid_value']})"
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      }
+                    }
+                  },
+                  "runAfter": {},
+                  "expression": {
+                    "not": {
+                      "equals": [
+                        "@empty(outputs('GetParentAccount')?['body/_er_disabilityaeid_value'])",
+                        "@true"
+                      ]
+                    }
+                  },
+                  "metadata": {
+                    "operationMetadataId": "43be34bf-3e39-4d67-9d38-213d8db450b8"
+                  },
+                  "type": "If"
+                }
+              }
+            }
+          },
+          "default": {
+            "actions": {}
+          },
+          "expression": "@triggerOutputs()?['body/er_interestedlobcode']",
+          "metadata": {
+            "operationMetadataId": "11f7143f-6862-401e-8f39-18461ed846f3"
+          },
+          "type": "Switch"
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{60e2f8fb-18db-434b-8738-b9c97db00e4e}</savedqueryid>
+    <layoutxml>
+      <grid name="hsl_naicses" jump="hsl_name" select="1" icon="1" preview="0">
+        <row name="hsl_naics" id="hsl_naicsid">
+          <cell name="hsl_name" width="300" />
+          <cell name="hsl_naicscode" width="150" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>64</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="hsl_naics">
+          <attribute name="hsl_naicsid" />
+          <attribute name="hsl_name" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <order attribute="hsl_name" descending="false" />
+          <attribute name="hsl_naicscode" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="NAICS Lookup View" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

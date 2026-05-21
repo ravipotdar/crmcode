@@ -1,0 +1,70 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{8ea237b0-565b-f011-bec1-0022482d3fe4}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="name" select="1" icon="1" preview="1">
+        <row name="result" id="opportunityid">
+          <cell name="stepname" width="142" />
+          <cell name="er_datesenttocarriers" width="193" />
+          <cell name="er_senttopvgcode" width="137" />
+          <cell name="er_duedatetoagent" width="171" />
+          <cell name="hsl_plannedeffectivedate" width="194" />
+          <cell name="er_renewalmonthcode" width="173" />
+          <cell name="er_agency" width="200" />
+          <cell name="parentcontactid" width="200" />
+          <cell name="er_marketsegmentsizecode" width="130" />
+          <cell name="er_brokerconsultant" width="168" />
+          <cell name="ownerid" width="151" />
+          <cell name="er_brokerassociate" width="196" />
+          <cell name="customerid" width="200" />
+          <cell name="er_opportunitysubtypecode" width="200" />
+          <cell name="er_linesofcoveragecode" width="208" />
+          <cell name="estimatedclosedate" width="157" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical" distinct="false">
+        <entity name="opportunity">
+          <attribute name="estimatedclosedate" />
+          <attribute name="customerid" />
+          <attribute name="parentcontactid" />
+          <attribute name="ownerid" />
+          <order attribute="estimatedclosedate" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <link-entity name="account" from="accountid" to="parentaccountid" alias="aa">
+            <filter type="and">
+              <condition attribute="er_accounttypechoice" operator="eq" value="4" />
+            </filter>
+          </link-entity>
+          <attribute name="stepname" />
+          <attribute name="er_datesenttocarriers" />
+          <attribute name="er_senttopvgcode" />
+          <attribute name="er_duedatetoagent" />
+          <attribute name="hsl_plannedeffectivedate" />
+          <attribute name="er_renewalmonthcode" />
+          <attribute name="er_agency" />
+          <attribute name="er_marketsegmentsizecode" />
+          <attribute name="er_brokerconsultant" />
+          <attribute name="er_brokerassociate" />
+          <attribute name="er_opportunitysubtypecode" />
+          <attribute name="er_linesofcoveragecode" />
+          <attribute name="opportunityid" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.20250707.86232</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Open Employer Group Opportunities Expanded" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

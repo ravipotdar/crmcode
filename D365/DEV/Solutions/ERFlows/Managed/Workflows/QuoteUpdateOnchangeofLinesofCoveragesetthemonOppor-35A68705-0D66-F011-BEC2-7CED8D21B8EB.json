@@ -1,0 +1,209 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps_1": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "OnQuoteUpdate": {
+          "metadata": {
+            "operationMetadataId": "4e7d7b60-7b9d-4ae6-8fd2-4bbf57fbd644"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 4,
+              "subscriptionRequest/entityname": "quote",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "er_linesofcoveragecode"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Initialize_varLinesOfCoverage": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "98f8113e-7044-4410-9f02-ae0f02325071"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "varLinesOfCoverage",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "GetOpportunity": {
+          "runAfter": {
+            "Initialize_varLinesOfCoverage": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "9d908aac-b0b9-43a2-8ada-cc27a0dc3b33"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "GetItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "opportunities",
+              "recordId": "@triggerOutputs()?['body/_opportunityid_value']"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "ListQuotes": {
+          "runAfter": {
+            "GetOpportunity": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "c764b5b3-1cdf-4bc8-8d99-162414e06a66"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "quotes",
+              "$select": "quoteid,statecode,statuscode,er_linesofcoveragecode",
+              "$filter": "(statecode eq 0 or statecode eq 1) and _opportunityid_value eq @{triggerOutputs()?['body/_opportunityid_value']}"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Apply_to_each": {
+          "foreach": "@outputs('ListQuotes')?['body/value']",
+          "actions": {
+            "Condition_2": {
+              "actions": {
+                "Append_to_varLinesOfCoverage": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "aef3f725-f125-4701-98f0-dddf39ed052f"
+                  },
+                  "type": "AppendToStringVariable",
+                  "inputs": {
+                    "name": "varLinesOfCoverage",
+                    "value": "@{items('Apply_to_each')?['er_linesofcoveragecode']},"
+                  }
+                }
+              },
+              "runAfter": {},
+              "expression": {
+                "not": {
+                  "equals": [
+                    "@items('Apply_to_each')?['er_linesofcoveragecode']",
+                    "@null"
+                  ]
+                }
+              },
+              "metadata": {
+                "operationMetadataId": "9d33a67b-9f51-4fff-8ecd-eea5b86b5cdb"
+              },
+              "type": "If"
+            }
+          },
+          "runAfter": {
+            "ListQuotes": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "a75f3d84-3187-42cd-9a46-fc82709abdf9"
+          },
+          "type": "Foreach"
+        },
+        "Compose1": {
+          "runAfter": {
+            "Apply_to_each": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "74b49c0c-02f0-4366-97fe-77864eae2b14"
+          },
+          "type": "Compose",
+          "inputs": "@split(substring(variables('varLinesOfCoverage'),0,sub(length(variables('varLinesOfCoverage')),1)),',')",
+          "description": "To Remove additional end char and convert into array----- split(substring(variables('varLinesOfCoverage'),0,sub(length(variables('varLinesOfCoverage')),1)),',')"
+        },
+        "Compose2": {
+          "runAfter": {
+            "Compose1": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "b616803f-aca2-4761-ac17-e9405c5b9451"
+          },
+          "type": "Compose",
+          "inputs": "@join(union(outputs('Compose1'),outputs('Compose1')),',')",
+          "description": "To Remove Duplicates and convert into String ----  join(union(outputs('Compose1'),outputs('Compose1')),',')"
+        },
+        "UpdateOpportunity": {
+          "runAfter": {
+            "Compose2": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "cd7c3d78-b366-47cd-b3ce-884d922e6515"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "UpdateOnlyRecord",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "opportunities",
+              "recordId": "@triggerOutputs()?['body/_opportunityid_value']",
+              "item/er_linesofcoveragecode": "@outputs('Compose2')"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

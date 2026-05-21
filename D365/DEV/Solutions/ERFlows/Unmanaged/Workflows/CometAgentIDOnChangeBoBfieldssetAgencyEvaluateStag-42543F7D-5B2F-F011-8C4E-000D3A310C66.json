@@ -1,0 +1,76 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps_1": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_Comet_Agent_ID_BoB_fields_are_modified": {
+          "metadata": {
+            "operationMetadataId": "220e0279-639c-439d-982b-2a2a95ce1e52"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "er_agent",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "er_bob_ancillarywholesale, er_bob_medicalwholesale, er_bob_dblwholesale, er_bob_over65wholesale, er_bob_under65wholesale, er_bob_wholesale, er_bob_mba, er_oldestactivepolicy, er_mostrecent_policy, er_mostrecent_newbusiness, er_accountid",
+              "subscriptionRequest/filterexpression": "_er_accountid_value ne null"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Set_Agency's_Update_Sales_Info_to_Yes": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "643f731b-6929-4b2a-b75b-ccecaf1c6cce"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "UpdateOnlyRecord",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "accounts",
+              "recordId": "@triggerOutputs()?['body/_er_accountid_value']",
+              "item/er_isupdatesalesinfo": true
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

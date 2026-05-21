@@ -1,0 +1,997 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "Account_Flags_Updated": {
+          "metadata": {
+            "operationMetadataId": "3867fc0b-c119-4d21-9eca-67f95b186267"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "account",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "er_evaluatestage",
+              "subscriptionRequest/filterexpression": "er_evaluatestage eq true"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "ComposeAncillaryTotal": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "e65426b0-e51b-4f14-a704-0dabf52cc5d1"
+          },
+          "type": "Compose",
+          "inputs": "@triggerOutputs()?['body/er_bobwholesaleancillary']"
+        },
+        "ComposeBOBErTotal": {
+          "runAfter": {
+            "ComposeUnder65Total": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "e65426b0-e51b-4f14-a704-0dabf52cc5d1"
+          },
+          "type": "Compose",
+          "inputs": "@triggerOutputs()?['body/er_bobwholesaletoemersonrogers']"
+        },
+        "ComposeBobMBATotal": {
+          "runAfter": {
+            "ComposeBOBErTotal": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "e65426b0-e51b-4f14-a704-0dabf52cc5d1"
+          },
+          "type": "Compose",
+          "inputs": "@triggerOutputs()?['body/er_bobmba']"
+        },
+        "CheckAncilaryTotal": {
+          "runAfter": {
+            "ComposeBobMBATotal": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "61bfc3b0-1c85-4bbd-84b3-527a0fd01c96"
+          },
+          "type": "Compose",
+          "inputs": "@if(greaterOrEquals(outputs('ComposeAncillaryTotal'),25000),1,0)",
+          "description": "if(greaterOrEquals(outputs('ComposeAncillaryTotal'),25000),1,0)"
+        },
+        "CheckMBATotal": {
+          "runAfter": {
+            "CheckUnder65Total": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "c8349756-70f4-429d-96fd-11e1a5e1e567"
+          },
+          "type": "Compose",
+          "inputs": "@if(greaterOrEquals(outputs('ComposeBobMBATotal'), 25000), 1, 0)",
+          "description": "if(greaterOrEquals(outputs('ComposeBobMBATotal'), 25000), 1, 0)"
+        },
+        "TotalLOBs": {
+          "runAfter": {
+            "BOBTotal": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "7f536e5a-f627-41cb-92eb-7cdcf952ae27"
+          },
+          "type": "Compose",
+          "inputs": "@add(add(add(add(add(outputs('CheckAncilaryTotal'),outputs('CheckMBATotal')),outputs('CheckMedicalTotal')),outputs('CheckDBLTotal')),outputs('CheckOver65Total')),outputs('CheckUnder65Total'))",
+          "description": "add(add(add(add(add(outputs('CheckAncilaryTotal'),outputs('CheckMBATotal')),outputs('CheckMedicalTotal')),outputs('CheckDBLTotal')),outputs('CheckOver65Total')),outputs('CheckUnder65Total'))"
+        },
+        "BOBTotal": {
+          "runAfter": {
+            "CheckMBATotal": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "46326244-3e83-42d8-9206-1cf1f7da5eff"
+          },
+          "type": "Compose",
+          "inputs": "@add(add(add(add(add(outputs('ComposeAncillaryTotal'),outputs('ComposeBobMBATotal')),outputs('ComposeMedicalTotal')),outputs('ComposeDBLTotal')),outputs('ComposeOver65Total')),outputs('ComposeUnder65Total'))",
+          "description": "add(add(add(add(add(outputs('ComposeAncillaryTotal'),outputs('ComposeBobMBATotal')),outputs('ComposeMedicalTotal')),outputs('ComposeDBLTotal')),outputs('ComposeOver65Total')),outputs('ComposeUnder65Total'))"
+        },
+        "ComposeDBLTotal": {
+          "runAfter": {
+            "ComposeMedicalTotal": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "e65426b0-e51b-4f14-a704-0dabf52cc5d1"
+          },
+          "type": "Compose",
+          "inputs": "@triggerOutputs()?['body/er_bobwholesaledbl']"
+        },
+        "ComposeOver65Total": {
+          "runAfter": {
+            "ComposeDBLTotal": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "e65426b0-e51b-4f14-a704-0dabf52cc5d1"
+          },
+          "type": "Compose",
+          "inputs": "@triggerOutputs()?['body/er_bobwholesalemedicalindividualover65']"
+        },
+        "ComposeUnder65Total": {
+          "runAfter": {
+            "ComposeOver65Total": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "e65426b0-e51b-4f14-a704-0dabf52cc5d1"
+          },
+          "type": "Compose",
+          "inputs": "@triggerOutputs()?['body/er_bobwholesalemedicalindividualunder65']"
+        },
+        "CheckMedicalTotal": {
+          "runAfter": {
+            "CheckAncilaryTotal": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "61bfc3b0-1c85-4bbd-84b3-527a0fd01c96"
+          },
+          "type": "Compose",
+          "inputs": "@if(greaterOrEquals(outputs('ComposeMedicalTotal'), 25000), 1, 0)",
+          "description": "if(greaterOrEquals(outputs('ComposeAncillaryTotal'),25000),1,0)"
+        },
+        "CheckDBLTotal": {
+          "runAfter": {
+            "CheckMedicalTotal": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "61bfc3b0-1c85-4bbd-84b3-527a0fd01c96"
+          },
+          "type": "Compose",
+          "inputs": "@if(greaterOrEquals(outputs('ComposeDBLTotal'), 25000), 1, 0)",
+          "description": "if(greaterOrEquals(outputs('ComposeAncillaryTotal'),25000),1,0)"
+        },
+        "CheckOver65Total": {
+          "runAfter": {
+            "CheckDBLTotal": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "61bfc3b0-1c85-4bbd-84b3-527a0fd01c96"
+          },
+          "type": "Compose",
+          "inputs": "@if(greaterOrEquals(outputs('ComposeOver65Total'), 25000), 1, 0)",
+          "description": "if(greaterOrEquals(outputs('ComposeAncillaryTotal'),25000),1,0)"
+        },
+        "CheckUnder65Total": {
+          "runAfter": {
+            "CheckOver65Total": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "61bfc3b0-1c85-4bbd-84b3-527a0fd01c96"
+          },
+          "type": "Compose",
+          "inputs": "@if(greaterOrEquals(outputs('ComposeUnder65Total'), 25000), 1, 0)",
+          "description": "if(greaterOrEquals(outputs('ComposeAncillaryTotal'),25000),1,0)"
+        },
+        "ComposeMedicalTotal": {
+          "runAfter": {
+            "ComposeAncillaryTotal": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "e65426b0-e51b-4f14-a704-0dabf52cc5d1"
+          },
+          "type": "Compose",
+          "inputs": "@triggerOutputs()?['body/er_bobwholesalemedical']"
+        },
+        "Condition_check_Mark_As_Lost_is_Yes": {
+          "actions": {
+            "Condition_check_Agency_Stage_is_not_already_set_to_Lost": {
+              "actions": {
+                "Set_Agency's_Agency_Stage_to_Lost_Evaluate_Stage_to_No": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "57d4898d-1d31-42f6-a7da-42f73939a9ba"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "UpdateOnlyRecord",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "accounts",
+                      "recordId": "@triggerOutputs()?['body/accountid']",
+                      "item/er_agencystage": 122210010,
+                      "item/er_agencystagelastupdatedon": "@utcNow()",
+                      "item/er_evaluatestage": false
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              },
+              "runAfter": {},
+              "else": {
+                "actions": {
+                  "Agency_Stage_already_Lost_Evaluate_Stage_to_No": {
+                    "runAfter": {},
+                    "metadata": {
+                      "operationMetadataId": "18aea0c1-44f8-4295-8fb2-6125874acede"
+                    },
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "host": {
+                        "connectionName": "shared_commondataserviceforapps",
+                        "operationId": "UpdateOnlyRecord",
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                      },
+                      "parameters": {
+                        "entityName": "accounts",
+                        "recordId": "@triggerOutputs()?['body/accountid']",
+                        "item/er_agencystagelastupdatedon": "@utcNow()",
+                        "item/er_evaluatestage": false
+                      },
+                      "authentication": "@parameters('$authentication')"
+                    }
+                  }
+                }
+              },
+              "expression": {
+                "not": {
+                  "equals": [
+                    "@triggerOutputs()?['body/er_agencystage']",
+                    122210010
+                  ]
+                }
+              },
+              "metadata": {
+                "operationMetadataId": "4645544d-8bb7-40b6-9ef1-8c8dbe5ef22f"
+              },
+              "type": "If"
+            }
+          },
+          "runAfter": {
+            "TotalLOBs": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "equals": [
+              "@triggerOutputs()?['body/er_markaslost']",
+              true
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "4307b283-3f56-494c-b554-384026d8fb21"
+          },
+          "type": "If"
+        },
+        "Condition_check_Most_Recent_New_Business_Older_than_24_months": {
+          "actions": {
+            "Condition_check_Agency_Stage_is_not_Inactive": {
+              "actions": {
+                "Set_Agency's_Agency_Stage_to_Inactive": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "cc2355e3-4925-40cc-9604-ead03d820bb1"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "UpdateOnlyRecord",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "accounts",
+                      "recordId": "@triggerOutputs()?['body/accountid']",
+                      "item/er_agencystage": 122210009,
+                      "item/er_agencystagelastupdatedon": "@utcNow()",
+                      "item/er_evaluatestage": false
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              },
+              "runAfter": {},
+              "else": {
+                "actions": {
+                  "Agency_Stage_is_already_Inactive_set_Evaluate_Stage_to_No": {
+                    "runAfter": {},
+                    "metadata": {
+                      "operationMetadataId": "59f71565-ebf2-498b-9cdb-6f18e7192488"
+                    },
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "host": {
+                        "connectionName": "shared_commondataserviceforapps",
+                        "operationId": "UpdateOnlyRecord",
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                      },
+                      "parameters": {
+                        "entityName": "accounts",
+                        "recordId": "@triggerOutputs()?['body/accountid']",
+                        "item/er_agencystagelastupdatedon": "@utcNow()",
+                        "item/er_evaluatestage": false
+                      },
+                      "authentication": "@parameters('$authentication')"
+                    }
+                  }
+                }
+              },
+              "expression": {
+                "not": {
+                  "equals": [
+                    "@triggerOutputs()?['body/er_agencystage']",
+                    122210009
+                  ]
+                }
+              },
+              "metadata": {
+                "operationMetadataId": "89c06133-b0ff-44a5-a0ea-2362567d9181"
+              },
+              "type": "If"
+            }
+          },
+          "runAfter": {
+            "TotalLOBs": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "and": [
+              {
+                "not": {
+                  "equals": [
+                    "@triggerOutputs()?['body/er_markaslost']",
+                    true
+                  ]
+                }
+              },
+              {
+                "equals": [
+                  "@triggerOutputs()?['body/_owningteam_value']",
+                  "@null"
+                ]
+              },
+              {
+                "not": {
+                  "equals": [
+                    "@triggerOutputs()?['body/er_mostrecentnewbusiness_calculated']",
+                    "@null"
+                  ]
+                }
+              },
+              {
+                "less": [
+                  "@triggerOutputs()?['body/er_mostrecentnewbusiness_calculated']",
+                  "@subtractFromTime(utcNow(),24,'Month')"
+                ]
+              }
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "4672ef08-1abb-48ac-95c6-5cf8bc92a4fd"
+          },
+          "type": "If"
+        },
+        "Condition_check_Owner_is_a_Team": {
+          "actions": {
+            "Condition_check_Agency_Stage_is_not_already_set_to_House": {
+              "actions": {
+                "Set_Agency_Stage_to_House_and_Evaluate_Stage_to_No": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "4fd9af63-156b-4515-ab33-59b52a286def"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "UpdateOnlyRecord",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "accounts",
+                      "recordId": "@triggerOutputs()?['body/accountid']",
+                      "item/er_agencystage": 122210008,
+                      "item/er_agencystagelastupdatedon": "@utcNow()",
+                      "item/er_evaluatestage": false
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              },
+              "runAfter": {},
+              "else": {
+                "actions": {
+                  "Agency_Stage_already_set_to_House_set_Evaluate_Stage_to_No": {
+                    "runAfter": {},
+                    "metadata": {
+                      "operationMetadataId": "e5def3af-2adc-4d4c-9f4a-0f26cdf1a8eb"
+                    },
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "host": {
+                        "connectionName": "shared_commondataserviceforapps",
+                        "operationId": "UpdateOnlyRecord",
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                      },
+                      "parameters": {
+                        "entityName": "accounts",
+                        "recordId": "@triggerOutputs()?['body/accountid']",
+                        "item/er_agencystagelastupdatedon": "@utcNow()",
+                        "item/er_evaluatestage": false
+                      },
+                      "authentication": "@parameters('$authentication')"
+                    }
+                  }
+                }
+              },
+              "expression": {
+                "not": {
+                  "equals": [
+                    "@triggerOutputs()?['body/er_agencystage']",
+                    122210008
+                  ]
+                }
+              },
+              "metadata": {
+                "operationMetadataId": "456a5642-9a9e-410f-8b2f-139c37374fef"
+              },
+              "type": "If"
+            }
+          },
+          "runAfter": {
+            "TotalLOBs": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "and": [
+              {
+                "equals": [
+                  "@triggerOutputs()?['body/_ownerid_value@Microsoft.Dynamics.CRM.lookuplogicalname']",
+                  "team"
+                ]
+              },
+              {
+                "not": {
+                  "equals": [
+                    "@triggerOutputs()?['body/er_markaslost']",
+                    true
+                  ]
+                }
+              }
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "468ad22a-9dbd-4365-91ce-7b19ff4b0cf9"
+          },
+          "type": "If"
+        },
+        "Agency_Has_Not_been_Onboarded": {
+          "actions": {
+            "Agency_Stage_is_not_already_Prospect": {
+              "actions": {
+                "Set_Agency_Stage_to_Prospect_Evaluate_Stage_to_No": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "4b9df769-5298-4279-baf4-ca558bf9f574"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "UpdateOnlyRecord",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "accounts",
+                      "recordId": "@triggerOutputs()?['body/accountid']",
+                      "item/er_agencystage": 122210002,
+                      "item/er_agencystagelastupdatedon": "@utcNow()",
+                      "item/er_evaluatestage": false
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              },
+              "runAfter": {},
+              "else": {
+                "actions": {
+                  "Agency_Stage_already_Prospect_Set_Evaluate_Stage_to_No": {
+                    "runAfter": {},
+                    "metadata": {
+                      "operationMetadataId": "5b6020ea-1089-47ef-9b57-a8d103525d9e"
+                    },
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "host": {
+                        "connectionName": "shared_commondataserviceforapps",
+                        "operationId": "UpdateOnlyRecord",
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                      },
+                      "parameters": {
+                        "entityName": "accounts",
+                        "recordId": "@triggerOutputs()?['body/accountid']",
+                        "item/er_agencystagelastupdatedon": "@utcNow()",
+                        "item/er_evaluatestage": false
+                      },
+                      "authentication": "@parameters('$authentication')"
+                    }
+                  }
+                }
+              },
+              "expression": {
+                "not": {
+                  "equals": [
+                    "@triggerOutputs()?['body/er_agencystage']",
+                    122210002
+                  ]
+                }
+              },
+              "metadata": {
+                "operationMetadataId": "7f241be1-8510-465a-a77d-3c0ac669df65"
+              },
+              "type": "If"
+            }
+          },
+          "runAfter": {
+            "TotalLOBs": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "and": [
+              {
+                "not": {
+                  "equals": [
+                    "@triggerOutputs()?['body/er_isvendorcodeaddedtocomet']",
+                    true
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "equals": [
+                    "@triggerOutputs()?['body/er_markaslost']",
+                    true
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "equals": [
+                    "@triggerOutputs()?['body/_ownerid_value@Microsoft.Dynamics.CRM.lookuplogicalname']",
+                    "team"
+                  ]
+                }
+              }
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "b7a21e22-0111-4433-ba61-00bcea411705"
+          },
+          "type": "If"
+        },
+        "Agency_has_been_Onboarded_Most_Recent_New_Business_is_gt_24_months": {
+          "actions": {
+            "Condition_check_BOB_Total_is_0_not_Ready_to_Sell": {
+              "actions": {
+                "Set_Agency_Stage_to_Ready_to_Sell_and_Evaluate_Stage_to_No": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "3965728f-be4f-4096-9d83-4235104f3303"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "UpdateOnlyRecord",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "accounts",
+                      "recordId": "@triggerOutputs()?['body/accountid']",
+                      "item/er_agencystage": 122210003,
+                      "item/er_agencystagelastupdatedon": "@utcNow()",
+                      "item/er_evaluatestage": false
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              },
+              "runAfter": {},
+              "else": {
+                "actions": {
+                  "Condition_check_BoB_Total_is_between_1-5000_not_Starter": {
+                    "actions": {
+                      "Set_Agency_Stage_to_Starter_and_Evaluate_Stage_to_No": {
+                        "runAfter": {},
+                        "metadata": {
+                          "operationMetadataId": "9d1f71ca-64b5-4d20-9595-dbe199f30ee0"
+                        },
+                        "type": "OpenApiConnection",
+                        "inputs": {
+                          "host": {
+                            "connectionName": "shared_commondataserviceforapps",
+                            "operationId": "UpdateOnlyRecord",
+                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                          },
+                          "parameters": {
+                            "entityName": "accounts",
+                            "recordId": "@triggerOutputs()?['body/accountid']",
+                            "item/er_agencystage": 122210004,
+                            "item/er_agencystagelastupdatedon": "@utcNow()",
+                            "item/er_evaluatestage": false
+                          },
+                          "authentication": "@parameters('$authentication')"
+                        }
+                      }
+                    },
+                    "runAfter": {},
+                    "else": {
+                      "actions": {
+                        "Condition_check_BoB_Total_between_5001-24999_not_Developing": {
+                          "actions": {
+                            "Set_Agency_Stage_to_Developing_and_Evaluate_Stage_to_No": {
+                              "runAfter": {},
+                              "metadata": {
+                                "operationMetadataId": "246ba95c-1ebb-41a2-beb2-d7dbf3551b36"
+                              },
+                              "type": "OpenApiConnection",
+                              "inputs": {
+                                "host": {
+                                  "connectionName": "shared_commondataserviceforapps",
+                                  "operationId": "UpdateOnlyRecord",
+                                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                },
+                                "parameters": {
+                                  "entityName": "accounts",
+                                  "recordId": "@triggerOutputs()?['body/accountid']",
+                                  "item/er_agencystage": 122210005,
+                                  "item/er_agencystagelastupdatedon": "@utcNow()",
+                                  "item/er_evaluatestage": false
+                                },
+                                "authentication": "@parameters('$authentication')"
+                              }
+                            }
+                          },
+                          "runAfter": {},
+                          "else": {
+                            "actions": {
+                              "Condition_check_BoB_Total_is_ge_25000_and_LOB_is_1_not_Partner": {
+                                "actions": {
+                                  "Set_Agency_Stage_to_Partner_and_Evaluate_Stage_to_No": {
+                                    "runAfter": {},
+                                    "metadata": {
+                                      "operationMetadataId": "249dadf2-48b8-4e03-81a8-98a9a8e58fff"
+                                    },
+                                    "type": "OpenApiConnection",
+                                    "inputs": {
+                                      "host": {
+                                        "connectionName": "shared_commondataserviceforapps",
+                                        "operationId": "UpdateOnlyRecord",
+                                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                      },
+                                      "parameters": {
+                                        "entityName": "accounts",
+                                        "recordId": "@triggerOutputs()?['body/accountid']",
+                                        "item/er_agencystage": 122210006,
+                                        "item/er_agencystagelastupdatedon": "@utcNow()",
+                                        "item/er_evaluatestage": false
+                                      },
+                                      "authentication": "@parameters('$authentication')"
+                                    }
+                                  }
+                                },
+                                "runAfter": {},
+                                "else": {
+                                  "actions": {
+                                    "Condition_check_BoB_Total_ge_25000_LOB_gt_1_not_Partner_+_Cross_Sell": {
+                                      "actions": {
+                                        "Set_Agency_Stage_to_Partner_+_Cross_Sell_and_Evaluate_Stage_to_No": {
+                                          "runAfter": {},
+                                          "metadata": {
+                                            "operationMetadataId": "f8a1aa6e-77ac-4801-b6b1-b7436888d58a"
+                                          },
+                                          "type": "OpenApiConnection",
+                                          "inputs": {
+                                            "host": {
+                                              "connectionName": "shared_commondataserviceforapps",
+                                              "operationId": "UpdateOnlyRecord",
+                                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                            },
+                                            "parameters": {
+                                              "entityName": "accounts",
+                                              "recordId": "@triggerOutputs()?['body/accountid']",
+                                              "item/er_agencystage": 122210007,
+                                              "item/er_agencystagelastupdatedon": "@utcNow()",
+                                              "item/er_evaluatestage": false
+                                            },
+                                            "authentication": "@parameters('$authentication')"
+                                          }
+                                        }
+                                      },
+                                      "runAfter": {},
+                                      "else": {
+                                        "actions": {
+                                          "Set_Evaluate_Stage_to_No": {
+                                            "runAfter": {},
+                                            "metadata": {
+                                              "operationMetadataId": "779518aa-78a8-4c86-82e2-5fca5573c968"
+                                            },
+                                            "type": "OpenApiConnection",
+                                            "inputs": {
+                                              "host": {
+                                                "connectionName": "shared_commondataserviceforapps",
+                                                "operationId": "UpdateOnlyRecord",
+                                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                              },
+                                              "parameters": {
+                                                "entityName": "accounts",
+                                                "recordId": "@triggerOutputs()?['body/accountid']",
+                                                "item/er_agencystagelastupdatedon": "@utcNow()",
+                                                "item/er_evaluatestage": false
+                                              },
+                                              "authentication": "@parameters('$authentication')"
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "expression": {
+                                        "and": [
+                                          {
+                                            "greaterOrEquals": [
+                                              "@outputs('BOBTotal')",
+                                              25000
+                                            ]
+                                          },
+                                          {
+                                            "greaterOrEquals": [
+                                              "@outputs('TotalLOBs')",
+                                              2
+                                            ]
+                                          },
+                                          {
+                                            "not": {
+                                              "equals": [
+                                                "@triggerOutputs()?['body/er_agencystage']",
+                                                122210007
+                                              ]
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      "metadata": {
+                                        "operationMetadataId": "860c7808-45fd-49d8-8df5-a1c7cf9ae744"
+                                      },
+                                      "type": "If"
+                                    }
+                                  }
+                                },
+                                "expression": {
+                                  "and": [
+                                    {
+                                      "greaterOrEquals": [
+                                        "@outputs('BOBTotal')",
+                                        25000
+                                      ]
+                                    },
+                                    {
+                                      "less": [
+                                        "@outputs('TotalLOBs')",
+                                        2
+                                      ]
+                                    },
+                                    {
+                                      "not": {
+                                        "equals": [
+                                          "@triggerOutputs()?['body/er_agencystage']",
+                                          122210006
+                                        ]
+                                      }
+                                    }
+                                  ]
+                                },
+                                "metadata": {
+                                  "operationMetadataId": "113cbbc3-85e3-4c5d-bf47-284d8af9418d"
+                                },
+                                "type": "If"
+                              }
+                            }
+                          },
+                          "expression": {
+                            "and": [
+                              {
+                                "greaterOrEquals": [
+                                  "@outputs('BOBTotal')",
+                                  5001
+                                ]
+                              },
+                              {
+                                "lessOrEquals": [
+                                  "@outputs('BOBTotal')",
+                                  24999
+                                ]
+                              },
+                              {
+                                "not": {
+                                  "equals": [
+                                    "@triggerOutputs()?['body/er_agencystage']",
+                                    122210005
+                                  ]
+                                }
+                              }
+                            ]
+                          },
+                          "metadata": {
+                            "operationMetadataId": "a52c65f3-7d1d-4ab8-a633-48d2e97b516c"
+                          },
+                          "type": "If"
+                        }
+                      }
+                    },
+                    "expression": {
+                      "and": [
+                        {
+                          "greater": [
+                            "@outputs('BOBTotal')",
+                            0
+                          ]
+                        },
+                        {
+                          "lessOrEquals": [
+                            "@outputs('BOBTotal')",
+                            5000
+                          ]
+                        },
+                        {
+                          "not": {
+                            "equals": [
+                              "@triggerOutputs()?['body/er_agencystage']",
+                              122210004
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    "metadata": {
+                      "operationMetadataId": "21f441e8-1c90-4f24-bf08-31ae55d83556"
+                    },
+                    "type": "If"
+                  }
+                }
+              },
+              "expression": {
+                "and": [
+                  {
+                    "equals": [
+                      "@outputs('BOBTotal')",
+                      0
+                    ]
+                  },
+                  {
+                    "not": {
+                      "equals": [
+                        "@triggerOutputs()?['body/er_agencystage']",
+                        122210003
+                      ]
+                    }
+                  }
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "254aac7c-a7c1-45d9-b029-29a3e4ae928c"
+              },
+              "type": "If"
+            }
+          },
+          "runAfter": {
+            "TotalLOBs": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "and": [
+              {
+                "equals": [
+                  "@triggerOutputs()?['body/er_isvendorcodeaddedtocomet']",
+                  true
+                ]
+              },
+              {
+                "not": {
+                  "equals": [
+                    "@triggerOutputs()?['body/er_markaslost']",
+                    true
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "equals": [
+                    "@triggerOutputs()?['body/_ownerid_value@Microsoft.Dynamics.CRM.lookuplogicalname']",
+                    "team"
+                  ]
+                }
+              },
+              {
+                "or": [
+                  {
+                    "equals": [
+                      "@triggerOutputs()?['body/er_mostrecentnewbusiness_calculated']",
+                      "@null"
+                    ]
+                  },
+                  {
+                    "greater": [
+                      "@triggerOutputs()?['body/er_mostrecentnewbusiness_calculated']",
+                      "@subtractFromTime(utcNow(),24,'Month')"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "54b41b52-3a5c-473a-8d3e-fbc956dab548"
+          },
+          "type": "If"
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

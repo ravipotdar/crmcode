@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{586c96fb-cc11-f111-8407-7c1e520b100a}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="er_name" select="1" icon="1" preview="1">
+        <row name="result" id="er_accountcontactrolesid">
+          <cell name="er_name" width="100" />
+          <cell name="er_accountid" width="250" />
+          <cell name="er_contactid" width="250" />
+          <cell name="er_contactrolescode" width="250" />
+          <cell name="er_renewalcontactcode" width="150" />
+          <cell name="statecode" width="125" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="er_accountcontactroles">
+          <attribute name="er_accountcontactrolesid" />
+          <attribute name="er_name" />
+          <attribute name="er_accountid" />
+          <attribute name="er_contactid" />
+          <attribute name="er_renewalcontactcode" />
+          <attribute name="er_contactrolescode" />
+          <order attribute="er_contactid" descending="false" />
+          <order attribute="er_accountid" descending="false" />
+          <attribute name="statecode" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.20260224.133245</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="All Account Contact Roles" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

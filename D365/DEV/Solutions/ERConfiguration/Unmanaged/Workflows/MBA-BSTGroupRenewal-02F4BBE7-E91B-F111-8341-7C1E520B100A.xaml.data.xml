@@ -1,0 +1,83 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Workflow WorkflowId="{02f4bbe7-e91b-f111-8341-7c1e520b100a}" Name="MBA - BST Group Renewal" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <XamlFileName>/Workflows/MBA-BSTGroupRenewal-02F4BBE7-E91B-F111-8341-7C1E520B100A.xaml</XamlFileName>
+  <Type>1</Type>
+  <Subprocess>0</Subprocess>
+  <Category>4</Category>
+  <Mode>0</Mode>
+  <Scope>4</Scope>
+  <OnDemand>0</OnDemand>
+  <TriggerOnCreate>1</TriggerOnCreate>
+  <TriggerOnDelete>0</TriggerOnDelete>
+  <AsyncAutodelete>0</AsyncAutodelete>
+  <SyncWorkflowLogOnFailure>0</SyncWorkflowLogOnFailure>
+  <StateCode>1</StateCode>
+  <StatusCode>2</StatusCode>
+  <processorder>100</processorder>
+  <RunAs>1</RunAs>
+  <UniqueName>er_mbabstgrouprenewal</UniqueName>
+  <IsTransacted>1</IsTransacted>
+  <IntroducedVersion>1.0.20260309.135893</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <BusinessProcessType>0</BusinessProcessType>
+  <IsCustomProcessingStepAllowedForOtherPublishers>1</IsCustomProcessingStepAllowedForOtherPublishers>
+  <ProcessTriggerScope>1</ProcessTriggerScope>
+  <ModernFlowType>0</ModernFlowType>
+  <PrimaryEntity>Incident</PrimaryEntity>
+  <LocalizedNames>
+    <LocalizedName languagecode="1033" description="MBA - BST Group Renewal" />
+  </LocalizedNames>
+  <labels>
+    <steplabels id="{2ea7f8c9-88ba-475a-8b04-e38909294d24}">
+      <label languagecode="1033" description="Renewal Approaching" />
+    </steplabels>
+    <steplabels id="{afc3555e-acef-43d2-bf0c-b5bd83e77c98}">
+      <label languagecode="1033" description="90 Days" />
+    </steplabels>
+    <steplabels id="{f45f7de6-19a3-4f98-b668-b7647fa75064}">
+      <label languagecode="1033" description="Case Type" />
+    </steplabels>
+    <steplabels id="{f14d8352-37e8-4cbd-b12d-8b240817c21a}">
+      <label languagecode="1033" description="Division" />
+    </steplabels>
+    <steplabels id="{7c019617-6cbc-47dc-96d2-2841e940bac5}">
+      <label languagecode="1033" description="Priority" />
+    </steplabels>
+    <steplabels id="{1f87f541-2f6d-4fd3-a963-3d43d8309694}">
+      <label languagecode="1033" description="Discussions with Client" />
+    </steplabels>
+    <steplabels id="{95a8cd7a-dd14-4670-a1fc-c14b730b3239}">
+      <label languagecode="1033" description="Broker Transparency" />
+    </steplabels>
+    <steplabels id="{8eed6f07-c85d-4f08-ae50-447872d0383a}">
+      <label languagecode="1033" description="75 Days" />
+    </steplabels>
+    <steplabels id="{3656ba53-d955-4bc1-a684-71dea0a339ad}">
+      <label languagecode="1033" description="Attach Broker Transparency" />
+    </steplabels>
+    <steplabels id="{1ebf50ff-fd62-4aed-a085-14f7cba49fcd}">
+      <label languagecode="1033" description="Send Renewal" />
+    </steplabels>
+    <steplabels id="{cb739800-b405-460a-88ca-daad3ed7c9f3}">
+      <label languagecode="1033" description="60 Days" />
+    </steplabels>
+    <steplabels id="{0a4cd7e4-1e5b-42da-a642-6b77ed95d66c}">
+      <label languagecode="1033" description="Send Email to Client" />
+    </steplabels>
+    <steplabels id="{d2cd863a-4440-4f45-8b20-b58dc308c65b}">
+      <label languagecode="1033" description="Decision" />
+    </steplabels>
+    <steplabels id="{ffc23bfe-2550-450d-ac9b-7eb3d2289362}">
+      <label languagecode="1033" description="30 Days" />
+    </steplabels>
+    <steplabels id="{479f9fd1-33f6-4bf3-a5b3-36625ab75423}">
+      <label languagecode="1033" description="Final Email Sent On" />
+    </steplabels>
+    <steplabels id="{4260cfaa-80cd-475f-8d21-29a968aa0492}">
+      <label languagecode="1033" description="Complete Renewal" />
+    </steplabels>
+    <steplabels id="{fb23655b-77d0-4c1e-9fbf-5365f28553cf}">
+      <label languagecode="1033" description="Update Policy" />
+    </steplabels>
+  </labels>
+</Workflow>

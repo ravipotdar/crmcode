@@ -1,0 +1,413 @@
+{
+  "entityName": "er_brokerofrecordrequestagent",
+  "hasUnpublishedChanges": false,
+  "lastPublished": "2026-03-31T16:12:52.8634344Z",
+  "rules": [
+    {
+      "actions": [
+        {
+          "type": "SetRequired",
+          "comment": null,
+          "enabled": true,
+          "fieldSet": {
+            "attributes": [
+              "er_agentrole"
+            ],
+            "errorIfNotFound": false,
+            "formData": {
+              "bdf1b875-06c7-40dc-aceb-bc357475fbcc": {
+                "attributes": [],
+                "controls": [],
+                "sections": [],
+                "tabs": []
+              }
+            }
+          },
+          "id": "71f74d91-bcaa-9e4b-4e92-1b4a46433db2",
+          "invertRule": false
+        }
+      ],
+      "alwaysExecute": true,
+      "childRules": [],
+      "comment": null,
+      "condition": null,
+      "enabled": true,
+      "id": "dd497a43-d0d9-9c4c-feb3-de06702ed46c",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "bdf1b875-06c7-40dc-aceb-bc357475fbcc"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Broker of Record Agent | Require Agent Role",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "625f537b-f1b6-ef11-b8e9-0022480c6fc8",
+          "LogicalName": "systemuser",
+          "Name": "Eric Labashosky"
+        },
+        "createdOn": "2025-10-22T20:20:27.5171374Z",
+        "modifiedBy": {
+          "Id": "625f537b-f1b6-ef11-b8e9-0022480c6fc8",
+          "LogicalName": "systemuser",
+          "Name": "Eric Labashosky"
+        },
+        "modifiedOn": "2025-10-22T20:20:27.5171374Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "SetDisabled",
+          "comment": null,
+          "enabled": true,
+          "fieldSet": {
+            "attributes": [
+              "er_agentid"
+            ],
+            "errorIfNotFound": false,
+            "formData": {
+              "bdf1b875-06c7-40dc-aceb-bc357475fbcc": {
+                "attributes": [],
+                "controls": [],
+                "sections": [],
+                "tabs": []
+              }
+            }
+          },
+          "id": "dce2d109-208a-2342-ff87-51e37bf6d01f",
+          "invertRule": false
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "NullCheck",
+        "left": {
+          "type": "AttributeValue",
+          "attributeName": "er_agentrole"
+        },
+        "notNull": false
+      },
+      "enabled": true,
+      "id": "6b81e082-8790-4e4f-0d93-7bac312fed64",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "bdf1b875-06c7-40dc-aceb-bc357475fbcc"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Broker of Record Agent | Lock Comet Agent",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "625f537b-f1b6-ef11-b8e9-0022480c6fc8",
+          "LogicalName": "systemuser",
+          "Name": "Eric Labashosky"
+        },
+        "createdOn": "2025-10-22T20:21:32.5982668Z",
+        "modifiedBy": {
+          "Id": "625f537b-f1b6-ef11-b8e9-0022480c6fc8",
+          "LogicalName": "systemuser",
+          "Name": "Eric Labashosky"
+        },
+        "modifiedOn": "2025-10-22T20:21:32.5982668Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "SetFieldValue",
+          "attribute": "er_agentid",
+          "autoTruncate": true,
+          "comment": null,
+          "deployment": 1,
+          "enabled": true,
+          "evaluateOnExistingRecordLoad": true,
+          "evaluateOnServerWhenAlreadySet": false,
+          "filterConditions": [],
+          "hideField": false,
+          "id": "1ea6a1cc-7422-e740-c698-70b0f8829d2f",
+          "invertRule": false,
+          "priority": 1,
+          "value": {
+            "type": "NullValue",
+            "expressionType": 6
+          },
+          "valueType": 0
+        },
+        {
+          "type": "SetFieldValue",
+          "attribute": "er_commissiontype",
+          "autoTruncate": true,
+          "comment": null,
+          "deployment": 1,
+          "enabled": true,
+          "evaluateOnExistingRecordLoad": true,
+          "evaluateOnServerWhenAlreadySet": false,
+          "filterConditions": [],
+          "hideField": false,
+          "id": "b573b408-fdfb-d541-7c85-de737c5cf08c",
+          "invertRule": false,
+          "priority": 1,
+          "value": {
+            "type": "NullValue",
+            "expressionType": 5
+          },
+          "valueType": 0
+        },
+        {
+          "type": "SetFieldValue",
+          "attribute": "er_effectivedate",
+          "autoTruncate": true,
+          "comment": null,
+          "deployment": 1,
+          "enabled": true,
+          "evaluateOnExistingRecordLoad": true,
+          "evaluateOnServerWhenAlreadySet": false,
+          "filterConditions": [],
+          "hideField": false,
+          "id": "353535ec-ef58-7340-9e84-17d49cace904",
+          "invertRule": false,
+          "priority": 1,
+          "value": {
+            "type": "NullValue",
+            "expressionType": 3
+          },
+          "valueType": 0
+        },
+        {
+          "type": "SetFieldValue",
+          "attribute": "er_expirationdate",
+          "autoTruncate": true,
+          "comment": null,
+          "deployment": 1,
+          "enabled": true,
+          "evaluateOnExistingRecordLoad": true,
+          "evaluateOnServerWhenAlreadySet": false,
+          "filterConditions": [],
+          "hideField": false,
+          "id": "a18e881f-8a90-954b-6798-7f3811b1d575",
+          "invertRule": false,
+          "priority": 1,
+          "value": {
+            "type": "NullValue",
+            "expressionType": 3
+          },
+          "valueType": 0
+        },
+        {
+          "type": "SetDisabled",
+          "comment": null,
+          "enabled": true,
+          "fieldSet": {
+            "attributes": [
+              "er_agentid",
+              "er_commissiontype",
+              "er_effectivedate",
+              "er_expirationdate",
+              "er_nonpay"
+            ],
+            "errorIfNotFound": false,
+            "formData": {
+              "bdf1b875-06c7-40dc-aceb-bc357475fbcc": {
+                "attributes": [],
+                "controls": [],
+                "sections": [],
+                "tabs": []
+              }
+            }
+          },
+          "id": "3e061417-ad0a-2747-1195-cde6fe9ef367",
+          "invertRule": false
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": "Clears and Disables the input when Replace is No",
+      "condition": {
+        "type": "In",
+        "left": {
+          "type": "AttributeValue",
+          "attributeName": "er_isreplacingagent"
+        },
+        "notIn": false,
+        "rightValues": [
+          {
+            "type": "ConstantBoolean",
+            "optionSetAttribute": "er_isreplacingagent",
+            "optionSetEntity": "er_brokerofrecordrequestagent",
+            "value": false
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "b1280fd6-2d47-6a45-8e9c-bb43528a8253",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "bdf1b875-06c7-40dc-aceb-bc357475fbcc"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Replace Agent is No",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "625f537b-f1b6-ef11-b8e9-0022480c6fc8",
+          "LogicalName": "systemuser",
+          "Name": "Eric Labashosky"
+        },
+        "createdOn": "2026-02-10T12:17:08.9685887Z",
+        "modifiedBy": {
+          "Id": "625f537b-f1b6-ef11-b8e9-0022480c6fc8",
+          "LogicalName": "systemuser",
+          "Name": "Eric Labashosky"
+        },
+        "modifiedOn": "2026-02-10T12:17:08.9685887Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "FilterLookup",
+          "attribute": "er_commissionid",
+          "comment": null,
+          "enabled": true,
+          "id": "066ed2a6-455d-c247-a281-41ef571b628f",
+          "invertRule": false,
+          "orConditions": [
+            {
+              "attribute": "er_policyid",
+              "operator": 6,
+              "value": {
+                "type": "RelatedValue",
+                "attributeName": "er_policyid",
+                "lookupFields": [
+                  "er_BrokerOfRecordRequestid"
+                ]
+              }
+            }
+          ],
+          "verifyOnLoad": false
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "NullCheck",
+        "left": {
+          "type": "AttributeValue",
+          "attributeName": "er_BrokerOfRecordRequestid"
+        },
+        "notNull": true
+      },
+      "enabled": true,
+      "id": "1219b5c2-1cb7-2248-648c-498354f5f6ad",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "bdf1b875-06c7-40dc-aceb-bc357475fbcc"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Filter Commissions By BOR",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "377da79d-7a11-f011-9988-6045bd08b91f",
+          "LogicalName": "systemuser",
+          "Name": "Chirag Fanse"
+        },
+        "createdOn": "2026-02-16T14:55:51.323Z",
+        "modifiedBy": {
+          "Id": "377da79d-7a11-f011-9988-6045bd08b91f",
+          "LogicalName": "systemuser",
+          "Name": "Chirag Fanse"
+        },
+        "modifiedOn": "2026-02-16T15:06:07.3972925Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "SetRequired",
+          "comment": null,
+          "enabled": true,
+          "fieldSet": {
+            "attributes": [
+              "er_effectivedate"
+            ],
+            "errorIfNotFound": false,
+            "formData": {
+              "bdf1b875-06c7-40dc-aceb-bc357475fbcc": {
+                "attributes": [],
+                "controls": [],
+                "sections": [],
+                "tabs": []
+              }
+            }
+          },
+          "id": "d6d001cb-cbbe-1f40-5db3-f471baeb324f",
+          "invertRule": false
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "In",
+        "left": {
+          "type": "AttributeValue",
+          "attributeName": "er_isreplacingagent"
+        },
+        "notIn": false,
+        "rightValues": [
+          {
+            "type": "ConstantBoolean",
+            "optionSetAttribute": "er_isreplacingagent",
+            "optionSetEntity": "er_brokerofrecordrequestagent",
+            "value": true
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "a794260c-08a4-f744-c6ad-524842a6c71b",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "bdf1b875-06c7-40dc-aceb-bc357475fbcc"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Replace Agent is Yes | Require Effective Date",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "625f537b-f1b6-ef11-b8e9-0022480c6fc8",
+          "LogicalName": "systemuser",
+          "Name": "Eric Labashosky"
+        },
+        "createdOn": "2026-03-31T16:09:32.433Z",
+        "modifiedBy": {
+          "Id": "625f537b-f1b6-ef11-b8e9-0022480c6fc8",
+          "LogicalName": "systemuser",
+          "Name": "Eric Labashosky"
+        },
+        "modifiedOn": "2026-03-31T16:12:37.4459199Z"
+      }
+    }
+  ],
+  "rulesEnabledFormIds": [
+    "bdf1b875-06c7-40dc-aceb-bc357475fbcc"
+  ],
+  "serializationFormat": 0,
+  "showClearBooleansToNull": false,
+  "variables": [],
+  "versionNumber": 6
+}

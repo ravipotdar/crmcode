@@ -1,0 +1,143 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps_1": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "envCaseSubject_AddVendorCodetoCOMET (er_envCaseSubject_AddVendorCodetoCOMET)": {
+          "defaultValue": "5d802ff3-3b47-f011-8779-002248086525",
+          "type": "String",
+          "metadata": {
+            "schemaName": "er_envCaseSubject_AddVendorCodetoCOMET"
+          }
+        }
+      },
+      "triggers": {
+        "When_a_Case_is_added_or_modified": {
+          "metadata": {
+            "operationMetadataId": "579e0080-9e0b-466d-8fdb-5bdb18e3b3c5"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "incident",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "statecode",
+              "subscriptionRequest/filterexpression": "statecode eq 1 and _subjectid_value eq @{parameters('envCaseSubject_AddVendorCodetoCOMET (er_envCaseSubject_AddVendorCodetoCOMET)')} and _er_agencyid_value ne null",
+              "subscriptionRequest/runas": 1
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Condition": {
+          "actions": {
+            "Get_Agency": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "e908c329-d3c6-4a15-81e6-167c6f0da5e1"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps_1",
+                  "operationId": "GetItem",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "accounts",
+                  "recordId": "@triggerOutputs()?['body/_er_agencyid_value']"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Condition_2": {
+              "actions": {
+                "Update_Agency": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "8d6f022c-62d8-4d8c-87e6-2314e27aafcc"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps_1",
+                      "operationId": "UpdateOnlyRecord",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "accounts",
+                      "recordId": "@triggerOutputs()?['body/_er_agencyid_value']",
+                      "item/er_evaluatestage": true,
+                      "item/er_isvendorcodeaddedtocomet": true,
+                      "item/er_vendorcodeaddedtocometbyid@odata.bind": "systemusers(@{triggerOutputs()?['body/_modifiedby_value']})",
+                      "item/er_vendorcodeaddedtocometon": "@triggerOutputs()?['body/modifiedon']"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              },
+              "runAfter": {
+                "Get_Agency": [
+                  "Succeeded"
+                ]
+              },
+              "expression": {
+                "not": {
+                  "equals": [
+                    "@outputs('Get_Agency')?['body/er_isvendorcodeaddedtocomet']",
+                    "@true"
+                  ]
+                }
+              },
+              "metadata": {
+                "operationMetadataId": "884a2b2e-682a-441c-a255-49e845d5dea1"
+              },
+              "type": "If"
+            }
+          },
+          "runAfter": {},
+          "expression": {
+            "equals": [
+              "@triggerOutputs()?['body/statecode']",
+              1
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "ceeee1d2-7563-41d4-bf37-2167b874203f"
+          },
+          "type": "If"
+        }
+      },
+      "outputs": {}
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

@@ -1,0 +1,223 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps_1": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "Agent_on_Opportunity_Created_n_Updated": {
+          "metadata": {
+            "operationMetadataId": "7fe78b3f-e3eb-4bb1-aeea-7f66b14f37d8"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 4,
+              "subscriptionRequest/entityname": "opportunity",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "er_branchcode,er_agentid",
+              "subscriptionRequest/filterexpression": "er_branchcode eq 52 and _er_agentid_value ne null"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "GetContact": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "ae866387-6b5e-489d-84a4-dc5da50f56cb"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "GetItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "contacts",
+              "recordId": "@triggerOutputs()?['body/_er_agentid_value']"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Condition": {
+          "actions": {
+            "List-GetSystemUser": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "9cbb6ca5-bce4-4e33-ba0c-a3442979f446"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps_1",
+                  "operationId": "ListRecords",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "systemusers",
+                  "$filter": "internalemailaddress eq '@{outputs('GetContact')?['body/emailaddress1']}' and isdisabled eq false",
+                  "$top": 1
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Condition_2": {
+              "actions": {
+                "Condition_3": {
+                  "actions": {
+                    "SetOpportunityAE": {
+                      "runAfter": {},
+                      "metadata": {
+                        "operationMetadataId": "f6d6547a-d7cd-4e41-a72f-fa98202ce01b"
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "connectionName": "shared_commondataserviceforapps_1",
+                          "operationId": "UpdateOnlyRecord",
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                        },
+                        "parameters": {
+                          "entityName": "opportunities",
+                          "recordId": "@triggerOutputs()?['body/opportunityid']",
+                          "item/ownerid@odata.bind": "/systemusers(@{first(outputs('List-GetSystemUser')?['body/value'])?['systemuserid']})"
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      }
+                    }
+                  },
+                  "runAfter": {},
+                  "else": {
+                    "actions": {
+                      "SetOpportunityAE_and_OriginatingAE": {
+                        "runAfter": {},
+                        "metadata": {
+                          "operationMetadataId": "0ce2b6ad-002d-4003-a488-d2cc7e75d05d"
+                        },
+                        "type": "OpenApiConnection",
+                        "inputs": {
+                          "host": {
+                            "connectionName": "shared_commondataserviceforapps_1",
+                            "operationId": "UpdateOnlyRecord",
+                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                          },
+                          "parameters": {
+                            "entityName": "opportunities",
+                            "recordId": "@triggerOutputs()?['body/opportunityid']",
+                            "item/ownerid@odata.bind": "/systemusers(@{first(outputs('List-GetSystemUser')?['body/value'])?['systemuserid']})",
+                            "item/er_OriginatingAEId@odata.bind": "/systemusers(@{first(outputs('List-GetSystemUser')?['body/value'])?['systemuserid']})"
+                          },
+                          "authentication": "@parameters('$authentication')"
+                        }
+                      }
+                    }
+                  },
+                  "expression": {
+                    "not": {
+                      "equals": [
+                        "@triggerOutputs()?['body/_er_originatingaeid_value']",
+                        "@null"
+                      ]
+                    }
+                  },
+                  "metadata": {
+                    "operationMetadataId": "072d7d2f-6ff7-4ab3-8c4b-88afb908c5b2"
+                  },
+                  "type": "If"
+                }
+              },
+              "runAfter": {
+                "List-GetSystemUser": [
+                  "Succeeded"
+                ]
+              },
+              "else": {
+                "actions": {
+                  "Terminate": {
+                    "runAfter": {},
+                    "metadata": {
+                      "operationMetadataId": "4d86774a-1fda-4573-b1d7-3489773ee991"
+                    },
+                    "type": "Terminate",
+                    "inputs": {
+                      "runStatus": "Cancelled"
+                    }
+                  }
+                }
+              },
+              "expression": {
+                "greater": [
+                  "@length(outputs('List-GetSystemUser')?['body/value'])",
+                  0
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "a4821817-0797-4a75-b52a-db832cc29e49"
+              },
+              "type": "If"
+            }
+          },
+          "runAfter": {
+            "GetContact": [
+              "Succeeded"
+            ]
+          },
+          "else": {
+            "actions": {
+              "Terminate_2": {
+                "runAfter": {},
+                "metadata": {
+                  "operationMetadataId": "9cd871f8-985b-4d53-a871-193980833502"
+                },
+                "type": "Terminate",
+                "inputs": {
+                  "runStatus": "Cancelled"
+                }
+              }
+            }
+          },
+          "expression": {
+            "equals": [
+              "@if(empty(outputs('GetContact')?['body/emailaddress1']),0,1)",
+              1
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "c8ac4214-fb63-4b43-9aca-f1a6663b6c0f"
+          },
+          "type": "If"
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

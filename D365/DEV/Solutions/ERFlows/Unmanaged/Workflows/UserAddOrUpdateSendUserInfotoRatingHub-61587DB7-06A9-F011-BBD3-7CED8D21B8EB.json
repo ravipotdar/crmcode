@@ -1,0 +1,124 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "er_sharedcommondataserviceforapps_ccb53"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_User_Is_Added_or_Modified": {
+          "metadata": {
+            "operationMetadataId": "2e185ccb-e0aa-44d8-b1b2-d6d7e848c6ab"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 4,
+              "subscriptionRequest/entityname": "systemuser",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "createdon,er_externalid,firstname,internalemailaddress,isdisabled,lastname,mobilephone,title",
+              "subscriptionRequest/filterexpression": "(accessmode ne 1 and accessmode ne 3 and accessmode ne 4 and accessmode ne 5)"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Check_if_User_is_Disabled": {
+          "actions": {
+            "Run_a_Child_Flow": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "538429ad-00f3-41c4-a684-bfbf28a94d5d"
+              },
+              "type": "Workflow",
+              "inputs": {
+                "host": {
+                  "workflowReferenceName": "e1066317-eca8-f011-bbd3-6045bded4dba"
+                },
+                "body": {
+                  "text": "@triggerOutputs()?['body/systemuserid']"
+                }
+              }
+            }
+          },
+          "runAfter": {},
+          "else": {
+            "actions": {
+              "Check_if_User_Has_Rating_Hub_Id": {
+                "actions": {
+                  "Run_Child_flow_to_Delete_User_From_Rating_Hub": {
+                    "runAfter": {},
+                    "metadata": {
+                      "operationMetadataId": "4bb3adb3-0092-4472-ad9a-db0bb1791509"
+                    },
+                    "type": "Workflow",
+                    "inputs": {
+                      "host": {
+                        "workflowReferenceName": "654e2e56-b7a9-f011-bbd3-000d3a1101de"
+                      },
+                      "body": {
+                        "text": "@triggerOutputs()?['body/er_externalid']",
+                        "text_1": "@triggerOutputs()?['body/systemuserid']"
+                      }
+                    }
+                  }
+                },
+                "runAfter": {},
+                "expression": {
+                  "not": {
+                    "equals": [
+                      "@triggerOutputs()?['body/er_ratinghubuserid']",
+                      "@null"
+                    ]
+                  }
+                },
+                "metadata": {
+                  "operationMetadataId": "052ba8f8-fe7d-4e6a-af1c-f96ba8024553"
+                },
+                "type": "If"
+              }
+            }
+          },
+          "expression": {
+            "equals": [
+              "@triggerOutputs()?['body/isdisabled']",
+              "@false"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "c46e57dc-6554-44e1-ba5b-c5df573335a8"
+          },
+          "type": "If"
+        }
+      },
+      "outputs": {}
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{f09d79b7-bceb-f011-8544-7c1e527e7f2e}</formid>
+    <IntroducedVersion>1.0.20260107.122275</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab id="ACBA75B7-97B6-4116-AA55-51312992B721" name="tab_1" showlabel="false" labelid="{eb35f068-88b1-41a3-ae81-190dd669ea42}">
+          <labels>
+            <label description="New Tab" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section id="AD49B5BF-256F-46A8-9C75-947146172EB9" name="AccountManager" columns="1" showlabel="false" showbar="false" IsUserDefined="0" labelwidth="130" labelid="{63edfde5-17c9-4137-9b12-9b1d7583e823}">
+                  <labels>
+                    <label description="Account Manager" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="C0550AC7-0F44-45A4-8EF5-D2911C0689D9" labelid="{4590b94e-e454-4391-9da0-8cdf698aab0d}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{43a8dcc3-ac79-4f44-8cfc-532eb66bd264}" locklevel="0" colspan="1" rowspan="1" labelid="{445647a9-644b-4953-ad14-0866f82b8be0}">
+                        <labels>
+                          <label description="Account Manager" languagecode="1033" />
+                        </labels>
+                        <control id="er_accountmanagerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="er_accountmanagerid" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <DisplayConditions Order="1" FallbackForm="true">
+        <Role Id="{627090ff-40a3-4053-8790-584edc5be201}" />
+        <Role Id="{119f245c-3cc8-4b62-b31c-d1a046ced15d}" />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Account Manager" languagecode="1033" />
+    </LocalizedNames>
+  </systemform>
+</forms>

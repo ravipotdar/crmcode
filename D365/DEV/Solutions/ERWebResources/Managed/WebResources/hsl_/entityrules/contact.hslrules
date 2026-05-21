@@ -1,0 +1,2016 @@
+{
+  "entityName": "contact",
+  "hasUnpublishedChanges": false,
+  "lastPublished": "2026-05-01T21:26:29.4884945Z",
+  "rules": [
+    {
+      "actions": [
+        {
+          "type": "HidePicklistOptions",
+          "attribute": "er_contacttype",
+          "comment": null,
+          "enabled": true,
+          "id": "d9427e8b-aa44-a141-9dac-0d29cc0e7687",
+          "invertRule": false,
+          "isWhitelist": true,
+          "items": [
+            0,
+            1,
+            2,
+            7,
+            5,
+            8
+          ],
+          "selectedOptionBehavior": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": "Update Contact Type options on Contact form asper the Account Type of related Account\nDisabled based on 211700",
+      "condition": {
+        "type": "And",
+        "conditions": [
+          {
+            "type": "In",
+            "left": {
+              "type": "RelatedValue",
+              "attributeName": "er_accounttypechoice",
+              "lookupFields": [
+                "parentcustomerid:account"
+              ]
+            },
+            "notIn": false,
+            "rightValues": [
+              {
+                "type": "ConstantOption",
+                "optionSetAttribute": "er_accounttypechoice",
+                "optionSetEntity": "account",
+                "value": 4
+              }
+            ]
+          },
+          {
+            "type": "FormMode",
+            "formModes": [
+              1,
+              2
+            ]
+          }
+        ]
+      },
+      "enabled": false,
+      "id": "5843b669-a611-ba4d-b890-16a7c7eff98c",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "1fed44d1-ae68-4a41-bd2b-f13acac4acfa",
+          "661157fe-2fc9-4eaa-835f-5bfa2f7b64f7",
+          "ada77a9c-eae4-4501-a043-a0e637829987"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Contact | As per the related Account Type (Employer)Option | Update Contact Type",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "80b54485-d7b6-ef11-b8e9-6045bd08d329",
+          "LogicalName": "systemuser",
+          "Name": "Pavani Kandanuru"
+        },
+        "createdOn": "2025-01-17T13:01:45.436Z",
+        "modifiedBy": {
+          "Id": "2e54fb62-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Marshal Stanes"
+        },
+        "modifiedOn": "2025-09-18T13:52:01.8457312Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "HidePicklistOptions",
+          "attribute": "er_contacttype",
+          "comment": null,
+          "enabled": true,
+          "id": "8cbf543f-62c3-fb4b-66af-8080e4139c64",
+          "invertRule": false,
+          "isWhitelist": true,
+          "items": [
+            9,
+            10,
+            11
+          ],
+          "selectedOptionBehavior": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": "Update Contact Type column options when the related Account Type is Individual/Medicare. \nDisabled based on 211700",
+      "condition": {
+        "type": "And",
+        "conditions": [
+          {
+            "type": "FormMode",
+            "formModes": [
+              1,
+              2
+            ]
+          },
+          {
+            "type": "Or",
+            "conditions": [
+              {
+                "type": "In",
+                "left": {
+                  "type": "RelatedValue",
+                  "attributeName": "er_accounttypechoice",
+                  "lookupFields": [
+                    "parentcustomerid:account"
+                  ]
+                },
+                "notIn": false,
+                "rightValues": [
+                  {
+                    "type": "ConstantOption",
+                    "optionSetAttribute": "er_accounttypechoice",
+                    "optionSetEntity": "account",
+                    "value": 6
+                  }
+                ]
+              },
+              {
+                "type": "In",
+                "left": {
+                  "type": "RelatedValue",
+                  "attributeName": "er_accounttypechoice",
+                  "lookupFields": [
+                    "parentcustomerid:account"
+                  ]
+                },
+                "notIn": false,
+                "rightValues": [
+                  {
+                    "type": "ConstantOption",
+                    "optionSetAttribute": "er_accounttypechoice",
+                    "optionSetEntity": "account",
+                    "value": 5
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "enabled": false,
+      "id": "0ae625f6-0a2b-5f40-7bad-38bdf5407c5d",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "1fed44d1-ae68-4a41-bd2b-f13acac4acfa",
+          "661157fe-2fc9-4eaa-835f-5bfa2f7b64f7",
+          "ada77a9c-eae4-4501-a043-a0e637829987"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Contact | As per the related Account Type (Individual/Medicare)Option | Update Contact Type",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "80b54485-d7b6-ef11-b8e9-6045bd08d329",
+          "LogicalName": "systemuser",
+          "Name": "Pavani Kandanuru"
+        },
+        "createdOn": "2025-01-17T13:09:55.64Z",
+        "modifiedBy": {
+          "Id": "2e54fb62-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Marshal Stanes"
+        },
+        "modifiedOn": "2025-09-18T13:51:14.4483126Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "HidePicklistOptions",
+          "attribute": "er_contacttype",
+          "comment": null,
+          "enabled": true,
+          "id": "53d59736-0404-9944-ad8a-2a7ff061fbd5",
+          "invertRule": false,
+          "isWhitelist": true,
+          "items": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            12
+          ],
+          "selectedOptionBehavior": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": "Update Contact Type column Options asper the related Account Type is Association, vendor, Carrier, Carrier Location, Broker and Agency Location.\nDisabled based on 211700.",
+      "condition": {
+        "type": "And",
+        "conditions": [
+          {
+            "type": "FormMode",
+            "formModes": [
+              1,
+              2
+            ]
+          },
+          {
+            "type": "Or",
+            "conditions": [
+              {
+                "type": "In",
+                "left": {
+                  "type": "RelatedValue",
+                  "attributeName": "er_accounttypechoice",
+                  "lookupFields": [
+                    "parentcustomerid:account"
+                  ]
+                },
+                "notIn": false,
+                "rightValues": [
+                  {
+                    "type": "ConstantOption",
+                    "optionSetAttribute": "er_accounttypechoice",
+                    "optionSetEntity": "account",
+                    "value": 10
+                  }
+                ]
+              },
+              {
+                "type": "In",
+                "left": {
+                  "type": "RelatedValue",
+                  "attributeName": "er_accounttypechoice",
+                  "lookupFields": [
+                    "parentcustomerid:account"
+                  ]
+                },
+                "notIn": false,
+                "rightValues": [
+                  {
+                    "type": "ConstantOption",
+                    "optionSetAttribute": "er_accounttypechoice",
+                    "optionSetEntity": "account",
+                    "value": 9
+                  }
+                ]
+              },
+              {
+                "type": "In",
+                "left": {
+                  "type": "RelatedValue",
+                  "attributeName": "er_accounttypechoice",
+                  "lookupFields": [
+                    "parentcustomerid:account"
+                  ]
+                },
+                "notIn": false,
+                "rightValues": [
+                  {
+                    "type": "ConstantOption",
+                    "optionSetAttribute": "er_accounttypechoice",
+                    "optionSetEntity": "account",
+                    "value": 7
+                  }
+                ]
+              },
+              {
+                "type": "In",
+                "left": {
+                  "type": "RelatedValue",
+                  "attributeName": "er_accounttypechoice",
+                  "lookupFields": [
+                    "parentcustomerid:account"
+                  ]
+                },
+                "notIn": false,
+                "rightValues": [
+                  {
+                    "type": "ConstantOption",
+                    "optionSetAttribute": "er_accounttypechoice",
+                    "optionSetEntity": "account",
+                    "value": 2
+                  }
+                ]
+              },
+              {
+                "type": "In",
+                "left": {
+                  "type": "RelatedValue",
+                  "attributeName": "er_accounttypechoice",
+                  "lookupFields": [
+                    "parentcustomerid:account"
+                  ]
+                },
+                "notIn": false,
+                "rightValues": [
+                  {
+                    "type": "ConstantOption",
+                    "optionSetAttribute": "er_accounttypechoice",
+                    "optionSetEntity": "account",
+                    "value": 8
+                  }
+                ]
+              },
+              {
+                "type": "In",
+                "left": {
+                  "type": "RelatedValue",
+                  "attributeName": "er_accounttypechoice",
+                  "lookupFields": [
+                    "parentcustomerid:account"
+                  ]
+                },
+                "notIn": false,
+                "rightValues": [
+                  {
+                    "type": "ConstantOption",
+                    "optionSetAttribute": "er_accounttypechoice",
+                    "optionSetEntity": "account",
+                    "value": 1
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "enabled": false,
+      "id": "2e4b1461-4a37-7d46-ed99-986922297d73",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "1fed44d1-ae68-4a41-bd2b-f13acac4acfa",
+          "661157fe-2fc9-4eaa-835f-5bfa2f7b64f7",
+          "ada77a9c-eae4-4501-a043-a0e637829987"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Contact | As per the related Account Type Option | Update Contact Type",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "80b54485-d7b6-ef11-b8e9-6045bd08d329",
+          "LogicalName": "systemuser",
+          "Name": "Pavani Kandanuru"
+        },
+        "createdOn": "2025-01-17T13:26:59.099Z",
+        "modifiedBy": {
+          "Id": "2e54fb62-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Marshal Stanes"
+        },
+        "modifiedOn": "2025-09-18T13:49:49.4880688Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "SetHidden",
+          "booleanClearMode": 1,
+          "clear": false,
+          "comment": null,
+          "enabled": true,
+          "fieldSet": {
+            "attributes": [],
+            "errorIfNotFound": false,
+            "formData": {
+              "ada77a9c-eae4-4501-a043-a0e637829987": {
+                "attributes": [],
+                "controls": [],
+                "sections": [],
+                "tabs": [
+                  "tab_MarketingParticipation"
+                ]
+              },
+              "1fed44d1-ae68-4a41-bd2b-f13acac4acfa": {
+                "attributes": [],
+                "controls": [],
+                "sections": [],
+                "tabs": [
+                  "tab_MarketingParticipation"
+                ]
+              }
+            }
+          },
+          "id": "e0da09cd-785a-8f46-9da5-4f69440d623d",
+          "invertRule": true,
+          "priority": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "Or",
+        "conditions": [
+          {
+            "type": "NullCheck",
+            "left": {
+              "type": "AttributeValue",
+              "attributeName": "er_npn"
+            },
+            "notNull": true
+          },
+          {
+            "type": "In",
+            "left": {
+              "type": "RelatedValue",
+              "attributeName": "er_accounttypechoice",
+              "lookupFields": [
+                "parentcustomerid:account"
+              ]
+            },
+            "notIn": false,
+            "rightValues": [
+              {
+                "type": "ConstantOption",
+                "optionSetAttribute": "er_accounttypechoice",
+                "optionSetEntity": "account",
+                "value": 4
+              }
+            ]
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "eeb8e970-1df0-0544-8297-74ae56487348",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "1fed44d1-ae68-4a41-bd2b-f13acac4acfa",
+          "ada77a9c-eae4-4501-a043-a0e637829987"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Contact | OnCreate/OnUpdate | NPN Populated Show Journey Visibility",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "createdOn": "2025-02-01T07:32:42.243Z",
+        "modifiedBy": {
+          "Id": "1fab3346-3f03-f011-bae2-6045bd08b91f",
+          "LogicalName": "systemuser",
+          "Name": "Lisa Raper"
+        },
+        "modifiedOn": "2025-04-14T14:55:27.8938422Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "AttachEvent",
+          "actions": [
+            {
+              "type": "SetValue",
+              "attribute": "er_company",
+              "value": {
+                "type": "RelatedValue",
+                "attributeName": "er_companyname",
+                "lookupFields": [
+                  "parentcustomerid:account"
+                ]
+              }
+            }
+          ],
+          "comment": null,
+          "enabled": true,
+          "id": "b3b7ae4a-1fa9-a342-ab8b-3342e5e04993",
+          "invertRule": false,
+          "triggers": [
+            {
+              "type": "ValueChanged",
+              "alwaysExecute": false,
+              "attributeName": "parentcustomerid",
+              "clientSideChangesOnly": true,
+              "condition": {
+                "type": "And",
+                "conditions": [
+                  {
+                    "type": "NullCheck",
+                    "left": {
+                      "type": "AttributeValue",
+                      "attributeName": "parentcustomerid:account"
+                    },
+                    "notNull": true
+                  },
+                  {
+                    "type": "In",
+                    "left": {
+                      "type": "RelatedValue",
+                      "attributeName": "er_accounttypechoice",
+                      "lookupFields": [
+                        "parentcustomerid:account"
+                      ]
+                    },
+                    "notIn": false,
+                    "rightValues": [
+                      {
+                        "type": "ConstantOption",
+                        "optionSetAttribute": "er_accounttypechoice",
+                        "optionSetEntity": "account",
+                        "value": 1
+                      },
+                      {
+                        "type": "ConstantOption",
+                        "optionSetAttribute": "er_accounttypechoice",
+                        "optionSetEntity": "account",
+                        "value": 2
+                      },
+                      {
+                        "type": "ConstantOption",
+                        "optionSetAttribute": "er_accounttypechoice",
+                        "optionSetEntity": "account",
+                        "value": 4
+                      },
+                      {
+                        "type": "ConstantOption",
+                        "optionSetAttribute": "er_accounttypechoice",
+                        "optionSetEntity": "account",
+                        "value": 7
+                      },
+                      {
+                        "type": "ConstantOption",
+                        "optionSetAttribute": "er_accounttypechoice",
+                        "optionSetEntity": "account",
+                        "value": 10
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "type": "AttachEvent",
+          "actions": [
+            {
+              "type": "SetValue",
+              "attribute": "er_company",
+              "value": {
+                "type": "RelatedValue",
+                "attributeName": "name",
+                "lookupFields": [
+                  "parentcustomerid:account"
+                ]
+              }
+            }
+          ],
+          "comment": null,
+          "enabled": true,
+          "id": "da1e75aa-37e2-004d-3e99-931f8252b8e9",
+          "invertRule": false,
+          "triggers": [
+            {
+              "type": "ValueChanged",
+              "alwaysExecute": false,
+              "attributeName": "parentcustomerid",
+              "clientSideChangesOnly": true,
+              "condition": {
+                "type": "And",
+                "conditions": [
+                  {
+                    "type": "NullCheck",
+                    "left": {
+                      "type": "AttributeValue",
+                      "attributeName": "parentcustomerid:account"
+                    },
+                    "notNull": true
+                  },
+                  {
+                    "type": "In",
+                    "left": {
+                      "type": "RelatedValue",
+                      "attributeName": "er_accounttypechoice",
+                      "lookupFields": [
+                        "parentcustomerid:account"
+                      ]
+                    },
+                    "notIn": false,
+                    "rightValues": [
+                      {
+                        "type": "ConstantOption",
+                        "optionSetAttribute": "er_accounttypechoice",
+                        "optionSetEntity": "account",
+                        "value": 5
+                      },
+                      {
+                        "type": "ConstantOption",
+                        "optionSetAttribute": "er_accounttypechoice",
+                        "optionSetEntity": "account",
+                        "value": 6
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "alwaysExecute": true,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "And",
+        "conditions": [
+          {
+            "type": "NullCheck",
+            "left": {
+              "type": "AttributeValue",
+              "attributeName": "parentcustomerid:account"
+            },
+            "notNull": true
+          },
+          {
+            "type": "FormMode",
+            "formModes": [
+              1,
+              2
+            ]
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "57134de8-d6e8-f44b-cf9c-4fca05b25fe4",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "661157fe-2fc9-4eaa-835f-5bfa2f7b64f7",
+          "ada77a9c-eae4-4501-a043-a0e637829987"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Contact | On Change of Account | Set Company Name based on Account Type of Account",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "createdOn": "2025-02-08T06:54:38.079Z",
+        "modifiedBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "modifiedOn": "2026-04-02T16:17:00.3042331Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "AttachEvent",
+          "actions": [
+            {
+              "type": "SetValue",
+              "attribute": "er_agencynpn",
+              "value": {
+                "type": "RelatedValue",
+                "attributeName": "er_agencynpn",
+                "lookupFields": [
+                  "parentcustomerid:account"
+                ]
+              }
+            }
+          ],
+          "comment": null,
+          "enabled": true,
+          "id": "73f3bc23-d5f2-bd48-8398-bdd8d97edefa",
+          "invertRule": false,
+          "triggers": [
+            {
+              "type": "ValueChanged",
+              "alwaysExecute": true,
+              "attributeName": "parentcustomerid",
+              "clientSideChangesOnly": true,
+              "condition": null
+            }
+          ]
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "And",
+        "conditions": [
+          {
+            "type": "NullCheck",
+            "left": {
+              "type": "RelatedValue",
+              "attributeName": "er_agencynpn",
+              "lookupFields": [
+                "parentcustomerid:account"
+              ]
+            },
+            "notNull": true
+          },
+          {
+            "type": "FormMode",
+            "formModes": [
+              1,
+              2
+            ]
+          }
+        ]
+      },
+      "enabled": false,
+      "id": "6f9e9dfa-eead-2644-07b6-74861a57c008",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "1fed44d1-ae68-4a41-bd2b-f13acac4acfa",
+          "ada77a9c-eae4-4501-a043-a0e637829987"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Contact | OnCreate/OnUpdate | Set Agency NPN",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "createdOn": "2025-02-08T06:55:12.938Z",
+        "modifiedBy": {
+          "Id": "80b54485-d7b6-ef11-b8e9-6045bd08d329",
+          "LogicalName": "systemuser",
+          "Name": "Pavani Kandanuru"
+        },
+        "modifiedOn": "2026-03-13T10:39:34.7274685Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "SetHidden",
+          "booleanClearMode": 1,
+          "clear": false,
+          "comment": null,
+          "enabled": true,
+          "fieldSet": {
+            "attributes": [],
+            "errorIfNotFound": false,
+            "formData": {
+              "ada77a9c-eae4-4501-a043-a0e637829987": {
+                "attributes": [
+                  "er_npn"
+                ],
+                "controls": [],
+                "sections": [],
+                "tabs": []
+              }
+            }
+          },
+          "id": "ae8ac8f9-629f-044a-0c89-d043839c6eb2",
+          "invertRule": true,
+          "priority": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "In",
+        "left": {
+          "type": "RelatedValue",
+          "attributeName": "er_accounttypechoice",
+          "lookupFields": [
+            "parentcustomerid:account"
+          ]
+        },
+        "notIn": false,
+        "rightValues": [
+          {
+            "type": "ConstantOption",
+            "optionSetAttribute": "er_accounttypechoice",
+            "optionSetEntity": "account",
+            "value": 1
+          },
+          {
+            "type": "ConstantOption",
+            "optionSetAttribute": "er_accounttypechoice",
+            "optionSetEntity": "account",
+            "value": 2
+          }
+        ]
+      },
+      "enabled": false,
+      "id": "e91536d8-ff6e-fb41-e88a-3fc71fcd0f87",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "ada77a9c-eae4-4501-a043-a0e637829987"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Contact | OnCreate & OnUpdate of Account | Set Visibility for NPN",
+      "tags": [
+        "NPN"
+      ],
+      "tracking": {
+        "createdBy": {
+          "Id": "80b54485-d7b6-ef11-b8e9-6045bd08d329",
+          "LogicalName": "systemuser",
+          "Name": "Pavani Kandanuru"
+        },
+        "createdOn": "2025-02-09T14:09:08.102Z",
+        "modifiedBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "modifiedOn": "2026-03-25T17:50:25.0917826Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "AttachEvent",
+          "actions": [
+            {
+              "type": "SetValue",
+              "attribute": "er_company",
+              "value": {
+                "type": "RelatedValue",
+                "attributeName": "name",
+                "lookupFields": [
+                  "parentcustomerid:account"
+                ]
+              }
+            }
+          ],
+          "comment": null,
+          "enabled": true,
+          "id": "563756b8-e01d-d243-a797-7502e5c1b095",
+          "invertRule": false,
+          "triggers": [
+            {
+              "type": "OnLoad",
+              "alwaysExecute": true,
+              "condition": null,
+              "loadType": 3
+            }
+          ]
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "And",
+        "conditions": [
+          {
+            "type": "NullCheck",
+            "left": {
+              "type": "AttributeValue",
+              "attributeName": "parentcustomerid:account"
+            },
+            "notNull": true
+          },
+          {
+            "type": "NullCheck",
+            "left": {
+              "type": "AttributeValue",
+              "attributeName": "er_company"
+            },
+            "notNull": false
+          },
+          {
+            "type": "NullCheck",
+            "left": {
+              "type": "RelatedValue",
+              "attributeName": "name",
+              "lookupFields": [
+                "parentcustomerid:account"
+              ]
+            },
+            "notNull": true
+          },
+          {
+            "type": "In",
+            "left": {
+              "type": "RelatedValue",
+              "attributeName": "er_accounttypechoice",
+              "lookupFields": [
+                "parentcustomerid:account"
+              ]
+            },
+            "notIn": false,
+            "rightValues": [
+              {
+                "type": "ConstantOption",
+                "optionSetAttribute": "er_accounttypechoice",
+                "optionSetEntity": "account",
+                "value": 5
+              },
+              {
+                "type": "ConstantOption",
+                "optionSetAttribute": "er_accounttypechoice",
+                "optionSetEntity": "account",
+                "value": 6
+              }
+            ]
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "75f7f3bc-9759-3246-e48e-394fe446295f",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "661157fe-2fc9-4eaa-835f-5bfa2f7b64f7",
+          "ada77a9c-eae4-4501-a043-a0e637829987"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Contact | On Load if Parent Account is Individual or Medicare and Company Name is null | Set Account's Account Name to Company Name",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "createdOn": "2025-02-11T13:03:55.516Z",
+        "modifiedBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "modifiedOn": "2026-04-02T16:22:55.2876498Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "SetHidden",
+          "booleanClearMode": 1,
+          "clear": false,
+          "comment": null,
+          "enabled": true,
+          "fieldSet": {
+            "attributes": [],
+            "errorIfNotFound": false,
+            "formData": {
+              "ada77a9c-eae4-4501-a043-a0e637829987": {
+                "attributes": [
+                  "er_npn"
+                ],
+                "controls": [],
+                "sections": [
+                  "SUMMARY_TAB_section_OppAgency",
+                  "SUMMARY_TAB_section_CasesAgency"
+                ],
+                "tabs": [
+                  "tab_carrierappointments",
+                  "RatingHub"
+                ]
+              }
+            }
+          },
+          "id": "c93892f2-bf39-5c45-1fae-898aadf620a7",
+          "invertRule": true,
+          "priority": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": "OnLoad Event\nCondition:\nRelated Account\nAccount Type = Agency or Agency Location\nAction:\nShow the following tabs:\nCarrier Appointments\nRegEd Information\nRating Hub\nShow the following columns:\nNPN\nAgency NPN",
+      "condition": {
+        "type": "In",
+        "left": {
+          "type": "RelatedValue",
+          "attributeName": "er_accounttypechoice",
+          "lookupFields": [
+            "parentcustomerid:account"
+          ]
+        },
+        "notIn": false,
+        "rightValues": [
+          {
+            "type": "ConstantOption",
+            "optionSetAttribute": "er_accounttypechoice",
+            "optionSetEntity": "account",
+            "value": 1
+          },
+          {
+            "type": "ConstantOption",
+            "optionSetAttribute": "er_accounttypechoice",
+            "optionSetEntity": "account",
+            "value": 2
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "ba3f8d82-8192-854f-55a0-78427ad7a907",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "ada77a9c-eae4-4501-a043-a0e637829987"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Contact | OnLoad for Agency/Agency Location | Show Relevant Columns/Sections/Tabs NPN",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "80b54485-d7b6-ef11-b8e9-6045bd08d329",
+          "LogicalName": "systemuser",
+          "Name": "Pavani Kandanuru"
+        },
+        "createdOn": "2025-02-12T11:18:44.61Z",
+        "modifiedBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "modifiedOn": "2026-05-01T20:32:01.5944053Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "SetHidden",
+          "booleanClearMode": 1,
+          "clear": false,
+          "comment": null,
+          "enabled": true,
+          "fieldSet": {
+            "attributes": [],
+            "errorIfNotFound": false,
+            "formData": {
+              "1fed44d1-ae68-4a41-bd2b-f13acac4acfa": {
+                "attributes": [
+                  "er_ratinghubintegration"
+                ],
+                "controls": [],
+                "sections": [],
+                "tabs": []
+              }
+            }
+          },
+          "id": "10ef1b5c-bc6f-4540-6fa2-76cf6acef28c",
+          "invertRule": true,
+          "priority": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": "OnLoad\nCondition:\nRating Hub Access Request = yes\nAccessing User: CRM Champion Security Role assigned\nAction:\nShow Rating Hub Integration\n11/05/25 Eric L - it does look like we are going to used the Rating Hub Integration",
+      "condition": {
+        "type": "And",
+        "conditions": [
+          {
+            "type": "FormMode",
+            "formModes": [
+              1,
+              2
+            ]
+          },
+          {
+            "type": "In",
+            "left": {
+              "type": "AttributeValue",
+              "attributeName": "er_ratinghubaccessrequest"
+            },
+            "notIn": false,
+            "rightValues": [
+              {
+                "type": "ConstantBoolean",
+                "optionSetAttribute": "er_ratinghubaccessrequest",
+                "optionSetEntity": "contact",
+                "value": true
+              }
+            ]
+          },
+          {
+            "type": "HasAnyOfRoles",
+            "invert": false,
+            "roleKeys": [
+              "257f5e5e-ecd3-ef11-8eea-6045bd08cd52"
+            ]
+          }
+        ]
+      },
+      "enabled": false,
+      "id": "130f0af5-6ecf-714e-5bbf-ca90014a7cc7",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "1fed44d1-ae68-4a41-bd2b-f13acac4acfa",
+          "ada77a9c-eae4-4501-a043-a0e637829987"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Contact | OnLoad | Show Rating Hub Integration",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "80b54485-d7b6-ef11-b8e9-6045bd08d329",
+          "LogicalName": "systemuser",
+          "Name": "Pavani Kandanuru"
+        },
+        "createdOn": "2025-02-12T12:06:07.501Z",
+        "modifiedBy": {
+          "Id": "625f537b-f1b6-ef11-b8e9-0022480c6fc8",
+          "LogicalName": "systemuser",
+          "Name": "Eric Labashosky"
+        },
+        "modifiedOn": "2025-11-05T17:06:01.7356915Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "SetHidden",
+          "booleanClearMode": 1,
+          "clear": false,
+          "comment": null,
+          "enabled": true,
+          "fieldSet": {
+            "attributes": [],
+            "errorIfNotFound": false,
+            "formData": {
+              "1fed44d1-ae68-4a41-bd2b-f13acac4acfa": {
+                "attributes": [
+                  "er_marketingcomments"
+                ],
+                "controls": [],
+                "sections": [],
+                "tabs": []
+              }
+            }
+          },
+          "id": "6227f4ff-2f57-c34f-c4a3-a69e29aba8cc",
+          "invertRule": false,
+          "priority": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "NullCheck",
+        "left": {
+          "type": "AttributeValue",
+          "attributeName": "er_marketingcomments"
+        },
+        "notNull": false
+      },
+      "enabled": true,
+      "id": "f2615db6-2fca-0843-689e-56c921d54e3f",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "1fed44d1-ae68-4a41-bd2b-f13acac4acfa",
+          "ada77a9c-eae4-4501-a043-a0e637829987"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Contact | Show or Hide Marketing Comments",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "7979c967-b3b8-ef11-b8e9-0022480c6fc8",
+          "LogicalName": "systemuser",
+          "Name": "ER-D365 SvcAccount"
+        },
+        "createdOn": "2025-03-10T11:00:51.226Z",
+        "modifiedBy": {
+          "Id": "1fab3346-3f03-f011-bae2-6045bd08b91f",
+          "LogicalName": "systemuser",
+          "Name": "Lisa Raper"
+        },
+        "modifiedOn": "2025-03-27T14:28:35.4510429Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "SetHidden",
+          "booleanClearMode": 1,
+          "clear": false,
+          "comment": null,
+          "enabled": true,
+          "fieldSet": {
+            "attributes": [],
+            "errorIfNotFound": false,
+            "formData": {
+              "ada77a9c-eae4-4501-a043-a0e637829987": {
+                "attributes": [
+                  "er_npn"
+                ],
+                "controls": [],
+                "sections": [],
+                "tabs": []
+              },
+              "1fed44d1-ae68-4a41-bd2b-f13acac4acfa": {
+                "attributes": [
+                  "er_npn"
+                ],
+                "controls": [],
+                "sections": [],
+                "tabs": []
+              }
+            }
+          },
+          "id": "6eeb9e34-1e06-d04e-fdb8-71be3643b123",
+          "invertRule": true,
+          "priority": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": "Duplicate Rule",
+      "condition": {
+        "type": "In",
+        "left": {
+          "type": "RelatedValue",
+          "attributeName": "er_accounttypechoice",
+          "lookupFields": [
+            "parentcustomerid:account"
+          ]
+        },
+        "notIn": false,
+        "rightValues": [
+          {
+            "type": "ConstantOption",
+            "optionSetAttribute": "er_accounttypechoice",
+            "optionSetEntity": "account",
+            "value": 1
+          },
+          {
+            "type": "ConstantOption",
+            "optionSetAttribute": "er_accounttypechoice",
+            "optionSetEntity": "account",
+            "value": 2
+          }
+        ]
+      },
+      "enabled": false,
+      "id": "53835be0-0893-0c49-0b9c-80de16708a65",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "1fed44d1-ae68-4a41-bd2b-f13acac4acfa",
+          "ada77a9c-eae4-4501-a043-a0e637829987"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Contact | Show and Hide NPN",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "7979c967-b3b8-ef11-b8e9-0022480c6fc8",
+          "LogicalName": "systemuser",
+          "Name": "ER-D365 SvcAccount"
+        },
+        "createdOn": "2025-03-10T11:11:38.31Z",
+        "modifiedBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "modifiedOn": "2026-03-25T17:48:52.0189514Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "SetHidden",
+          "booleanClearMode": 1,
+          "clear": false,
+          "comment": null,
+          "enabled": true,
+          "fieldSet": {
+            "attributes": [
+              "er_associationrole"
+            ],
+            "errorIfNotFound": false,
+            "formData": {
+              "ada77a9c-eae4-4501-a043-a0e637829987": {
+                "attributes": [
+                  "er_associationrole"
+                ],
+                "controls": [],
+                "sections": [],
+                "tabs": []
+              }
+            }
+          },
+          "id": "4556d62a-9390-ce40-e89c-d2bd7dbdafd0",
+          "invertRule": true,
+          "priority": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": "Removed per Chris' Contact form design",
+      "condition": {
+        "type": "In",
+        "left": {
+          "type": "RelatedValue",
+          "attributeName": "er_accounttypechoice",
+          "lookupFields": [
+            "parentcustomerid:account"
+          ]
+        },
+        "notIn": false,
+        "rightValues": [
+          {
+            "type": "ConstantOption",
+            "optionSetAttribute": "er_accounttypechoice",
+            "optionSetEntity": "account",
+            "value": 10
+          }
+        ]
+      },
+      "enabled": false,
+      "id": "f31174b7-1c79-cc47-968c-c735e334b7e9",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "ada77a9c-eae4-4501-a043-a0e637829987"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Contact | Show Association Role",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "createdOn": "2025-05-13T11:24:25.997Z",
+        "modifiedBy": {
+          "Id": "ce18d9b1-c1b6-ef11-b8e8-002248029cb0",
+          "LogicalName": "systemuser",
+          "Name": "Prashant Ravada"
+        },
+        "modifiedOn": "2026-03-12T22:13:02.7815533Z"
+      }
+    },
+    {
+      "actions": [],
+      "alwaysExecute": true,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "NullCheck",
+        "left": {
+          "type": "AttributeValue",
+          "attributeName": "fax"
+        },
+        "notNull": true
+      },
+      "enabled": true,
+      "id": "98c4201d-9fa2-2244-259c-43e09adc0330",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "661157fe-2fc9-4eaa-835f-5bfa2f7b64f7",
+          "ada77a9c-eae4-4501-a043-a0e637829987"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Contact | Format Phone Number",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "80b54485-d7b6-ef11-b8e9-6045bd08d329",
+          "LogicalName": "systemuser",
+          "Name": "Pavani Kandanuru"
+        },
+        "createdOn": "2025-11-22T15:10:34.793Z",
+        "modifiedBy": {
+          "Id": "80b54485-d7b6-ef11-b8e9-6045bd08d329",
+          "LogicalName": "systemuser",
+          "Name": "Pavani Kandanuru"
+        },
+        "modifiedOn": "2025-11-24T12:47:37.6748244Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "SetRequired",
+          "comment": null,
+          "enabled": true,
+          "fieldSet": {
+            "attributes": [],
+            "errorIfNotFound": false,
+            "formData": {
+              "ada77a9c-eae4-4501-a043-a0e637829987": {
+                "attributes": [
+                  "birthdate"
+                ],
+                "controls": [],
+                "sections": [],
+                "tabs": []
+              }
+            }
+          },
+          "id": "88cca5fe-3121-c441-ae88-85dde5515c51",
+          "invertRule": false
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": "If Account Type = Individual or Medicare; set required Date of Birth",
+      "condition": {
+        "type": "In",
+        "left": {
+          "type": "RelatedValue",
+          "attributeName": "er_accounttypechoice",
+          "lookupFields": [
+            "parentcustomerid:account"
+          ]
+        },
+        "notIn": false,
+        "rightValues": [
+          {
+            "type": "ConstantOption",
+            "optionSetAttribute": "er_accounttypechoice",
+            "optionSetEntity": "account",
+            "value": 5
+          },
+          {
+            "type": "ConstantOption",
+            "optionSetAttribute": "er_accounttypechoice",
+            "optionSetEntity": "account",
+            "value": 6
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "8c501f8b-b07a-e540-aea9-4c718af6ba61",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "661157fe-2fc9-4eaa-835f-5bfa2f7b64f7",
+          "ada77a9c-eae4-4501-a043-a0e637829987"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Contact | Set required Date of Birth",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "2e54fb62-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Marshal Stanes"
+        },
+        "createdOn": "2025-11-24T09:04:03.454Z",
+        "modifiedBy": {
+          "Id": "2e54fb62-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Marshal Stanes"
+        },
+        "modifiedOn": "2025-11-24T09:06:36.600854Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "SetHidden",
+          "booleanClearMode": 1,
+          "clear": false,
+          "comment": null,
+          "enabled": true,
+          "fieldSet": {
+            "attributes": [],
+            "errorIfNotFound": false,
+            "formData": {
+              "ada77a9c-eae4-4501-a043-a0e637829987": {
+                "attributes": [],
+                "controls": [],
+                "sections": [],
+                "tabs": [
+                  "LinkedInSalesNavigator"
+                ]
+              }
+            }
+          },
+          "id": "82930b15-edd3-5a4b-26ad-21b07a60b889",
+          "invertRule": false,
+          "priority": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": "If BU not MBA; Hide LinkedIn Sales Navigator tab",
+      "condition": {
+        "type": "In",
+        "left": {
+          "type": "AttributeValue",
+          "attributeName": "owningbusinessunit"
+        },
+        "notIn": true,
+        "rightValues": [
+          {
+            "type": "ConstantEntityReference",
+            "value": {
+              "Id": "758c6c31-7fbc-ef11-b8e9-6045bd0511ab",
+              "LogicalName": "businessunit",
+              "Name": "MBA"
+            }
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "076a2363-bb2d-8245-39ac-a8f511b7add7",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "ada77a9c-eae4-4501-a043-a0e637829987"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Contact | Hide LinkedIn Sales Navigator tab",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "2e54fb62-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Marshal Stanes"
+        },
+        "createdOn": "2025-11-24T10:35:46.1795223Z",
+        "modifiedBy": {
+          "Id": "2e54fb62-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Marshal Stanes"
+        },
+        "modifiedOn": "2025-11-24T10:35:46.1795223Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "SetHidden",
+          "booleanClearMode": 1,
+          "clear": false,
+          "comment": null,
+          "enabled": true,
+          "fieldSet": {
+            "attributes": [
+              "er_npn"
+            ],
+            "errorIfNotFound": false,
+            "formData": {
+              "661157fe-2fc9-4eaa-835f-5bfa2f7b64f7": {
+                "attributes": [],
+                "controls": [],
+                "sections": [],
+                "tabs": []
+              },
+              "ada77a9c-eae4-4501-a043-a0e637829987": {
+                "attributes": [],
+                "controls": [],
+                "sections": [],
+                "tabs": []
+              }
+            }
+          },
+          "id": "8a392a38-8ab3-5041-d897-d4fe95dde408",
+          "invertRule": false,
+          "priority": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": "If Account's Account Type not equal Agency or Agency Location; Hide NPN",
+      "condition": {
+        "type": "In",
+        "left": {
+          "type": "RelatedValue",
+          "attributeName": "er_accounttypechoice",
+          "lookupFields": [
+            "parentcustomerid:account"
+          ]
+        },
+        "notIn": true,
+        "rightValues": [
+          {
+            "type": "ConstantOption",
+            "optionSetAttribute": "er_accounttypechoice",
+            "optionSetEntity": "account",
+            "value": 1
+          },
+          {
+            "type": "ConstantOption",
+            "optionSetAttribute": "er_accounttypechoice",
+            "optionSetEntity": "account",
+            "value": 2
+          }
+        ]
+      },
+      "enabled": false,
+      "id": "5c93c494-8bc1-b343-2f96-5c3049cd3177",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "661157fe-2fc9-4eaa-835f-5bfa2f7b64f7",
+          "ada77a9c-eae4-4501-a043-a0e637829987"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Contact | Hide NPN",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "2e54fb62-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Marshal Stanes"
+        },
+        "createdOn": "2026-02-11T23:29:37.598Z",
+        "modifiedBy": {
+          "Id": "80b54485-d7b6-ef11-b8e9-6045bd08d329",
+          "LogicalName": "systemuser",
+          "Name": "Pavani Kandanuru"
+        },
+        "modifiedOn": "2026-03-12T17:14:00.8894685Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "SetHidden",
+          "booleanClearMode": 1,
+          "clear": false,
+          "comment": null,
+          "enabled": true,
+          "fieldSet": {
+            "attributes": [],
+            "errorIfNotFound": false,
+            "formData": {
+              "ada77a9c-eae4-4501-a043-a0e637829987": {
+                "attributes": [],
+                "controls": [],
+                "sections": [
+                  "SUMMARY_TAB_section_OppCustomer",
+                  "SUMMARY_TAB_section_CasesCustomer"
+                ],
+                "tabs": []
+              }
+            }
+          },
+          "id": "563d58c7-8f2a-004f-1a85-bacaaebdb541",
+          "invertRule": true,
+          "priority": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": "",
+      "condition": {
+        "type": "In",
+        "left": {
+          "type": "RelatedValue",
+          "attributeName": "er_accounttypechoice",
+          "lookupFields": [
+            "parentcustomerid:account"
+          ]
+        },
+        "notIn": false,
+        "rightValues": [
+          {
+            "type": "ConstantOption",
+            "optionSetAttribute": "er_accounttypechoice",
+            "optionSetEntity": "account",
+            "value": 4
+          },
+          {
+            "type": "ConstantOption",
+            "optionSetAttribute": "er_accounttypechoice",
+            "optionSetEntity": "account",
+            "value": 5
+          },
+          {
+            "type": "ConstantOption",
+            "optionSetAttribute": "er_accounttypechoice",
+            "optionSetEntity": "account",
+            "value": 6
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "cd272a9d-7f9d-094c-d085-715b19b5276a",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "ada77a9c-eae4-4501-a043-a0e637829987"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Contact | OnLoad for Employer Group, Individual and Medicare | Show Relevant Columns/Sections/Tabs",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "createdOn": "2026-03-25T17:53:17.945Z",
+        "modifiedBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "modifiedOn": "2026-03-25T18:05:36.4697947Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "AttachEvent",
+          "actions": [
+            {
+              "type": "SetValue",
+              "attribute": "er_company",
+              "value": {
+                "type": "RelatedValue",
+                "attributeName": "er_companyname",
+                "lookupFields": [
+                  "parentcustomerid:account"
+                ]
+              }
+            }
+          ],
+          "comment": null,
+          "enabled": true,
+          "id": "da2eb4f0-0c35-6042-03a0-111e996a6b10",
+          "invertRule": false,
+          "triggers": [
+            {
+              "type": "OnLoad",
+              "alwaysExecute": true,
+              "condition": null,
+              "loadType": 3
+            }
+          ]
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": null,
+      "condition": {
+        "type": "And",
+        "conditions": [
+          {
+            "type": "NullCheck",
+            "left": {
+              "type": "AttributeValue",
+              "attributeName": "parentcustomerid:account"
+            },
+            "notNull": true
+          },
+          {
+            "type": "NullCheck",
+            "left": {
+              "type": "AttributeValue",
+              "attributeName": "er_company"
+            },
+            "notNull": false
+          },
+          {
+            "type": "NullCheck",
+            "left": {
+              "type": "RelatedValue",
+              "attributeName": "name",
+              "lookupFields": [
+                "parentcustomerid:account"
+              ]
+            },
+            "notNull": true
+          },
+          {
+            "type": "In",
+            "left": {
+              "type": "RelatedValue",
+              "attributeName": "er_accounttypechoice",
+              "lookupFields": [
+                "parentcustomerid:account"
+              ]
+            },
+            "notIn": true,
+            "rightValues": [
+              {
+                "type": "ConstantOption",
+                "optionSetAttribute": "er_accounttypechoice",
+                "optionSetEntity": "account",
+                "value": 5
+              },
+              {
+                "type": "ConstantOption",
+                "optionSetAttribute": "er_accounttypechoice",
+                "optionSetEntity": "account",
+                "value": 6
+              }
+            ]
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "3df129c5-8e60-f441-17ad-5206e802758c",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "661157fe-2fc9-4eaa-835f-5bfa2f7b64f7",
+          "ada77a9c-eae4-4501-a043-a0e637829987"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Contact | On Load if Parent Account is NOT Individual or Medicare and Company Name is null | Set Account's Company Name to Company Name",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "createdOn": "2026-04-02T16:21:25.419Z",
+        "modifiedBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "modifiedOn": "2026-04-02T16:23:32.6918404Z"
+      }
+    },
+    {
+      "actions": [
+        {
+          "type": "SetHidden",
+          "booleanClearMode": 1,
+          "clear": false,
+          "comment": null,
+          "enabled": true,
+          "fieldSet": {
+            "attributes": [],
+            "errorIfNotFound": false,
+            "formData": {
+              "661157fe-2fc9-4eaa-835f-5bfa2f7b64f7": {
+                "attributes": [],
+                "controls": [],
+                "sections": [],
+                "tabs": []
+              },
+              "ada77a9c-eae4-4501-a043-a0e637829987": {
+                "attributes": [
+                  "hsl_ssn"
+                ],
+                "controls": [],
+                "sections": [],
+                "tabs": []
+              }
+            }
+          },
+          "id": "3feaecb4-62ff-4c47-159f-4fa40e907b1d",
+          "invertRule": true,
+          "priority": 0
+        }
+      ],
+      "alwaysExecute": false,
+      "childRules": [],
+      "comment": "",
+      "condition": {
+        "type": "Or",
+        "conditions": [
+          {
+            "type": "In",
+            "left": {
+              "type": "RelatedValue",
+              "attributeName": "er_accounttypechoice",
+              "lookupFields": [
+                "parentcustomerid:account"
+              ]
+            },
+            "notIn": false,
+            "rightValues": [
+              {
+                "type": "ConstantOption",
+                "optionSetAttribute": "er_accounttypechoice",
+                "optionSetEntity": "account",
+                "value": 1
+              },
+              {
+                "type": "ConstantOption",
+                "optionSetAttribute": "er_accounttypechoice",
+                "optionSetEntity": "account",
+                "value": 2
+              }
+            ]
+          },
+          {
+            "type": "And",
+            "conditions": [
+              {
+                "type": "In",
+                "left": {
+                  "type": "RelatedValue",
+                  "attributeName": "er_divisioncode",
+                  "lookupFields": [
+                    "parentcustomerid:account"
+                  ]
+                },
+                "notIn": false,
+                "rightValues": [
+                  {
+                    "type": "ConstantMultiOption",
+                    "optionSetAttribute": "er_divisioncode",
+                    "optionSetEntity": "account",
+                    "value": [
+                      52
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "In",
+                "left": {
+                  "type": "RelatedValue",
+                  "attributeName": "er_accounttypechoice",
+                  "lookupFields": [
+                    "parentcustomerid:account"
+                  ]
+                },
+                "notIn": false,
+                "rightValues": [
+                  {
+                    "type": "ConstantOption",
+                    "optionSetAttribute": "er_accounttypechoice",
+                    "optionSetEntity": "account",
+                    "value": 5
+                  },
+                  {
+                    "type": "ConstantOption",
+                    "optionSetAttribute": "er_accounttypechoice",
+                    "optionSetEntity": "account",
+                    "value": 6
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "enabled": true,
+      "id": "9d39acb3-229c-1e4d-4381-87ed0a70acfa",
+      "isChildRule": false,
+      "locationEnablement": {
+        "formIds": [
+          "661157fe-2fc9-4eaa-835f-5bfa2f7b64f7",
+          "ada77a9c-eae4-4501-a043-a0e637829987"
+        ],
+        "runOnlyWherePossible": true
+      },
+      "name": "Contact | OnLoad for Agency/Agency Location or MBA Ind or Med | Show SSN",
+      "tags": [],
+      "tracking": {
+        "createdBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "createdOn": "2026-05-01T20:32:12.084Z",
+        "modifiedBy": {
+          "Id": "5e6e5ba0-c6fd-ef11-bae2-0022480c5245",
+          "LogicalName": "systemuser",
+          "Name": "Andrew Sheppard"
+        },
+        "modifiedOn": "2026-05-01T20:36:26.6632054Z"
+      }
+    }
+  ],
+  "rulesEnabledFormIds": [
+    "1fed44d1-ae68-4a41-bd2b-f13acac4acfa",
+    "661157fe-2fc9-4eaa-835f-5bfa2f7b64f7",
+    "ada77a9c-eae4-4501-a043-a0e637829987"
+  ],
+  "serializationFormat": 0,
+  "showClearBooleansToNull": false,
+  "variables": [],
+  "versionNumber": 6
+}

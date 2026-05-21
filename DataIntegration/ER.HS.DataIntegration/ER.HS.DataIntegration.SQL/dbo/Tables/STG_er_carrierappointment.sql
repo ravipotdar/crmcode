@@ -1,0 +1,26 @@
+﻿CREATE TABLE [dbo].[STG_er_carrierappointment] (
+    [HeaderId]                 UNIQUEIDENTIFIER NULL,
+    [LogId]                    UNIQUEIDENTIFIER NULL,
+    [RowId]                    UNIQUEIDENTIFIER DEFAULT (newsequentialid()) NULL,
+    [er_carrierappointmentid]  UNIQUEIDENTIFIER NULL,
+    [er_EffectiveDate]         DATETIME         NULL,
+    [er_LineOfAuthority]       NVARCHAR (4000)  NULL,
+    [er_Name]                  NVARCHAR (250)   NULL,
+    [er_ProfileType]           INT              NULL,
+    [er_RegEdAppointmentId]    NVARCHAR (100)   NULL,
+    [er_RegEdCarrierAccountId] UNIQUEIDENTIFIER NULL,
+    [er_RegEdProfileId]        UNIQUEIDENTIFIER NULL,
+    [er_RenewalDate]           DATETIME         NULL,
+    [er_RequestDate]           DATETIME         NULL,
+    [er_StateId]               UNIQUEIDENTIFIER NULL,
+    [er_Status]                INT              NULL,
+    [er_TerminationDate]       DATETIME         NULL,
+    [er_RegEdCarrierId]        NVARCHAR (50)    NULL,
+    [enddate]                  DATETIME         NULL,
+    [RunDate]                  DATETIME         NULL,
+    [RowAction]                NVARCHAR (255)   NULL,
+    [Error]                    NVARCHAR (MAX)   NULL,
+    [SourceId]                 NVARCHAR (255)   NULL,
+    [SourceName]               NVARCHAR (255)   NULL
+);
+

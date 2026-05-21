@@ -1,0 +1,52 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{34e17bb6-f513-f111-8406-002248239171}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="title" select="1" icon="1" preview="1">
+        <row name="result" id="incidentid">
+          <cell name="title" width="275" />
+          <cell name="ticketnumber" width="150" />
+          <cell name="subjectid" width="200" />
+          <cell name="er_requestedeffectivedate" width="150" />
+          <cell name="er_insurancecarrierid" width="175" />
+          <cell name="statuscode" width="150" />
+          <cell name="ownerid" width="150" />
+          <cell name="createdon" width="150" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical" distinct="true">
+        <entity name="incident">
+          <attribute name="incidentid" />
+          <attribute name="ticketnumber" />
+          <attribute name="title" />
+          <attribute name="ownerid" />
+          <attribute name="createdon" />
+          <attribute name="subjectid" />
+          <attribute name="statuscode" />
+          <attribute name="er_requestedeffectivedate" />
+          <attribute name="er_insurancecarrierid" />
+          <order attribute="createdon" descending="true" />
+          <filter type="and">
+            <condition attribute="statecode" operator="in">
+              <value>2</value>
+              <value>1</value>
+            </condition>
+          </filter>
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.20260227.133986</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Inactive Individual/Medicare Cases" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>
